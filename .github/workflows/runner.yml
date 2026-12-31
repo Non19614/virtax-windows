@@ -1,20 +1,21 @@
-# Can virtax run on a free GitHub runner? The pass marks are in results/PASS-RUNNER.md, written before the first run.
-name: Runner test
-on: { workflow_dispatch: , push: { paths: [scripts/runner.sh, .github/workflows/runner.yml] } }
-permissions: { contents: write } # only to keep each run's log, on a branch of its own
+# Does Windows start on virtax? The pass marks are in results/, written before each first run.
+name: Windows on virtax
+on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, .github/workflows/runner.yml] } }
+permissions: { contents: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
 jobs:
   virtax:
-    strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, ubuntu-26.04] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { windows: ["2022", "2025"] } }
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Make room on the disk
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: bash scripts/runner.sh
-      - name: Keep the log on the branch log-${{ matrix.os }}, where anybody can read it
+        env: { WINDOWS: "${{ matrix.windows }}", POOL: 50GiB }
+      - name: Keep the log on the branch log-windows-${{ matrix.windows }}, where anybody can read it
         if: always()
         run: |
           cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
           git add . && git commit -qm "Run ${{ github.run_number }} of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-${{ matrix.os }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-windows-${{ matrix.windows }}
