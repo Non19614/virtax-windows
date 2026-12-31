@@ -46,3 +46,12 @@ So Windows Server 2025 needs a hypervisor to say it is one Windows knows, and vi
 - **W4** as before, and the copy goes on from the first one's memory: the page is the same process.
 - **W5** Windows sleeps (hibernate), wakes, and goes on counting.
 - **W6** Debian still starts with the change.
+
+## Fourth run, 31 December 2026: Windows starts on virtax
+
+On an Intel computer, all passed. **W0**: as released, nothing came in 3 minutes. **W3**: with the change, Windows answered after 29.7 s. **W4**: a copy of it answered 2.4 s after it was asked for, with the first one's memory. **W5**: asleep and awake, it answered 0.4 s after it was woken. **W6**: Debian still starts. **F1**: without Hyper-V's timers it does not start, so they stay.
+
+On an AMD computer, **W1 FAILED**: Windows' setup fell over in QEMU and started again from nothing, before virtax was there. So this run says nothing about AMD. The script now tries the setup up to three times.
+
+The run also showed two faults that no pass mark asked about. After its sleep Windows' clock was 21 s behind, and stayed behind. And a copy kept the first one's name.
+

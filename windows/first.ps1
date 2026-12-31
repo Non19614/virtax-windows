@@ -1,4 +1,4 @@
-# Runs once, at the end of Windows' setup: the drivers, the serial console, and the page that shows it runs.
+# Runs once, at the end of Windows' setup: the drivers, the serial console, and Sashcord.
 $port = New-Object IO.Ports.SerialPort COM1, 115200; $port.Open()
 function Say($text) { $port.WriteLine("$text"); Write-Host $text }
 trap { Say "FAILED $_"; continue }
@@ -17,10 +17,17 @@ Say ((bcdedit /ems '{current}' on) -join ' '); Say ((bcdedit /emssettings EMSPOR
 Say ((bcdedit /set '{current}' bootstatuspolicy ignoreallfailures) -join ' ')
 Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\TimeZoneInformation' RealTimeIsUniversal 1 -Type DWord
 powercfg /h off
-Copy-Item "$cd\said.ps1" C:\said.ps1
-New-NetFirewallRule -DisplayName said -Direction Inbound -Protocol TCP -LocalPort 80 -Action Allow -Profile Any | Out-Null
-$what = New-ScheduledTaskAction -Execute powershell.exe -Argument '-NoProfile -ExecutionPolicy Bypass -File C:\said.ps1'
-Register-ScheduledTask said -Action $what -Trigger (New-ScheduledTaskTrigger -AtStartup) -User SYSTEM -RunLevel Highest -Settings (New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0) | Out-Null
-if (-not (Get-ScheduledTask said)) { throw 'the page was not set up' }
+# Sashcord, built here by the compiler Windows brings, and started with Windows.
+New-Item -ItemType Directory -Force C:\Sashcord | Out-Null; Copy-Item "$cd\Sashcord.cs" C:\Sashcord\
+$net = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
+Say ((& "$net\csc.exe" /nologo /optimize /out:C:\Sashcord\sashcord.exe /r:System.ServiceProcess.dll /r:System.Web.Extensions.dll C:\Sashcord\Sashcord.cs) -join ' ')
+if (-not (Test-Path C:\Sashcord\sashcord.exe)) { throw 'Sashcord was not built' }
+New-Service -Name Sashcord -DisplayName Sashcord -BinaryPathName 'C:\Sashcord\sashcord.exe http://10.64.255.200' -StartupType Automatic | Out-Null
+Say ((sc.exe failure Sashcord reset= 60 actions= restart/1000/restart/1000/restart/5000) -join ' ')
+# Sashcord keeps the clock. Windows' own time service would fight it, with the time of a server it may not reach.
+Set-Service w32time -StartupType Disabled
+# A screen, for who wants one.
+Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' fDenyTSConnections 0
+Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'
 Say "READY $((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').ProductName)"
 $port.Close(); Stop-Computer -Force

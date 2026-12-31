@@ -13,5 +13,4 @@ export PATH="$work/zig:$PATH" VIRTAX_KERNEL_HEADERS="/lib/modules/$(uname -r)/bu
 cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | tail -4
 sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored 2>&1 | tail -25 || echo "the tests on KVM did not all pass"
 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"
-touch worker/vmm/src/vm/arch/x86_64/cpu.rs; HYPERV_WITHOUT_TIMERS=1 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-no-timers"
 sha256sum "$to"/*

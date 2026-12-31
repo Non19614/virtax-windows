@@ -34,6 +34,10 @@ ssh-keyscan -H "$at" >> ~/.ssh/known_hosts 2>/dev/null
 ssh -o BatchMode=yes "$USER@$at" 'sudo -n true' && echo "ssh and sudo work" || echo "ssh to this computer does not work"
 mkdir -p ~/one && cd ~/one
 curl -fsSL https://storage.googleapis.com/virtax-releases/install-virtax-install.sh | sh >/dev/null
+services=; [ -n "${SASHCORD:-}" ] && services='[[cluster.host_services]]
+name = "sashcord"
+at = "10.64.255.200"
+image = "'"$SASHCORD"'"'
 cat > cluster.toml <<T
 [release]
 url = "https://storage.googleapis.com/virtax-releases"
@@ -51,6 +55,7 @@ only = [{ from = 30000, to = 32767 }]
 name = "hosts"
 use = "hosts"
 blocks = ["$at/32"]
+$services
 [cluster.worker]
 outside = "$card"
 [[control]]

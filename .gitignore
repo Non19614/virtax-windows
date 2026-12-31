@@ -1,0 +1,7 @@
+node_modules/
+dist/
+out/
+vmm/
+*.raw
+*.iso
+administrator.txt

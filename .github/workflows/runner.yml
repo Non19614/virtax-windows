@@ -1,31 +1,46 @@
 # Windows on virtax. The pass marks are in results/, written before each first run.
 name: Windows on virtax
-on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, virtax/**, .github/workflows/runner.yml] } }
+on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] } }
 permissions: { contents: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
 jobs:
-  hypervisor:
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs: { image: "${{ steps.image.outputs.image }}" }
     steps:
       - uses: actions/checkout@v4
+      - { uses: actions/setup-node@v4, with: { node-version: 22 } }
+      - { uses: oven-sh/setup-bun@v2, with: { bun-version: 1.4.4 } }
+      - name: Sashcord's own tests, with its Windows program on Mono
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq mono-mcs mono-runtime libmono-system-core4.0-cil libmono-system-web-extensions4.0-cil libmono-system-serviceprocess4.0-cil >/dev/null
+          npm ci --no-audit --no-fund; mkdir -p out; mcs -langversion:5 -out:out/sashcord.exe -r:System.ServiceProcess -r:System.Web.Extensions windows/Sashcord.cs
+          npx tsc --noEmit; bun test; npm run build; npm run host
+      - name: Sashcord's host service, in a registry that forgets it after a day
+        id: image
+        run: |
+          image="ttl.sh/sashcord-${{ github.run_id }}-${{ github.run_attempt }}:1d"
+          docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"; echo "image=$image" >> "$GITHUB_OUTPUT"
       - run: bash scripts/build-vmm.sh vmm 2>&1 | tee vmm-build.log; exit "${PIPESTATUS[0]}"
         shell: bash
-      - { uses: actions/upload-artifact@v4, with: { name: vmm, path: "vmm*" } }
+      - { uses: actions/upload-artifact@v4, with: { name: built, path: "vmm*" } }
   windows:
-    needs: hypervisor
-    strategy: { fail-fast: false, matrix: { run: [a, b] } } # two, as GitHub gives an Intel or an AMD computer by chance
+    needs: build
+    strategy: { fail-fast: false, matrix: { run: [a, b, c] } } # three, as GitHub gives an Intel or an AMD computer by chance
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - { uses: actions/download-artifact@v4, with: { name: vmm, path: . } }
+      - { uses: actions/setup-node@v4, with: { node-version: 22 } }
+      - { uses: actions/download-artifact@v4, with: { name: built, path: . } }
+      - run: npm ci --no-audit --no-fund && npm run build
       - name: Make room on the disk
-        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/.ghcup || true; df -h /
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
-        env: { WINDOWS: "2025", POOL: 60GiB }
-      - name: Keep the log on the branch log-windows-${{ matrix.run }}, where anybody can read it
+        env: { WINDOWS: "2025", POOL: 60GiB, SASHCORD: "${{ needs.build.outputs.image }}" }
+      - name: Keep the log on the branch log-sashcord-${{ matrix.run }}, where anybody can read it
         if: always()
         run: |
-          cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
+          mkdir -p out; cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
           git add . && git commit -qm "Run ${{ github.run_number }} of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-windows-${{ matrix.run }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-sashcord-${{ matrix.run }}
