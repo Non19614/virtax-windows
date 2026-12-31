@@ -1,0 +1,1 @@
+Ubuntu 24.04.5 LTS, kernel 7.0.0-1020-azure, 4 processors, 15 GiB, 115G free,  AMD EPYC 9V45 96-Core Processor

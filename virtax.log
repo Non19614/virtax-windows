@@ -1,0 +1,888 @@
+Dec 31 13:53:36 runnervmdxvd2 systemd[1]: Starting virtax-single-node.service - Virtax: a single node's network, the ingress node set apart from the worker on this host...
+Dec 31 13:53:36 runnervmdxvd2 virtax-ingress[3402]: the single node is ready for its three programs
+Dec 31 13:53:36 runnervmdxvd2 systemd[1]: Finished virtax-single-node.service - Virtax: a single node's network, the ingress node set apart from the worker on this host.
+Dec 31 13:53:36 runnervmdxvd2 systemd[1]: Starting virtax-control.service - Virtax control plane...
+Dec 31 13:53:36 runnervmdxvd2 systemd[1]: Started virtax-control.service - Virtax control plane.
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.972159Z  INFO fjall::db: Creating database at /var/lib/virtax/control/log.making
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.975475Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.979543Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.981585Z  INFO fjall::db: Recovering database at /var/lib/virtax/control/log
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.981680Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/log/keyspaces/0
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.981694Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/log/keyspaces/0/v3
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.982260Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/log/keyspaces/1
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.982274Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/log/keyspaces/1/v0
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.982384Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/log/keyspaces/2
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.982409Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/log/keyspaces/2/v0
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.982833Z  INFO fjall::db: Creating database at /var/lib/virtax/control/state.rows.making
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.989873Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.995985Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:36 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:36.998201Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.007434Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.012001Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.022345Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.024745Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.048787Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.051101Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.054702Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.057467Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.061407Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.063781Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.067348Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.069757Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.073258Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.084131Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.088129Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.090361Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.094215Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.096269Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.100063Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.102220Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.105733Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.107869Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.111536Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.113814Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.117685Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.119832Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.123372Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.125955Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.129854Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.131955Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.135788Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.138079Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.141884Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.144164Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.148019Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.150200Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.154478Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.157637Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.162149Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.164476Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 systemd[1]: Starting virtax-console.service - Virtax web console...
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.168537Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 systemd[1]: Started virtax-console.service - Virtax web console.
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.171063Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.175477Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.178722Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-console[3665]: 2026-12-31T13:53:37.180568Z  INFO virtax_console: listening at=10.255.255.251:7480
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.182806Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.185054Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.188802Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.191202Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.195030Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.197289Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.201348Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.203645Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.206155Z  INFO virtax_cluster::state::keeper: keyspaces this build keeps are made in a store kept before it, and synced before any keep at=/var/lib/virtax/control/state.rows.making made=54
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.227995Z  INFO fjall::db: Recovering database at /var/lib/virtax/control/state.rows
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.228066Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.228077Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/0/v83
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238417Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/13
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238441Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/13/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238550Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/30
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238559Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/30/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238661Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/31
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238670Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/31/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238764Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/26
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238774Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/26/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238868Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/22
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238878Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/22/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238969Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/21
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.238979Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/21/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239075Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/50
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239085Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/50/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239175Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/54
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239184Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/54/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239277Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/4
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239288Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/4/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239377Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/1
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239387Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/1/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239490Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/18
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239500Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/18/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239590Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/38
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239599Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/38/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239687Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/27
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239696Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/27/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239784Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/24
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239793Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/24/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239884Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/7
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239892Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/7/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239983Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/48
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.239992Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/48/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240080Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/11
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240089Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/11/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240175Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/25
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240184Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/25/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240272Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/19
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240282Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/19/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240370Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/49
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240379Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/49/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240479Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/35
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240489Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/35/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240577Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/52
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240586Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/52/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240672Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/33
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240681Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/33/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240768Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/34
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240777Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/34/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240865Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/29
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240874Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/29/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240963Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/55
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.240972Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/55/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241059Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/9
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241068Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/9/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241158Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/15
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241167Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/15/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241259Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/45
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241268Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/45/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241356Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/37
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241365Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/37/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241473Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/5
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241482Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/5/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241573Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/40
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241582Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/40/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241714Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/36
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241724Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/36/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241820Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/3
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241829Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/3/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241919Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/8
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.241928Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/8/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242014Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/51
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242023Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/51/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242111Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/47
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242121Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/47/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242210Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/12
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242219Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/12/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242305Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/20
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242314Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/20/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242415Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/42
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242425Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/42/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242513Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/14
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242522Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/14/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242611Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/2
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242620Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/2/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242706Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/17
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242715Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/17/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242804Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/23
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242813Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/23/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242899Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/10
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242908Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/10/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.242995Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/28
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243004Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/28/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243089Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/6
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243098Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/6/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243186Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/53
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243195Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/53/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243280Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/16
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243289Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/16/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243375Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/46
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243384Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/46/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243479Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/43
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243488Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/43/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243577Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/39
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243586Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/39/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243673Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/41
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243683Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/41/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243769Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/32
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243778Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/32/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243864Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/44
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.243874Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/44/v0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.244529Z  INFO openraft::storage::helper: get_initial_state: vote: <T0-N9669587733122114783:->, last_purged_log_id: None, last_applied: None, committed: None, last_log_id: None
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.244550Z  INFO openraft::storage::helper: load membership from log: [0..0)
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.244554Z  INFO openraft::storage::helper: load key log ids from (None,None]
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.254638Z  INFO openraft::engine::engine_impl: startup begin: state: RaftState { vote: Leased { data: Vote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 }, committed: false }, last_update: Some(TokioInstant(Instant { tv_sec: 129, tv_nsec: 25167777 })), lease: 0ns, lease_enabled: true }, log_ids: LogIdList { purged: None, key_log_ids: [] }, membership_state: MembershipState { committed: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } }, effective: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, snapshot_meta: SnapshotMeta { last_log_id: None, last_membership: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, last_leader_contact: None, last_inflight_id: 0, server_state: Learner, io_state: IOState { building_snapshot: false, log_progress: IOProgress { accepted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 } })), submitted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 } })), flushed: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 } })), id: "9669587733122114783", name: "LogIO" }, apply_progress: IOProgress { accepted: None, submitted: None, flushed: None, id: "9669587733122114783", name: "Apply" }, snapshot: IOProgress { accepted: None, submitted: None, flushed: None, id: "9669587733122114783", name: "Snapshot" }, cluster_committed: MonotonicIncrease { value: None }, purged: IOProgress { accepted: None, submitted: None, flushed: None, id: "9669587733122114783", name: "Purge" } }, purge_upto: None, progress_id_gen: SharedIdGenerator { next_id: 1 } }, is_leader: false, is_campaigner: false
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.254696Z  INFO openraft::engine::engine_impl: startup done, id=9669587733122114783, target_state: Learner
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.254735Z  INFO openraft::core::raft_core: received RaftMsg::Initialize: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_api_msg, members: Membership { configs: [{9669587733122114783}], nodes: {9669587733122114783: BasicNode { addr: "10.255.255.251" }} }
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.254754Z  INFO openraft::engine::handler::server_state_handler: id=9669587733122114783 becomes leader
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.254766Z  INFO openraft::engine::engine_impl: openraft::engine::engine_impl::Engine<_, _>::do_elect: new candidate: {<T1-N9669587733122114783:->@13:53:37.254764, last_log_id:T0-N9669587733122114783.0 progress:{9669587733122114783: false}}
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.254774Z  INFO openraft::engine::handler::vote_handler: vote is changing from <T0-N9669587733122114783:Q> to <T1-N9669587733122114783:->
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.254779Z  INFO openraft::engine::handler::server_state_handler: id=9669587733122114783 steps down from leader
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.266207Z  INFO openraft::core::raft_core: received Notification::VoteResponse: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_notification_inner, now: 13:53:37.266201, resp: {<T1-N9669587733122114783:->, last_log:None}
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.266229Z  INFO openraft::engine::engine_impl: openraft::engine::engine_impl::Engine<_, _>::handle_vote_resp: resp: {<T1-N9669587733122114783:->, last_log:None}, target: 9669587733122114783, my_vote: <T1-N9669587733122114783:->, my_last_log_id: T0-N9669587733122114783.0
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.266236Z  INFO openraft::proposer::candidate: openraft::proposer::candidate::Candidate<_, _>::grant_by: voting: {<T1-N9669587733122114783:->@13:53:37.254764, last_log_id:T0-N9669587733122114783.0 progress:{9669587733122114783: true}}
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.266242Z  INFO openraft::engine::engine_impl: a quorum granted my vote
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.266247Z  INFO openraft::engine::engine_impl: openraft::engine::engine_impl::Engine<_, _>::establish_leader
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.266259Z  INFO openraft::engine::handler::vote_handler: vote is changing from <T1-N9669587733122114783:-> to <T1-N9669587733122114783:Q>
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.266265Z  INFO openraft::engine::handler::server_state_handler: id=9669587733122114783 becomes leader
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.270328Z  INFO virtax_program::carried: listening at=10.255.255.251:7400
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.270403Z  INFO virtax_program::carried: listening at=10.1.1.32:7400
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.270436Z  INFO virtax_program: listening at=10.255.255.251:7401
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.270452Z  INFO virtax_program: listening at=10.255.255.251:7402
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.757878Z  INFO grpc.server{otel.name=virtax.cluster.Nodes/Propose otel.kind="server" rpc.system="grpc" rpc.service="virtax.cluster.Nodes" rpc.method="Propose"}: virtax_cluster::proposer: a new cluster is raised to the newest rules this build applies, by its first change to=16
+Dec 31 13:53:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:53:37.759067Z  INFO virtax_cluster::raft::log: this node keeps the cluster's changes in its log compact from this entry on, as rules 3 have it from=3
+Dec 31 13:54:19 runnervmdxvd2 systemd[1]: Starting virtax-storage.service - Virtax worker storage server...
+Dec 31 13:54:19 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:19.873811Z  INFO virtax_storage: every file of the local store an older build left is private to root changed=0 local=/var/lib/virtax/storage
+Dec 31 13:54:19 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:19.874208Z  WARN virtax_storage: the local store is new to this server: a disk the record has open on this worker whose live layer is not in this store is not served, and its machine is stopped. If a disk is to be mounted at this place and is not, stop this server, mount the disk and start the server again: that store serves its disks again. If this worker is new, or its store was emptied on purpose, there is nothing to do store="5165d6da3994b72a93db94250d624b83" local=/var/lib/virtax/storage
+Dec 31 13:54:19 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:19.874570Z  INFO virtax_storage::pools: pool volume pool=local size=42949672960 took_ms=0
+Dec 31 13:54:19 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:19.874921Z  INFO virtax_storage::engine::layer: the links of the layers here to those they follow are read dirs=0 took=12.729µs
+Dec 31 13:54:19 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:19.875061Z  INFO virtax_storage: the assets a point's state is kept with are packed once a seen file and kept for the next, at most this much, each let go after ten minutes unused most_mib=249
+Dec 31 13:54:19 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:19.875195Z  INFO virtax_guest_program: listening at=/run/virtax/storage/blocks.sock
+Dec 31 13:54:19 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:19.875221Z  INFO virtax_guest_program: listening at=/run/virtax/storage/link.sock
+Dec 31 13:54:19 runnervmdxvd2 systemd[1]: Started virtax-storage.service - Virtax worker storage server.
+Dec 31 13:54:19 runnervmdxvd2 systemd[1]: Starting virtax-worker.service - Virtax worker node...
+Dec 31 13:54:20 runnervmdxvd2 systemd[1]: Started virtax-worker.service - Virtax worker node.
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.015855Z  INFO fjall::db: Creating database at /var/lib/virtax/worker/log.making
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.021920Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.026741Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.029910Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/log
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.029965Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.029975Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/0/v3
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.030673Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/1
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.030691Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/1/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.030799Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/2
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.030809Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/2/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.031342Z  INFO fjall::db: Creating database at /var/lib/virtax/worker/state.rows.making
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.034843Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.038702Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.041406Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.045603Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.047688Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.051022Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.053326Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.057291Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.059590Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.063666Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.065828Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.069850Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.073261Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.077431Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.079690Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.083269Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.086239Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.092572Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.095231Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.098979Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.101599Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.105501Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.107684Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.111286Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.113431Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.117027Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.119136Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.122739Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.124844Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.128679Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.130814Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.134585Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.137161Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.141123Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.143389Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.151918Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.154258Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.158233Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.160496Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.164269Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.166532Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.170554Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.172813Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.177105Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.179503Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.183472Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.186126Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.190732Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.193028Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.196735Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.199035Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.202866Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.204904Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.208471Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.210660Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.213316Z  INFO virtax_cluster::state::keeper: keyspaces this build keeps are made in a store kept before it, and synced before any keep at=/var/lib/virtax/worker/state.rows.making made=54
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.232148Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/state.rows
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.232219Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.232233Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/0/v83
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242074Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/13
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242097Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/13/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242215Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/30
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242226Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/30/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242327Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/31
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242337Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/31/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242471Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/26
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242482Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/26/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242578Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/22
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242588Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/22/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242680Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/21
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242690Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/21/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242791Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/50
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242801Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/50/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242896Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/54
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.242906Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/54/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243002Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/4
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243012Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/4/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243104Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/1
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243113Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/1/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243206Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/18
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243215Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/18/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243309Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/38
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243319Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/38/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243432Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/27
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243442Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/27/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243532Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/24
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243542Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/24/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243637Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/7
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243647Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/7/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243742Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/48
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243751Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/48/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243842Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/11
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243852Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/11/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243945Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/25
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.243955Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/25/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244047Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/19
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244057Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/19/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244149Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/49
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244158Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/49/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244250Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/35
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244259Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/35/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244351Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/52
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244360Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/52/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244489Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/33
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244499Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/33/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244593Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/34
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244603Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/34/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244697Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/29
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244706Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/29/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244798Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/55
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244808Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/55/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244901Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/9
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.244910Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/9/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245002Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/15
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245012Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/15/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245109Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/45
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245118Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/45/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245211Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/37
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245220Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/37/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245313Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/5
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245323Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/5/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245431Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/40
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245440Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/40/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245533Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/36
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245543Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/36/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245640Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/3
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245649Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/3/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245744Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/8
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245754Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/8/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245847Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/51
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245856Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/51/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245949Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/47
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.245959Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/47/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246056Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/12
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246066Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/12/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246162Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/20
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246171Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/20/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246266Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/42
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246276Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/42/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246370Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/14
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246379Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/14/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246507Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/2
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246517Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/2/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246613Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/17
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246622Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/17/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246717Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/23
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246726Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/23/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246821Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/10
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246830Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/10/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246925Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/28
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.246935Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/28/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247030Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/6
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247039Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/6/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247132Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/53
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247141Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/53/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247233Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/16
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247243Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/16/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247336Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/46
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247346Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/46/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247454Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/43
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247465Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/43/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247562Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/39
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247571Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/39/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247663Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/41
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247672Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/41/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247767Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/32
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247776Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/32/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247869Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/44
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.247878Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/44/v0
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.248667Z  INFO openraft::storage::helper: get_initial_state: vote: <T0-N2634955175724837434:->, last_purged_log_id: None, last_applied: None, committed: None, last_log_id: None
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.248690Z  INFO openraft::storage::helper: load membership from log: [0..0)
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.248696Z  INFO openraft::storage::helper: load key log ids from (None,None]
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.258960Z  INFO openraft::engine::engine_impl: startup begin: state: RaftState { vote: Leased { data: Vote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 }, committed: false }, last_update: Some(TokioInstant(Instant { tv_sec: 172, tv_nsec: 29312908 })), lease: 0ns, lease_enabled: true }, log_ids: LogIdList { purged: None, key_log_ids: [] }, membership_state: MembershipState { committed: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } }, effective: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, snapshot_meta: SnapshotMeta { last_log_id: None, last_membership: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, last_leader_contact: None, last_inflight_id: 0, server_state: Learner, io_state: IOState { building_snapshot: false, log_progress: IOProgress { accepted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 } })), submitted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 } })), flushed: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 } })), id: "2634955175724837434", name: "LogIO" }, apply_progress: IOProgress { accepted: None, submitted: None, flushed: None, id: "2634955175724837434", name: "Apply" }, snapshot: IOProgress { accepted: None, submitted: None, flushed: None, id: "2634955175724837434", name: "Snapshot" }, cluster_committed: MonotonicIncrease { value: None }, purged: IOProgress { accepted: None, submitted: None, flushed: None, id: "2634955175724837434", name: "Purge" } }, purge_upto: None, progress_id_gen: SharedIdGenerator { next_id: 1 } }, is_leader: false, is_campaigner: false
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.259033Z  INFO openraft::engine::engine_impl: startup done, id=2634955175724837434, target_state: Learner
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.315696Z  WARN virtax_network::forward: the host's own rules drop what machines send out: a chain of the host's on the forward path drops by default and lets nothing of the machines' block (10.64.0.0/10) through, as Docker or ufw leaves it, so machines reach nothing outside; the worker changes no rule of the host's; let them through: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files) chain=table ip filter, chain FORWARD
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.321614Z  INFO virtax_network::network: made device="virtax-net-tun" index=6
+Dec 31 13:54:20 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:20.325037Z  INFO virtax_network::network: made device="virtax-net0" index=7
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.804625Z  INFO virtax_network::network: the host's own addresses are kept from the machines before any program is attached addresses=9 ranges=0
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.874505Z  INFO virtax_network::network: the network is open pins=/sys/fs/bpf/virtax-net tunnel=6 device=7
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.874612Z  INFO virtax_worker: what this host's processors can show a machine is read from its KVM once, now: a KVM loaded again with other parameters is seen only when this worker is started again here=leaf 0x0.0 Eax 0x1c, leaf 0x0.0 Ebx 0x68747541, leaf 0x0.0 Ecx 0x444d4163, leaf 0x0.0 Edx 0x69746e65, leaf 0x1.0 Eax 0xb00f21, leaf 0x1.0 Ebx 0x1100800, leaf 0x1.0 Ecx 0xf7fa3203, leaf 0x1.0 Edx 0x78bfbff, leaf 0x6.0 Eax 0x4, leaf 0x7.0 Eax 0x1, leaf 0x7.0 Ebx 0xf1bf07ab, leaf 0x7.0 Ecx 0x405fc6, leaf 0x7.0 Edx 0x20000110, leaf 0x7.1 Eax 0x30, leaf 0xb.0 Edx 0x1, leaf 0xd.0 Eax 0xe7, leaf 0xd.0 Ebx 0x980, leaf 0xd.0 Ecx 0x980, leaf 0xd.1 Eax 0xf, leaf 0xd.1 Ebx 0x9a8, leaf 0xd.1 Ecx 0x1800, leaf 0xd.2 Eax 0x100, leaf 0xd.2 Ebx 0x240, leaf 0xd.5 Eax 0x40, leaf 0xd.5 Ebx 0x340, leaf 0xd.6 Eax 0x200, leaf 0xd.6 Ebx 0x380, leaf 0xd.7 Eax 0x400, leaf 0xd.7 Ebx 0x580, leaf 0xd.11 Eax 0x10, leaf 0xd.11 Ecx 0x1, leaf 0xd.12 Eax 0x18, leaf 0xd.12 Ecx 0x1, leaf 0x40000000.0 Eax 0x40000001, leaf 0x40000000.0 Ebx 0x4b4d564b, leaf 0x40000000.0 Ecx 0x564b4d56, leaf 0x40000000.0 Edx 0x4d, leaf 0x40000001.0 Eax 0x1007efb, leaf 0x80000000.0 Eax 0x80000021, leaf 0x80000000.0 Ebx 0x68747541, leaf 0x80000000.0 Ecx 0x444d4163, leaf 0x80000000.0 Edx 0x69746e65, leaf 0x80000001.0 Eax 0xb00f21, leaf 0x80000001.0 Ebx 0x40000000, leaf 0x80000001.0 Ecx 0x4003f7, leaf 0x80000001.0 Edx 0x2fd3fbff, leaf 0x80000005.0 Eax 0xff60ff40, leaf 0x80000005.0 Ebx 0xff60ff40, leaf 0x80000005.0 Ecx 0x300c0140, leaf 0x80000005.0 Edx 0x20080140, leaf 0x80000006.0 Eax 0x40802040, leaf 0x80000006.0 Ebx 0x60804040, leaf 0x80000006.0 Ecx 0x4008140, leaf 0x80000006.0 Edx 0xc009140, leaf 0x80000007.0 Edx 0x100, leaf 0x80000008.0 Eax 0x303030, leaf 0x80000008.0 Ebx 0x50120005, leaf 0x80000008.0 Ecx 0x400f, leaf 0x8000000a.0 Eax 0x1, leaf 0x8000000a.0 Ebx 0x8, leaf 0x8000000a.0 Edx 0x10009479, leaf 0x8000001a.0 Eax 0x2, leaf 0x8000001d.0 Eax 0x4121, leaf 0x8000001d.0 Ebx 0x2c0003f, leaf 0x8000001d.0 Ecx 0x3f, leaf 0x8000001d.1 Eax 0x4122, leaf 0x8000001d.1 Ebx 0x1c0003f, leaf 0x8000001d.1 Ecx 0x3f, leaf 0x8000001d.2 Eax 0x4143, leaf 0x8000001d.2 Ebx 0x3c0003f, leaf 0x8000001d.2 Ecx 0x3ff, leaf 0x8000001d.2 Edx 0x2, leaf 0x8000001d.3 Eax 0x3c163, leaf 0x8000001d.3 Ebx 0x3c0003f, leaf 0x8000001d.3 Ecx 0x7fff, leaf 0x8000001d.3 Edx 0x1, leaf 0x80000021.0 Eax 0x204
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.874636Z  INFO virtax_worker: the MSRs this host's KVM takes are read once, now: a machine moving here whose state carries another is refused before it is held still msrs=80
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.874745Z  INFO virtax_program: listening at=10.255.255.249:7403
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.874830Z  INFO virtax_worker::room: this worker asks the cluster for room in the pool
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.875047Z  INFO virtax_program: listening at=10.255.255.249:7402
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.875300Z  INFO virtax_images::disk: pool volume opened pool=local size=42949672960 took_ms=0
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.875566Z  INFO virtax_worker::work::runs: this worker knows which guests it holds: it answers whether it runs a machine from now on
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:21.875791Z  INFO virtax_storage::link: the worker opened the link
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:21.875805Z  INFO virtax_storage::orders: ordered order=Local
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.876046Z  INFO virtax_worker::link: talking with the storage server again=false at=/run/virtax/storage/link.sock
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.876080Z  INFO virtax_worker::link: the storage server is still deleting these: held, granted to no one, until each is told deleted segments=[]
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.876093Z  INFO virtax_worker::link: told the pool volumes' sizes sizes=TellSizes { pools: [PoolSize { pool: "local", size: 42949672960, deletes_given_back: false }], keeps_logs: true, store: "5165d6da3994b72a93db94250d624b83", fresh: true, answers_known_store: true, keeps_pins: true, lets_go: true }
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.876290Z  INFO virtax_worker::link: told the layers kept locally layers=0
+Dec 31 13:54:21 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:54:21.877026Z  INFO grpc.server{otel.name=virtax.cluster.Nodes/Propose otel.kind="server" rpc.system="grpc" rpc.service="virtax.cluster.Nodes" rpc.method="Propose"}: virtax_cluster::proposer: a report is refused kind="RoomWanted" from="worker-0" reason="no such node" failure="virtax.cluster.NoSuchNode"
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.881534Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=5798 maps_us=544 netlink_us=79 nft_us=3914 connected_us=1260
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.881795Z  INFO virtax_worker::work: connections machines opened from published ports before this build are kept as their own taken=0 took_ms=0
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.884040Z  WARN virtax_worker::work: the storage server's store is new to it: it is told the store is known, with every volume open here that it served before store=5165d6da3994b72a93db94250d624b83 open=0
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.884052Z  INFO virtax_worker::link: ordering the storage server order=KnownStore { store: "5165d6da3994b72a93db94250d624b83", volumes: [] }
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:21.884322Z  INFO virtax_storage::orders: ordered order=KnownStore { store: "5165d6da3994b72a93db94250d624b83", volumes: [] }
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.885287Z  INFO virtax_worker::pinned: pin orders wait for a current view conversation=1 store="5165d6da3994b72a93db94250d624b83"
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.885369Z  INFO virtax_worker::dns: answering names for the machines at=10.64.0.1:53 device="any" upstream=[1.1.1.1:53, 8.8.8.8:53]
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.885411Z  INFO virtax_worker::dns: the resolver's ceilings for all machines together conversations=262144 forwarded=14116
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:21.885994Z  INFO virtax_storage::orders: the worker knows this store: it is no longer new store=5165d6da3994b72a93db94250d624b83
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.887459Z  INFO virtax_worker::link: told the pool volumes' sizes sizes=TellSizes { pools: [PoolSize { pool: "local", size: 42949672960, deletes_given_back: false }], keeps_logs: true, store: "5165d6da3994b72a93db94250d624b83", fresh: false, answers_known_store: true, keeps_pins: true, lets_go: true }
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.906720Z  INFO virtax_worker::work: a spare vmm is started socket=/run/virtax/vmm/vmm.18f65b187afc447f.sock
+Dec 31 13:54:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:21.930643Z  INFO virtax_worker::work: a spare vmm is started socket=/run/virtax/vmm/vmm.18f65b187c7904cb.sock
+Dec 31 13:54:22 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:22.039792Z  INFO virtax_vmm::assets: the assets are made assets=d01c1ccbf6f3320d133ac1452ed051c995adce1caecc959c899d4182be4d3137 bytes=79691776
+Dec 31 13:54:22 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:54:22.189387Z  INFO openraft::core::raft_core: received RaftMsg::ChangeMembership: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_api_msg, members: AddNodes({2634955175724837434: BasicNode { addr: "10.255.255.249" }}), retain: true, preconditions: []
+Dec 31 13:54:22 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:22.190450Z  INFO openraft::engine::handler::vote_handler: vote is changing from <T0-N2634955175724837434:-> to <T1-N9669587733122114783:Q>
+Dec 31 13:54:22 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:54:22.191132Z  INFO virtax_cluster::raft::network: this node sends the peer the cluster's changes compact, as rules 3 have it peer=10.255.255.249
+Dec 31 13:54:22 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:22.192174Z  WARN virtax_worker::room: the cluster hands no room of the pool now; asking again when it has more, or later why=no such node
+Dec 31 13:54:22 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:22.205412Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=12045 maps_us=11213 netlink_us=86 nft_us=1 connected_us=744
+Dec 31 13:54:22 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:22.205510Z  INFO virtax_worker::pinned: pin orders go: the view is current conversation=1 store="5165d6da3994b72a93db94250d624b83" pinned=0
+Dec 31 13:54:31 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:31.891899Z  INFO virtax_cluster::raft::log: this node keeps the cluster's changes in its log compact from this entry on, as rules 3 have it from=11
+Dec 31 13:54:31 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:31.893349Z  INFO virtax_worker::room: this worker asks the cluster for room in the pool
+Dec 31 13:54:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:54:37.271801Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=2469376 allocated_mapped_bytes=26529792 allocated_free_bytes=1757696 state_rows=22 state_bytes=572 state_versions=2 events_kept=5 rows_store_buffers_bytes=7568 rows_store_journal_bytes=5783 log_buffers_bytes=4349 log_journal_bytes=3856
+Dec 31 13:54:37 runnervmdxvd2 systemd[1]: Starting virtax-ingress.service - Virtax ingress node...
+Dec 31 13:54:37 runnervmdxvd2 systemd[1]: Started virtax-ingress.service - Virtax ingress node.
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.388774Z  INFO fjall::db: Creating database at /var/lib/virtax/ingress/log.making
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.393292Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.398230Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.400419Z  INFO fjall::db: Recovering database at /var/lib/virtax/ingress/log
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.400493Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/log/keyspaces/0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.400505Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/log/keyspaces/0/v3
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.401123Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/log/keyspaces/1
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.401143Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/log/keyspaces/1/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.401256Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/log/keyspaces/2
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.401269Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/log/keyspaces/2/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.401943Z  INFO fjall::db: Creating database at /var/lib/virtax/ingress/state.rows.making
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.406182Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.409774Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.412030Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.415358Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.417308Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.420567Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.422522Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.425923Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.427854Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.430936Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.432876Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.436218Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.438201Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.441544Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.443449Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.446846Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.449015Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.453904Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.456292Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.460366Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.463328Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.468282Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.471029Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.474741Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.476700Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.479986Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.482146Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.485829Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.488460Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.491715Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.493747Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.496985Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.499056Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.502339Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.504363Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.507786Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.509942Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.513297Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.515425Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.518982Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.521224Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.525610Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.528182Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.532908Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.536502Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.540793Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.543291Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.547472Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.550196Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.554508Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.556859Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.561192Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.563865Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.567994Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.570480Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.573140Z  INFO virtax_cluster::state::keeper: keyspaces this build keeps are made in a store kept before it, and synced before any keep at=/var/lib/virtax/ingress/state.rows.making made=54
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.593947Z  INFO fjall::db: Recovering database at /var/lib/virtax/ingress/state.rows
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.594026Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.594039Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/0/v83
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607451Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/13
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607473Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/13/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607594Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/30
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607605Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/30/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607705Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/31
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607715Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/31/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607821Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/26
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607830Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/26/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607933Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/22
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.607942Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/22/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608040Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/21
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608050Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/21/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608154Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/50
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608165Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/50/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608261Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/54
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608271Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/54/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608375Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/4
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608384Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/4/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608515Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/1
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608526Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/1/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608627Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/18
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608637Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/18/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608737Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/38
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608747Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/38/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608848Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/27
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608858Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/27/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608960Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/24
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.608969Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/24/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609065Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/7
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609075Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/7/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609172Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/48
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609182Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/48/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609274Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/11
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609283Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/11/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609379Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/25
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609389Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/25/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609497Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/19
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609506Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/19/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609597Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/49
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609607Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/49/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609698Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/35
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609708Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/35/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609803Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/52
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609813Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/52/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609910Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/33
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.609919Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/33/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610015Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/34
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610025Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/34/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610119Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/29
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610128Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/29/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610223Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/55
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610232Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/55/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610326Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/9
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610336Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/9/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610472Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/15
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610482Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/15/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610579Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/45
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610589Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/45/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610683Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/37
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610692Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/37/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610789Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/5
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610799Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/5/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610891Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/40
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610901Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/40/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.610992Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/36
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611002Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/36/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611095Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/3
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611105Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/3/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611200Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/8
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611210Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/8/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611305Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/51
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611314Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/51/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611426Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/47
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611436Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/47/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611531Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/12
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611541Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/12/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611636Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/20
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611646Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/20/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611738Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/42
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611748Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/42/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611843Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/14
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611852Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/14/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611950Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/2
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.611959Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/2/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612054Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/17
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612064Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/17/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612159Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/23
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612168Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/23/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612262Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/10
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612271Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/10/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612368Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/28
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612378Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/28/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612499Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/6
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612510Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/6/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612604Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/53
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612613Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/53/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612742Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/16
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612752Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/16/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612843Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/46
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612853Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/46/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612944Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/43
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.612953Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/43/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613049Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/39
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613059Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/39/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613154Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/41
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613164Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/41/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613258Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/32
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613268Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/32/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613361Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/ingress/state.rows/keyspaces/44
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.613371Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/ingress/state.rows/keyspaces/44/v0
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.614180Z  INFO openraft::storage::helper: get_initial_state: vote: <T0-N4174688403441507469:->, last_purged_log_id: None, last_applied: None, committed: None, last_log_id: None
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.614204Z  INFO openraft::storage::helper: load membership from log: [0..0)
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.614212Z  INFO openraft::storage::helper: load key log ids from (None,None]
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.624285Z  INFO openraft::engine::engine_impl: startup begin: state: RaftState { vote: Leased { data: Vote { leader_id: LeaderId { term: 0, node_id: 4174688403441507469 }, committed: false }, last_update: Some(TokioInstant(Instant { tv_sec: 189, tv_nsec: 394828614 })), lease: 0ns, lease_enabled: true }, log_ids: LogIdList { purged: None, key_log_ids: [] }, membership_state: MembershipState { committed: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } }, effective: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, snapshot_meta: SnapshotMeta { last_log_id: None, last_membership: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, last_leader_contact: None, last_inflight_id: 0, server_state: Learner, io_state: IOState { building_snapshot: false, log_progress: IOProgress { accepted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 4174688403441507469 } })), submitted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 4174688403441507469 } })), flushed: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 4174688403441507469 } })), id: "4174688403441507469", name: "LogIO" }, apply_progress: IOProgress { accepted: None, submitted: None, flushed: None, id: "4174688403441507469", name: "Apply" }, snapshot: IOProgress { accepted: None, submitted: None, flushed: None, id: "4174688403441507469", name: "Snapshot" }, cluster_committed: MonotonicIncrease { value: None }, purged: IOProgress { accepted: None, submitted: None, flushed: None, id: "4174688403441507469", name: "Purge" } }, purge_upto: None, progress_id_gen: SharedIdGenerator { next_id: 1 } }, is_leader: false, is_campaigner: false
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.624341Z  INFO openraft::engine::engine_impl: startup done, id=4174688403441507469, target_state: Learner
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.645743Z  INFO virtax_network::network: made device="virtax-net-tun" index=3
+Dec 31 13:54:37 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:37.645995Z  INFO virtax_network::network: made device="virtax-net0" index=4
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.211111Z  INFO virtax_network::network: the host's own addresses are kept from the machines before any program is attached addresses=5 ranges=0
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.295466Z  INFO virtax_network::network: the edge carries the public ports that arrive on the card card=vx-ing0 index=2 tunnel=3
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.295543Z  INFO virtax_network::network: the network is open pins=/sys/fs/bpf/virtax-ingress tunnel=3 device=4
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.295774Z  INFO virtax_program: listening at=10.255.255.250:7402
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.295791Z  INFO virtax_ingress::proxy::bounds: the connections this node holds at once on ports 80 and 443 most=127871 from_one=4096
+Dec 31 13:54:39 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:54:39.297572Z  WARN virtax_cluster::proposer: this node says it holds addresses and is not a member by the name it reports as: join it under that name, or its addresses are held by none from rules 14 node="ingress-0" addresses="10.1.1.32, 10.1.1.32"
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.297612Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=0
+Dec 31 13:54:39 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:54:39.641207Z  INFO openraft::core::raft_core: received RaftMsg::ChangeMembership: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_api_msg, members: AddNodes({4174688403441507469: BasicNode { addr: "10.255.255.250" }}), retain: true, preconditions: []
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.642618Z  INFO openraft::engine::handler::vote_handler: vote is changing from <T0-N4174688403441507469:-> to <T1-N9669587733122114783:Q>
+Dec 31 13:54:39 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:54:39.643798Z  INFO virtax_cluster::raft::network: this node sends the peer the cluster's changes compact, as rules 3 have it peer=10.255.255.250
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.645252Z  INFO virtax_ingress::cluster: learned the cluster's state at=15 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.646771Z  INFO virtax_cluster::raft::log: this node keeps the cluster's changes in its log compact from this entry on, as rules 3 have it from=16
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.647304Z  INFO virtax_ingress::cluster: learned the cluster's state at=16 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.648230Z  INFO virtax_ingress::cluster: learned the cluster's state at=17 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.648338Z  INFO virtax_ingress::proxy: taking connections for hosts at=10.1.1.32:80
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.648361Z  INFO virtax_ingress::proxy: taking connections for hosts at=10.1.1.32:443
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.648494Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.650008Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:39 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:39.650124Z  INFO virtax_ingress::public: the single node's set of ports follows the ports this node has count=2 taken_out=false ports=2
+Dec 31 13:54:41 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:41.893557Z  INFO virtax_ingress::cluster: learned the cluster's state at=18 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:41 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:41.895186Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.057163Z  INFO virtax_ingress::cluster: learned the cluster's state at=19 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.058461Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.063631Z  INFO virtax_ingress::cluster: learned the cluster's state at=20 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:42 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:42.064591Z  INFO virtax_worker::work: resolving the disk's image disk=dsk_fad93a8cd851099b51b4 image="docker.io/library/busybox:1.37"
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.065629Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:42 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:42.495108Z  INFO virtax_worker::work: the disk's image is resolved disk=dsk_fad93a8cd851099b51b4 digest=sha256:aa0fa572d0630601cc88d8f42cd617c4703cef2448bef4a1dbfdcd7c64c39e8a
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.497549Z  INFO virtax_ingress::cluster: learned the cluster's state at=21 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:42 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:42.498451Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_fad93a8cd851099b51b4 virtax.disk.source="image" virtax.raft.position=20}: virtax_worker::work: making a disk disk=dsk_fad93a8cd851099b51b4 source=Image { image: Image { image: "docker.io/library/busybox:1.37", size: 0, credentials: None, architecture: None }, digest: ImageDigest("sha256:aa0fa572d0630601cc88d8f42cd617c4703cef2448bef4a1dbfdcd7c64c39e8a") } layer=image-aa0fa572d0630601cc88d8f4-n1
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.499133Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.500683Z  INFO virtax_ingress::cluster: learned the cluster's state at=22 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:42 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:42.501904Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:43 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:43.459545Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_fad93a8cd851099b51b4 virtax.disk.source="image" virtax.raft.position=20}: virtax_storage::engine::layer: the links of the layers here to those they follow are read dirs=0 took=32.799µs
+Dec 31 13:54:43 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:43.506817Z  INFO virtax_ingress::cluster: learned the cluster's state at=23 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:43 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:43.508749Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:43 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:43.523844Z  INFO virtax_ingress::cluster: learned the cluster's state at=24 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:43 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:43.525327Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_fad93a8cd851099b51b4 virtax.disk.source="image" virtax.raft.position=20}: virtax_storage::engine::layer: a frozen layer is whole in the pool layer=image-aa0fa572d0630601cc88d8f4-n1 extents=21 end=4743168 places=2
+Dec 31 13:54:43 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:43.525479Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_fad93a8cd851099b51b4 virtax.disk.source="image" virtax.raft.position=20}: virtax_storage::engine::import: a file was imported as a frozen layer layer=image-aa0fa572d0630601cc88d8f4-n1 size=10737418240 data=4689920 took=65.77835ms
+Dec 31 13:54:43 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:43.525542Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.466282Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_fad93a8cd851099b51b4 virtax.disk.source="image" virtax.raft.position=20}: virtax_images::disk: a disk's layer was made layer=image-aa0fa572d0630601cc88d8f4-n1 size=10737418240 data=4689920 took=1.500972528s
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.468879Z  INFO virtax_ingress::cluster: learned the cluster's state at=25 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.470596Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.473191Z  INFO virtax_ingress::cluster: learned the cluster's state at=26 hosts=0 gateways=0 zones=0 machines=0
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.475093Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.481610Z  INFO virtax.machine{otel.name="virtax.machine.start" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=27}: virtax_worker::link: ordering the storage server order=Warm(VolumeName("dsk_fad93a8cd851099b51b4"))
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:44.482134Z  INFO virtax_storage::orders: ordered order=Warm { volume: VolumeName("dsk_fad93a8cd851099b51b4"), until_resumed: false }
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.482016Z  INFO virtax_ingress::cluster: learned the cluster's state at=27 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.483257Z  INFO virtax_worker::link: answered a volume question=1 volume=dsk_fad93a8cd851099b51b4 layers=2 segments=2
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:44.484654Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="warm"}: virtax_storage::engine::engine: a volume is warm volume=dsk_fad93a8cd851099b51b4 layers=2 extents=21 took=2.413126ms
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.484778Z  INFO virtax_worker::link: told warm volume="dsk_fad93a8cd851099b51b4" live="lyr_88f44586a6d8ba80ef1a"
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.485784Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.493034Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=11682 maps_us=5574 netlink_us=202 nft_us=5445 connected_us=459
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.493072Z  INFO virtax_worker::work: every net is routed but one whose tap is not made yet; it is routed once its machine's vmm has made it tap=virtax-x04460c4
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.501511Z  INFO virtax.machine{otel.name="virtax.machine.start" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=27}: virtax_network::network: the tap carries its net tap=virtax-x04460c4 index=8 scope=Cluster address=10.64.0.2 made=true made_us=3743 netlink_us=1840 attach_us=2839
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:44.512541Z  INFO grpc.server{otel.name=virtax.storage.Storage/Attach otel.kind="server" rpc.system="grpc" rpc.service="virtax.storage.Storage" rpc.method="Attach"}: virtax_storage::blocks: attached volume=dsk_fad93a8cd851099b51b4 pid=6506 attachment=1798725259875104346
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:44.513428Z  INFO virtax_storage::blocks: the vmm connected volume=dsk_fad93a8cd851099b51b4 pid=6506
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.526466Z  INFO virtax.machine{otel.name="virtax.machine.start" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=27}: virtax_worker::work: the machine runs id=mch_bec08aa962cfb9ef5328
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.531016Z  INFO virtax_ingress::cluster: learned the cluster's state at=28 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:44 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:44.533358Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.539084Z  INFO virtax.machine.alter{otel.name="virtax.machine.alter" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=27}: virtax_worker::work::alter: the volume is served at its size id=mch_bec08aa962cfb9ef5328 volume=dsk_fad93a8cd851099b51b4 size=10737418240
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.539108Z  INFO virtax.machine.alter{otel.name="virtax.machine.alter" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=27}: virtax_worker::link: ordering the storage server order=Grow { volume: VolumeName("dsk_fad93a8cd851099b51b4"), size: 10737418240 }
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:44.539406Z  INFO virtax_storage::orders: ordered order=Grow { volume: VolumeName("dsk_fad93a8cd851099b51b4"), size: 10737418240 }
+Dec 31 13:54:44 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:44.564655Z  INFO virtax_worker::work: a spare vmm is started socket=/run/virtax/vmm/vmm.18f65b1dc0eadf9e.sock
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.103747Z  INFO virtax_storage::vhost: the vmm's region of what is in flight is taken queues=1 size=256
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.247231Z  INFO virtax_ingress::cluster: learned the cluster's state at=29 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.247455Z  INFO virtax_worker::link: granted a segment question=15 layer=disk layer lyr_88f44586a6d8ba80ef1a on=local at=134217728
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.250081Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.259085Z  INFO virtax_worker::inside: init began what the machine runs machine=mch_bec08aa962cfb9ef5328 began="mch_bec08aa962cfb9ef5328" tries=1 took_ms=732
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.265738Z  INFO virtax_ingress::cluster: learned the cluster's state at=30 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.267315Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.271073Z  INFO virtax_program: a watched socket's option is set option="TCP_DELACK_MAX_US" end=Taken asked=2000 took=Some(2000)
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.271094Z  INFO virtax_program: a watched socket's option is set option="SO_KEEPALIVE" end=Taken asked=1 took=Some(1)
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.271100Z  INFO virtax_program: a watched socket's option is set option="TCP_KEEPIDLE" end=Taken asked=60 took=Some(60)
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.271105Z  INFO virtax_program: a watched socket's option is set option="TCP_KEEPINTVL" end=Taken asked=10 took=Some(10)
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.271109Z  INFO virtax_program: a watched socket's option is set option="TCP_KEEPCNT" end=Taken asked=6 took=Some(6)
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.271114Z  INFO virtax_program: a watched socket's receive buffer, as its listener gave it option="SO_RCVBUF" end=Taken wanted=67108864 took=Some(67108864)
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.284100Z  INFO virtax_ingress::cluster: learned the cluster's state at=31 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.286331Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.289753Z  INFO virtax_ingress::cluster: learned the cluster's state at=32 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.291803Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.294065Z  INFO virtax_ingress::cluster: learned the cluster's state at=33 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.295831Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.296865Z  INFO virtax_storage::vhost::mapped: the machine's memory is let go regions=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.297063Z  INFO virtax_storage::vhost::mapped: the machine's memory is let go regions=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.298122Z  INFO virtax_storage::blocks: the vmm disconnected volume=dsk_fad93a8cd851099b51b4
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.299997Z  INFO virtax_ingress::cluster: learned the cluster's state at=34 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.301809Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.302192Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_cf6bb1645d54561e79b9 virtax.disk.source="url" virtax.raft.position=34}: virtax_worker::work: making a disk disk=dsk_cf6bb1645d54561e79b9 source=Url { url: "https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-nocloud-amd64.raw" } layer=lyr_d72062d5681e06a3ff84
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.307234Z  INFO grpc.server{otel.name=virtax.storage.Storage/Detach otel.kind="server" rpc.system="grpc" rpc.service="virtax.storage.Storage" rpc.method="Detach"}: virtax_storage::blocks: detached volume=dsk_fad93a8cd851099b51b4 pid=6506
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.307265Z  INFO grpc.server{otel.name=virtax.storage.Storage/Detach otel.kind="server" rpc.system="grpc" rpc.service="virtax.storage.Storage" rpc.method="Detach"}: virtax_storage::engine::disk: chunks volume=dsk_fad93a8cd851099b51b4 layer=image-aa0fa572d0630601cc88d8f4-n1 fetched=1 found=0 pool_bytes=16777216 first_read_ms=7.42/7.42/7.42
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.329526Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.348642Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=32}: virtax_worker::vmm: a vmm is ended pid=6506 socket=/run/virtax/vmm/vmm.18f65b187c7904cb.sock
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.355117Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=32}: virtax_worker::work: a region is given up id=mch_bec08aa962cfb9ef5328 region=region-aefe067e729e6b3f-1 outcome=Done
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.367513Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=32}: virtax_network::network: the tap is gone tap=virtax-x04460c4
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.369195Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_bec08aa962cfb9ef5328 virtax.raft.position=32}: virtax_worker::link: ordering the storage server order=Drop { volume: VolumeName("dsk_fad93a8cd851099b51b4"), removed: false }
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.369314Z  INFO virtax_storage::orders: ordered order=Drop { volume: VolumeName("dsk_fad93a8cd851099b51b4"), removed: false }
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.369512Z  INFO virtax_worker::link: answered a volume question=18 volume=dsk_fad93a8cd851099b51b4 layers=2 segments=3
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.370435Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="drop"}: virtax_storage::engine::engine: a volume's live layer is frozen volume=dsk_fad93a8cd851099b51b4 frozen=lyr_88f44586a6d8ba80ef1a live=dsk_fad93a8cd851099b51b4.18f65b1df2f7f46e end=196608 pushed=196608 took=2.554µs
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.370822Z  INFO virtax_worker::link: answered a volume question=19 volume=dsk_fad93a8cd851099b51b4 layers=3 segments=3
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.371208Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="drop"}: virtax_storage::engine::disk: chunks volume=dsk_fad93a8cd851099b51b4 layer=image-aa0fa572d0630601cc88d8f4-n1 fetched=1 found=0 pool_bytes=16777216 first_read_ms=7.42/7.42/7.42
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.372974Z  INFO virtax_worker::link: granted a segment question=20 layer=disk layer lyr_88f44586a6d8ba80ef1a on=local at=201326592
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.373064Z  INFO virtax_ingress::cluster: learned the cluster's state at=36 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.374302Z  INFO virtax_storage::engine::layer: a frozen layer is whole in the pool layer=lyr_88f44586a6d8ba80ef1a extents=12 end=196608
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.374593Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="drop"}: virtax_storage::engine::engine: a layer is in the pool and given up here layer=dsk_fad93a8cd851099b51b4.18f65b1df2f7f46e took=164.087µs
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.374852Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.376044Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="drop"}: virtax_storage::engine::engine: a layer is in the pool and given up here layer=lyr_88f44586a6d8ba80ef1a took=1.392684ms
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.376086Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="drop"}: virtax_storage::engine::engine: a layer is in the pool and given up here layer=image-aa0fa572d0630601cc88d8f4-n1 took=23.816µs
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.377199Z  INFO virtax_ingress::cluster: learned the cluster's state at=37 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.378688Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.378748Z  INFO virtax_worker::link: answered a volume question=21 volume=dsk_fad93a8cd851099b51b4 layers=3 segments=4
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:54:45.380267Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="drop"}: virtax_storage::engine::engine: a volume is dropped from this worker volume=dsk_fad93a8cd851099b51b4 took_ms=10
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.380441Z  INFO virtax_worker::link: answered a volume question=22 volume=dsk_fad93a8cd851099b51b4 layers=3 segments=4
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.380580Z  INFO virtax_worker::link: told dropped volume="dsk_fad93a8cd851099b51b4"
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.382884Z  INFO virtax_ingress::cluster: learned the cluster's state at=38 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.384610Z  INFO virtax_ingress::cluster: learned the cluster's state at=39 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.384957Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.386145Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=5244 maps_us=4688 netlink_us=82 nft_us=0 connected_us=472
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.386312Z  INFO virtax_worker::work: the machine is no longer on this worker id=mch_bec08aa962cfb9ef5328
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.386387Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:54:45 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:45.387741Z  INFO virtax_ingress::public: the connections of addresses that left their machine are forgotten addresses=[10.64.0.2] forgotten=0
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.395661Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=9276 maps_us=431 netlink_us=96 nft_us=8337 connected_us=411
+Dec 31 13:54:45 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:45.396830Z  INFO virtax_worker::work: the connections of addresses that left their machine are forgotten; those of an address a machine has again were forgotten as it took it, and are kept here addresses={10.64.0.2} forgotten=0 kept={}
+Dec 31 13:54:50 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:54:50.396512Z  INFO virtax_worker::work: the packet programs dropped packets since the last look drops=not-ipv4=1
+Dec 31 13:54:51 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:51.892741Z  INFO virtax_ingress::cluster: learned the cluster's state at=40 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:54:51 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:54:51.894204Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:02 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:02.185477Z  INFO virtax_ingress::cluster: learned the cluster's state at=41 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:02 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:02.187374Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:12 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:12.031994Z  INFO virtax_ingress::cluster: learned the cluster's state at=42 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:12 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:12.033960Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:12 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:12.850314Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_cf6bb1645d54561e79b9 virtax.disk.source="url" virtax.raft.position=34}: virtax_images::disk: a disk's bytes were fetched from its URL bytes=3221225472 fetching_ms=24002 writing_ms=3545
+Dec 31 13:55:12 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:12.850748Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_cf6bb1645d54561e79b9 virtax.disk.source="url" virtax.raft.position=34}: virtax_storage::engine::layer: the links of the layers here to those they follow are read dirs=0 took=25.729µs
+Dec 31 13:55:16 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:16.387834Z  INFO virtax_ingress::cluster: learned the cluster's state at=43 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:16 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:16.389639Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:17 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:17.599445Z  INFO virtax_ingress::cluster: learned the cluster's state at=44 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:17 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:17.600563Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:18 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:18.479612Z  INFO virtax_ingress::cluster: learned the cluster's state at=45 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:18 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:18.481531Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:19 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:19.721364Z  INFO virtax_ingress::cluster: learned the cluster's state at=46 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:19 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:19.723655Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:20 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:20.951842Z  INFO virtax_ingress::cluster: learned the cluster's state at=47 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:20 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:20.953515Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:21 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:21.983128Z  INFO virtax_ingress::cluster: learned the cluster's state at=48 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:21 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:21.984832Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:21.985834Z  INFO virtax_worker::link: ordering the storage server order=Local
+Dec 31 13:55:21 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:21.986325Z  INFO virtax_storage::orders: ordered order=Local
+Dec 31 13:55:21 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:21.986548Z  INFO virtax_worker::link: told the layers kept locally layers=0
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.018646Z  INFO virtax_ingress::cluster: learned the cluster's state at=49 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.020141Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.024471Z  INFO virtax_ingress::cluster: learned the cluster's state at=50 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.026616Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.385512Z  INFO virtax_ingress::cluster: learned the cluster's state at=51 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.387222Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.757023Z  INFO virtax_ingress::cluster: learned the cluster's state at=52 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:22 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:22.758589Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:23 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:23.130789Z  INFO virtax_ingress::cluster: learned the cluster's state at=53 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:23 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:23.132679Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:23 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:23.482203Z  INFO virtax_ingress::cluster: learned the cluster's state at=54 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:23 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:23.483645Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:23 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:23.851995Z  INFO virtax_ingress::cluster: learned the cluster's state at=55 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:23 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:23.854575Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:24 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:24.223658Z  INFO virtax_ingress::cluster: learned the cluster's state at=56 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:24 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:24.225021Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:24 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:24.581967Z  INFO virtax_ingress::cluster: learned the cluster's state at=57 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:24 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:24.583340Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:24 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:24.952894Z  INFO virtax_ingress::cluster: learned the cluster's state at=58 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:24 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:24.954275Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:25 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:25.324073Z  INFO virtax_ingress::cluster: learned the cluster's state at=59 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:25 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:25.325587Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:25 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:25.686652Z  INFO virtax_ingress::cluster: learned the cluster's state at=60 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:25 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:25.688109Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:26.044338Z  INFO virtax_ingress::cluster: learned the cluster's state at=61 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:26.046117Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:26.414823Z  INFO virtax_ingress::cluster: learned the cluster's state at=62 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:26.416296Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:26.789753Z  INFO virtax_ingress::cluster: learned the cluster's state at=63 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:26.791048Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:27 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:27.165488Z  INFO virtax_ingress::cluster: learned the cluster's state at=64 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:27 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:27.167085Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:27 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:27.424040Z  INFO virtax_ingress::cluster: learned the cluster's state at=65 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:27 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:27.425157Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_cf6bb1645d54561e79b9 virtax.disk.source="url" virtax.raft.position=34}: virtax_storage::engine::layer: a frozen layer is whole in the pool layer=lyr_d72062d5681e06a3ff84 extents=3670 end=1320181760 places=21
+Dec 31 13:55:27 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:27.425237Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_cf6bb1645d54561e79b9 virtax.disk.source="url" virtax.raft.position=34}: virtax_storage::engine::import: a file was imported as a frozen layer layer=lyr_d72062d5681e06a3ff84 size=3221225472 data=1292079104 took=14.574381992s
+Dec 31 13:55:27 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:27.425474Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:27 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:27.852868Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_cf6bb1645d54561e79b9 virtax.disk.source="url" virtax.raft.position=34}: virtax_images::disk: a disk's layer was made layer=lyr_d72062d5681e06a3ff84 size=3221225472 data=1292079104 took=42.55055186s
+Dec 31 13:55:27 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:27.855536Z  INFO virtax_ingress::cluster: learned the cluster's state at=66 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:27 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:27.857265Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:28 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:28.455085Z  INFO virtax_ingress::cluster: learned the cluster's state at=67 hosts=0 gateways=0 zones=0 machines=1
+Dec 31 13:55:28 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:28.456972Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=0 hosts=2
+Dec 31 13:55:28 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:28.462040Z  INFO virtax_ingress::cluster: learned the cluster's state at=68 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.463131Z  INFO virtax.machine{otel.name="virtax.machine.start" virtax.machine.id=mch_2a7dffd92f714cd47649 virtax.raft.position=68}: virtax_worker::link: ordering the storage server order=Warm(VolumeName("dsk_cf6bb1645d54561e79b9"))
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:28.463267Z  INFO virtax_storage::orders: ordered order=Warm { volume: VolumeName("dsk_cf6bb1645d54561e79b9"), until_resumed: false }
+Dec 31 13:55:28 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:28.463677Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.464374Z  INFO virtax_worker::link: answered a volume question=23 volume=dsk_cf6bb1645d54561e79b9 layers=2 segments=21
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:28.466880Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="warm"}: virtax_storage::engine::engine: a volume is warm volume=dsk_cf6bb1645d54561e79b9 layers=2 extents=3670 took=2.616432ms
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.467005Z  INFO virtax_worker::link: told warm volume="dsk_cf6bb1645d54561e79b9" live="lyr_290782a9eec84197185d"
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.472727Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=9680 maps_us=4653 netlink_us=135 nft_us=4411 connected_us=479
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.472779Z  INFO virtax_worker::work: every net is routed but one whose tap is not made yet; it is routed once its machine's vmm has made it tap=virtax-x198793c
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.481513Z  INFO virtax.machine{otel.name="virtax.machine.start" virtax.machine.id=mch_2a7dffd92f714cd47649 virtax.raft.position=68}: virtax_network::network: the tap carries its net tap=virtax-x198793c index=9 scope=Cluster address=10.64.0.3 made=true made_us=4018 netlink_us=1187 attach_us=3531
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:28.488648Z  INFO grpc.server{otel.name=virtax.storage.Storage/Attach otel.kind="server" rpc.system="grpc" rpc.service="virtax.storage.Storage" rpc.method="Attach"}: virtax_storage::blocks: attached volume=dsk_cf6bb1645d54561e79b9 pid=7161 attachment=1798725259875104347
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:28.489075Z  INFO virtax_storage::blocks: the vmm connected volume=dsk_cf6bb1645d54561e79b9 pid=7161
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.500593Z  INFO virtax.machine{otel.name="virtax.machine.start" virtax.machine.id=mch_2a7dffd92f714cd47649 virtax.raft.position=68}: virtax_worker::work: the machine runs id=mch_2a7dffd92f714cd47649
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.502024Z  INFO virtax.machine.alter{otel.name="virtax.machine.alter" virtax.machine.id=mch_2a7dffd92f714cd47649 virtax.raft.position=68}: virtax_worker::work::alter: the volume is served at its size id=mch_2a7dffd92f714cd47649 volume=dsk_cf6bb1645d54561e79b9 size=3221225472
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.502045Z  INFO virtax.machine.alter{otel.name="virtax.machine.alter" virtax.machine.id=mch_2a7dffd92f714cd47649 virtax.raft.position=68}: virtax_worker::link: ordering the storage server order=Grow { volume: VolumeName("dsk_cf6bb1645d54561e79b9"), size: 3221225472 }
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:28.502184Z  INFO virtax_storage::orders: ordered order=Grow { volume: VolumeName("dsk_cf6bb1645d54561e79b9"), size: 3221225472 }
+Dec 31 13:55:28 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:28.507598Z  INFO virtax_ingress::cluster: learned the cluster's state at=69 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:55:28 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:28.511463Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:28.520549Z  INFO virtax_worker::work: a spare vmm is started socket=/run/virtax/vmm/vmm.18f65b27fe251f7f.sock
+Dec 31 13:55:28 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:28.871103Z  INFO virtax_storage::vhost: the vmm's region of what is in flight is taken queues=2 size=256
+Dec 31 13:55:29 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:29.016485Z  INFO virtax_ingress::cluster: learned the cluster's state at=70 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:55:29 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:29.018146Z  INFO virtax_worker::link: granted a segment question=31 layer=disk layer lyr_290782a9eec84197185d on=local at=1677721600
+Dec 31 13:55:29 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:29.019893Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:55:30 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:30.137806Z  INFO virtax_storage::engine::disk: chunks volume=dsk_cf6bb1645d54561e79b9 layer=lyr_d72062d5681e06a3ff84 fetched=4 found=0 pool_bytes=67108864 first_read_ms=0.49/1.94/9.32
+Dec 31 13:55:31 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:31.893901Z  INFO virtax_ingress::cluster: learned the cluster's state at=71 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:55:31 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:31.895168Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:55:36 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:36.799245Z  INFO virtax_storage::vhost: the vmm's region of what is in flight is taken queues=2 size=256
+Dec 31 13:55:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:55:37.272922Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=3729472 allocated_mapped_bytes=26529792 allocated_free_bytes=1824704 state_rows=71 state_bytes=3619 state_versions=2 events_kept=25 rows_store_buffers_bytes=52769 rows_store_journal_bytes=43384 log_buffers_bytes=23410 log_journal_bytes=20936
+Dec 31 13:55:40 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:55:40.171029Z  INFO virtax_storage::engine::disk: chunks volume=dsk_cf6bb1645d54561e79b9 layer=lyr_d72062d5681e06a3ff84 fetched=47 found=0 pool_bytes=788529152 first_read_ms=0.10/5.83/10.24
+Dec 31 13:55:41 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:41.898204Z  INFO virtax_ingress::cluster: learned the cluster's state at=72 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:55:41 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:55:41.900372Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:55:46 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:46.901985Z  INFO virtax_worker::work: the packet programs dropped packets since the last look drops=not-ipv4=12 node=5
+Dec 31 13:55:56 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:55:56.906058Z  INFO virtax_worker::work: the packet programs dropped packets since the last look drops=not-ipv4=1
+Dec 31 13:56:01 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:56:01.892373Z  INFO virtax_ingress::cluster: learned the cluster's state at=73 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:56:01 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:56:01.893814Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:56:11 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:56:11.898019Z  INFO virtax_worker::work: the packet programs dropped packets since the last look drops=not-ipv4=1
+Dec 31 13:56:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:56:26.904980Z  INFO virtax_worker::link: ordering the storage server order=Local
+Dec 31 13:56:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:56:26.905442Z  INFO virtax_worker::link: told the layers kept locally layers=2
+Dec 31 13:56:26 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:56:26.905075Z  INFO virtax_storage::orders: ordered order=Local
+Dec 31 13:56:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:56:26.907501Z  INFO virtax_ingress::cluster: learned the cluster's state at=74 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:56:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:56:26.908735Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:56:35 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:56:35.722663Z  INFO virtax_storage::engine::layer: the layer's log layer=lyr_290782a9eec84197185d log_end=7270400 segments_reached=1 bytes_reached=4079104 given_back=0 checkpoint=0
+Dec 31 13:56:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:56:37.274006Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=3774592 allocated_mapped_bytes=26529792 allocated_free_bytes=1779584 state_rows=71 state_bytes=3620 state_versions=3 events_kept=27 rows_store_buffers_bytes=63794 rows_store_journal_bytes=52539 log_buffers_bytes=24258 log_journal_bytes=21682
+Dec 31 13:56:41 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:56:41.913439Z  INFO virtax_worker::work: the packet programs dropped packets since the last look drops=not-ipv4=1
+Dec 31 13:57:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:57:26.932723Z  INFO virtax_worker::link: ordering the storage server order=Local
+Dec 31 13:57:26 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:57:26.933286Z  INFO virtax_storage::orders: ordered order=Local
+Dec 31 13:57:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:57:26.933579Z  INFO virtax_worker::link: told the layers kept locally layers=2
+Dec 31 13:57:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:57:26.935335Z  INFO virtax_ingress::cluster: learned the cluster's state at=75 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:57:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:57:26.937090Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:57:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:57:37.274976Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=3794656 allocated_mapped_bytes=26529792 allocated_free_bytes=1759520 state_rows=71 state_bytes=3620 state_versions=3 events_kept=27 rows_store_buffers_bytes=64527 rows_store_journal_bytes=53152 log_buffers_bytes=24542 log_journal_bytes=21932
+Dec 31 13:57:37 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:57:37.676151Z  INFO virtax_storage::engine::layer: the layer's log layer=lyr_290782a9eec84197185d log_end=7671808 segments_reached=1 bytes_reached=4185600 given_back=0 checkpoint=0
+Dec 31 13:57:46 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:57:46.942757Z  INFO virtax_worker::work: the packet programs dropped packets since the last look drops=not-ipv4=1
+Dec 31 13:58:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:58:26.957772Z  INFO virtax_worker::link: ordering the storage server order=Local
+Dec 31 13:58:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:58:26.958194Z  INFO virtax_worker::link: told the layers kept locally layers=2
+Dec 31 13:58:26 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:58:26.957921Z  INFO virtax_storage::orders: ordered order=Local
+Dec 31 13:58:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:58:26.960299Z  INFO virtax_ingress::cluster: learned the cluster's state at=76 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:58:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:58:26.962298Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
+Dec 31 13:58:37 runnervmdxvd2 virtax-control[3583]: 2026-12-31T13:58:37.276647Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=3798080 allocated_mapped_bytes=26529792 allocated_free_bytes=1756096 state_rows=71 state_bytes=3620 state_versions=3 events_kept=27 rows_store_buffers_bytes=65262 rows_store_journal_bytes=53767 log_buffers_bytes=24826 log_journal_bytes=22182
+Dec 31 13:58:40 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:58:40.909573Z  INFO virtax_storage::engine::layer: the layer's log layer=lyr_290782a9eec84197185d log_end=7892992 segments_reached=1 bytes_reached=4247040 given_back=0 checkpoint=0
+Dec 31 13:59:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:59:26.989280Z  INFO virtax_worker::link: ordering the storage server order=Local
+Dec 31 13:59:26 runnervmdxvd2 virtax-worker[6355]: 2026-12-31T13:59:26.989668Z  INFO virtax_worker::link: told the layers kept locally layers=2
+Dec 31 13:59:26 runnervmdxvd2 virtax-worker[6310]: 2026-12-31T13:59:26.989435Z  INFO virtax_storage::orders: ordered order=Local
+Dec 31 13:59:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:59:26.991667Z  INFO virtax_ingress::cluster: learned the cluster's state at=77 hosts=0 gateways=0 zones=0 machines=2
+Dec 31 13:59:26 runnervmdxvd2 virtax-ingress[6931]: 2026-12-31T13:59:26.993201Z  INFO virtax_ingress::public: the packet programs carry the public ports public=0 nets=1 hosts=2
