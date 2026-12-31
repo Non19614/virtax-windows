@@ -1,0 +1,81 @@
+#!/bin/bash
+# Installs virtax on this computer and tries it, from nothing to a full operating system. For a throwaway computer only: it changes the system.
+set -uo pipefail
+mkdir -p out && cd "$(dirname "$0")/.." && OUT="$PWD/out"
+bad=0
+say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; }
+finish() { sudo journalctl -u 'virtax-*' --no-pager -n 400 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
+trap finish EXIT
+part() { echo; echo "== $*"; }
+
+part "R1 the computer"
+. /etc/os-release; kernel=$(uname -r)
+echo "$PRETTY_NAME, kernel $kernel, $(nproc) processors, $(free -g | awk '/Mem/{print $2}') GiB, $(df -h / | awk 'END{print $4}') free, $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)" | tee "$OUT/computer.txt"
+sudo modprobe kvm_amd 2>/dev/null || sudo modprobe kvm_intel 2>/dev/null
+grep -H . /sys/module/kvm*/parameters/nested 2>/dev/null
+test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.17 ]; say $? "R1 it has KVM and a kernel of 6.17 or later: $kernel"
+
+part "R2 virtax"
+card=$(ip route get 1.1.1.1 | grep -oP 'dev \K\S+'); at=$(ip route get 1.1.1.1 | grep -oP 'src \K\S+')
+sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" >/dev/null 2>&1 || echo "could not install the kernel's headers"
+sudo systemctl start ssh
+mkdir -p ~/.ssh && chmod 700 ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
+cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys; chmod go-w ~
+ssh-keyscan -H "$at" >> ~/.ssh/known_hosts 2>/dev/null
+ssh -o BatchMode=yes "$USER@$at" 'sudo -n true' && echo "ssh and sudo work" || echo "ssh to this computer does not work"
+mkdir -p ~/one && cd ~/one
+curl -fsSL https://storage.googleapis.com/virtax-releases/install-virtax-install.sh | sh >/dev/null
+cat > cluster.toml <<T
+[release]
+url = "https://storage.googleapis.com/virtax-releases"
+version = "latest"
+[cluster]
+ssh = "$USER@$at"
+at = "$at"
+name_servers = ["1.1.1.1", "8.8.8.8"]
+[[cluster.ranges]]
+name = "ports"
+use = "ports"
+blocks = ["$at/32"]
+only = [{ from = 30000, to = 32767 }]
+[[cluster.ranges]]
+name = "hosts"
+use = "hosts"
+blocks = ["$at/32"]
+[cluster.worker]
+outside = "$card"
+[[control]]
+name = "ctl-0"
+[[worker]]
+name = "worker-0"
+[worker.storage.pools.local]
+file = "/var/lib/virtax/pool.img"
+size = "${POOL:-40GiB}"
+[[ingress]]
+name = "ingress-0"
+addresses = ["$at"]
+T
+[ -n "${DRY:-}" ] && { ./virtax-install up cluster.toml --dry-run; say $? "dry run"; exit; }
+began=$(date +%s); ./virtax-install up cluster.toml 2>&1 | tee "$OUT/install.log"; ok=${PIPESTATUS[0]}
+say "$ok" "R2 virtax is installed, with its kernel module ($(($(date +%s) - began)) s)"
+[ "$ok" = 0 ] || { sudo cat /var/lib/dkms/virtax*/*/build/make.log > "$OUT/dkms.log" 2>/dev/null; tail -40 "$OUT/dkms.log" 2>/dev/null; exit; }
+curl -fsSL https://storage.googleapis.com/virtax-releases/install-vx.sh | sh >/dev/null; export PATH="$HOME/.local/bin:$PATH"
+VIRTAX_API="$at"; VIRTAX_API_KEY="$(cat .virtax-state/api-key)"; export VIRTAX_API VIRTAX_API_KEY; echo "::add-mask::$VIRTAX_API_KEY"
+vx node list
+id() { grep -oE "$1_[0-9a-z]+" | head -1; }
+
+part "R3 a small machine"
+net=$(vx network create --name try | id net)
+disk=$(vx disk from-image docker.io/library/busybox:1.37 --name small | id dsk); timeout 300 vx disk wait "$disk"
+m=$(vx machine create "$disk" --name small --net "eth0=$net" -- sleep 3600 | tee /dev/stderr | id mch); timeout 90 vx machine wait "$m" running
+said=$(timeout 60 vx machine exec "$m" --no-terminal -- hostname 2>&1); echo "$said"
+[ "$(echo "$said" | tr -d '\r')" = small ]; say $? "R3 a small machine ran a command: $said"
+vx machine remove "$m" >/dev/null 2>&1 || { vx machine stop "$m" --force; vx machine remove "$m"; } >/dev/null 2>&1
+
+part "R4 a whole operating system, started through firmware"
+disk=$(vx disk from-url https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-nocloud-amd64.raw --name debian | id dsk); timeout 900 vx disk wait "$disk"
+m=$(vx machine create "$disk" --kind efi --name whole --cpus 2 --memory 2G --net "eth0=$net" | tee /dev/stderr | id mch)
+began=$(date +%s); script -qfc "timeout 240 vx machine console $m" "$OUT/console.txt" >/dev/null 2>&1 & 
+for i in $(seq 240); do grep -aq 'login:' "$OUT/console.txt" 2>/dev/null && break; sleep 1; done
+grep -aq 'login:' "$OUT/console.txt"; say $? "R4 Debian started by itself and asked for a login ($(($(date +%s) - began)) s)"
+tail -c 1500 "$OUT/console.txt" | tr -d '\033'

@@ -1,0 +1,17 @@
+# Can virtax run on a free GitHub runner? The pass marks are in results/PASS-RUNNER.md, written before the first run.
+name: Runner test
+on: { workflow_dispatch: , push: { paths: [scripts/runner.sh, .github/workflows/runner.yml] } }
+permissions: { contents: read }
+jobs:
+  virtax:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, ubuntu-26.04] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room on the disk
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/.ghcup || true; df -h /
+      - run: bash scripts/runner.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "log-${{ matrix.os }}", path: out/, if-no-files-found: ignore }
