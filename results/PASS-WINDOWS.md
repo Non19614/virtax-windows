@@ -75,3 +75,10 @@ On an Intel Xeon 6975P-C and an AMD EPYC 9V45, with the program behind every mac
 - **W3**: with the change and no timers, it answered after **16.4 s and 13.4 s**. So the timers add nothing that shows here, and the change leaves them out for good: it is now two files of virtax's.
 - **W6**: Debian still starts, on both.
 
+On a third computer, an AMD EPYC 7763, W3 passed after 17.6 s, and then **D4 FAILED** (see PASS-SASHCORD.md): Windows woke, and started again from nothing 9 seconds later. It is the only time in the 4 wakes and 10 copies of all the runs so far. I do not know why yet.
+
+## Written before the next run
+
+- **W7** A program in Windows lives through twenty sleeps, of 2 to 47 seconds. When Windows starts again instead, its own record of why is kept.
+- **F2** is a question: is it any different with Hyper-V's timers?
+

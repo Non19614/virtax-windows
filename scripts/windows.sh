@@ -93,3 +93,24 @@ part "W6 Linux is as it was"
 d=$(vx disk copy "$disk" --name debian-2 | id dsk); m=$(vx machine create "$d" --kind efi --name debian-2 --cpus 2 --memory 2G --net "eth0=$net" | id mch); vx machine wait "$m" running
 watch "$m" 120 "$OUT/debian-2-console.txt" & for i in $(seq 120); do grep -aq 'login:' "$OUT/debian-2-console.txt" 2>/dev/null && break; sleep 1; done
 grep -aq 'login:' "$OUT/debian-2-console.txt"; say $? "W6 Debian still starts with the change"
+
+# Does Windows live through every sleep? A program started before the first has to be there after the last.
+naps() { # machine, how many
+  local pid i lost=0 slowest=0 now; pid=$(program "$1"); in_windows "$1" wevtutil cl System
+  for i in $(seq "$2"); do
+    sashcord sleep "$1" >/dev/null; sleep $((i % 4 * 15 + 2)); now=$(date +%s%N); sashcord wake "$1" > /tmp/woke 2>&1; now=$(since "$now"); [ "$now" -gt "$slowest" ] && slowest=$now
+    sleep 12 # it fell over 9 seconds after it woke, when it did
+    if ! in_windows "$1" tasklist /FI "PID eq $pid" | grep -qi ping; then
+      lost=$((lost + 1)); echo "  sleep $i: Windows started again. $(cat /tmp/woke)"; sleep 20; pid=$(program "$1")
+      sashcord put "$HERE/scripts/why.ps1" "$1" 'C:\why.ps1'; in_windows "$1" powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\why.ps1'
+    fi
+  done
+  echo "$lost of $2 sleeps lost it; the slowest wake took $slowest ms"; naps_lost=$lost
+}
+program() { in_windows "$1" powershell -NoProfile -Command '(Start-Process ping -ArgumentList "-t","127.0.0.1" -WindowStyle Hidden -PassThru).Id'; }
+
+part "W7 twenty sleeps"
+sashcord create windows sleeper --memory 3 --network "$net"; naps sleeper 20 | tee "$OUT/naps.txt"; grep -q '^0 of 20' "$OUT/naps.txt"; say $? "W7 a program in Windows lived through twenty sleeps: $(tail -1 "$OUT/naps.txt")"
+
+part "F2 twenty sleeps with Hyper-V's timers"
+use "$HERE/vmm/virtax-vmm-timers"; sashcord create windows sleeper-2 --memory 3 --network "$net"; naps sleeper-2 20 | tee "$OUT/naps-timers.txt"; echo "F2 with the timers: $(tail -1 "$OUT/naps-timers.txt")" | tee "$OUT/timers.txt"

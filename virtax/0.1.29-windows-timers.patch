@@ -1,0 +1,246 @@
+diff --git a/worker/vmm/src/vm/arch/x86_64/cpu.rs b/worker/vmm/src/vm/arch/x86_64/cpu.rs
+index c9ef1ac..36c4463 100644
+--- a/worker/vmm/src/vm/arch/x86_64/cpu.rs
++++ b/worker/vmm/src/vm/arch/x86_64/cpu.rs
+@@ -1,3 +1,4 @@
++use anyhow::Context;
+ use kvm_bindings::{
+     CpuId, KVM_MAX_CPUID_ENTRIES, Msrs, kvm_cpuid_entry2, kvm_fpu, kvm_msr_entry, kvm_regs,
+     kvm_segment,
+@@ -98,6 +99,111 @@ pub fn cpuid(kvm: &Kvm, id: u32, count: u32) -> anyhow::Result<CpuId> {
+         .map_err(|error| anyhow::anyhow!("{error:?}"))
+ }
+ 
++/// Where KVM's own leaves go when Hyper-V's are at 0x40000000: a guest looks
++/// for a hypervisor it knows at every 0x100 from there.
++const KVM_BESIDE: u32 = 0x4000_0100;
++
++const HYPERV_FEATURES: u32 = 0x4000_0003;
++/// In [`HYPERV_FEATURES`]: the synthetic interrupts and the timers that come
++/// by them.
++const HYPERV_TIMERS: u32 = 1 << 2 | 1 << 3;
++
++/// What Hyper-V tells of itself, as KVM answers for it. Windows started
++/// through firmware looks for these, and without them it stops as its
++/// kernel starts, on Intel's processors and AMD's.
++const HYPERV: [[u32; 5]; 11] = [
++    // The last leaf, and a vendor no Linux takes for Hyper-V itself.
++    [
++        0x4000_0000,
++        0x4000_000a,
++        0x756e_694c,
++        0x564b_2078,
++        0x7648_204d,
++    ], // "Linux KVM Hv"
++    [0x4000_0001, 0x3123_7648, 0, 0, 0], // "Hv#1"
++    [0x4000_0002, 0x3839, 0x000a_0000, 0, 0],
++    // A processor's run time, the reference counter, the synthetic
++    // interrupts and timers, the APIC's MSRs, the hypercall page, a
++    // processor's index, the reference TSC page and the clocks' rates.
++    [
++        HYPERV_FEATURES,
++        1 | 1 << 1 | HYPERV_TIMERS | 1 << 4 | 1 << 5 | 1 << 6 | 1 << 9 | 1 << 11,
++        0,
++        0,
++        1 << 4 | 1 << 8,
++    ],
++    // Flush other processors' TLBs and interrupt them by hypercall, use the
++    // APIC's MSRs, take no late timer for a hang, and end interrupts by hand.
++    [
++        0x4000_0004,
++        1 << 1 | 1 << 2 | 1 << 3 | 1 << 5 | 1 << 9 | 1 << 10,
++        0xfff,
++        0,
++        0,
++    ],
++    [0x4000_0005, 0, 0, 0, 0],
++    [0x4000_0006, 0, 0, 0, 0],
++    [0x4000_0007, 0, 0, 0, 0],
++    [0x4000_0008, 0, 0, 0, 0],
++    [0x4000_0009, 0, 0, 0, 0],
++    [0x4000_000a, 0, 0, 0, 0],
++];
++
++/// Whether a machine shown `entries` has Hyper-V's synthetic timers.
++pub fn hyperv_timers(entries: &[kvm_cpuid_entry2]) -> bool {
++    entries
++        .iter()
++        .any(|entry| entry.function == HYPERV_FEATURES && entry.eax & HYPERV_TIMERS != 0)
++}
++
++/// Lets `vcpu` have Hyper-V's synthetic interrupts, where `entries` show it
++/// them: KVM gives them only when asked.
++pub fn hyperv(vcpu: &VcpuFd, entries: &[kvm_cpuid_entry2]) -> anyhow::Result<()> {
++    if hyperv_timers(entries) {
++        vcpu.enable_cap(&kvm_bindings::kvm_enable_cap {
++            cap: kvm_bindings::KVM_CAP_HYPERV_SYNIC,
++            ..Default::default()
++        })
++        .context("this host's KVM gives no Hyper-V synthetic interrupts")?;
++    }
++    Ok(())
++}
++
++/// `cpuid` with Hyper-V's leaves, and KVM's own moved beside them.
++pub fn with_hyperv(cpuid: &CpuId) -> anyhow::Result<CpuId> {
++    let hypervisors = 0x4000_0000..0x4000_0100;
++    let mut entries: Vec<kvm_cpuid_entry2> = cpuid.as_slice().to_vec();
++    for entry in entries
++        .iter_mut()
++        .filter(|entry| hypervisors.contains(&entry.function))
++    {
++        entry.function += KVM_BESIDE - 0x4000_0000;
++        // KVM's first leaf names its last.
++        if entry.function == KVM_BESIDE {
++            entry.eax = KVM_BESIDE + 1;
++        }
++    }
++    entries.extend(
++        HYPERV
++            .iter()
++            .map(|&[function, eax, ebx, ecx, edx]| kvm_cpuid_entry2 {
++                function,
++                eax: match function {
++                    // A build with the timers tests what they are worth.
++                    HYPERV_FEATURES if option_env!("HYPERV_WITH_TIMERS").is_none() => {
++                        eax & !HYPERV_TIMERS
++                    }
++                    _ => eax,
++                },
++                ebx,
++                ecx,
++                edx,
++                ..Default::default()
++            }),
++    );
++    CpuId::from_entries(&entries).map_err(|error| anyhow::anyhow!("{error:?}"))
++}
++
+ /// What processor `id` of `count` is shown of a host whose KVM supports
+ /// `supported`, as [`cpuid`] gives it.
+ pub(super) fn shown(supported: &[kvm_cpuid_entry2], id: u32, count: u32) -> Vec<kvm_cpuid_entry2> {
+@@ -444,6 +550,46 @@ pub fn local_interrupts(vcpu: &VcpuFd) -> anyhow::Result<()> {
+ mod tests {
+     use super::*;
+ 
++    /// An efi machine is shown Hyper-V's leaves where a guest looks first,
++    /// and KVM's own, with what they said, at the next place it looks.
++    #[test]
++    fn hyper_v_s_leaves_come_first_and_kvm_s_move_beside_them() {
++        let leaf = |function, eax, ebx| kvm_cpuid_entry2 {
++            function,
++            eax,
++            ebx,
++            ..Default::default()
++        };
++        let here = [
++            leaf(1, 7, 8),
++            leaf(0x4000_0000, 0x4000_0001, 0x4b4d_564b),
++            leaf(0x4000_0001, 0x0100_7efb, 0),
++        ];
++        let shown =
++            with_hyperv(&CpuId::from_entries(&here).expect("they fit")).expect("so do more");
++        let at = |function| {
++            let mut found = shown
++                .as_slice()
++                .iter()
++                .filter(|entry| entry.function == function);
++            let entry = *found.next().expect("the leaf is shown");
++            assert!(found.next().is_none(), "{function:#x} is shown once");
++            entry
++        };
++        assert_eq!((at(1).eax, at(1).ebx), (7, 8));
++        assert_eq!(at(0x4000_0001).eax.to_le_bytes(), *b"Hv#1");
++        assert_eq!(
++            (at(0x4000_0100).eax, at(0x4000_0100).ebx),
++            (0x4000_0101, 0x4b4d_564b)
++        );
++        assert_eq!(at(0x4000_0101).eax, 0x0100_7efb);
++        assert_eq!(
++            hyperv_timers(shown.as_slice()),
++            option_env!("HYPERV_WITH_TIMERS").is_some()
++        );
++        assert!(!hyperv_timers(&here));
++    }
++
+     #[test]
+     fn a_topology_field_is_wide_enough_for_every_processor() {
+         assert_eq!(width(1), 0);
+diff --git a/worker/vmm/src/vm/arch/x86_64/mod.rs b/worker/vmm/src/vm/arch/x86_64/mod.rs
+index 0f6b941..f2c2e06 100644
+--- a/worker/vmm/src/vm/arch/x86_64/mod.rs
++++ b/worker/vmm/src/vm/arch/x86_64/mod.rs
+@@ -380,7 +380,12 @@ pub fn boot(
+ }
+ 
+ pub fn processor(kvm: &Kvm, vcpu: &VcpuFd, id: u8, count: u8, entry: Entry) -> anyhow::Result<()> {
+-    vcpu.set_cpuid2(&cpu::cpuid(kvm, u32::from(id), u32::from(count))?)?;
++    let mut shown = cpu::cpuid(kvm, u32::from(id), u32::from(count))?;
++    if let Entry::Firmware(_) = entry {
++        shown = cpu::with_hyperv(&shown)?;
++    }
++    vcpu.set_cpuid2(&shown)?;
++    cpu::hyperv(vcpu, shown.as_slice())?;
+     cpu::msrs(vcpu)?;
+     match entry {
+         Entry::Kernel(entry) => cpu::registers(vcpu, entry)?,
+diff --git a/worker/vmm/src/vm/arch/x86_64/state.rs b/worker/vmm/src/vm/arch/x86_64/state.rs
+index 7b5d163..04b2288 100644
+--- a/worker/vmm/src/vm/arch/x86_64/state.rs
++++ b/worker/vmm/src/vm/arch/x86_64/state.rs
+@@ -164,7 +164,18 @@ pub fn save_processor(vcpu: &VcpuFd, host: &Host) -> anyhow::Result<saved::Proce
+     step("tsc_khz");
+     let cpuid = vcpu.get_cpuid2(KVM_MAX_CPUID_ENTRIES)?;
+     step("cpuid");
+-    let msrs = read_msrs(vcpu, &host.msrs)?;
++    // Hyper-V's synthetic interrupts and timers: KVM lists two of their MSRs
++    // for all of them, and a machine that has none is read as before.
++    let mut listed = host.msrs.clone();
++    if cpu::hyperv_timers(cpuid.as_slice()) {
++        listed.extend(
++            HYPERV_TIMER_MSRS
++                .into_iter()
++                .flatten()
++                .filter(|msr| !host.msrs.contains(msr)),
++        );
++    }
++    let msrs = read_msrs(vcpu, &listed)?;
+     step("msrs");
+     let mut events = vcpu.get_vcpu_events()?;
+     nmi_cut_short(&mut events);
+@@ -241,8 +252,10 @@ pub fn processor_as(
+     id: u8,
+     count: u8,
+ ) -> anyhow::Result<()> {
+-    vcpu.set_cpuid2(&placed_as(first, id, count)?)
++    let cpuid = placed_as(first, id, count)?;
++    vcpu.set_cpuid2(&cpuid)
+         .context("this host does not take the machine's CPUID")?;
++    cpu::hyperv(vcpu, cpuid.as_slice())?;
+     count_as(vcpu, first)?;
+     cpu::msrs(vcpu)?;
+     cpu::local_interrupts(vcpu)
+@@ -306,6 +319,15 @@ pub(super) fn nmi_cut_short(events: &mut kvm_vcpu_events) {
+ 
+ const NMI_VECTOR: u8 = 2;
+ 
++/// Where Hyper-V's synthetic interrupts put their events and messages
++/// (SIEFP, SIMP), what each of the 16 interrupts is (SINT0 to SINT15), and
++/// each of the 4 timers: how it is set, then when it is due.
++const HYPERV_TIMER_MSRS: [std::ops::RangeInclusive<u32>; 3] = [
++    0x4000_0082..=0x4000_0083,
++    0x4000_0090..=0x4000_009f,
++    0x4000_00b0..=0x4000_00b7,
++];
++
+ pub fn restore_processor(
+     vcpu: &VcpuFd,
+     saved: &saved::Processor,
+@@ -316,6 +338,7 @@ pub fn restore_processor(
+     let cpuid = CpuId::from_entries(&entries).map_err(|error| anyhow::anyhow!("{error:?}"))?;
+     vcpu.set_cpuid2(&cpuid)
+         .context("this host does not take the machine's CPUID")?;
++    cpu::hyperv(vcpu, &entries)?;
+     count_as(vcpu, saved)?;
+     vcpu.set_regs(&read(&saved.regs, "registers")?)
+         .context("this host does not take the machine's registers")?;

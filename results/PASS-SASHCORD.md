@@ -14,7 +14,7 @@ Written before the first run, 31 December 2026. Each run does this on three free
 
 A mark that fails is written here as FAILED, and stays here after it is mended.
 
-## First run in Windows, 31 December 2026: D1 to D6 PASSED, D7 FAILED
+## First run in Windows, 31 December 2026: D4 FAILED on one computer of three, D7 on two
 
 The same on an Intel Xeon 6975P-C and an AMD EPYC 9V45.
 
@@ -24,7 +24,9 @@ The same on an Intel Xeon 6975P-C and an AMD EPYC 9V45.
 | D3, a template kept / a copy ready | 8.5 s / 2.7 s | 12.8 s / 7.3 s |
 | D4, awake after a minute's sleep | 0.9 s, its clock put right by 60.6 s | 1.1 s, by 61.0 s |
 
-**D7 FAILED** on both: `no worker has room for the machine`. virtax counts the whole memory of each machine against its worker's, and gives more only on a worker that may put memory away. Two of the three started. The next run sets `put_away`, as virtax's guide says for this. The mark is the same: three at once.
+On an AMD EPYC 7763, D1, D2, D3, D5, D6 and **D7** passed, with 27.1 s for three machines, and **D4 FAILED**: Windows woke, crashed, and started again. PASS-WINDOWS.md follows it up as W7.
+
+**D7 FAILED** on the first two: `no worker has room for the machine`. virtax counts the whole memory of each machine against its worker's, and gives more only on a worker that may put memory away. Two of the three started. The next run sets `put_away`, as virtax's guide says for this. The mark is the same: three at once.
 
 ## Written before the next run
 

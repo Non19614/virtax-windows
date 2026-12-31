@@ -13,4 +13,7 @@ export PATH="$work/zig:$PATH" VIRTAX_KERNEL_HEADERS="/lib/modules/$(uname -r)/bu
 cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | tail -4
 sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored 2>&1 | tail -25 || echo "the tests on KVM did not all pass"
 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"
+# The same with Hyper-V's timers too, to compare the two (results/PASS-WINDOWS.md).
+git checkout -q . && git apply "$here/virtax/$release-windows-timers.patch"
+HYPERV_WITH_TIMERS=1 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-timers"
 sha256sum "$to"/*
