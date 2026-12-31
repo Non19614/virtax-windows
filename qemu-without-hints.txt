@@ -1,0 +1,1 @@
+{"asked":4,"name":"WINDOWS-1","started":"2026-12-31T15:47:43","now":"2026-12-31T15:48:18","address":"10.0.2.15","windows":"Windows Server 2025 Standard Evaluation","process":"c8935fe5"}

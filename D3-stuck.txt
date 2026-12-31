@@ -1,0 +1,75 @@
+## events
+   5019  kvm_exit:
+   5019  kvm_entry:
+## why it left the guest, and where
+   2090 reason interrupt rip 0xfffff804a01020f2
+   1409 reason interrupt rip 0xfffff804a0102108
+    644 reason interrupt rip 0xfffff804a01020ec
+    603 reason interrupt rip 0xfffff804a0102102
+    273 reason interrupt rip 0xfffff804a01020f7
+## ports
+## memory of devices
+## msrs
+## cpuid
+## faults
+## the last of it
+    virtax-cpu-0-11575   [000] d..1.  1457.990543: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.990557: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.991545: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.991560: kvm_entry: vcpu 0, rip 0xfffff804a0102108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.992540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.992550: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.993540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.993550: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.994540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.994550: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.995540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.995549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.996540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020ec info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.996549: kvm_entry: vcpu 0, rip 0xfffff804a01020ec intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.997540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.997549: kvm_entry: vcpu 0, rip 0xfffff804a0102102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.998540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.998549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1457.999540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1457.999551: kvm_entry: vcpu 0, rip 0xfffff804a0102108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.000540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.000549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.001540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.001549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.002545: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.002558: kvm_entry: vcpu 0, rip 0xfffff804a0102102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.003540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.003549: kvm_entry: vcpu 0, rip 0xfffff804a0102108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.004540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.004549: kvm_entry: vcpu 0, rip 0xfffff804a0102108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.005540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.005549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.006540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.006549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.007540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.007549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.008544: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.008558: kvm_entry: vcpu 0, rip 0xfffff804a0102108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.009545: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.009560: kvm_entry: vcpu 0, rip 0xfffff804a0102102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.010545: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.010562: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.011544: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.011558: kvm_entry: vcpu 0, rip 0xfffff804a0102102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.012545: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a0102108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.012560: kvm_entry: vcpu 0, rip 0xfffff804a0102108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.013540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020ec info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.013549: kvm_entry: vcpu 0, rip 0xfffff804a01020ec intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.014540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.014549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.015540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.015549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.016540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.016549: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.017545: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020ec info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.017559: kvm_entry: vcpu 0, rip 0xfffff804a01020ec intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.018540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.018555: kvm_entry: vcpu 0, rip 0xfffff804a01020f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11575   [000] d..1.  1458.019540: kvm_exit: vcpu 0 reason interrupt rip 0xfffff804a01020ec info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11575   [000] d..1.  1458.019549: kvm_entry: vcpu 0, rip 0xfffff804a01020ec intr_info 0x00000000 error_code 0x00000000

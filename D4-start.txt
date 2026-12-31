@@ -1,0 +1,286 @@
+## events
+ 153674  kvm_exit:
+ 153674  kvm_entry:
+ 121796  kvm_fpu:
+  60898  kvm_userspace_exit:
+  54505  kvm_page_fault:
+  53658  kvm_pio:
+  13132  kvm_mmio:
+  12866  kvm_cr:
+  12070  kvm_msr:
+   9486  kvm_emulate_insn:
+   5791  kvm_cpuid:
+    787  kvm_unmap_hva_range:
+    331  kvm_apic:
+    195  kvm_apic_accept_irq:
+    167  kvm_inj_virq:
+    167  kvm_eoi:
+     15  kvm_ple_window_update:
+     10  kvm_apic_ipi:
+      5  kvm_hv_timer_state:
+## why it left the guest, and where
+  13076 reason npf rip 0x1a6bd93
+   9184 reason read_cr4 rip 0x182f722
+   9184 reason msr rip 0x182f712
+   8802 reason io rip 0x7e96f0dd
+   8160 reason io rip 0x19aa093
+   8160 reason io rip 0x19aa06c
+   7198 reason io rip 0x7ff604c0
+   6662 reason io rip 0x7f2ce984
+   6228 reason npf rip 0x1a6bcd3
+   5521 reason npf rip 0x7f74199a
+   5388 reason interrupt rip 0xfffff807c6ab20f2
+   5354 reason npf rip 0x7edb29d0
+   4535 reason io rip 0x7e9287d7
+   4410 reason cpuid rip 0x7e980fd5
+   3597 reason io rip 0x7e928550
+   3570 reason npf rip 0x7edb27eb
+   3465 reason interrupt rip 0xfffff807c6ab2108
+   3334 reason io rip 0x7f2ce9eb
+   2871 reason npf rip 0x4cd516
+   2820 reason npf rip 0x19bbdaf
+   2763 reason npf rip 0x1a6bff5
+   2627 reason npf rip 0x1a7a673
+   2335 reason msr rip 0x7e976141
+   2101 reason read_cr4 rip 0x7e97618c
+   2059 reason npf rip 0x7ff68a83
+   1915 reason io rip 0x7e9753ab
+   1513 reason interrupt rip 0xfffff807c6ab20ec
+   1491 reason interrupt rip 0xfffff807c6ab2102
+   1389 reason npf rip 0x1025e393
+    981 reason npf rip 0x19bbf1d
+    724 reason cpuid rip 0x7e961995
+    700 reason npf rip 0x7f7419d5
+    669 reason interrupt rip 0xfffff807c6ab20f7
+    521 reason npf rip 0x19bbf18
+    480 reason npf rip 0x4d38b9
+    465 reason npf rip 0x101ac6e9
+    463 reason io rip 0x7e98d086
+    362 reason msr rip 0x7e9613c7
+    272 reason npf rip 0x1025e38e
+    263 reason cr0_sel_write rip 0x7e97413a
+## ports
+   8160 pio_read at 0xcfc size 2 count 1 val 0xffff 
+   2175 pio_write at 0xcf8 size 4 count 1 val 0x0 
+   2175 pio_read at 0xcf8 size 4 count 1 val 0x0 
+    832 pio_read at 0x71 size 1 count 1 val 0x26 
+    780 pio_read at 0xcfc size 4 count 1 val 0x0 
+    557 pio_write at 0x70 size 1 count 1 val 0xd 
+    557 pio_read at 0x70 size 1 count 1 val 0xd 
+    556 pio_write at 0x70 size 1 count 1 val 0xa 
+    556 pio_read at 0x71 size 1 count 1 val 0x80 
+    556 pio_read at 0x70 size 1 count 1 val 0xa 
+    554 pio_write at 0x70 size 1 count 1 val 0x0 
+    553 pio_read at 0x70 size 1 count 1 val 0x0 
+    316 pio_read at 0x71 size 1 count 1 val 0x19 
+    303 pio_read at 0x3fd size 1 count 1 val 0x60 
+    277 pio_write at 0x70 size 1 count 1 val 0xb 
+    277 pio_write at 0x70 size 1 count 1 val 0x9 
+    277 pio_write at 0x70 size 1 count 1 val 0x8 
+    277 pio_write at 0x70 size 1 count 1 val 0x7 
+    277 pio_read at 0x71 size 1 count 1 val 0x31 
+    277 pio_read at 0x71 size 1 count 1 val 0x2 
+    277 pio_read at 0x71 size 1 count 1 val 0x12 
+    277 pio_read at 0x70 size 1 count 1 val 0xb 
+    277 pio_read at 0x70 size 1 count 1 val 0x9 
+    277 pio_read at 0x70 size 1 count 1 val 0x8 
+    277 pio_read at 0x70 size 1 count 1 val 0x7 
+    276 pio_write at 0x70 size 1 count 1 val 0x4 
+    276 pio_write at 0x70 size 1 count 1 val 0x2 
+    276 pio_read at 0x71 size 1 count 1 val 0x3 
+    276 pio_read at 0x71 size 1 count 1 val 0x16 
+    276 pio_read at 0x70 size 1 count 1 val 0x4 
+    276 pio_read at 0x70 size 1 count 1 val 0x2 
+    238 pio_read at 0x71 size 1 count 1 val 0x20 
+    174 pio_read at 0xcfc size 4 count 1 val 0xffffffff 
+     90 pio_write at 0xcfc size 4 count 1 val 0xffffffff 
+     80 pio_read at 0x3fc size 1 count 1 val 0xb 
+     79 pio_write at 0xcfc size 4 count 1 val 0x0 
+     79 pio_read at 0x3fe size 1 count 1 val 0xb0 
+     55 pio_read at 0xcfd size 1 count 1 val 0x0 
+     48 pio_read at 0xcfc size 4 count 1 val 0x401af4 
+     48 pio_read at 0xcfc size 4 count 1 val 0x40 
+## memory of devices
+   3569 mmio write len 2 gpa 0x100018016 val 0x0
+   1784 mmio write len 2 gpa 0x10001b000 val 0x0
+   1784 mmio unsatisfied-read len 2 gpa 0x10001801e val 0x0
+   1784 mmio unsatisfied-read len 2 gpa 0x100018016 val 0x0
+   1784 mmio read len 2 gpa 0x10001801e val 0x0
+   1784 mmio read len 2 gpa 0x100018016 val 0x0
+    167 mmio write len 4 gpa 0xfee000b0 val 0x0
+     27 mmio write len 4 gpa 0xfec00010 val 0x0
+     24 mmio write len 4 gpa 0xfec00010 val 0x100ff
+     24 mmio read len 4 gpa 0xfec00010 val 0x10000
+     20 mmio write len 4 gpa 0xfee00310 val 0x0
+     18 mmio read len 4 gpa 0xfee00020 val 0x0
+     10 mmio read len 4 gpa 0xfee00310 val 0x0
+     10 mmio read len 4 gpa 0xfee00300 val 0xc4500
+      6 mmio read len 4 gpa 0xfee00320 val 0x30005
+      6 mmio read len 4 gpa 0xfee00300 val 0xc469f
+      5 mmio write len 4 gpa 0xfee00300 val 0xc4500
+      4 mmio write len 4 gpa 0xfec00000 val 0x1
+      3 mmio write len 4 gpa 0xfee00300 val 0xc469f
+      3 mmio unsatisfied-read len 2 gpa 0xe0020000 val 0x0
+      3 mmio unsatisfied-read len 2 gpa 0xe0018000 val 0x0
+      3 mmio unsatisfied-read len 2 gpa 0xe0010000 val 0x0
+      3 mmio unsatisfied-read len 2 gpa 0xe0008000 val 0x0
+      3 mmio unsatisfied-read len 2 gpa 0xe0000000 val 0x0
+      3 mmio read len 4 gpa 0xfee003e0 val 0x0
+## msrs
+  11172 msr_read c0000080 = 0xd00
+    521 msr_read 1b = 0xfee00900
+    121 msr_read c0000080 = 0xd01
+     32 msr_read 8b = 0x1000065
+     19 msr_read fe = 0x508
+     11 msr_read 2ff = 0x806
+     10 msr_read 20f = 0x0
+     10 msr_read 20e = 0x0
+     10 msr_read 20d = 0x0
+     10 msr_read 20c = 0x0
+     10 msr_read 20b = 0x0
+     10 msr_read 20a = 0x0
+     10 msr_read 209 = 0x0
+     10 msr_read 208 = 0x0
+      6 msr_read 207 = 0x0
+      6 msr_read 206 = 0x0
+      6 msr_read 205 = 0x0
+      6 msr_read 204 = 0x0
+      6 msr_read 203 = 0x0
+      6 msr_read 202 = 0x0
+      6 msr_read 201 = 0x0
+      6 msr_read 200 = 0x0
+      5 msr_read 10a = 0x400000000c000069
+      4 msr_read c0000080 = 0x500
+      4 msr_read 207 = 0xffffe0000800
+      4 msr_read 206 = 0xc0000000
+      4 msr_read 205 = 0xfffff0000800
+      4 msr_read 204 = 0xe0000000
+      4 msr_read 203 = 0xfffff8000800
+      4 msr_read 202 = 0xf0000000
+      4 msr_read 201 = 0xfffffc000800
+      4 msr_read 200 = 0xf8000000
+      2 msr_write c0000080 = 0xd01
+      1 msr_write da0 = 0x800
+      1 msr_write c0010003 = 0x0
+      1 msr_write c0010002 = 0x0
+      1 msr_write c0010001 = 0x0
+      1 msr_write c0010000 = 0x0
+      1 msr_write c0000103 = 0x0
+      1 msr_write c0000080 = 0xd00
+## cpuid
+   2135 func 80000000 idx 80000000 rax 80000021 rbx 68747541 rcx 444d4163 rdx 69746e65, cpuid entry found
+   2112 func 80000001 idx 80000001 rax a00f11 rbx 40000000 rcx 4003f5 rdx 2fd3fbff, cpuid entry found
+    642 func 0 idx 0 rax d rbx 68747541 rcx 444d4163 rdx 69746e65, cpuid entry found
+    296 func 1 idx 1 rax a00f11 rbx 10800 rcx fffa3203 rdx 78bfbff, cpuid entry found
+    223 func 1 idx 1 rax a00f11 rbx 10800 rcx f7fa3203 rdx 78bfbff, cpuid entry found
+    135 func 40000001 idx 0 rax 1007efb rbx 0 rcx 0 rdx 0, cpuid entry found
+     97 func 1 idx 0 rax a00f11 rbx 10800 rcx fffa3203 rdx 78bfbff, cpuid entry found
+     25 func 1 idx 0 rax a00f11 rbx 10800 rcx f7fa3203 rdx 78bfbff, cpuid entry found
+     22 func 7 idx 0 rax 0 rbx 219c07ab rcx 400684 rdx 20000010, cpuid entry found
+     20 func b idx 0 rax 0 rbx 1 rcx 100 rdx 0, cpuid entry found
+     16 func 80000000 idx 0 rax 80000021 rbx 68747541 rcx 444d4163 rdx 69746e65, cpuid entry found
+     14 func 8000001f idx 8000001f rax 0 rbx 0 rcx 0 rdx 0, cpuid entry found
+     12 func 80000001 idx 0 rax a00f11 rbx 40000000 rcx 4003f5 rdx 2fd3fbff, cpuid entry found
+      8 func 80000008 idx 80000008 rax 303030 rbx 10000005 rcx 0 rdx 0, cpuid entry found
+      8 func 80000008 idx 0 rax 303030 rbx 10000005 rcx 0 rdx 0, cpuid entry found
+      3 func d idx 0 rax 7 rbx 240 rcx 340 rdx 0, cpuid entry found
+      3 func 80000007 idx 0 rax 0 rbx 0 rcx 0 rdx 100, cpuid entry found
+      2 func d idx b rax 10 rbx 0 rcx 1 rdx 0, cpuid entry found
+      2 func d idx 2 rax 100 rbx 240 rcx 0 rdx 0, cpuid entry found
+      2 func 80000021 idx 0 rax 204 rbx 0 rcx 0 rdx 0, cpuid entry found
+      1 func d idx c rax 18 rbx 0 rcx 1 rdx 0, cpuid entry found
+      1 func d idx 1 rax f rbx 340 rcx 1800 rdx 0, cpuid entry found
+      1 func d idx 1 rax f rbx 240 rcx 1800 rdx 0, cpuid entry found
+      1 func d idx 0 rax 7 rbx 340 rcx 340 rdx 0, cpuid entry found
+      1 func 80000026 idx 0 rax 0 rbx 0 rcx 0 rdx 0, cpuid entry not found
+      1 func 8000001e idx 0 rax 0 rbx 0 rcx 0 rdx 0, cpuid entry found
+      1 func 8000001d idx 4 rax 0 rbx 0 rcx 0 rdx 0, cpuid entry found
+      1 func 8000001d idx 3 rax 163 rbx 3c0003f rcx 7fff rdx 1, cpuid entry found
+      1 func 8000001d idx 2 rax 143 rbx 1c0003f rcx 3ff rdx 2, cpuid entry found
+      1 func 8000001d idx 1 rax 122 rbx 1c0003f rcx 3f rdx 0, cpuid entry found
+      1 func 8000001d idx 0 rax 121 rbx 1c0003f rcx 3f rdx 0, cpuid entry found
+      1 func 8000000a idx 0 rax 1 rbx 8 rcx 0 rdx 10009479, cpuid entry found
+      1 func 7 idx 1 rax 0 rbx 0 rcx 0 rdx 0, cpuid entry not found
+      1 func 6 idx 0 rax 4 rbx 0 rcx 0 rdx 0, cpuid entry found
+## faults
+   3569 kvm_page_fault: vcpu 0 rip 0x7edb29d0 address 0x0000000100018016 error_code 0x10000000f
+   1784 kvm_page_fault: vcpu 0 rip 0x7edb27eb address 0x000000010001801e error_code 0x10000000d
+   1784 kvm_page_fault: vcpu 0 rip 0x7edb27eb address 0x0000000100018016 error_code 0x10000000d
+   1783 kvm_page_fault: vcpu 0 rip 0x7edb29d0 address 0x000000010001b000 error_code 0x10000000f
+    167 kvm_page_fault: vcpu 0 rip 0x7e961582 address 0x00000000fee000b0 error_code 0x10000000f
+     29 kvm_page_fault: vcpu 0 rip 0xfffff807c69c558a address 0x00000000fee00390 error_code 0x10000000d
+     24 kvm_page_fault: vcpu 0 rip 0xfffff807c6ad3eff address 0x00000000fec00010 error_code 0x10000000f
+     24 kvm_page_fault: vcpu 0 rip 0xfffff807c6ad3efd address 0x00000000fec00000 error_code 0x10000000f
+     24 kvm_page_fault: vcpu 0 rip 0xfffff807c6ad3ef6 address 0x00000000fec00010 error_code 0x10000000f
+     24 kvm_page_fault: vcpu 0 rip 0xfffff807c6ad3e55 address 0x00000000fec00010 error_code 0x10000000d
+     24 kvm_page_fault: vcpu 0 rip 0xfffff807c6ad3e53 address 0x00000000fec00000 error_code 0x10000000f
+     12 kvm_page_fault: vcpu 0 rip 0x7ff607c4 address 0x00000000fee00310 error_code 0x10000000f
+     12 kvm_page_fault: vcpu 0 rip 0x7ff6076f address 0x00000000fee00300 error_code 0x10000000d
+     10 kvm_page_fault: vcpu 0 rip 0x7ff6076f address 0x00000000fee00020 error_code 0x10000000d
+      8 kvm_page_fault: vcpu 0 rip 0x7e9756e7 address 0x00000000fee00310 error_code 0x10000000f
+      8 kvm_page_fault: vcpu 0 rip 0x7e97568e address 0x00000000fee00300 error_code 0x10000000d
+      7 kvm_page_fault: vcpu 0 rip 0x7e97568e address 0x00000000fee00020 error_code 0x10000000d
+      6 kvm_page_fault: vcpu 0 rip 0x7ff607c4 address 0x00000000fee00300 error_code 0x10000000f
+      6 kvm_page_fault: vcpu 0 rip 0x7ff6076f address 0x00000000fee00310 error_code 0x10000000d
+      5 kvm_page_fault: vcpu 0 rip 0x7edb297b address 0x0000000100018014 error_code 0x10000000f
+## the last of it
+    virtax-cpu-0-12088   [003] d..1.  1573.615452: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f7 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.615469: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f7 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.616455: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.616476: kvm_entry: vcpu 0, rip 0xfffff807c6ab2102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.617451: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.617466: kvm_entry: vcpu 0, rip 0xfffff807c6ab2108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.618450: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.618465: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.619451: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.619466: kvm_entry: vcpu 0, rip 0xfffff807c6ab2102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.620450: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.620468: kvm_entry: vcpu 0, rip 0xfffff807c6ab2102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.621450: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.621466: kvm_entry: vcpu 0, rip 0xfffff807c6ab2102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.622450: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.622463: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.623447: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.623459: kvm_entry: vcpu 0, rip 0xfffff807c6ab2108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.624446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.624457: kvm_entry: vcpu 0, rip 0xfffff807c6ab2102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.625446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.625455: kvm_entry: vcpu 0, rip 0xfffff807c6ab2102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.626446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.626455: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.627446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f7 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.627463: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f7 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.628451: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20ec info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.628470: kvm_entry: vcpu 0, rip 0xfffff807c6ab20ec intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.629449: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20ec info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.629465: kvm_entry: vcpu 0, rip 0xfffff807c6ab20ec intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.630446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.630456: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.631446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.631456: kvm_entry: vcpu 0, rip 0xfffff807c6ab2108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.632446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.632457: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.633446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2102 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.633456: kvm_entry: vcpu 0, rip 0xfffff807c6ab2102 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.634446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.634457: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.635446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.635455: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.636446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.636455: kvm_entry: vcpu 0, rip 0xfffff807c6ab2108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.637446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.637455: kvm_entry: vcpu 0, rip 0xfffff807c6ab2108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.638446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20ec info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.638455: kvm_entry: vcpu 0, rip 0xfffff807c6ab20ec intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.639446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.639455: kvm_entry: vcpu 0, rip 0xfffff807c6ab2108 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.640446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.640455: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.641446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.641455: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.642446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f2 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.642457: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f2 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.643446: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab20f7 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.643456: kvm_entry: vcpu 0, rip 0xfffff807c6ab20f7 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-12088   [003] d..1.  1573.644434: kvm_exit: vcpu 0 reason interrupt rip 0xfffff807c6ab2108 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-12088   [003] d..1.  1573.644459: kvm_entry: vcpu 0, rip 0xfffff807c6ab2108 intr_info 0x00000000 error_code 0x00000000
