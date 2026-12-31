@@ -1,13 +1,10 @@
 # The Windows part of runner.sh: it runs inside it, once virtax is up and /mnt/image/windows.raw is built.
-. "$HERE/scripts/load.sh"
 sashcord() { node "$HERE/dist/sdk/cli.js" "$@"; }
 address() { vx machine get "$1" | grep -oE '\b10\.[0-9]+\.[0-9]+\.[0-9]+\b' | head -1; }
 since() { echo $((($(date +%s%N) - $1) / 1000000)); }
 use() { # a build of virtax's hypervisor, for every machine started from now on
-  # The worker keeps one hypervisor started ahead, and a new worker takes over the old one's: it has to go too, or the next machine runs on it.
   for i in $(vx machine list | awk '/running/ {print $1}'); do vx machine stop "$i" --force; vx machine wait "$i" stopped; done
-  sudo systemctl stop virtax-worker; sudo pkill -x virtax-vmm; sleep 1; pgrep -x virtax-vmm && echo "an old hypervisor is still there"
-  sudo install -m 755 "$1" /usr/local/bin/virtax-vmm; sudo systemctl start virtax-worker; sleep 5
+  bash "$HERE/scripts/install-vmm.sh" "$1"
   for i in $(seq 30); do vx node list 2>/dev/null | grep -q worker-0 && break; sleep 2; done; vx node list
 }
 only() { # a build: whether every hypervisor that runs is this one
@@ -27,19 +24,18 @@ vx host-service list
 
 sudo cp /usr/local/bin/virtax-vmm "$HERE/vmm/released"
 
+part "W2 the image, onto a disk of virtax's"
+began=$(date +%s); sashcord load /mnt/image/windows.raw windows; ok=$?
+say $ok "W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address ($(($(date +%s) - began)) s)"; [ $ok = 0 ] || exit
+win=$(vx disk list | grep -w windows | id dsk)
+
 part "W0 as virtax is released"
 start as-released 120; ok=$?; took=$(since "$began"); only "$HERE/vmm/released" && [ $ok != 0 ]; say $? "W0 on the hypervisor as released, Windows does not start (no answer in $took ms)"
 
-part "F1 with the change and Hyper-V's timers"
-use "$HERE/vmm/virtax-vmm-timers"; start with-timers 180; timers=$?; took=$(since "$began"); only "$HERE/vmm/virtax-vmm-timers"; mine=$?
-echo "F1 with the timers: $([ $timers = 0 ] && echo "it answered after $took ms" || echo "no answer in $took ms"), on that build: $([ $mine = 0 ] && echo yes || echo no)" | tee "$OUT/timers.txt"
-tail -c 300 "$OUT/with-timers-console.txt" | tr -d '\000\033'
-
 part "W3 Windows on virtax, with the change"
-build="$HERE/vmm/virtax-vmm"; use "$build"; start build-1 300; ok=$?; took=$(since "$began")
-if [ $ok != 0 ] && [ $timers = 0 ]; then echo "without the timers it does not start, and with them it does: the rest runs with them"; build="$HERE/vmm/virtax-vmm-timers"; use "$build"; vx machine remove "$m"; start build-1 300; ok=$?; took=$(since "$began"); fi
-only "$build" && [ $ok = 0 ]; ok=$?
-say $ok "W3 Windows started on virtax with $(basename "$build") and answered Sashcord ($took ms)"
+use "$HERE/vmm/virtax-vmm"; began=$(date +%s%N); sashcord create windows build-1 --memory 3 --network "$net"; ok=$?; took=$(since "$began")
+m=$(vx machine list | grep build-1 | id mch); watch "$m" 20 "$OUT/build-1-console.txt"; only "$HERE/vmm/virtax-vmm" && [ $ok = 0 ]; ok=$?
+say $ok "W3 one command started Windows on virtax with the change, and it answered Sashcord ($took ms)"
 tail -c 1000 "$OUT/build-1-console.txt" | tr -d '\000\033'; sudo tail -20 /var/lib/virtax/services/host/sashcord/log; vx machine list
 if [ $ok != 0 ]; then
   echo "from the host, the service says: $(curl -s -m 5 http://10.64.255.200/me)"; . "$HERE/scripts/asked.sh"; asked stuck.txt 5; head -40 "$OUT/stuck.txt"; exit
@@ -84,7 +80,14 @@ vx machine stop "$s" --force; vx machine stop "$c" --force; vx machine stop "$m"
 part "D7 three at once"
 began=$(date +%s%N); sashcord start ready three-1 three-2 three-3 | tee "$OUT/three.txt"; all=$(since "$began"); names=$(for i in 1 2 3; do in_windows three-$i hostname; done | tr '\n' ' '); echo "$names"; sashcord list; free -m
 [ "$names" = "THREE-1 THREE-2 THREE-3 " ]; say $? "D7 three Windows machines from one template, each with its own name, after $all ms"
-for i in 1 2 3; do vx machine stop "$(vx machine list | grep three-$i | id mch)" --force; done
+sashcord remove three-1 three-2 three-3
+
+part "D8 a Windows for one command"
+count() { echo "$(vx machine list | grep -c mch_) machines, $(vx disk list | grep -c dsk_) disks"; }
+before=$(count); echo '"$env:COMPUTERNAME has $((Get-ChildItem C:\data -Recurse -File).Count) file"; Remove-Item C:\data -Recurse; "and now it has $(Test-Path C:\data)"; exit 5' > /mnt/image/task.ps1
+began=$(date +%s%N); sashcord run ready --put /mnt/image/task.ps1 'C:\task.ps1' -- powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\task.ps1' </dev/null | tee "$OUT/run.txt"; code=${PIPESTATUS[0]}; took=$(since "$began")
+after=$(count); echo "before: $before; after: $after; exit code $code"; [ $code = 5 ] && [ "$before" = "$after" ] && grep -q 'RUN-.* has 1 file' "$OUT/run.txt" && grep -q False "$OUT/run.txt"
+say $? "D8 one command ran in a Windows of its own, which is gone ($took ms in all)"
 
 part "W6 Linux is as it was"
 d=$(vx disk copy "$disk" --name debian-2 | id dsk); m=$(vx machine create "$d" --kind efi --name debian-2 --cpus 2 --memory 2G --net "eth0=$net" | id mch); vx machine wait "$m" running

@@ -57,7 +57,7 @@ The run also showed two faults that no pass mark asked about. After its sleep Wi
 
 ## Fifth run, 31 December 2026: W3 FAILED on AMD, and the fourth run read again
 
-W3 failed on an AMD computer: Windows stopped where it stops as released. It did run on the hypervisor as released. virtax's worker keeps one hypervisor started ahead, and a restarted worker takes it over, so the first machine after my change of the program did not get the changed one.
+W3 failed on three AMD computers: Windows stopped where it stops as released. It did run on the hypervisor as released. virtax's worker keeps one hypervisor started ahead, and a restarted worker takes it over, so the first machine after my change of the program did not get the changed one.
 
 The process numbers in the fourth run's log show the same there:
 
@@ -65,3 +65,13 @@ The process numbers in the fourth run's log show the same there:
 - **W3 to W5 stand, for another build than I wrote.** Windows had started on the build *without* the timers.
 
 The script now ends every old hypervisor, and each mark compares the program behind every running machine with the one it is meant to test. The change now leaves the timers out, and F1 asks what they add.
+
+## Sixth run, 31 December 2026: Windows starts on Intel and on AMD
+
+On an Intel Xeon 6975P-C and an AMD EPYC 9V45, with the program behind every machine compared each time:
+
+- **W0**: on the hypervisor as released, nothing came in 120 s, on both.
+- **F1**: with the change and Hyper-V's timers, Windows answered after 15.2 s and 19.2 s.
+- **W3**: with the change and no timers, it answered after **16.4 s and 13.4 s**. So the timers add nothing that shows here, and the change leaves them out for good: it is now two files of virtax's.
+- **W6**: Debian still starts, on both.
+

@@ -2,11 +2,15 @@
 import { createReadStream, createWriteStream } from "node:fs";
 import { basename } from "node:path";
 import { pipeline } from "node:stream/promises";
-import { connect, type EfiPoint } from "virtax";
+import { parseArgs } from "node:util";
+import { connect, type Client, type EfiPoint, type NetworkId } from "virtax";
 import { Sashcord, SashcordError } from "./index.js";
 
 const HELP = `sashcord: Windows machines on virtax
 
+  sashcord load FILE NAME                        put a Windows image of this computer's on a disk of virtax's
+  sashcord create IMAGE NAME [--memory GIB] [--cpus N] [--network ID]
+                                                 start Windows from a copy of that disk
   sashcord list                                  the Windows machines, and what each says of itself
   sashcord exec MACHINE [--timeout S] -- COMMAND run a command in Windows (standard input goes with it when piped)
   sashcord put FILE MACHINE PATH                 copy a file into Windows
@@ -14,6 +18,9 @@ const HELP = `sashcord: Windows machines on virtax
   sashcord copy MACHINE NAME                     copy a running machine, memory and all
   sashcord template MACHINE NAME                 keep a running machine as it is, to start others from
   sashcord start TEMPLATE NAME...                start machines from a template
+  sashcord run TEMPLATE [--put FILE PATH]... -- COMMAND
+                                                 run a command in a Windows started for it, and removed after it
+  sashcord remove MACHINE...                     end machines and remove them with their disks
   sashcord sleep MACHINE                         put it to sleep
   sashcord wake MACHINE                          wake it where it was
 
@@ -24,6 +31,19 @@ const need = (count: number): string[] => {
   if (given.length < count) throw new SashcordError(`${verb} needs more: see sashcord help`);
   return given;
 };
+
+/** Splits what is given before the command from the command. */
+function split(rest: readonly string[]): { options: string[]; command: string[] } {
+  const at = rest.indexOf("--");
+  return at < 0 ? { options: [], command: [...rest] } : { options: rest.slice(0, at), command: rest.slice(at + 1) };
+}
+const written = { onOutput: (bytes: Uint8Array, stream: "output" | "errors"): void => void (stream === "output" ? process.stdout : process.stderr).write(bytes) };
+
+async function template(client: Client, name: string): Promise<EfiPoint> {
+  const found = (await client.point.list()).filter((point) => point.kind === "efi" && (point.id === name || point.name === name));
+  if (found.length !== 1) throw new SashcordError(`${found.length} templates are called "${name}"`);
+  return found[0] as EfiPoint;
+}
 
 async function main(): Promise<number> {
   if (verb === undefined || verb === "help" || verb === "--help") {
@@ -46,14 +66,12 @@ async function main(): Promise<number> {
       }
       case "exec": {
         const [name = "", ...rest] = need(2);
-        const split = rest.indexOf("--");
-        const command = split < 0 ? rest : rest.slice(split + 1);
-        const options = split < 0 ? [] : rest.slice(0, split);
+        const { options, command } = split(rest);
         const timeout = options[0] === "--timeout" ? Number(options[1]) : undefined;
         const { code } = await sashcord.exec(await sashcord.find(name), command, {
           ...(timeout ? { timeout } : {}),
           ...(process.stdin.isTTY ? {} : { input: process.stdin }),
-          onOutput: (bytes, stream) => void (stream === "output" ? process.stdout : process.stderr).write(bytes),
+          ...written,
         });
         return code & 0xff;
       }
@@ -80,11 +98,44 @@ async function main(): Promise<number> {
       }
       case "start": {
         const [from = "", ...names] = need(2);
-        const found = (await client.point.list()).filter((point) => point.kind === "efi" && (point.id === from || point.name === from));
-        if (found.length !== 1) throw new SashcordError(`${found.length} templates are called "${from}"`);
-        await Promise.all(names.map(async (name) => console.log(`${(await sashcord.start(found[0] as EfiPoint, name)).id}  ${name} answers under its own name after ${took()}`)));
+        const point = await template(client, from);
+        await Promise.all(names.map(async (name) => console.log(`${(await sashcord.start(point, name)).id}  ${name} answers under its own name after ${took()}`)));
         return 0;
       }
+      case "load": {
+        const [file = "", name = ""] = need(2);
+        const disk = await sashcord.load(file, name, (what) => console.error(`${what} (${took()})`));
+        console.log(`${disk.id}  ${name}`);
+        return 0;
+      }
+      case "create": {
+        const [image = "", name = "", ...options] = need(2);
+        const { values } = parseArgs({ args: options, options: { memory: { type: "string" }, cpus: { type: "string" }, network: { type: "string" } } });
+        const found = (await client.disk.list()).filter((disk) => disk.id === image || disk.name === image);
+        if (found.length !== 1) throw new SashcordError(`${found.length} disks are called "${image}"`);
+        const made = await sashcord.create(found[0]!, name, {
+          ...(values.memory ? { memory: Number(values.memory) } : {}),
+          ...(values.cpus ? { cpus: Number(values.cpus) } : {}),
+          ...(values.network ? { network: values.network as NetworkId } : {}),
+        });
+        console.log(`${made.id}  ${name} answers after ${took()}`);
+        return 0;
+      }
+      case "run": {
+        const [from = "", ...rest] = need(2);
+        const { options, command } = split(rest);
+        const files: Record<string, AsyncIterable<Uint8Array>> = {};
+        for (let at = 0; at < options.length; at += 3) {
+          if (options[at] !== "--put" || options[at + 2] === undefined) throw new SashcordError("run takes --put FILE PATH, and the command after --");
+          files[options[at + 2]!] = createReadStream(options[at + 1]!);
+        }
+        const { code } = await sashcord.run(await template(client, from), command, { files, ...written });
+        console.error(`(a Windows of its own ran this and is gone, ${took()} in all)`);
+        return code & 0xff;
+      }
+      case "remove":
+        for (const name of need(1)) await sashcord.remove(await sashcord.find(name));
+        return 0;
       case "sleep":
         await sashcord.sleep(await sashcord.find(need(1)[0]!));
         console.log(`asleep after ${took()}`);

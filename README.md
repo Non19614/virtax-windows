@@ -1,3 +1,111 @@
-# virtax-windows
+# Sashcord
 
-Work in progress for the virtax Holiday Hackathon. First question: [can virtax run on a free GitHub runner?](results/PASS-RUNNER.md)
+**Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can use. As released, virtax does not start Windows. I found out why, changed two files so that it does, and built the tool to use it with.**
+
+```
+$ sashcord run ready --put installer.ps1 'C:\installer.ps1' -- powershell -File 'C:\installer.ps1'
+```
+
+That starts a Windows Server 2025 that is already running, puts a file in it, runs a command, brings back the output and the exit code, and removes the machine.
+
+## The problem
+
+- virtax's home page shows a Windows machine. On 0.1.29, Windows Server 2025 stops as its kernel starts, and stays there. I saw it on Intel and on AMD.
+- A machine that starts its own system runs nothing of virtax's, so `vx machine exec`, `fs` and `tunnel` do not work in it, and nothing tells it that it was copied or was asleep. A copy keeps the first one's name. A Windows that slept for 20 seconds came back 21 seconds behind, and stayed so.
+- Fresh Windows machines are slow elsewhere too: Depot puts GitHub's Windows runners at [2 to 5 minutes to start](https://depot.dev/blog/windows-github-actions-runners), and SuperCI measured [about 1 minute 45 seconds](https://superci.dev/blog/github-actions-windows-runners). Sandboxes built on Firecracker [cannot start Windows at all](https://github.com/kvcache-ai/AgentENV/issues/390).
+
+## What I measured
+
+On free GitHub runners, 31 December 2026, with virtax inside the runner. Every pass mark was written before its run, and the failures are still there: [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), [results/PASS-SASHCORD.md](results/PASS-SASHCORD.md).
+
+| | Intel Xeon 6975P-C | AMD EPYC 9V45 |
+|---|---|---|
+| Windows on virtax as released | no answer in 120 s | no answer in 120 s |
+| The same image with the change, from nothing to a command's answer | 16.4 s | 13.4 s |
+| A copy of a running Windows, from its template to an answer under its own name | 2.7 s | 7.3 s |
+| Awake after a minute's sleep, with the right time | 0.9 s | 1.1 s |
+| 200 MB into Windows, and out | 1.4 s, 1.4 s | 1.3 s, 0.9 s |
+
+To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
+
+## How it works
+
+### Why Windows did not start
+
+virtax shows a machine KVM's own CPUID leaves, and none of Hyper-V's. Windows started through firmware needs them. Without them its kernel ends in a loop of a few instructions, at the same place on both processors, and asks nothing more of its host.
+
+To be sure, I started the same image in Cloud Hypervisor, whose devices are much like virtax's. With `kvm_hyperv=on` it starts, and with `off` it stops the same way.
+
+[virtax/0.1.29-windows.patch](virtax/0.1.29-windows.patch) shows machines that start through firmware Hyper-V's leaves, and moves KVM's own beside them, where Linux still finds them. It uses only what KVM already lists as a machine's state, so capture, start from a point, hibernate and wake work as they are. I tried Hyper-V's timers too. Windows starts as well without them, so they are left out.
+
+### How your code reaches into Windows
+
+```
+your code ── virtax API ── door ── Sashcord's host service ── Sashcord in Windows
+             (a tunnel)   (a small     (one on every worker)     (a Windows service)
+                           machine)
+```
+
+- **The host service** ([host/](host)) is one of virtax's own kind, so every machine reaches it at one address, even one that may send nothing to the outside. virtax tells it which machine is calling, so no machine can pass for another.
+- **The service in Windows** ([windows/Sashcord.cs](windows/Sashcord.cs)) opens no port. It asks the host service once a second who it is and what time it is. After a copy or a sleep it puts the name and the clock right. Its commands come the same way.
+- **The door** is a small machine that passes virtax's tunnel on to the host service. Only a machine of that name may ask for anything, and only who holds an API key can make one.
+
+## Use it
+
+You need a virtax 0.1.29 cluster on x86-64, a way onto its workers, and Node 22.
+
+```bash
+git clone https://github.com/Non19614/sashcord && cd sashcord && npm ci && npm run build && npm link
+
+# 1. The change to virtax. Build it, then run install-vmm.sh on each worker while nothing runs there.
+bash scripts/build-vmm.sh vmm
+bash scripts/install-vmm.sh vmm/virtax-vmm
+
+# 2. The host service. Add this to cluster.toml, then run virtax-install up.
+#    [[cluster.host_services]]
+#    name = "sashcord"
+#    at = "10.64.255.200"
+#    image = "ghcr.io/non19614/sashcord-host:0.1.0"
+
+# 3. A Windows image, installed with nobody at the keyboard (about 10 minutes, on a Linux computer with KVM).
+#    It comes from Microsoft, as the 180-day evaluation version, and running this means you accept Microsoft's terms.
+bash scripts/build-image.sh 2025 ~/windows
+
+# 4. Onto virtax, and running.
+export VIRTAX_API=... VIRTAX_API_KEY=...
+sashcord load ~/windows/windows.raw windows
+sashcord create windows build-1
+sashcord exec build-1 -- hostname
+sashcord template build-1 ready
+sashcord start ready test-1 test-2 test-3
+```
+
+From TypeScript:
+
+```ts
+import { connect } from "virtax";
+import { Sashcord } from "sashcord";
+
+const sashcord = new Sashcord(await connect());
+const build = await sashcord.find("build-1");
+const template = await sashcord.template(build);
+const { code, output } = await sashcord.run(template, ["powershell", "-File", "C:\\test.ps1"], { files: { "C:\\test.ps1": script } });
+```
+
+`sashcord help` lists the rest: `put`, `get`, `copy`, `sleep`, `wake`, `remove`.
+
+## What it does not do
+
+- **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
+- **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. A machine that moves between workers was not tried.
+- **Commands run as SYSTEM.** There is no choice of user yet.
+- **A name changed while Windows runs is not whole.** What asks for the computer's name gets the new one. A program that read it before keeps the old one, and Windows takes it fully at its next start.
+- **Copies share what Windows made at its first start**, such as its machine SID. Do not join copies to one domain.
+- **The clock is right to about a tenth of a second**, checked once a second. A program that reads it in the first moment after a wake may still see the old time.
+- **Windows images are yours to license.** Never publish one. That is why `load` exists: virtax fetches an image only from a public address.
+
+## What is new
+
+All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.29 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant.
+
+Sashcord is under the Apache License 2.0. The patch changes virtax's own core, which stays under [virtax's licence](https://github.com/boxd-sh/virtax/blob/main/LICENSE).

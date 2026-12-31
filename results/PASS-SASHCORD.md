@@ -13,3 +13,21 @@ Written before the first run, 31 December 2026. Each run does this on three free
 - **D7** Three machines start at once from one template, each with its own name.
 
 A mark that fails is written here as FAILED, and stays here after it is mended.
+
+## First run in Windows, 31 December 2026: D1 to D6 PASSED, D7 FAILED
+
+The same on an Intel Xeon 6975P-C and an AMD EPYC 9V45.
+
+| | Intel | AMD |
+|---|---|---|
+| D2, 200 MB in / out | 1.4 s / 1.4 s | 1.3 s / 0.9 s |
+| D3, a template kept / a copy ready | 8.5 s / 2.7 s | 12.8 s / 7.3 s |
+| D4, awake after a minute's sleep | 0.9 s, its clock put right by 60.6 s | 1.1 s, by 61.0 s |
+
+**D7 FAILED** on both: `no worker has room for the machine`. virtax counts the whole memory of each machine against its worker's, and gives more only on a worker that may put memory away. Two of the three started. The next run sets `put_away`, as virtax's guide says for this. The mark is the same: three at once.
+
+## Written before the next run
+
+- **W2 and W3** now go through Sashcord: `sashcord load` puts the image on virtax and `sashcord create` starts it, each with one command.
+- **D8** `sashcord run` starts a Windows from the template, puts a script in it, runs it, brings back its output and exit code, and leaves no machine and no disk behind.
+

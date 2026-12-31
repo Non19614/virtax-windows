@@ -1,7 +1,7 @@
 # Windows on virtax. The pass marks are in results/, written before each first run.
 name: Windows on virtax
 on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] } }
-permissions: { contents: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
+permissions: { contents: write, packages: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -21,6 +21,8 @@ jobs:
         run: |
           image="ttl.sh/sashcord-${{ github.run_id }}-${{ github.run_attempt }}:1d"
           docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"; echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "${{ github.token }}" | docker login -q ghcr.io -u "${{ github.actor }}" --password-stdin
+          kept="ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/sashcord-host:0.1.0"; docker tag "$image" "$kept" && docker push -q "$kept"
       - run: bash scripts/build-vmm.sh vmm 2>&1 | tee vmm-build.log; exit "${PIPESTATUS[0]}"
         shell: bash
       - { uses: actions/upload-artifact@v4, with: { name: built, path: "vmm*" } }
@@ -37,7 +39,7 @@ jobs:
       - name: Make room on the disk
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
-        env: { WINDOWS: "2025", POOL: 60GiB, SASHCORD: "${{ needs.build.outputs.image }}" }
+        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}" }
       - name: Keep the log on the branch log-sashcord-${{ matrix.run }}, where anybody can read it
         if: always()
         run: |

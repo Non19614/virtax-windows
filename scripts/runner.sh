@@ -23,6 +23,7 @@ if [ -n "${WINDOWS:-}" ]; then
   [ "$ok" = 0 ] || exit
 fi
 
+rm -f /mnt/image/*.iso; df -h / | tail -1
 part "R2 virtax"
 card=$(ip route get 1.1.1.1 | grep -oP 'dev \K\S+'); at=$(ip route get 1.1.1.1 | grep -oP 'src \K\S+')
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" >/dev/null 2>&1 || echo "could not install the kernel's headers"
@@ -58,6 +59,7 @@ blocks = ["$at/32"]
 $services
 [cluster.worker]
 outside = "$card"
+put_away = { file = "/var/lib/virtax/put-away", size = "24GiB" }
 [[control]]
 name = "ctl-0"
 [[worker]]

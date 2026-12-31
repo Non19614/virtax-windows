@@ -1,6 +1,9 @@
 import { request as ask, type IncomingMessage } from "node:http";
+import { createHash } from "node:crypto";
+import { open } from "node:fs/promises";
 import { Duplex as NodeDuplex, Readable } from "node:stream";
-import type { Client, Device, Disk, Duplex, EfiMachine, EfiPoint, Machine, MachineId, NodeName, OciMachine, PointId } from "virtax";
+import { createGzip } from "node:zlib";
+import { GiB, MiB, type Client, type Device, type Disk, type DiskId, type Duplex, type EfiMachine, type EfiPoint, type Machine, type MachineId, type Network, type NodeName, type OciMachine, type PointId, type Ref } from "virtax";
 
 export interface Said {
   readonly code: number;
@@ -43,6 +46,28 @@ const DOOR_PORT = 7411;
 const DOOR_IMAGE = "docker.io/library/busybox:1.37";
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+const BLOCK = 1 << 20;
+/** How much of a new disk its empty file system may have written on. */
+const USED = 256;
+
+/** The parts of a disk image that hold anything, and what they hold. */
+async function* parts(path: string): AsyncGenerator<{ at: number; bytes: Uint8Array }> {
+  const file = await open(path);
+  try {
+    const zeros = Buffer.alloc(BLOCK);
+    for (let at = 0; ; at++) {
+      const block = Buffer.allocUnsafe(BLOCK);
+      let had = 0;
+      for (let read = 1; had < BLOCK && read > 0; had += read) read = (await file.read(block, had, BLOCK - had, at * BLOCK + had)).bytesRead;
+      if (had === 0) return;
+      const bytes = block.subarray(0, had);
+      if (at < USED || !bytes.equals(had === BLOCK ? zeros : zeros.subarray(0, had))) yield { at, bytes };
+    }
+  } finally {
+    await file.close();
+  }
+}
 
 /** virtax's tunnel as a stream Node can speak HTTP over. */
 function streamOf(tunnel: Duplex): NodeDuplex {
@@ -145,23 +170,143 @@ export class Sashcord {
     return this.#client.machine.capture(machine, { name }, { wait: true });
   }
 
-  /** Starts a Windows machine from a template: already running, with a name, an address and a clock of its own. */
-  async start(template: EfiPoint, name: string): Promise<EfiMachine> {
-    const { device } = this.#client.machine;
-    const devices: Device[] = [];
-    let boot: Disk | undefined;
-    for (const each of template.shape.devices) {
-      if (each.kind === "net") devices.push(device.net({ name: each.name, network: each.network, ...(each.egress ? { egress: each.egress } : {}) }));
-      else {
-        const disk = await this.#client.disk.copy(template.disks[each.name]!, { name: `${name}-${each.name}` });
-        if (each.name === "boot") boot = disk;
-        else devices.push(device.block({ name: each.name, disk }));
+  /**
+   * Puts a Windows image that is on this computer onto a disk of virtax's, and compares the two. virtax fetches an image only from a
+   * public address, and a Windows image must never be on one: this one goes over the API, through a small machine that writes it.
+   */
+  async load(path: string, name: string, onStep: (what: string) => void = () => {}): Promise<Disk> {
+    const client = this.#client;
+    const file = await open(path);
+    const size = (await file.stat()).size;
+    await file.close();
+    const whole = Math.ceil(size / GiB(1)) * GiB(1);
+    // A new disk holds an empty file system. Made small and then grown it is zeros past that, and the image's zeros need not be sent.
+    const disk = await client.disk.create({ size: MiB(USED), name }, { wait: true });
+    if (whole > MiB(USED)) await client.disk.grow(disk, { size: whole as ReturnType<typeof GiB> });
+    const writer = await client.machine.create({
+      name: `writer of ${name}`,
+      cpus: 2,
+      memory: GiB(1),
+      from: await client.image.oci(DOOR_IMAGE),
+      args: ["sleep", "86400"],
+      devices: [client.machine.device.block({ name: "image", disk })],
+    });
+    try {
+      await client.machine.until(writer, "running");
+      const find = await client.machine.exec(writer, ["sh", "-c", `awk '$3 == ${whole / 1024} {print $4}' /proc/partitions`]);
+      const device = `/dev/${new TextDecoder().decode(find.output).trim()}`;
+      if (device === "/dev/") throw new SashcordError("the new disk is not in the machine that writes it");
+      await client.machine.exec(writer, ["umount", device]);
+
+      const pieces: string[] = [];
+      const sum = createHash("sha256");
+      let start = -1;
+      let next = -1;
+      const zeros = Buffer.alloc(BLOCK);
+      let seen = 0;
+      for await (const { at, bytes } of parts(path)) {
+        for (; seen < at; seen++) sum.update(zeros);
+        sum.update(bytes);
+        if (bytes.length < BLOCK) sum.update(zeros.subarray(bytes.length));
+        seen++;
+        if (at !== next || at - start >= 64) {
+          if (start >= 0) pieces.push(`${start} ${next - start}`);
+          start = at;
+        }
+        next = at + 1;
       }
+      pieces.push(`${start} ${next - start}`);
+      for (; seen < whole / BLOCK; seen++) sum.update(zeros);
+      const wanted = sum.digest("hex");
+      onStep(`${pieces.length} parts of the image hold something`);
+
+      await client.machine.exec(writer, ["sh", "-c", "cat > /tmp/pieces"], { input: `${pieces.join("\n")}\n` });
+      const write = await client.machine.spawn(writer, [
+        "sh",
+        "-c",
+        `gunzip -c | while read at count <&3; do dd of=${device} bs=1M seek=$at count=$count iflag=fullblock conv=notrunc 2>/dev/null || exit 1; done 3< /tmp/pieces; sync`,
+      ]);
+      async function* bytes(): AsyncGenerator<Uint8Array> {
+        for await (const part of parts(path)) yield part.bytes.length < BLOCK ? Buffer.concat([part.bytes, zeros.subarray(part.bytes.length)]) : part.bytes;
+      }
+      for await (const chunk of Readable.from(bytes()).pipe(createGzip({ level: 1 }))) await write.write(chunk as Buffer);
+      await write.end();
+      await write.exit;
+      onStep("written");
+      const read = await client.machine.exec(writer, ["sha256sum", device]);
+      if (new TextDecoder().decode(read.output).slice(0, 64) !== wanted) throw new SashcordError("what is on the disk is not the image");
+      onStep(`the same on both sides: ${wanted}`);
+    } finally {
+      await client.machine.stop(writer, { force: true });
+      await client.machine.until(writer, "stopped");
+      const { left } = await client.machine.remove(writer);
+      for (const each of left) if (each !== disk.id) await client.disk.remove(each);
     }
-    const made = await this.#client.machine.create({ name, from: await this.#client.image.point(template, boot ? { disk: boot } : {}), devices });
-    await this.#client.machine.until(made, "running");
+    return client.disk.get(disk);
+  }
+
+  /** Starts Windows from a copy of an image's disk, on a network of its own unless one is given. */
+  async create(image: Ref<Disk>, name: string, options: { cpus?: number; memory?: number; network?: Ref<Network> } = {}): Promise<EfiMachine> {
+    const client = this.#client;
+    const disk = await client.disk.copy(image, { name: `${name}-boot` });
+    const made = await client.machine.create({
+      name,
+      cpus: options.cpus ?? 2,
+      memory: GiB(options.memory ?? 4),
+      from: await client.image.efi(disk),
+      devices: [client.machine.device.net({ name: "eth0", network: options.network ?? (await client.network.create({ name })) })],
+    });
+    await client.machine.until(made, "running");
     await this.ready(made.id);
     return this.#machine(made);
+  }
+
+  /** Starts a Windows machine from a template: already running, with a name, an address and a clock of its own. */
+  async start(template: EfiPoint, name: string): Promise<EfiMachine> {
+    const client = this.#client;
+    const { device } = client.machine;
+    const devices: Device[] = [];
+    const copies: Disk[] = [];
+    let boot: Disk | undefined;
+    let made: EfiMachine | undefined;
+    try {
+      for (const each of template.shape.devices) {
+        if (each.kind === "net") devices.push(device.net({ name: each.name, network: each.network, ...(each.egress ? { egress: each.egress } : {}) }));
+        else {
+          const disk = await client.disk.copy(template.disks[each.name]!, { name: `${name}-${each.name}` });
+          copies.push(disk);
+          if (each.name === "boot") boot = disk;
+          else devices.push(device.block({ name: each.name, disk }));
+        }
+      }
+      made = await client.machine.create({ name, from: await client.image.point(template, boot ? { disk: boot } : {}), devices });
+      await client.machine.until(made, "running");
+      await this.ready(made.id);
+      return await this.#machine(made);
+    } catch (error) {
+      if (made === undefined) for (const disk of copies) await client.disk.remove(disk).catch(() => {});
+      throw error;
+    }
+  }
+
+  /** Ends a Windows machine at once, and removes it with its disks. */
+  async remove(machine: EfiMachine | MachineId): Promise<void> {
+    await this.#client.machine.stop(machine, { force: true });
+    await this.#client.machine.until(machine, "stopped");
+    const { left } = await this.#client.machine.remove(machine);
+    for (const disk of left) await this.#client.disk.remove(disk);
+  }
+
+  /** Runs one command in a Windows that is there for it alone: started from a template, and gone after it. */
+  async run(template: EfiPoint, command: readonly string[], options: ExecOptions & { files?: Readonly<Record<string, string | Uint8Array | AsyncIterable<Uint8Array>>> } = {}): Promise<Said> {
+    const { files, ...rest } = options;
+    const machine = await this.start(template, `run-${Date.now().toString(36)}-${Math.floor(Math.random() * 1296).toString(36)}`);
+    try {
+      for (const [path, bytes] of Object.entries(files ?? {})) await this.write(machine, path, bytes);
+      return await this.exec(machine, command, rest);
+    } finally {
+      await this.remove(machine);
+    }
   }
 
   /** Copies a running Windows machine. */
@@ -261,4 +406,4 @@ export class Sashcord {
   }
 }
 
-export type { EfiMachine, EfiPoint, PointId };
+export type { DiskId, EfiMachine, EfiPoint, PointId };
