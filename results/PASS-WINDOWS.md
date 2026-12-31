@@ -26,3 +26,23 @@ So Windows does not start on virtax as it is. The next run only looks for the ca
 - **D3, D4** virtax with 2 processors and 4 GiB, and with 1 and 2 GiB, while the host counts what Windows asks for.
 
 If D1 passes and D2 fails, the hints are the cause. If both pass, they are not, and what Windows asks for in D3 and D4 has to show it.
+
+## Third run, 31 December 2026: the cause is found
+
+The same on an Intel and on an AMD computer:
+
+- **D1 PASSED**: Cloud Hypervisor starts this image with Hyper-V's hints on. **D2 FAILED**: with them off, it stops where virtax does.
+- **D3 and D4 FAILED**: on virtax, Windows' kernel stops in a loop of a few instructions and asks nothing more of its host. The loop is at the same place on both computers.
+
+So Windows Server 2025 needs a hypervisor to say it is one Windows knows, and virtax does not say so. QEMU without the hints did start it, on both computers: it also gives old timers that neither virtax nor Cloud Hypervisor has.
+
+## The fourth run, written before it
+
+`virtax/0.1.29-windows.patch` makes virtax say it, for machines started through firmware only, and carries what that adds when a machine is saved.
+
+- **W0** virtax as released still does not start Windows, in the same run.
+- **F1** is only a question: is it enough to give the hints without Hyper-V's timers?
+- **W3** as before: Windows starts on virtax, with the change, and the page inside it answers.
+- **W4** as before, and the copy goes on from the first one's memory: the page is the same process.
+- **W5** Windows sleeps (hibernate), wakes, and goes on counting.
+- **W6** Debian still starts with the change.

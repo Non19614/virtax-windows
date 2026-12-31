@@ -1,21 +1,31 @@
-# Does Windows start on virtax? The pass marks are in results/, written before each first run.
+# Windows on virtax. The pass marks are in results/, written before each first run.
 name: Windows on virtax
-on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, .github/workflows/runner.yml] } }
+on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, virtax/**, .github/workflows/runner.yml] } }
 permissions: { contents: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
 jobs:
-  virtax:
-    strategy: { fail-fast: false, matrix: { windows: ["2025"], run: [a, b] } }
+  hypervisor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/build-vmm.sh vmm 2>&1 | tee vmm-build.log; exit "${PIPESTATUS[0]}"
+        shell: bash
+      - { uses: actions/upload-artifact@v4, with: { name: vmm, path: "vmm*" } }
+  windows:
+    needs: hypervisor
+    strategy: { fail-fast: false, matrix: { run: [a, b] } } # two, as GitHub gives an Intel or an AMD computer by chance
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - { uses: actions/download-artifact@v4, with: { name: vmm, path: . } }
       - name: Make room on the disk
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/.ghcup || true; df -h /
-      - run: bash scripts/runner.sh
-        env: { WINDOWS: "${{ matrix.windows }}", POOL: 50GiB, THEN: diagnose }
-      - name: Keep the log on the branch log-diagnose-${{ matrix.run }}, where anybody can read it
+      - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
+        env: { WINDOWS: "2025", POOL: 60GiB }
+      - name: Keep the log on the branch log-windows-${{ matrix.run }}, where anybody can read it
         if: always()
         run: |
           cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
           git add . && git commit -qm "Run ${{ github.run_number }} of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-diagnose-${{ matrix.run }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-windows-${{ matrix.run }}

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Builds virtax's hypervisor (virtax-vmm) with the change Windows needs: build-vmm.sh FOLDER
+# virtax's source is its own, under its own licence (the hypervisor: PolyForm Noncommercial 1.0.0 with virtax's exception for small companies).
+set -euo pipefail
+to=$(mkdir -p "$1" && cd "$1" && pwd); here="$(cd "$(dirname "$0")/.." && pwd)"; release=0.1.29; zig=0.17.1
+work=$(mktemp -d); cd "$work"
+sudo apt-get update -qq; sudo apt-get install -y -qq build-essential "linux-headers-$(uname -r)" xz-utils >/dev/null
+curl -fsSL -o zig.tar.xz "https://ziglang.org/download/$zig/zig-x86_64-linux-$zig.tar.xz"
+echo "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a  zig.tar.xz" | sha256sum -c; mkdir zig; tar xJf zig.tar.xz -C zig --strip-components=1
+git clone -q --depth 1 --branch "v$release" https://github.com/boxd-sh/virtax; cd virtax; git log -1 --format='virtax %H'
+git apply --check "$here/virtax/$release-windows.patch"; git apply "$here/virtax/$release-windows.patch"; git diff --stat
+export PATH="$work/zig:$PATH" VIRTAX_KERNEL_HEADERS="/lib/modules/$(uname -r)/build"
+cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | tail -4
+sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored 2>&1 | tail -25 || echo "the tests on KVM did not all pass"
+cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"
+touch worker/vmm/src/vm/arch/x86_64/cpu.rs; HYPERV_WITHOUT_TIMERS=1 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-no-timers"
+sha256sum "$to"/*

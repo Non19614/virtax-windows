@@ -37,7 +37,7 @@ curl -fsSL https://storage.googleapis.com/virtax-releases/install-virtax-install
 cat > cluster.toml <<T
 [release]
 url = "https://storage.googleapis.com/virtax-releases"
-version = "latest"
+version = "0.1.29"
 [cluster]
 ssh = "$USER@$at"
 at = "$at"
