@@ -1,0 +1,76 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 117G free,  AMD EPYC 7763 64-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2022 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Dec 31 14:46 ./virtio.iso
+-rw-r--r-- 1 runner runner 5044094976 Dec 31 14:46 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+3e4fa6d8507b554856fc9ca6079cc402df11a8b79344871669f0251535255325  ./windows.iso
+installing
+  62 s, 771 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  124 s, 5052 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  185 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  247 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  308 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  369 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  431 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  492 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  553 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  615 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  676 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  738 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  799 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  860 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  922 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  983 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1045 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1106 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1167 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1229 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1290 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1352 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1413 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1474 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1536 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1597 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1659 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1720 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1781 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1843 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1904 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1966 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2027 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2088 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2150 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2211 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2273 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2334 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2395 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2457 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2518 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2580 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2641 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  2702 s, 5432 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,28C49061-AD96-48ED-8BE6-FDC5376A9BCF,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+it took too long
+qemu-system-x86_64: terminating on signal 15 from pid 4020 (sudo)
+FAILED  W1 Windows Server 2022 was installed by itself, and answers in an ordinary virtual machine (2815 s)
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+FAILED  W1 Windows Server 2022 was installed by itself, and answers in an ordinary virtual machine (2815 s)
