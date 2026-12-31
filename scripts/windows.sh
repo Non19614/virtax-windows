@@ -105,12 +105,13 @@ naps() { # machine, how many
       sashcord put "$HERE/scripts/why.ps1" "$1" 'C:\why.ps1'; in_windows "$1" powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\why.ps1'
     fi
   done
-  echo "$lost of $2 sleeps lost it; the slowest wake took $slowest ms"; naps_lost=$lost
+  echo "$lost of $2 sleeps lost it; the slowest wake took $slowest ms"
 }
 program() { in_windows "$1" powershell -NoProfile -Command '(Start-Process ping -ArgumentList "-t","127.0.0.1" -WindowStyle Hidden -PassThru).Id'; }
 
 part "W7 twenty sleeps"
 sashcord create windows sleeper --memory 3 --network "$net"; naps sleeper 20 | tee "$OUT/naps.txt"; grep -q '^0 of 20' "$OUT/naps.txt"; say $? "W7 a program in Windows lived through twenty sleeps: $(tail -1 "$OUT/naps.txt")"
 
-part "F2 twenty sleeps with Hyper-V's timers"
-use "$HERE/vmm/virtax-vmm-timers"; sashcord create windows sleeper-2 --memory 3 --network "$net"; naps sleeper-2 20 | tee "$OUT/naps-timers.txt"; echo "F2 with the timers: $(tail -1 "$OUT/naps-timers.txt")" | tee "$OUT/timers.txt"
+part "F3 ten sleeps without the second change"
+use "$HERE/vmm/virtax-vmm-first-only"; sashcord create windows sleeper-2 --memory 3 --network "$net"; naps sleeper-2 10 | tee "$OUT/naps-first-only.txt"
+echo "F3 without the second change, on a processor $(grep -qE 'user_shstk' /proc/cpuinfo && echo with || echo without) shadow stacks: $(tail -1 "$OUT/naps-first-only.txt")" | tee "$OUT/compare.txt"

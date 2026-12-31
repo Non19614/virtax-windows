@@ -36,7 +36,7 @@ virtax shows a machine KVM's own CPUID leaves, and none of Hyper-V's. Windows st
 
 To be sure, I started the same image in Cloud Hypervisor, whose devices are much like virtax's. With `kvm_hyperv=on` it starts, and with `off` it stops the same way.
 
-[virtax/0.1.29-windows.patch](virtax/0.1.29-windows.patch) shows machines that start through firmware Hyper-V's leaves, and moves KVM's own beside them, where Linux still finds them. It uses only what KVM already lists as a machine's state, so capture, start from a point, hibernate and wake work as they are. I tried Hyper-V's timers too. Windows starts as well without them, so they are left out.
+[virtax/1-windows-starts.patch](virtax/1-windows-starts.patch) shows machines that start through firmware Hyper-V's leaves, and moves KVM's own beside them, where Linux still finds them. It uses only what KVM already lists as a machine's state, so capture, start from a point, hibernate and wake work as they are. I tried Hyper-V's timers too. Windows starts as well without them, so they are left out.
 
 ### How your code reaches into Windows
 

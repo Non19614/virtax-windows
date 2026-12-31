@@ -82,3 +82,25 @@ On a third computer, an AMD EPYC 7763, W3 passed after 17.6 s, and then **D4 FAI
 - **W7** A program in Windows lives through twenty sleeps, of 2 to 47 seconds. When Windows starts again instead, its own record of why is kept.
 - **F2** is a question: is it any different with Hyper-V's timers?
 
+## Seventh run, 31 December 2026: W7 PASSED on two Intel computers and FAILED on AMD
+
+| | W7, twenty sleeps | F2, with Hyper-V's timers |
+|---|---|---|
+| Intel Xeon Platinum 8573C | 0 lost | 0 lost |
+| Intel Xeon 6973P-C | 0 lost | 0 lost |
+| **AMD EPYC 9V45** | **6 lost** | **7 lost** |
+
+The timers make no difference, so that question is closed.
+
+All 13 times Windows gave the same reason: stop code 0x50, a page fault at address -8, by an access of kind 0x44. I read that kind as an access to a shadow stack, from a program. A shadow stack is a second stack of return addresses that the processor keeps and checks. At -8, its pointer would have been 0.
+
+KVM gives that pointer in a register of its own (`KVM_REG_GUEST_SSP`, since Linux 6.18). KVM's list of MSRs does not name it. virtax reads that list and not the register, so a machine wakes with the pointer at 0.
+
+`virtax/2-shadow-stack.patch` reads it with the rest and puts it back. virtax's saved state already had a place for such registers, which its arm64 side uses.
+
+## Written before the next run
+
+- **W7** as before: twenty sleeps, none lost, now with both changes. An AMD computer has to be among those that pass. If AMD still loses any, the reading above is wrong, or not the whole of it.
+- **F3** compares: ten sleeps with the first change only, on the same computer.
+- On KVM, a processor saved with its shadow stack in use has it back after a restore (a new test in virtax's own suite).
+

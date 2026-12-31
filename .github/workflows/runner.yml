@@ -28,7 +28,7 @@ jobs:
       - { uses: actions/upload-artifact@v4, with: { name: built, path: "vmm*" } }
   windows:
     needs: build
-    strategy: { fail-fast: false, matrix: { run: [a, b, c] } } # three, as GitHub gives an Intel or an AMD computer by chance
+    strategy: { fail-fast: false, matrix: { run: [a, b, c, d] } } # four, as GitHub gives an Intel or an AMD computer by chance
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     steps:

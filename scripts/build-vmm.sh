@@ -8,12 +8,11 @@ sudo apt-get update -qq; sudo apt-get install -y -qq build-essential "linux-head
 curl -fsSL -o zig.tar.xz "https://ziglang.org/download/$zig/zig-x86_64-linux-$zig.tar.xz"
 echo "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a  zig.tar.xz" | sha256sum -c; mkdir zig; tar xJf zig.tar.xz -C zig --strip-components=1
 git clone -q --depth 1 --branch "v$release" https://github.com/boxd-sh/virtax; cd virtax; git log -1 --format='virtax %H'
-git apply --check "$here/virtax/$release-windows.patch"; git apply "$here/virtax/$release-windows.patch"; git diff --stat
+git apply "$here/virtax/1-windows-starts.patch"
 export PATH="$work/zig:$PATH" VIRTAX_KERNEL_HEADERS="/lib/modules/$(uname -r)/build"
+cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-first-only" # to compare, in scripts/windows.sh
+git apply "$here/virtax/2-shadow-stack.patch"; git diff --stat
 cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | tail -4
-sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored 2>&1 | tail -25 || echo "the tests on KVM did not all pass"
+sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored --nocapture 2>&1 | grep -E "^test |result|shadow|panicked"
 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"
-# The same with Hyper-V's timers too, to compare the two (results/PASS-WINDOWS.md).
-git checkout -q . && git apply "$here/virtax/$release-windows-timers.patch"
-HYPERV_WITH_TIMERS=1 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-timers"
 sha256sum "$to"/*

@@ -1,0 +1,120 @@
+diff --git a/worker/vmm/proto/virtax/vmm/saved.proto b/worker/vmm/proto/virtax/vmm/saved.proto
+index d1f7260..7f63092 100644
+--- a/worker/vmm/proto/virtax/vmm/saved.proto
++++ b/worker/vmm/proto/virtax/vmm/saved.proto
+@@ -44,6 +44,8 @@ message Processor {
+   bytes events = 10;
+   uint32 tsc_khz = 11;
+   // arm64: every register KVM_GET_REG_LIST names, as KVM_GET_ONE_REG reads it.
++  // x86-64: where the shadow stack is, for a machine that has shadow stacks;
++  // none in a state of a build before.
+   repeated Register registers = 12;
+ }
+ 
+diff --git a/worker/vmm/src/vm/arch/x86_64/state.rs b/worker/vmm/src/vm/arch/x86_64/state.rs
+index 7b5d163..144c796 100644
+--- a/worker/vmm/src/vm/arch/x86_64/state.rs
++++ b/worker/vmm/src/vm/arch/x86_64/state.rs
+@@ -139,6 +139,34 @@ fn read_msrs(vcpu: &VcpuFd, indices: &[u32]) -> anyhow::Result<Vec<kvm_msr_entry
+     Ok(read)
+ }
+ 
++/// Where the processor's shadow stack is (KVM_REG_GUEST_SSP, of the registers
++/// KVM names itself). KVM gives it in no other part of a processor's state,
++/// and its list of MSRs does not name it: a machine that uses a shadow stack
++/// and is started without it faults at its next return.
++const SHADOW_STACK: u64 = 0x2030_0003_0000_0000;
++
++/// Whether a machine shown `cpuid` has shadow stacks (CPUID 7, ECX bit 7).
++fn has_shadow_stacks(cpuid: &[kvm_cpuid_entry2]) -> bool {
++    cpuid
++        .iter()
++        .any(|entry| entry.function == 7 && entry.index == 0 && entry.ecx & 1 << 7 != 0)
++}
++
++/// The register that says where the shadow stack is; none for a machine that
++/// has none, whose KVM may not know the register at all (before Linux 6.18).
++fn shadow_stack(vcpu: &VcpuFd, cpuid: &[kvm_cpuid_entry2]) -> anyhow::Result<Vec<saved::Register>> {
++    if !has_shadow_stacks(cpuid) {
++        return Ok(Vec::new());
++    }
++    let mut value = [0; 8];
++    vcpu.get_one_reg(SHADOW_STACK, &mut value)
++        .context("cannot read where the processor's shadow stack is")?;
++    Ok(vec![saved::Register {
++        id: SHADOW_STACK,
++        value: value.to_vec(),
++    }])
++}
++
+ pub fn save_processor(vcpu: &VcpuFd, host: &Host) -> anyhow::Result<saved::Processor> {
+     let mut last = std::time::Instant::now();
+     let mut took = Vec::with_capacity(11);
+@@ -192,7 +220,7 @@ pub fn save_processor(vcpu: &VcpuFd, host: &Host) -> anyhow::Result<saved::Proce
+             .collect(),
+         events: bytes(&events),
+         tsc_khz,
+-        registers: Vec::new(),
++        registers: shadow_stack(vcpu, cpuid.as_slice())?,
+     })
+ }
+ 
+@@ -375,6 +403,12 @@ pub fn restore_processor(
+             return Err(crate::vm::NotTaken(format!("MSR {:#x}", refused.index)).into());
+         }
+     }
++    // None in the state of a build before, which did not keep it.
++    for register in &saved.registers {
++        vcpu.set_one_reg(register.id, &register.value)
++            .map_err(anyhow::Error::from)
++            .context(crate::vm::NotTaken(format!("register {:#x}", register.id)))?;
++    }
+     let mut events: kvm_vcpu_events = read(&saved.events, "pending events")?;
+     nmi_cut_short(&mut events);
+     vcpu.set_vcpu_events(&events)
+@@ -1798,6 +1832,45 @@ mod tests {
+         );
+     }
+ 
++    /// A processor saved with its shadow stack in use is restored with it
++    /// where it was, on a host whose KVM gives machines shadow stacks. On any
++    /// other the state holds no such register.
++    #[test]
++    #[ignore = "needs /dev/kvm"]
++    fn on_kvm_a_processor_s_shadow_stack_is_where_it_was_after_a_restore() {
++        const AT: u64 = 0x0000_7fff_dead_bee8;
++        let kvm = Kvm::new().expect("KVM");
++        let host = Host::new(&kvm).expect("the host");
++        let made = || {
++            let vm = kvm.create_vm().expect("a VM");
++            super::super::create(&vm, crate::fitting::InterruptController::GicV3, 1)
++                .expect("its interrupt controllers");
++            let vcpu = vm.create_vcpu(0).expect("processor 0");
++            (vm, vcpu)
++        };
++        let shown = cpu::cpuid(&kvm, 0, 1).expect("this host's CPUID");
++        let (_saving, first) = made();
++        first.set_cpuid2(&shown).expect("KVM takes it");
++        if !has_shadow_stacks(shown.as_slice()) {
++            let saved = save_processor(&first, &host).expect("processor 0 is saved");
++            assert!(saved.registers.is_empty());
++            println!("this host gives machines no shadow stacks");
++            return;
++        }
++        first
++            .set_one_reg(SHADOW_STACK, &AT.to_le_bytes())
++            .expect("KVM takes it");
++        let saved = save_processor(&first, &host).expect("processor 0 is saved");
++        let (_restoring, second) = made();
++        restore_processor(&second, &saved, &host).expect("it is restored");
++        let mut value = [0; 8];
++        second
++            .get_one_reg(SHADOW_STACK, &mut value)
++            .expect("KVM gives it");
++        assert_eq!(u64::from_le_bytes(value), AT);
++        println!("the shadow stack is where it was");
++    }
++
+     /// Whether MSR `index` is one a processor KVM makes anew holds a value of
+     /// its host's in: what another host's new processor holds is not known,
+     /// so a state leaves them out only at 0.
