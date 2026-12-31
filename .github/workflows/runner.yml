@@ -28,20 +28,30 @@ jobs:
       - { uses: actions/upload-artifact@v4, with: { name: built, path: "vmm*" } }
   windows:
     needs: build
-    strategy: { fail-fast: false, matrix: { run: [a, b, c, d] } } # four, as GitHub gives an Intel or an AMD computer by chance
+    # GitHub gives an Intel or an AMD computer by chance. a and b take what comes. The others stop at once on anything but AMD,
+    # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
+    strategy: { fail-fast: false, matrix: { run: [a, b, amd-1, amd-2, amd-3, amd-4, amd-5, amd-6] } }
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     steps:
+      - id: computer
+        run: |
+          grep -m1 'model name' /proc/cpuinfo; grep -oE -m1 'user_shstk' /proc/cpuinfo || true
+          case "${{ matrix.run }}" in amd-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-      - { uses: actions/setup-node@v4, with: { node-version: 22 } }
-      - { uses: actions/download-artifact@v4, with: { name: built, path: . } }
+        if: steps.computer.outputs.wanted
+      - { uses: actions/setup-node@v4, with: { node-version: 22 }, if: steps.computer.outputs.wanted }
+      - { if: steps.computer.outputs.wanted, uses: actions/download-artifact@v4, with: { name: built, path: . } }
       - run: npm ci --no-audit --no-fund && npm run build
+        if: steps.computer.outputs.wanted
       - name: Make room on the disk
+        if: steps.computer.outputs.wanted
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
+        if: steps.computer.outputs.wanted
         env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}" }
       - name: Keep the log on the branch log-sashcord-${{ matrix.run }}, where anybody can read it
-        if: always()
+        if: always() && steps.computer.outputs.wanted
         run: |
           mkdir -p out; cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
           git add . && git commit -qm "Run ${{ github.run_number }} of ${{ github.sha }}"

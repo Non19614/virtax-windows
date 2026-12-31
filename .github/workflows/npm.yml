@@ -1,0 +1,12 @@
+# Publishes the package from this public code, so that npm can show where it was built. Started by hand, with NPM_TOKEN set as a secret.
+name: Publish to npm
+on: workflow_dispatch
+permissions: { contents: read, id-token: write }
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - { uses: actions/setup-node@v4, with: { node-version: 24, registry-url: "https://registry.npmjs.org" } }
+      - run: npm ci --no-audit --no-fund && npm publish
+        env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
