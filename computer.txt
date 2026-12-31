@@ -1,0 +1,1 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 117G free,  AMD EPYC 7763 64-Core Processor
