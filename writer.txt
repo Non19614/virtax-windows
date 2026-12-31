@@ -1,0 +1,10 @@
+major minor  #blocks  name
+
+ 253        0   10485760 vda
+ 253       16   25165824 vdb
+ 259        0      77824 pmem0
+/dev/vda on / type ext4 (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=666)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+/dev/root on /virtax type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround,dax=always)

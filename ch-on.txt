@@ -1,0 +1,13 @@
+[2J[001;001H[=3h[2J[001;001HBdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+[1m[37m[40m[001;001H[2J[001;001H[2J[H<?xml version="1.0"?>
+<machine-info>
+<name>WINDOWS-1</name>
+<guid>00000000-0000-0000-0000-000000000000</guid>
+<processor-architecture>AMD64</processor-architecture>
+<os-version>10.0</os-version>
+<os-build-number>26100</os-build-number>
+<os-product>Windows Server</os-product>
+<os-service-pack>None</os-service-pack>
+</machine-info>
+[2J[2J[1;1H[0m[22m[25m[27m[40m[37m                                                                                [2;1H                                                                                [3;1HComputer is booting, SAC started and initialized.                               [4;1H                                                                                [5;1HUse the "ch -?" command for information about using channels.                   [6;1HUse the "?" command for general help.                                           [7;1H                                                                                [8;1H                                                                                [9;1HSAC>                                                                            [10;1H                                                                                [11;1H                                                                                [12;1H                                                                                [13;1H                                                                                [14;1H                                                                                [15;1H                                                                                [16;1H                                                                                [17;1H                                                                                [18;1H                                                                                [19;1H                                                                                [20;1H                                                                                [21;1H                                                                                [22;1H                                                                                [23;1H                                                                                [24;1H                                                                                [9;5H[22m[25m[27m[40m[37m
