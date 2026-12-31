@@ -1,7 +1,7 @@
 # Can virtax run on a free GitHub runner? The pass marks are in results/PASS-RUNNER.md, written before the first run.
 name: Runner test
 on: { workflow_dispatch: , push: { paths: [scripts/runner.sh, .github/workflows/runner.yml] } }
-permissions: { contents: read }
+permissions: { contents: write } # only to keep each run's log, on a branch of its own
 jobs:
   virtax:
     strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, ubuntu-26.04] } }
@@ -12,6 +12,9 @@ jobs:
       - name: Make room on the disk
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: bash scripts/runner.sh
-      - uses: actions/upload-artifact@v4
+      - name: Keep the log on the branch log-${{ matrix.os }}, where anybody can read it
         if: always()
-        with: { name: "log-${{ matrix.os }}", path: out/, if-no-files-found: ignore }
+        run: |
+          cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
+          git add . && git commit -qm "Run ${{ github.run_number }} of ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-${{ matrix.os }}

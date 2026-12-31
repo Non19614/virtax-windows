@@ -10,3 +10,7 @@ The test runs on two free runners, Ubuntu 24.04 and Ubuntu 26.04. One of them pa
 - **R4** A whole operating system (Debian 12) starts through firmware and asks for a login. Windows starts the same way.
 
 If R2 fails on both, there is nowhere free to build this, and I stop.
+
+## First run, 31 December 2026: FAILED on both
+
+At least one step failed on each runner. GitHub shows that run's log only to people who are signed in, so from the second run on, each run keeps its log on the branches `log-ubuntu-24.04` and `log-ubuntu-26.04`. The pass marks are the same.

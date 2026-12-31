@@ -1,10 +1,11 @@
 #!/bin/bash
 # Installs virtax on this computer and tries it, from nothing to a full operating system. For a throwaway computer only: it changes the system.
 set -uo pipefail
-mkdir -p out && cd "$(dirname "$0")/.." && OUT="$PWD/out"
+cd "$(dirname "$0")/.." && mkdir -p out && OUT="$PWD/out"
+exec > >(tee "$OUT/all.log") 2>&1
 bad=0
 say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; }
-finish() { sudo journalctl -u 'virtax-*' --no-pager -n 400 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
+finish() { sudo journalctl -u 'virtax-*' --no-pager -n 1500 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
 trap finish EXIT
 part() { echo; echo "== $*"; }
 
@@ -18,6 +19,7 @@ test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.
 part "R2 virtax"
 card=$(ip route get 1.1.1.1 | grep -oP 'dev \K\S+'); at=$(ip route get 1.1.1.1 | grep -oP 'src \K\S+')
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" >/dev/null 2>&1 || echo "could not install the kernel's headers"
+sudo apt-get install -y -qq "linux-modules-extra-$kernel" >/dev/null 2>&1 || echo "no extra modules for this kernel"
 sudo systemctl start ssh
 mkdir -p ~/.ssh && chmod 700 ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
 cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys; chmod go-w ~
@@ -75,7 +77,7 @@ vx machine remove "$m" >/dev/null 2>&1 || { vx machine stop "$m" --force; vx mac
 part "R4 a whole operating system, started through firmware"
 disk=$(vx disk from-url https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-nocloud-amd64.raw --name debian | id dsk); timeout 900 vx disk wait "$disk"
 m=$(vx machine create "$disk" --kind efi --name whole --cpus 2 --memory 2G --net "eth0=$net" | tee /dev/stderr | id mch)
-began=$(date +%s); script -qfc "timeout 240 vx machine console $m" "$OUT/console.txt" >/dev/null 2>&1 & 
+began=$(date +%s); tail -f /dev/null | script -qfc "timeout 240 vx machine console $m" "$OUT/console.txt" >/dev/null 2>&1 & # the console ends when its input does
 for i in $(seq 240); do grep -aq 'login:' "$OUT/console.txt" 2>/dev/null && break; sleep 1; done
 grep -aq 'login:' "$OUT/console.txt"; say $? "R4 Debian started by itself and asked for a login ($(($(date +%s) - began)) s)"
-tail -c 1500 "$OUT/console.txt" | tr -d '\033'
+tail -c 1500 "$OUT/console.txt" | tr -d '\033'; vx machine get "$m"
