@@ -1,0 +1,6 @@
+Script started on 2026-12-31 22:25:31+00:00 [COMMAND="timeout 120 vx machine console mch_363c06714e6472ec3cb5" <not executed on terminal>]
+[34m│[0m Connected to the console of the machine; press Ctrl-] to leave
+[2J[001;001H[=3h[2J[001;001HBdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+[1m[37m[40m[001;001H[2J[001;001H
+Script done on 2026-12-31 22:27:31+00:00 [COMMAND_EXIT_CODE="124"]
