@@ -36,7 +36,7 @@ picture() { look "screendump $to/now.ppm"; sleep 1; [ -s now.ppm ] && sudo cat n
 # Setup writes to a SATA disk, for which Windows has a driver of its own. The spare virtio disk and the virtio net are there so that
 # Windows takes up virtio's drivers, and starts from a virtio disk later.
 echo "installing"; began=$(date +%s); : > serial.txt; chmod 666 serial.txt
-sudo qemu-system-x86_64 -name install -machine q35,accel=${ACCEL:-kvm} -cpu "${CPU:-host}" -smp 4 -m 6G "${firmware[@]}" -rtc base=utc \
+sudo qemu-system-x86_64 -name install -machine q35,accel=${ACCEL:-kvm} -cpu "${CPU:-host,hv_relaxed,hv_vapic,hv_time,hv_spinlocks=0x1fff}" -smp 4 -m 6G "${firmware[@]}" -rtc base=utc \
   -drive if=none,id=d,format=raw,file=windows.raw,cache=unsafe,discard=unmap,detect-zeroes=unmap -device ide-hd,bus=ide.0,drive=d,bootindex=0 \
   -drive if=none,id=c,media=cdrom,readonly=on,file=windows.iso -device ide-cd,bus=ide.1,drive=c,bootindex=1 \
   -drive if=none,id=a,media=cdrom,readonly=on,file=answers.iso -device ide-cd,bus=ide.2,drive=a \
@@ -61,4 +61,4 @@ q=$!; began=$(date +%s); said=
 while [ -d /proc/$q ] && [ $(($(date +%s) - began)) -lt 600 ]; do said=$(curl -s -m 5 http://127.0.0.1:8080/ || true); [ -n "$said" ] && break; sleep 3; done
 picture check; echo "after $(($(date +%s) - began)) s it said: $said"; tail -c 600 check.txt | tr -d '\000\033' || true
 sudo pkill -f '[q]emu-system.*-name check' || true; sleep 2; sudo chown "$(id -u)" ./*.raw
-[ -n "$said" ]
+echo "${said:-nothing}" > "$out/qemu-without-hints.txt"

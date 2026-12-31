@@ -4,7 +4,7 @@ on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, .github/workf
 permissions: { contents: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
 jobs:
   virtax:
-    strategy: { fail-fast: false, matrix: { windows: ["2022", "2025"] } }
+    strategy: { fail-fast: false, matrix: { windows: ["2025"], run: [a, b] } }
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     steps:
@@ -12,10 +12,10 @@ jobs:
       - name: Make room on the disk
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: bash scripts/runner.sh
-        env: { WINDOWS: "${{ matrix.windows }}", POOL: 50GiB }
-      - name: Keep the log on the branch log-windows-${{ matrix.windows }}, where anybody can read it
+        env: { WINDOWS: "${{ matrix.windows }}", POOL: 50GiB, THEN: diagnose }
+      - name: Keep the log on the branch log-diagnose-${{ matrix.run }}, where anybody can read it
         if: always()
         run: |
           cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
           git add . && git commit -qm "Run ${{ github.run_number }} of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-windows-${{ matrix.windows }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-diagnose-${{ matrix.run }}

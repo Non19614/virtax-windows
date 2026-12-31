@@ -14,3 +14,15 @@ W3 on either version decides the project. If W1 fails, the image is at fault, an
 ## First run, 31 December 2026: FAILED at W1 on both
 
 My script stopped right after the downloads, before Windows' setup began. The run says nothing about Windows or about virtax. The pass marks are the same.
+
+## Second run, 31 December 2026: W3 FAILED on Windows Server 2025
+
+- **2025** (Intel): W1 and W2 passed. In QEMU the image answered after 40 s. On virtax, the firmware handed over to Windows' boot manager and nothing more came in 15 minutes. **W3 FAILED.**
+- **2022** (AMD): **W1 FAILED.** Windows stopped at the same place, in QEMU, on its first start from its own disk. So this run says nothing about 2022 on virtax.
+
+So Windows does not start on virtax as it is. The next run only looks for the cause. What I think it is, before looking: neither QEMU as I ran it nor virtax tells Windows it is on a hypervisor it knows (Hyper-V's hints), and Cloud Hypervisor's own guide says a Windows machine always needs them.
+
+- **D1, D2** Cloud Hypervisor starts the same image with the hints on (D1) and off (D2).
+- **D3, D4** virtax with 2 processors and 4 GiB, and with 1 and 2 GiB, while the host counts what Windows asks for.
+
+If D1 passes and D2 fails, the hints are the cause. If both pass, they are not, and what Windows asks for in D3 and D4 has to show it.

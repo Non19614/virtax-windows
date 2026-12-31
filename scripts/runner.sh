@@ -19,7 +19,7 @@ test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.
 if [ -n "${WINDOWS:-}" ]; then
   part "W1 a Windows image"
   began=$(date +%s); OUT="$OUT" bash "$HERE/scripts/build-image.sh" "$WINDOWS" /mnt/image 2>&1 | tee "$OUT/build.log"; ok=${PIPESTATUS[0]}
-  say "$ok" "W1 Windows Server $WINDOWS was installed by itself, and answers in an ordinary virtual machine ($(($(date +%s) - began)) s)"
+  say "$ok" "W1 Windows Server $WINDOWS was installed by itself, and is ready ($(($(date +%s) - began)) s)"
   [ "$ok" = 0 ] || exit
 fi
 
@@ -85,11 +85,11 @@ part "R4 a whole operating system, started through firmware"
 disk=$(vx disk from-url https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-nocloud-amd64.raw --name debian | id dsk); timeout 900 vx disk wait "$disk"
 m=$(vx machine create "$disk" --kind efi --name whole --cpus 2 --memory 2G --net "eth0=$net" | tee /dev/stderr | id mch)
 vx machine wait "$m" running; began=$(date +%s) # the console refuses a machine that has not started, which is what failed the second run
-watch() { (while sleep 5; do printf '\r'; done) | script -qfc "timeout $2 vx machine console $1" "$3" >/dev/null 2>&1; }
+watch() { (while sleep 5; do printf '\r' || break; done 2>/dev/null) | script -qfc "timeout $2 vx machine console $1" "$3" >/dev/null 2>&1; }
 watch "$m" 240 "$OUT/console.txt" &
 for i in $(seq 240); do grep -aq 'login:' "$OUT/console.txt" 2>/dev/null && break; sleep 1; done
 grep -aq 'login:' "$OUT/console.txt"; say $? "R4 Debian started by itself and asked for a login ($(($(date +%s) - began)) s)"
 tail -c 1500 "$OUT/console.txt" | tr -d '\033'; vx machine get "$m"
 vx machine stop "$m" --force >/dev/null 2>&1
 
-[ -n "${WINDOWS:-}" ] && . "$HERE/scripts/windows.sh"
+[ -n "${WINDOWS:-}" ] && . "$HERE/scripts/${THEN:-windows}.sh"
