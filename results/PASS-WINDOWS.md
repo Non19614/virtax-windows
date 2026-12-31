@@ -55,3 +55,13 @@ On an AMD computer, **W1 FAILED**: Windows' setup fell over in QEMU and started 
 
 The run also showed two faults that no pass mark asked about. After its sleep Windows' clock was 21 s behind, and stayed behind. And a copy kept the first one's name.
 
+## Fifth run, 31 December 2026: W3 FAILED on AMD, and the fourth run read again
+
+W3 failed on an AMD computer: Windows stopped where it stops as released. It did run on the hypervisor as released. virtax's worker keeps one hypervisor started ahead, and a restarted worker takes it over, so the first machine after my change of the program did not get the changed one.
+
+The process numbers in the fourth run's log show the same there:
+
+- **F1 is void.** It ran on the hypervisor as released, so it says nothing about Hyper-V's timers.
+- **W3 to W5 stand, for another build than I wrote.** Windows had started on the build *without* the timers.
+
+The script now ends every old hypervisor, and each mark compares the program behind every running machine with the one it is meant to test. The change now leaves the timers out, and F1 asks what they add.

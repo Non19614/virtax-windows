@@ -3,9 +3,16 @@
 sashcord() { node "$HERE/dist/sdk/cli.js" "$@"; }
 address() { vx machine get "$1" | grep -oE '\b10\.[0-9]+\.[0-9]+\.[0-9]+\b' | head -1; }
 since() { echo $((($(date +%s%N) - $1) / 1000000)); }
-use() { # a build of virtax's hypervisor: machines started from now on run on it
-  sudo install -m 755 "$1" /usr/local/bin/virtax-vmm; sudo systemctl restart virtax-worker; sleep 5
-  for i in $(seq 30); do vx node list 2>/dev/null | grep -q worker-0 && break; sleep 2; done; vx node list; sha256sum /usr/local/bin/virtax-vmm
+use() { # a build of virtax's hypervisor, for every machine started from now on
+  # The worker keeps one hypervisor started ahead, and a new worker takes over the old one's: it has to go too, or the next machine runs on it.
+  for i in $(vx machine list | awk '/running/ {print $1}'); do vx machine stop "$i" --force; vx machine wait "$i" stopped; done
+  sudo systemctl stop virtax-worker; sudo pkill -x virtax-vmm; sleep 1; pgrep -x virtax-vmm && echo "an old hypervisor is still there"
+  sudo install -m 755 "$1" /usr/local/bin/virtax-vmm; sudo systemctl start virtax-worker; sleep 5
+  for i in $(seq 30); do vx node list 2>/dev/null | grep -q worker-0 && break; sleep 2; done; vx node list
+}
+only() { # a build: whether every hypervisor that runs is this one
+  local want got; want=$(sha256sum "$1" | cut -d' ' -f1); got=$(for i in $(pgrep -x virtax-vmm); do sudo sha256sum "/proc/$i/exe" | cut -d' ' -f1; done | sort | uniq -c); echo "$want is wanted, and these run:"; echo "$got"
+  [ "$(echo "$got" | awk '{print $2}')" = "$want" ]
 }
 answers() { # name, seconds: whether Windows in it answers Sashcord
   local end=$(($(date +%s) + $2)); while [ "$(date +%s)" -lt "$end" ]; do sashcord exec "$1" -- hostname </dev/null >/dev/null 2>&1 && return 0; sleep 0.5; done; return 1
@@ -18,12 +25,21 @@ start() { # name, seconds: starts Windows from a new copy of the image, in $m
 in_windows() { local name=$1; shift; sashcord exec "$name" -- "$@" </dev/null 2>&1 | tr -d '\r'; }
 vx host-service list
 
+sudo cp /usr/local/bin/virtax-vmm "$HERE/vmm/released"
+
 part "W0 as virtax is released"
-start as-released 120; [ $? != 0 ]; say $? "W0 as released, virtax does not start Windows (no answer in $(since "$began") ms)"; vx machine stop "$m" --force
+start as-released 120; ok=$?; took=$(since "$began"); only "$HERE/vmm/released" && [ $ok != 0 ]; say $? "W0 on the hypervisor as released, Windows does not start (no answer in $took ms)"
+
+part "F1 with the change and Hyper-V's timers"
+use "$HERE/vmm/virtax-vmm-timers"; start with-timers 180; timers=$?; took=$(since "$began"); only "$HERE/vmm/virtax-vmm-timers"; mine=$?
+echo "F1 with the timers: $([ $timers = 0 ] && echo "it answered after $took ms" || echo "no answer in $took ms"), on that build: $([ $mine = 0 ] && echo yes || echo no)" | tee "$OUT/timers.txt"
+tail -c 300 "$OUT/with-timers-console.txt" | tr -d '\000\033'
 
 part "W3 Windows on virtax, with the change"
-use "$HERE/vmm/virtax-vmm"; start build-1 600; ok=$?
-say $ok "W3 Windows started on virtax and answered Sashcord ($(since "$began") ms)"
+build="$HERE/vmm/virtax-vmm"; use "$build"; start build-1 300; ok=$?; took=$(since "$began")
+if [ $ok != 0 ] && [ $timers = 0 ]; then echo "without the timers it does not start, and with them it does: the rest runs with them"; build="$HERE/vmm/virtax-vmm-timers"; use "$build"; vx machine remove "$m"; start build-1 300; ok=$?; took=$(since "$began"); fi
+only "$build" && [ $ok = 0 ]; ok=$?
+say $ok "W3 Windows started on virtax with $(basename "$build") and answered Sashcord ($took ms)"
 tail -c 1000 "$OUT/build-1-console.txt" | tr -d '\000\033'; sudo tail -20 /var/lib/virtax/services/host/sashcord/log; vx machine list
 if [ $ok != 0 ]; then
   echo "from the host, the service says: $(curl -s -m 5 http://10.64.255.200/me)"; . "$HERE/scripts/asked.sh"; asked stuck.txt 5; head -40 "$OUT/stuck.txt"; exit

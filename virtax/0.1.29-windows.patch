@@ -1,5 +1,5 @@
 diff --git a/worker/vmm/src/vm/arch/x86_64/cpu.rs b/worker/vmm/src/vm/arch/x86_64/cpu.rs
-index c9ef1ac..177afc3 100644
+index c9ef1ac..36c4463 100644
 --- a/worker/vmm/src/vm/arch/x86_64/cpu.rs
 +++ b/worker/vmm/src/vm/arch/x86_64/cpu.rs
 @@ -1,3 +1,4 @@
@@ -101,8 +101,8 @@ index c9ef1ac..177afc3 100644
 +            .map(|&[function, eax, ebx, ecx, edx]| kvm_cpuid_entry2 {
 +                function,
 +                eax: match function {
-+                    // A build that only tests whether the timers matter.
-+                    HYPERV_FEATURES if option_env!("HYPERV_WITHOUT_TIMERS").is_some() => {
++                    // A build with the timers tests what they are worth.
++                    HYPERV_FEATURES if option_env!("HYPERV_WITH_TIMERS").is_none() => {
 +                        eax & !HYPERV_TIMERS
 +                    }
 +                    _ => eax,
@@ -119,7 +119,7 @@ index c9ef1ac..177afc3 100644
  /// What processor `id` of `count` is shown of a host whose KVM supports
  /// `supported`, as [`cpuid`] gives it.
  pub(super) fn shown(supported: &[kvm_cpuid_entry2], id: u32, count: u32) -> Vec<kvm_cpuid_entry2> {
-@@ -444,6 +550,43 @@ pub fn local_interrupts(vcpu: &VcpuFd) -> anyhow::Result<()> {
+@@ -444,6 +550,46 @@ pub fn local_interrupts(vcpu: &VcpuFd) -> anyhow::Result<()> {
  mod tests {
      use super::*;
  
@@ -156,7 +156,10 @@ index c9ef1ac..177afc3 100644
 +            (0x4000_0101, 0x4b4d_564b)
 +        );
 +        assert_eq!(at(0x4000_0101).eax, 0x0100_7efb);
-+        assert!(hyperv_timers(shown.as_slice()));
++        assert_eq!(
++            hyperv_timers(shown.as_slice()),
++            option_env!("HYPERV_WITH_TIMERS").is_some()
++        );
 +        assert!(!hyperv_timers(&here));
 +    }
 +
