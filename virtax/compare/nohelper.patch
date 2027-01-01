@@ -1,0 +1,14 @@
+diff --git a/worker/vmm/src/vm/mod.rs b/worker/vmm/src/vm/mod.rs
+index 1e90998..78edf75 100644
+--- a/worker/vmm/src/vm/mod.rs
++++ b/worker/vmm/src/vm/mod.rs
+@@ -1089,7 +1089,8 @@ fn processors(
+ /// one by it. The refill is a favour, never a condition: a helper KVM will
+ /// not make is said, and the machine goes on without one.
+ fn helper(vm: &VmFd, id: u64) -> Option<kvm_ioctls::VcpuFd> {
+-    if !refill::possible(vm) {
++    // To compare: KVM is never asked for a processor beside the machine's own.
++    if std::env::var_os("COMPARE_WITH_HELPER").is_none() || !refill::possible(vm) {
+         return None;
+     }
+     match vm.create_vcpu(id) {

@@ -207,3 +207,16 @@ Every AMD computer so far gave Windows shadow stacks, and no Intel one did. Four
 - **filled**: all of the machine's memory is put in place before it runs (`virtax/compare/filled.patch`)
 
 **H1** in a group: none lost. Again it says something only if **now** loses some.
+
+## Written before the run on the branch silent-wake, 1 January 2027
+
+One of the silent machines had a single processor, and it still waited for a lock for ever. No other processor can have held it. So either the machine's memory was not what was saved, or it went wrong once the machine ran. Two groups of AMD computers, with the same image and rounds as before:
+
+- **marks**: before a restored machine runs, a mark of every 2 MiB of its memory is written down. Copies of one template start from the same memory.
+- **nohelper**: virtax makes no hidden processor beside the machine's own. It makes one in every machine, to put memory back in sight after a capture, and no run has been without it.
+
+**What each outcome means**
+
+- A silent machine's marks differ from those of its two good sisters in a part where the sisters agree: the memory is put back wrong, and the fault is in virtax's storage or its module.
+- They do not differ: the memory was right, and the fault comes after, in KVM or in the processor's state.
+- **H1** nohelper loses none of at least 500, while marks loses some: the helper is the cause. If nohelper loses some too, it is not.
