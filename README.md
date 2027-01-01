@@ -1,6 +1,6 @@
 # Sashcord
 
-**Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can use. As released, virtax does not start Windows. I found out why, changed two files so that it does, and built the tool to use it with.**
+**Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can use. As released, virtax does not start Windows. I found out why and changed that, found and mended a second fault that crashed it after a sleep, and built the tool to use it with.**
 
 ```
 $ sashcord run ready --put installer.ps1 'C:\installer.ps1' -- powershell -File 'C:\installer.ps1'
@@ -11,6 +11,7 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 ## The problem
 
 - virtax's home page shows a Windows machine. On 0.1.29, Windows Server 2025 stops as its kernel starts, and stays there. I saw it on Intel and on AMD.
+- Once it starts, it crashes after a sleep on AMD processors that have shadow stacks: 10 sleeps of 10 in my last comparison.
 - A machine that starts its own system runs nothing of virtax's, so `vx machine exec`, `fs` and `tunnel` do not work in it, and nothing tells it that it was copied or was asleep. A copy keeps the first one's name. A Windows that slept for 20 seconds came back 21 seconds behind, and stayed so.
 - Fresh Windows machines are slow elsewhere too: Depot puts GitHub's Windows runners at [2 to 5 minutes to start](https://depot.dev/blog/windows-github-actions-runners), and SuperCI measured [about 1 minute 45 seconds](https://superci.dev/blog/github-actions-windows-runners). Sandboxes built on Firecracker [cannot start Windows at all](https://github.com/kvcache-ai/AgentENV/issues/390).
 
@@ -18,13 +19,17 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 
 On free GitHub runners, 31 December 2026, with virtax inside the runner. Every pass mark was written before its run, and the failures are still there: [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), [results/PASS-SASHCORD.md](results/PASS-SASHCORD.md).
 
-| | Intel Xeon 6975P-C | AMD EPYC 9V45 |
+| | Intel Xeon 6975P-C | AMD EPYC 9V74 |
 |---|---|---|
 | Windows on virtax as released | no answer in 120 s | no answer in 120 s |
-| The same image with the change, from nothing to a command's answer | 16.4 s | 13.4 s |
-| A copy of a running Windows, from its template to an answer under its own name | 2.7 s | 7.3 s |
-| Awake after a minute's sleep, with the right time | 0.9 s | 1.1 s |
-| 200 MB into Windows, and out | 1.4 s, 1.4 s | 1.3 s, 0.9 s |
+| The same image with my changes: one command, from nothing to an answer | 14.7 s | 28.2 s |
+| A copy of a running Windows, from its template to an answer under its own name | 2.1 s | 5.7 s |
+| Three from one template at once | 5.9 s | 13.6 s |
+| One command in a Windows started for it and removed after it | 10.8 s | 14.8 s |
+| Awake after a minute's sleep, with the right time | 0.9 s | 1.3 s |
+| Twenty sleeps in a row, with both changes | 20 lived | 20 lived |
+| Ten sleeps in a row, without the second change | 10 lived (this processor has no shadow stacks) | **0 lived** |
+| 200 MB into Windows, and out | 1.3 s, 1.2 s | 1.7 s, 1.3 s |
 
 To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
 
@@ -36,7 +41,13 @@ virtax shows a machine KVM's own CPUID leaves, and none of Hyper-V's. Windows st
 
 To be sure, I started the same image in Cloud Hypervisor, whose devices are much like virtax's. With `kvm_hyperv=on` it starts, and with `off` it stops the same way.
 
-[virtax/1-windows-starts.patch](virtax/1-windows-starts.patch) shows machines that start through firmware Hyper-V's leaves, and moves KVM's own beside them, where Linux still finds them. It uses only what KVM already lists as a machine's state, so capture, start from a point, hibernate and wake work as they are. I tried Hyper-V's timers too. Windows starts as well without them, so they are left out.
+[virtax/1-windows-starts.patch](virtax/1-windows-starts.patch) shows machines that start through firmware Hyper-V's leaves, and moves KVM's own beside them, where Linux still finds them. It uses only what KVM already lists as a machine's state, so they need no more to be captured and started again. I tried Hyper-V's timers too. Windows starts as well without them, so they are left out.
+
+### Why it crashed after a sleep
+
+Windows said why itself: stop code 0x50, at address -8, by an access to a shadow stack. That is a second stack of return addresses, which newer processors keep and check. KVM gives a processor's place in it as a register of its own, apart from the list virtax reads when it saves a machine. So a machine woke with that place at zero.
+
+[virtax/2-shadow-stack.patch](virtax/2-shadow-stack.patch) saves it and puts it back. virtax's saved state already had room for such registers, which its arm64 side uses.
 
 ### How your code reaches into Windows
 
@@ -96,6 +107,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
+- **One wake is not explained yet.** On one AMD computer, with both changes, Windows woke and never answered again. It is the only time in more than 80 wakes with both changes. I am looking for why.
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
 - **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. A machine that moves between workers was not tried.
 - **Commands run as SYSTEM.** There is no choice of user yet.
@@ -108,4 +120,4 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.29 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant.
 
-Sashcord is under the Apache License 2.0. The patch changes virtax's own core, which stays under [virtax's licence](https://github.com/boxd-sh/virtax/blob/main/LICENSE).
+Sashcord is under the Apache License 2.0. The patches change virtax's own core, which stays under [virtax's licence](https://github.com/boxd-sh/virtax/blob/main/LICENSE).

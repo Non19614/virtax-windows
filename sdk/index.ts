@@ -351,7 +351,10 @@ export class Sashcord {
   async #openDoor(worker: NodeName): Promise<OciMachine> {
     const client = this.#client;
     const found = (await client.machine.list({ on: worker, phase: "running", kind: "oci" })).find((each) => each.name === DOOR);
-    if (found !== undefined) return found as OciMachine;
+    if (found !== undefined) {
+      await this.#listens(found as OciMachine);
+      return found as OciMachine;
+    }
     const { address } = await client.hostService.get(this.#service);
     const network = (await client.network.list()).find((each) => each.name === DOOR) ?? (await client.network.create({ name: DOOR }));
     const door = await client.machine.create({
@@ -362,7 +365,26 @@ export class Sashcord {
       devices: [client.machine.device.net({ name: "eth0", network, egress: false })],
     });
     await client.machine.until(door, "running");
+    await this.#listens(door);
     return door;
+  }
+
+  /** Waits until a door passes a request on: a machine runs a moment before the program in it listens. */
+  async #listens(door: OciMachine): Promise<void> {
+    const until = Date.now() + 30_000;
+    for (;;) {
+      try {
+        const tunnel = streamOf(await this.#client.machine.tunnel(door, DOOR_PORT));
+        await new Promise<void>((resolve, reject) => {
+          const request = ask({ path: "/machines/none", headers: { host: "sashcord", connection: "close" }, createConnection: () => tunnel as never });
+          request.on("response", (response) => (response.resume(), resolve())).on("error", reject).end();
+        });
+        return;
+      } catch (error) {
+        if (Date.now() > until) throw new SashcordError(`the door to Sashcord's host service does not open: ${error instanceof Error ? error.message : String(error)}`);
+        await sleep(100);
+      }
+    }
   }
 
   async #ask(
@@ -373,7 +395,7 @@ export class Sashcord {
   ): Promise<IncomingMessage> {
     const { id, on } = await this.#machine(machine);
     const door = await this.#door(on);
-    const tunnel = streamOf(await this.#tunnel(door));
+    const tunnel = streamOf(await this.#client.machine.tunnel(door, DOOR_PORT));
     const response = await new Promise<IncomingMessage>((resolve, reject) => {
       const request = ask({
         method,
@@ -393,16 +415,6 @@ export class Sashcord {
     let why = said;
     try { why = (JSON.parse(said) as { error: string }).error; } catch { /* not of Sashcord's */ }
     throw new SashcordError(why);
-  }
-
-  /** A door that has just started may not listen yet. */
-  async #tunnel(door: OciMachine): Promise<Duplex> {
-    for (let tries = 0; ; tries++) {
-      try { return await this.#client.machine.tunnel(door, DOOR_PORT); } catch (error) {
-        if (tries >= 50) throw error;
-        await sleep(100);
-      }
-    }
   }
 }
 

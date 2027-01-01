@@ -133,6 +133,34 @@ test("a machine copied from another becomes itself, and takes its own calls", as
   expect(sashcord.exec(machine, ["echo"])).rejects.toThrow("not answering");
 }, 15_000);
 
+test("a door that has just started is waited for", async () => {
+  // virtax says a machine runs before the program in it listens, and a tunnel then opens and breaks.
+  let tries = 0;
+  const broken = (): Duplex => ({
+    output: { async *[Symbol.asyncIterator](): AsyncGenerator<Uint8Array> { throw new Error("nothing listens there inside the machine"); } },
+    write: async () => {},
+    end: async () => {},
+    close: async () => {},
+  });
+  const young = {
+    hostService: { get: async () => ({ address: "10.64.255.200" }) },
+    network: { list: async () => [], create: async () => ({ id: "net_1" }) },
+    image: { oci: async () => ({}) },
+    machine: {
+      ...client.machine,
+      device: { net: () => ({}) },
+      get: async (id: string) => ({ ...who["127.0.0.1"], id, on: "worker-0" }),
+      list: async () => [],
+      create: async () => ({ id: "mch_9", name: DOOR, kind: "oci" }),
+      until: async () => {},
+      tunnel: async () => (++tries < 5 ? broken() : tunnel()),
+    },
+  } as unknown as Client;
+  const { output } = await new Sashcord(young).exec("mch_2" as EfiMachine["id"], ["echo", "open"]);
+  expect(output).toBe("open\n");
+  expect(tries).toBe(6);
+});
+
 test("a machine's name becomes one Windows takes", () => {
   expect(computerName("build one", "mch_1")).toBe("BUILD-ONE");
   expect(computerName("  Über-große maschine 12", "mch_1")).toBe("BER-GROSSE-MASC");
