@@ -67,3 +67,23 @@ Part of the test suite of Python 3.14.11 for Windows, 24 files that touch the re
 - **J1** The same tests run and the same files fail in all three ways: in new Windows machines with Python installed every time, in copies of one prepared Windows one after another, and in three copies at once. Some files may fail on a Windows Server Core for reasons of their own. They have to be the same ones each time.
 - **J2** Preparing once and running three at once takes less time than three new Windows machines one after another, with the preparing counted.
 - **J3** The host service's numbers show a Windows that answers, a wake that was made to say nothing, and that it was put back. The worker itself can read them too.
+
+## Results, 1 January 2027
+
+**D1 to D9 and W7 PASSED** on an Intel Xeon 6975P-C and an AMD EPYC 9V45, each on its first run. The third computer was still working when this was written.
+
+| | Xeon 6975P-C | EPYC 9V45 |
+|---|---|---|
+| D9, a wake made to say nothing: back with its program | 12.2 s | 14.7 s |
+| D9, a copy made to say nothing | 31.4 s | 31.5 s |
+| D4, awake after a minute's sleep | 0.3 s | 0.6 s |
+| D7, three at once | 5.3 s | 11.7 s |
+| W7, a program lost in 20 sleeps | 0 | 0 |
+
+**J1, J2 and J3 PASSED** on an AMD EPYC 9V74 and an Intel Xeon 6973P-C. 13,465 of Python's own tests gave the same results in all three ways on the EPYC, and no file failed.
+
+| | EPYC 9V74 | Xeon 6973P-C |
+|---|---|---|
+| A new Windows for each part, Python installed every time | 623.3 s | 631.4 s |
+| Prepare one Windows | 57.1 s | 55.6 s |
+| Three copies of it at once | 256.7 s | 305.8 s |
