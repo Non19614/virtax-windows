@@ -1,0 +1,810 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 7763 64-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  1 00:40 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  1 00:40 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  63 s, 1402 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  94 s, 2353 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  126 s, 3650 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  157 s, 4664 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  189 s, 4703 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  220 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  252 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  283 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  314 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  346 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  377 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  409 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  440 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  472 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  503 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  534 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  566 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  597 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  629 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  660 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  692 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  723 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  754 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  786 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  817 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  849 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  880 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  912 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  943 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  974 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1006 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1037 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1069 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1100 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1132 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1163 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1194 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1226 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1257 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1289 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1320 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1352 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1383 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1414 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1446 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1477 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1509 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+it took too long
+qemu-system-x86_64: terminating on signal 15 from pid 4208 ()
+once more
+installing
+  63 s, 1376 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  94 s, 2294 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  126 s, 3310 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  157 s, 4485 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  189 s, 4779 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  220 s, 4887 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  251 s, 5507 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1CDA7979-EF11-435B-90A6-91192F6E0B85,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  283 s, 5641 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1CDA7979-EF11-435B-90A6-91192F6E0B85,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  314 s, 4829 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1CDA7979-EF11-435B-90A6-91192F6E0B85,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  346 s, 4847 MB written, READY Windows Server 2025 Standard Evaluation
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,1CDA7979-EF11-435B-90A6-91192F6E0B85,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1CDA7979-EF11-435B-90A6-91192F6E0B85,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,1CDA7979-EF11-435B-90A6-91192F6E0B85,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1CDA7979-EF11-435B-90A6-91192F6E0B85,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+READY Windows Server 2025 Standard Evaluation
+4963836 -rw-r--r-- 1 runner runner 25769803776 Jan  1 01:11 windows.raw
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (2010 s)
+/dev/root       145G   39G  106G  27% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.29 (the host module built on each worker from virtax-host-dkms_0.1.29_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.125)
+  ok: ingress-0 (runner@10.1.0.125)
+  ok: worker-0 (runner@10.1.0.125)
+  warning: runner@10.1.0.125: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.125:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.125 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.125...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.29_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.29_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 11.8 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 23.4 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.125...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.29 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.125:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (148 s)
+::add-mask::vxk_12d6c5b72b0351275b5b5a336285ed1669bfd297d5c586e002aab9a33e5a87cd
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 d1c2a2fb533ba4f0  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   d1c2a2fb533ba4f0  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   d1c2a2fb533ba4f0  5-16
+
+== R3 a small machine
+│ Waiting for the disk dsk_d04deea73b15540054de…
+The disk dsk_d04deea73b15540054de is ready.
+          ID: mch_c033e58f8663c4053fae
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_d04deea73b15540054de
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+│ Waiting for the machine mch_c033e58f8663c4053fae to be running…
+          ID: mch_c033e58f8663c4053fae
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_d04deea73b15540054de
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+small
+PASS    R3 a small machine ran a command: small
+
+== R4 a whole operating system, started through firmware
+│ Waiting for the disk dsk_66dd21e1ce771df340cb…
+The disk dsk_66dd21e1ce771df340cb is ready.
+          ID: mch_3aefb8df1fb4844c278b
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_66dd21e1ce771df340cb
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.3  out: everything
+
+│ Waiting for the machine mch_3aefb8df1fb4844c278b to be running…
+          ID: mch_3aefb8df1fb4844c278b
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_66dd21e1ce771df340cb
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.3  out: everything
+
+PASS    R4 Debian started by itself and asked for a login (13 s)
+;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrade…0m - Unattended Upgrades Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39msystemd-update-ut… Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut… - Record Runlevel Change in UTMP.
+
+Debian GNU/Linux 12 localhost ttyS0
+
+localhost login:           ID: mch_3aefb8df1fb4844c278b
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_66dd21e1ce771df340cb
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.3  out: everything
+
+
+== W2 the image, onto a disk of virtax's
+563 parts of the image hold something (30650 ms)
+written (204076 ms)
+the same on both sides: 62669bec60aac431834c7c1d6a15ca9cca394c96d08754adf3ba324dcafcaa39 (240600 ms)
+dsk_d7c71364008895685924  windows
+PASS    W2 the image is on a disk of virtax's
+every machine started here from now on runs on 0493fbeeb38e70ae411fc4ad0b684f9f75113614bda58b44da52f77e054584cb. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 d1c2a2fb533ba4f0  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   d1c2a2fb533ba4f0  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   d1c2a2fb533ba4f0  5-16
+
+== H1 first sleeps, one after the other
+mch_02deee9d938a169c7ef7  hunt-1 answers after 23563 ms
+01:21:46 round 1: 4 sleeps so far, 0 said nothing, 0 started again
+mch_32af09bc4e45df7c4076  hunt-2 answers after 18441 ms
+01:24:07 round 2: 8 sleeps so far, 0 said nothing, 0 started again
+mch_854fa37da8c57d8a54e1  hunt-3 answers after 21377 ms
+01:26:17 round 3: 12 sleeps so far, 0 said nothing, 0 started again
+mch_19cf078fbb5fe888b2ae  hunt-4 answers after 18594 ms
+01:28:39 round 4: 16 sleeps so far, 0 said nothing, 0 started again
+mch_e912aca730ceaefe010d  hunt-5 answers after 20538 ms
+01:30:49 round 5: 20 sleeps so far, 0 said nothing, 0 started again
+mch_60cb1772bc2a19ba3b82  hunt-6 answers after 19188 ms
+01:33:10 round 6: 24 sleeps so far, 0 said nothing, 0 started again
+mch_d02d1de29b7d9c1fc414  hunt-7 answers after 20380 ms
+01:35:21 round 7: 28 sleeps so far, 0 said nothing, 0 started again
+mch_e4191e08d0c403813be2  hunt-8 answers after 18900 ms
+round 8, sleep 2: 
+  Windows says nothing
+## the machine
+          ID: mch_e4191e08d0c403813be2
+        Name: hunt-8
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_2cbce3e4e7c48d6bc007
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+the host service says: {"error":"no machine of this worker has this address"}
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5135        4653          47        6586       10847
+## does its network answer?
+PING 10.64.0.4 (10.64.0.4) 56(84) bytes of data.
+
+--- 10.64.0.4 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2043ms
+
+## its hypervisor
+  16319 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.03 tokio-r+
+
+top - 01:38:25 up  1:02,  0 users,  load average: 3.60, 3.12, 2.57
+Threads:  16 total,   0 running,  16 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 33.6 us, 33.9 sy,  0.0 ni, 32.4 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15983.0 total,   4689.8 free,   5097.5 used,   6588.0 buff/cache     
+MiB Swap:   3072.0 total,   2982.8 free,     89.2 used.  10885.6 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  12872 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.16 virtax-+
+  12875 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.67 tokio-r+
+  12876 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.64 tokio-r+
+  12877 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.68 tokio-r+
+  12878 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.64 tokio-r+
+  12914 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.00 link-ds+
+  12915 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.00 changes+
+  12916 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.62 vhost-1+
+  12917 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.00 virtax-+
+  12918 root      20   0 2083940 132540 130008 S   0.0   0.8   0:11.31 virtax-+
+  12919 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.00 kvm-nx-+
+  12930 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.03 virtax-+
+  12933 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.00 virtax-+
+  12934 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.00 virtax-+
+  12935 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.78 virtax-+
+  16319 root      20   0 2083940 132540 130008 S   0.0   0.8   0:00.03 tokio-r+
+ls: cannot access '/sys/kernel/debug/kvm/12872-*': No such file or directory
+## what it said
+==> /run/virtax/vmm/vmm.18f68164bf3cc6d4.log <==
+[2m2027-01-01T01:36:10.899508Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f68164bf3cc6d4.sock
+[2m2027-01-01T01:36:33.987329Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m94
+[2m2027-01-01T01:36:33.987820Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine's state is read [3massets_us[0m[2m=[0m4 [3mdecoded_us[0m[2m=[0m71 [3mbytes[0m[2m=[0m38924
+[2m2027-01-01T01:36:34.000062Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"carried on" [3mtotal_us[0m[2m=[0m12219 [3msteps_us[0m[2m=[0m"vm=548 memory=1512 chip=86 disks=4751 nets=1462 devices=51 processors=159 set=3441 started=197 told=1"
+[2m2027-01-01T01:36:34.000121Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m12396 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f6816a1fb78daf.log <==
+[2m2027-01-01T01:36:33.989344Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6816a1fb78daf.sock
+
+==> /run/virtax/vmm/vmm.18f6807cce4e1433.log <==
+[2m2027-01-01T01:19:34.719582Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807cce4e1433.sock
+[2m2027-01-01T01:19:34.977897Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m42
+[2m2027-01-01T01:19:35.009086Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m29796 [3msteps_us[0m[2m=[0m"vm=2699 memory=154 chip=133 disks=10964 nets=334 devices=64 processors=124 set=15140 started=172 told=0"
+[2m2027-01-01T01:19:35.009202Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m30162 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f6807c82b2056d.log <==
+[2m2027-01-01T01:19:33.447577Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807c82b2056d.sock
+## another sleep
+Hibernating machine mch_e4191e08d0c403813be2
+│ Waiting for the machine mch_e4191e08d0c403813be2 to be hibernated…
+          ID: mch_e4191e08d0c403813be2
+        Name: hunt-8
+        Kind: efi
+Architecture: x86-64
+       Phase: hibernated
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_2cbce3e4e7c48d6bc007
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Waking machine mch_e4191e08d0c403813be2
+│ Waiting for the machine mch_e4191e08d0c403813be2 to be running…
+          ID: mch_e4191e08d0c403813be2
+        Name: hunt-8
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_2cbce3e4e7c48d6bc007
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+another sleep did not wake it
+## started again from its disk
+Stopping machine mch_e4191e08d0c403813be2
+│ Waiting for the machine mch_e4191e08d0c403813be2 to be stopped…
+          ID: mch_e4191e08d0c403813be2
+        Name: hunt-8
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_2cbce3e4e7c48d6bc007
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Starting machine mch_e4191e08d0c403813be2
+│ Waiting for the machine mch_e4191e08d0c403813be2 to be running…
+          ID: mch_e4191e08d0c403813be2
+        Name: hunt-8
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_2cbce3e4e7c48d6bc007
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+41 2027-01-01T01:39:35 BugcheckCode=0 BugcheckParameter1=0x0 BugcheckParameter2=0x0 BugcheckParameter3=0x0 BugcheckParameter4=0x0 SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+01:39:54 round 8: 30 sleeps so far, 1 said nothing, 0 started again
+mch_8ec61dc2fff68fb54b72  hunt-9 answers after 19521 ms
+01:42:05 round 9: 34 sleeps so far, 1 said nothing, 0 started again
+mch_02b87f49931e90186c37  hunt-10 answers after 19256 ms
+01:44:28 round 10: 38 sleeps so far, 1 said nothing, 0 started again
+mch_b5225791501842b9d0b9  hunt-11 answers after 19499 ms
+round 11, sleep 3: 
+  Windows says nothing
+## the machine
+          ID: mch_b5225791501842b9d0b9
+        Name: hunt-11
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_4f6e8cab2fd5b634bb73
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+the host service says: {"error":"no machine of this worker has this address"}
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5630        4065          47        6682       10352
+## does its network answer?
+PING 10.64.0.4 (10.64.0.4) 56(84) bytes of data.
+
+--- 10.64.0.4 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2086ms
+
+## its hypervisor
+
+top - 01:47:47 up  1:11,  0 users,  load average: 2.84, 2.62, 2.57
+Threads:  17 total,   0 running,  17 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 33.4 us, 33.8 sy,  0.0 ni, 32.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15983.0 total,   4094.7 free,   5602.1 used,   6682.5 buff/cache     
+MiB Swap:   3072.0 total,   2982.8 free,     89.2 used.  10380.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  12872 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.25 virtax-+
+  12875 root      20   0 2086004 131308 128732 S   0.0   0.8   0:01.05 tokio-r+
+  12876 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.97 tokio-r+
+  12877 root      20   0 2086004 131308 128732 S   0.0   0.8   0:01.03 tokio-r+
+  12878 root      20   0 2086004 131308 128732 S   0.0   0.8   0:01.01 tokio-r+
+  12914 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.00 link-ds+
+  12915 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.00 changes+
+  12916 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.97 vhost-1+
+  12917 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.00 virtax-+
+  12918 root      20   0 2086004 131308 128732 S   0.0   0.8   0:16.99 virtax-+
+  12919 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.00 kvm-nx-+
+  12930 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.03 virtax-+
+  12933 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.00 virtax-+
+  12934 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.00 virtax-+
+  12935 root      20   0 2086004 131308 128732 S   0.0   0.8   0:01.22 virtax-+
+  16319 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.06 tokio-r+
+  22039 root      20   0 2086004 131308 128732 S   0.0   0.8   0:00.00 tokio-r+
+ls: cannot access '/sys/kernel/debug/kvm/12872-*': No such file or directory
+## what it said
+==> /run/virtax/vmm/vmm.18f681e6e81ca579.log <==
+[2m2027-01-01T01:45:29.932563Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f681e6e81ca579.sock
+[2m2027-01-01T01:45:55.566784Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m1303
+[2m2027-01-01T01:45:55.567274Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine's state is read [3massets_us[0m[2m=[0m5 [3mdecoded_us[0m[2m=[0m59 [3mbytes[0m[2m=[0m38857
+[2m2027-01-01T01:45:55.582999Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"carried on" [3mtotal_us[0m[2m=[0m15700 [3msteps_us[0m[2m=[0m"vm=434 memory=37 chip=47 disks=3683 nets=368 devices=51 processors=1494 set=9347 started=229 told=1"
+[2m2027-01-01T01:45:55.583054Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m15869 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f681ece05e4845.log <==
+[2m2027-01-01T01:45:55.566510Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f681ece05e4845.sock
+
+==> /run/virtax/vmm/vmm.18f6807cce4e1433.log <==
+[2m2027-01-01T01:19:34.719582Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807cce4e1433.sock
+[2m2027-01-01T01:19:34.977897Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m42
+[2m2027-01-01T01:19:35.009086Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m29796 [3msteps_us[0m[2m=[0m"vm=2699 memory=154 chip=133 disks=10964 nets=334 devices=64 processors=124 set=15140 started=172 told=0"
+[2m2027-01-01T01:19:35.009202Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m30162 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f6807c82b2056d.log <==
+[2m2027-01-01T01:19:33.447577Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807c82b2056d.sock
+## another sleep
+Hibernating machine mch_b5225791501842b9d0b9
+│ Waiting for the machine mch_b5225791501842b9d0b9 to be hibernated…
+          ID: mch_b5225791501842b9d0b9
+        Name: hunt-11
+        Kind: efi
+Architecture: x86-64
+       Phase: hibernated
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_4f6e8cab2fd5b634bb73
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Waking machine mch_b5225791501842b9d0b9
+│ Waiting for the machine mch_b5225791501842b9d0b9 to be running…
+          ID: mch_b5225791501842b9d0b9
+        Name: hunt-11
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_4f6e8cab2fd5b634bb73
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+another sleep did not wake it
+## started again from its disk
+Stopping machine mch_b5225791501842b9d0b9
+│ Waiting for the machine mch_b5225791501842b9d0b9 to be stopped…
+          ID: mch_b5225791501842b9d0b9
+        Name: hunt-11
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_4f6e8cab2fd5b634bb73
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Starting machine mch_b5225791501842b9d0b9
+│ Waiting for the machine mch_b5225791501842b9d0b9 to be running…
+          ID: mch_b5225791501842b9d0b9
+        Name: hunt-11
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_4f6e8cab2fd5b634bb73
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+41 2027-01-01T01:49:05 BugcheckCode=0 BugcheckParameter1=0x0 BugcheckParameter2=0x0 BugcheckParameter3=0x0 BugcheckParameter4=0x0 SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+01:49:24 round 11: 41 sleeps so far, 2 said nothing, 0 started again
+mch_a5c1f7188544d4e3205b  hunt-12 answers after 20660 ms
+01:51:47 round 12: 45 sleeps so far, 2 said nothing, 0 started again
+mch_321c23cc8367ae9003c0  hunt-13 answers after 19642 ms
+01:53:55 round 13: 49 sleeps so far, 2 said nothing, 0 started again
+mch_f964c3a756ba67f263bc  hunt-14 answers after 18477 ms
+round 14, sleep 1: 
+  Windows says nothing
+## the machine
+          ID: mch_f964c3a756ba67f263bc
+        Name: hunt-14
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_1de4f69b17d341025d4e
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+the host service says: {"error":"no machine of this worker has this address"}
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5110        5386          47        5878       10872
+## does its network answer?
+PING 10.64.0.4 (10.64.0.4) 56(84) bytes of data.
+
+--- 10.64.0.4 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2030ms
+
+## its hypervisor
+  16319 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.11 tokio-r+
+
+top - 01:56:35 up  1:20,  0 users,  load average: 2.69, 2.76, 2.68
+Threads:  16 total,   0 running,  16 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 33.4 us, 33.9 sy,  0.0 ni, 32.6 id,  0.0 wa,  0.0 hi,  0.1 si,  0.0 st 
+MiB Mem :  15983.0 total,   5407.9 free,   5089.1 used,   5878.7 buff/cache     
+MiB Swap:   3072.0 total,   2983.4 free,     88.6 used.  10893.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  12872 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.35 virtax-+
+  12875 root      20   0 2085992 131440 128796 S   0.0   0.8   0:01.38 tokio-r+
+  12876 root      20   0 2085992 131440 128796 S   0.0   0.8   0:01.32 tokio-r+
+  12877 root      20   0 2085992 131440 128796 S   0.0   0.8   0:01.36 tokio-r+
+  12878 root      20   0 2085992 131440 128796 S   0.0   0.8   0:01.36 tokio-r+
+  12914 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.00 link-ds+
+  12915 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.00 changes+
+  12916 root      20   0 2085992 131440 128796 S   0.0   0.8   0:01.31 vhost-1+
+  12917 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.00 virtax-+
+  12918 root      20   0 2085992 131440 128796 S   0.0   0.8   0:22.38 virtax-+
+  12919 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.00 kvm-nx-+
+  12930 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.03 virtax-+
+  12933 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.00 virtax-+
+  12934 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.00 virtax-+
+  12935 root      20   0 2085992 131440 128796 S   0.0   0.8   0:01.65 virtax-+
+  16319 root      20   0 2085992 131440 128796 S   0.0   0.8   0:00.11 tokio-r+
+ls: cannot access '/sys/kernel/debug/kvm/12872-*': No such file or directory
+## what it said
+==> /run/virtax/vmm/vmm.18f6825cc65b34b2.log <==
+[2m2027-01-01T01:53:56.171593Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6825cc65b34b2.sock
+[2m2027-01-01T01:54:45.157370Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m741
+[2m2027-01-01T01:54:45.158203Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine's state is read [3massets_us[0m[2m=[0m3 [3mdecoded_us[0m[2m=[0m72 [3mbytes[0m[2m=[0m38920
+[2m2027-01-01T01:54:45.174125Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"carried on" [3mtotal_us[0m[2m=[0m15900 [3msteps_us[0m[2m=[0m"vm=2793 memory=72 chip=77 disks=4353 nets=2530 devices=58 processors=2266 set=3526 started=214 told=1"
+[2m2027-01-01T01:54:45.174173Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m16173 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f682682e72008d.log <==
+[2m2027-01-01T01:54:45.162597Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f682682e72008d.sock
+
+==> /run/virtax/vmm/vmm.18f6807cce4e1433.log <==
+[2m2027-01-01T01:19:34.719582Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807cce4e1433.sock
+[2m2027-01-01T01:19:34.977897Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m42
+[2m2027-01-01T01:19:35.009086Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m29796 [3msteps_us[0m[2m=[0m"vm=2699 memory=154 chip=133 disks=10964 nets=334 devices=64 processors=124 set=15140 started=172 told=0"
+[2m2027-01-01T01:19:35.009202Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m30162 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f6807c82b2056d.log <==
+[2m2027-01-01T01:19:33.447577Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807c82b2056d.sock
+## another sleep
+Hibernating machine mch_f964c3a756ba67f263bc
+│ Waiting for the machine mch_f964c3a756ba67f263bc to be hibernated…
+          ID: mch_f964c3a756ba67f263bc
+        Name: hunt-14
+        Kind: efi
+Architecture: x86-64
+       Phase: hibernated
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_1de4f69b17d341025d4e
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Waking machine mch_f964c3a756ba67f263bc
+│ Waiting for the machine mch_f964c3a756ba67f263bc to be running…
+          ID: mch_f964c3a756ba67f263bc
+        Name: hunt-14
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_1de4f69b17d341025d4e
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+another sleep did not wake it
+## started again from its disk
+Stopping machine mch_f964c3a756ba67f263bc
+│ Waiting for the machine mch_f964c3a756ba67f263bc to be stopped…
+          ID: mch_f964c3a756ba67f263bc
+        Name: hunt-14
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_1de4f69b17d341025d4e
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Starting machine mch_f964c3a756ba67f263bc
+│ Waiting for the machine mch_f964c3a756ba67f263bc to be running…
+          ID: mch_f964c3a756ba67f263bc
+        Name: hunt-14
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_1de4f69b17d341025d4e
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+41 2027-01-01T01:57:56 BugcheckCode=0 BugcheckParameter1=0x0 BugcheckParameter2=0x0 BugcheckParameter3=0x0 BugcheckParameter4=0x0 SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+01:58:16 round 14: 50 sleeps so far, 3 said nothing, 0 started again
+mch_e9f67a11c7361dec091d  hunt-15 answers after 20260 ms
+02:00:23 round 15: 54 sleeps so far, 3 said nothing, 0 started again
+mch_88f2f7da04c2082d7339  hunt-16 answers after 20200 ms
+02:02:43 round 16: 58 sleeps so far, 3 said nothing, 0 started again
+mch_82cb093c20921f2a7cbb  hunt-17 answers after 19313 ms
+02:04:53 round 17: 62 sleeps so far, 3 said nothing, 0 started again
+mch_552bd61006a803a68dca  hunt-18 answers after 20022 ms
+round 18, sleep 1: 
+  Windows says nothing
+## the machine
+          ID: mch_552bd61006a803a68dca
+        Name: hunt-18
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_b5e91c05ed06f68d1b0a
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+the host service says: {"error":"no machine of this worker has this address"}
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5275        4591          48        6508       10707
+## does its network answer?
+PING 10.64.0.4 (10.64.0.4) 56(84) bytes of data.
+
+--- 10.64.0.4 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2035ms
+
+## its hypervisor
+
+top - 02:07:30 up  1:31,  0 users,  load average: 2.76, 2.45, 2.58
+Threads:  17 total,   0 running,  17 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 33.5 us, 34.0 sy,  0.0 ni, 32.5 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15983.0 total,   4622.9 free,   5244.7 used,   6508.9 buff/cache     
+MiB Swap:   3072.0 total,   2983.4 free,     88.6 used.  10738.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  12872 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.46 virtax-+
+  12875 root      20   0 2086004 131564 128880 S   0.0   0.8   0:01.80 tokio-r+
+  12876 root      20   0 2086004 131564 128880 S   0.0   0.8   0:01.74 tokio-r+
+  12877 root      20   0 2086004 131564 128880 S   0.0   0.8   0:01.80 tokio-r+
+  12878 root      20   0 2086004 131564 128880 S   0.0   0.8   0:01.82 tokio-r+
+  12914 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.00 link-ds+
+  12915 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.00 changes+
+  12916 root      20   0 2086004 131564 128880 S   0.0   0.8   0:01.74 vhost-1+
+  12917 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.00 virtax-+
+  12918 root      20   0 2086004 131564 128880 S   0.0   0.8   0:29.33 virtax-+
+  12919 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.00 kvm-nx-+
+  12930 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.03 virtax-+
+  12933 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.00 virtax-+
+  12934 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.00 virtax-+
+  12935 root      20   0 2086004 131564 128880 S   0.0   0.8   0:02.18 virtax-+
+  16319 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.13 tokio-r+
+  31634 root      20   0 2086004 131564 128880 S   0.0   0.8   0:00.02 tokio-r+
+ls: cannot access '/sys/kernel/debug/kvm/12872-*': No such file or directory
+## what it said
+==> /run/virtax/vmm/vmm.18f682f5c2705648.log <==
+[2m2027-01-01T02:04:53.234857Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f682f5c2705648.sock
+[2m2027-01-01T02:05:39.311128Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m96
+[2m2027-01-01T02:05:39.311533Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine's state is read [3massets_us[0m[2m=[0m9 [3mdecoded_us[0m[2m=[0m76 [3mbytes[0m[2m=[0m38814
+[2m2027-01-01T02:05:39.328369Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"carried on" [3mtotal_us[0m[2m=[0m16813 [3msteps_us[0m[2m=[0m"vm=519 memory=116 chip=90 disks=12113 nets=525 devices=71 processors=207 set=2998 started=161 told=1"
+[2m2027-01-01T02:05:39.328427Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m17007 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f683007d9f10a3.log <==
+[2m2027-01-01T02:05:39.325336Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f683007d9f10a3.sock
+
+==> /run/virtax/vmm/vmm.18f6807cce4e1433.log <==
+[2m2027-01-01T01:19:34.719582Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807cce4e1433.sock
+[2m2027-01-01T01:19:34.977897Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m42
+[2m2027-01-01T01:19:35.009086Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m29796 [3msteps_us[0m[2m=[0m"vm=2699 memory=154 chip=133 disks=10964 nets=334 devices=64 processors=124 set=15140 started=172 told=0"
+[2m2027-01-01T01:19:35.009202Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m30162 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f6807c82b2056d.log <==
+[2m2027-01-01T01:19:33.447577Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6807c82b2056d.sock
+## another sleep
+Hibernating machine mch_552bd61006a803a68dca
+│ Waiting for the machine mch_552bd61006a803a68dca to be hibernated…
+          ID: mch_552bd61006a803a68dca
+        Name: hunt-18
+        Kind: efi
+Architecture: x86-64
+       Phase: hibernated
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_b5e91c05ed06f68d1b0a
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Waking machine mch_552bd61006a803a68dca
+│ Waiting for the machine mch_552bd61006a803a68dca to be running…
+          ID: mch_552bd61006a803a68dca
+        Name: hunt-18
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_b5e91c05ed06f68d1b0a
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+another sleep did not wake it
+## started again from its disk
+Stopping machine mch_552bd61006a803a68dca
+│ Waiting for the machine mch_552bd61006a803a68dca to be stopped…
+          ID: mch_552bd61006a803a68dca
+        Name: hunt-18
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_b5e91c05ed06f68d1b0a
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+Starting machine mch_552bd61006a803a68dca
+│ Waiting for the machine mch_552bd61006a803a68dca to be running…
+          ID: mch_552bd61006a803a68dca
+        Name: hunt-18
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_b5e91c05ed06f68d1b0a
+              eth0  net  net_6a97c61ac9e43f39f892  10.64.0.4  out: everything
+
+41 2027-01-01T02:08:41 BugcheckCode=0 BugcheckParameter1=0x0 BugcheckParameter2=0x0 BugcheckParameter3=0x0 BugcheckParameter4=0x0 SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+02:09:01 round 18: 63 sleeps so far, 4 said nothing, 0 started again
+FAILED  H1 63 sleeps of 18 new machines: 4 said nothing, 0 started again
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (2010 s)
+PASS    R2 virtax is installed, with its kernel module (148 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (13 s)
+PASS    W2 the image is on a disk of virtax's
+FAILED  H1 63 sleeps of 18 new machines: 4 said nothing, 0 started again

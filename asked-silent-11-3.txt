@@ -1,0 +1,176 @@
+## events
+ 216817  kvm_exit:
+ 216817  kvm_entry:
+  83490  kvm_cr:
+  79984  kvm_hv_hypercall_done:
+  79984  kvm_hv_hypercall:
+  33398  kvm_apic:
+  25052  kvm_page_fault:
+  25052  kvm_mmio:
+  25052  kvm_emulate_insn:
+  11303  kvm_apic_accept_irq:
+   8508  kvm_msr:
+   8501  kvm_hv_timer_state:
+   8429  kvm_inj_virq:
+   8427  kvm_eoi:
+     81  kvm_pv_tlb_flush:
+     76  kvm_pv_eoi:
+     72  kvm_vcpu_wakeup:
+     70  kvm_wait_lapic_expire:
+     70  kvm_ple_window_update:
+      8  kvm_msi_set_irq:
+## why it left the guest, and where
+  79984 reason hypercall rip 0xfffff8066fc00000
+  25047 reason npf rip 0xfffff806e104493a
+  17553 reason interrupt rip 0xfffff806e0e0911c
+   8349 reason write_cr8 rip 0xfffff806e1275a58
+   8349 reason write_cr8 rip 0xfffff806e12751dc
+   8349 reason write_cr8 rip 0xfffff806e0fd1261
+   8349 reason write_cr8 rip 0xfffff806e0fd1228
+   8349 reason write_cr8 rip 0xfffff806e0eb0b6a
+   8349 reason write_cr8 rip 0xfffff806e0eb0af7
+   8349 reason write_cr8 rip 0xfffff806e0eaf178
+   8349 reason write_cr8 rip 0xfffff806e0eaf133
+   8349 reason write_cr8 rip 0xfffff806e0eaf0d9
+   8349 reason write_cr8 rip 0xfffff806e0eaf0a6
+   8349 reason msr rip 0xfffff806e126e5dc
+    838 reason interrupt rip 0xfffff806e0e0911f
+    638 reason interrupt rip 0xfffff8066fc00003
+    152 reason msr rip 0xffffffffb24677e3
+    109 reason interrupt rip 0xfffff806e104493e
+     87 reason interrupt rip 0xfffff806e12751e0
+     72 reason hlt rip 0xffffffffb3797a0e
+     61 reason interrupt rip 0xfffff806e1276be8
+     58 reason interrupt rip 0xfffff806e0eaf0aa
+     45 reason interrupt rip 0xfffff806e0eaf0dd
+     39 reason interrupt rip 0xfffff806e0eb0afb
+     35 reason pause rip 0xfffff806e0e0911a
+     35 reason interrupt rip 0xfffff806e0fd122c
+     34 reason interrupt rip 0xfffff806e0fd1265
+     32 reason interrupt rip 0xfffff806e0eb0b6e
+     30 reason interrupt rip 0xfffff806e0eaf137
+     18 reason interrupt rip 0xfffff806e1275a5c
+     10 reason interrupt rip 0xfffff806e0e09122
+     10 reason interrupt rip 0xfffff806e0e09112
+      9 reason interrupt rip 0xfffff806e126e5de
+      9 reason interrupt rip 0xfffff806e0eaf17c
+      6 reason interrupt rip 0xfffff806e0e250f2
+      5 reason npf rip 0xffffffffb2b37090
+      5 reason msr rip 0xffffffffb2466531
+      5 reason interrupt rip 0xfffff806e0e507ab
+      4 reason interrupt rip 0xfffff806e0f068fe
+      3 reason interrupt rip 0xfffff806e0e507a8
+## ports
+## memory of devices
+   8349 mmio write len 4 gpa 0xfee003e0 val 0xa
+   8349 mmio write len 4 gpa 0xfee00380 val 0xf43
+   8349 mmio write len 4 gpa 0xfee00320 val 0xd1
+      5 mmio write len 2 gpa 0xc0013004 val 0x1
+## msrs
+   8349 msr_write 40000070 = 0x0
+      5 msr_read 3b = 0x0
+      2 msr_write 80b = 0x0
+      1 msr_write 6e0 = 0x3cc83affdba
+      1 msr_write 6e0 = 0x3cc83affcae
+      1 msr_write 6e0 = 0x3cc83affc94
+      1 msr_write 6e0 = 0x3cc7268edcc
+      1 msr_write 6e0 = 0x3cc408d27f6
+      1 msr_write 6e0 = 0x3cc010e52ee
+      1 msr_write 6e0 = 0x3cc006ae0df
+      1 msr_write 6e0 = 0x3cbffd59ef9
+      1 msr_write 6e0 = 0x3cbff405e1b
+      1 msr_write 6e0 = 0x3cbff405e19
+      1 msr_write 6e0 = 0x3cbff405d53
+      1 msr_write 6e0 = 0x3cbff405d23
+      1 msr_write 6e0 = 0x3cbfe15d9bb
+      1 msr_write 6e0 = 0x3cbfd8097b7
+      1 msr_write 6e0 = 0x3cbfd44a445
+      1 msr_write 6e0 = 0x3cbfd2f6313
+      1 msr_write 6e0 = 0x3cbfb2b90a7
+      1 msr_write 6e0 = 0x3cbfa964f20
+      1 msr_write 6e0 = 0x3cbfa964ed9
+      1 msr_write 6e0 = 0x3cbfa010cda
+      1 msr_write 6e0 = 0x3cbf9cf5545
+      1 msr_write 6e0 = 0x3cbf96bcb07
+      1 msr_write 6e0 = 0x3cbf93414c0
+      1 msr_write 6e0 = 0x3cbf93414ad
+      1 msr_write 6e0 = 0x3cbf93414a2
+      1 msr_write 6e0 = 0x3cbf93413c8
+      1 msr_write 6e0 = 0x3cbf479044a
+      1 msr_write 6e0 = 0x3cbe9189877
+      1 msr_write 6e0 = 0x3cbe883568c
+      1 msr_write 6e0 = 0x3cbe7ee148c
+      1 msr_write 6e0 = 0x3cbb5c9f9af
+      1 msr_write 6e0 = 0x3cbb534b6ed
+      1 msr_write 6e0 = 0x3cbb49f7518
+      1 msr_write 6e0 = 0x3cbae35a141
+      1 msr_write 6e0 = 0x3cbada05f6f
+      1 msr_write 6e0 = 0x3cbad0b1dd3
+      1 msr_write 6e0 = 0x3cbac75dbd5
+## cpuid
+## faults
+   8349 kvm_page_fault: vcpu 1 rip 0xfffff806e104493a address 0x00000000fee003e0 error_code 0x10000000f
+   8349 kvm_page_fault: vcpu 1 rip 0xfffff806e104493a address 0x00000000fee00380 error_code 0x10000000f
+   8349 kvm_page_fault: vcpu 1 rip 0xfffff806e104493a address 0x00000000fee00320 error_code 0x10000000f
+      5 kvm_page_fault: vcpu 0 rip 0xffffffffb2b37090 address 0x00000000c0013004 error_code 0x10000000f
+## the last of it
+    virtax-cpu-0-24241   [001] d..1.  4300.274754: kvm_entry: vcpu 0, rip 0xfffff8066fc00003 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274754: kvm_exit: vcpu 1 reason write_cr8 rip 0xfffff806e0fd1228 info1 0x8000000000000002 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274757: kvm_cr: cr_write 8 = 0xf
+    virtax-cpu-1-24242   [003] d..1.  4300.274760: kvm_entry: vcpu 1, rip 0xfffff806e0fd122c intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274765: kvm_exit: vcpu 1 reason write_cr8 rip 0xfffff806e0fd1261 info1 0x8000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274767: kvm_cr: cr_write 8 = 0xd
+    virtax-cpu-1-24242   [003] d..1.  4300.274771: kvm_entry: vcpu 1, rip 0xfffff806e0fd1265 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274778: kvm_exit: vcpu 1 reason write_cr8 rip 0xfffff806e0eaf133 info1 0x800000000000000c info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274780: kvm_cr: cr_write 8 = 0xf
+    virtax-cpu-1-24242   [003] d..1.  4300.274783: kvm_entry: vcpu 1, rip 0xfffff806e0eaf137 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274790: kvm_exit: vcpu 1 reason npf rip 0xfffff806e104493a info1 0x000000010000000f info2 0x00000000fee00320 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274793: kvm_page_fault: vcpu 1 rip 0xfffff806e104493a address 0x00000000fee00320 error_code 0x10000000f
+    virtax-cpu-1-24242   [003] .....  4300.274794: kvm_emulate_insn: 0:fffff806e104493a:41 89 14 00 (prot64)
+    virtax-cpu-1-24242   [003] .....  4300.274795: kvm_mmio: mmio write len 4 gpa 0xfee00320 val 0xd1
+    virtax-cpu-1-24242   [003] .....  4300.274795: kvm_apic: apic_write APIC_LVTT = 0xd1
+    virtax-cpu-1-24242   [003] d..1.  4300.274799: kvm_entry: vcpu 1, rip 0xfffff806e104493e intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274805: kvm_exit: vcpu 1 reason npf rip 0xfffff806e104493a info1 0x000000010000000f info2 0x00000000fee003e0 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274807: kvm_page_fault: vcpu 1 rip 0xfffff806e104493a address 0x00000000fee003e0 error_code 0x10000000f
+    virtax-cpu-1-24242   [003] .....  4300.274808: kvm_emulate_insn: 0:fffff806e104493a:41 89 14 00 (prot64)
+    virtax-cpu-1-24242   [003] .....  4300.274808: kvm_mmio: mmio write len 4 gpa 0xfee003e0 val 0xa
+    virtax-cpu-1-24242   [003] .....  4300.274809: kvm_apic: apic_write APIC_TDCR = 0xa
+    virtax-cpu-1-24242   [003] d..1.  4300.274812: kvm_entry: vcpu 1, rip 0xfffff806e104493e intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274818: kvm_exit: vcpu 1 reason npf rip 0xfffff806e104493a info1 0x000000010000000f info2 0x00000000fee00380 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274820: kvm_page_fault: vcpu 1 rip 0xfffff806e104493a address 0x00000000fee00380 error_code 0x10000000f
+    virtax-cpu-1-24242   [003] .....  4300.274821: kvm_emulate_insn: 0:fffff806e104493a:41 89 14 00 (prot64)
+    virtax-cpu-1-24242   [003] .....  4300.274821: kvm_mmio: mmio write len 4 gpa 0xfee00380 val 0xf43
+    virtax-cpu-1-24242   [003] .....  4300.274822: kvm_apic: apic_write APIC_TMICT = 0xf43
+    virtax-cpu-1-24242   [003] ...1.  4300.274823: kvm_hv_timer_state: vcpu_id 1 hv_timer 0
+    virtax-cpu-1-24242   [003] d..1.  4300.274826: kvm_entry: vcpu 1, rip 0xfffff806e104493e intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274832: kvm_exit: vcpu 1 reason write_cr8 rip 0xfffff806e0eaf178 info1 0x8000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274834: kvm_cr: cr_write 8 = 0xd
+    virtax-cpu-1-24242   [003] d..1.  4300.274837: kvm_entry: vcpu 1, rip 0xfffff806e0eaf17c intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274842: kvm_exit: vcpu 1 reason msr rip 0xfffff806e126e5dc info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274844: kvm_apic: apic_write APIC_EOI = 0x0
+    virtax-cpu-1-24242   [003] .....  4300.274844: kvm_eoi: apicid 1 vector 209
+    virtax-cpu-1-24242   [003] .....  4300.274845: kvm_msr: msr_write 40000070 = 0x0
+    virtax-cpu-1-24242   [003] d..1.  4300.274849: kvm_entry: vcpu 1, rip 0xfffff806e126e5de intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274854: kvm_exit: vcpu 1 reason write_cr8 rip 0xfffff806e1275a58 info1 0x8000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274855: kvm_cr: cr_write 8 = 0x9
+    virtax-cpu-1-24242   [003] d..1.  4300.274859: kvm_entry: vcpu 1, rip 0xfffff806e1275a5c intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-24241   [001] d..1.  4300.274860: kvm_exit: vcpu 0 reason hypercall rip 0xfffff8066fc00000 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-24241   [001] .....  4300.274861: kvm_hv_hypercall: code 0x8 fast var_cnt 0x0 rep_cnt 0x0 idx 0x0 in 0x10edd000 out 0x0
+    virtax-cpu-0-24241   [001] .....  4300.274862: kvm_hv_hypercall_done: result 0x0
+    virtax-cpu-0-24241   [001] d..1.  4300.274864: kvm_entry: vcpu 0, rip 0xfffff8066fc00003 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.274906: kvm_exit: vcpu 1 reason hypercall rip 0xfffff8066fc00000 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.274909: kvm_hv_hypercall: code 0x8 fast var_cnt 0x0 rep_cnt 0x0 idx 0x0 in 0xdbc88000 out 0x0
+    virtax-cpu-1-24242   [003] .....  4300.274909: kvm_hv_hypercall_done: result 0x0
+    virtax-cpu-1-24242   [003] d..1.  4300.274913: kvm_entry: vcpu 1, rip 0xfffff8066fc00003 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-24241   [001] d..1.  4300.274970: kvm_exit: vcpu 0 reason hypercall rip 0xfffff8066fc00000 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-24241   [001] .....  4300.274971: kvm_hv_hypercall: code 0x8 fast var_cnt 0x0 rep_cnt 0x0 idx 0x0 in 0x10ede000 out 0x0
+    virtax-cpu-0-24241   [001] .....  4300.274972: kvm_hv_hypercall_done: result 0x0
+    virtax-cpu-0-24241   [001] d..1.  4300.274975: kvm_entry: vcpu 0, rip 0xfffff8066fc00003 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.275026: kvm_exit: vcpu 1 reason hypercall rip 0xfffff8066fc00000 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] .....  4300.275029: kvm_hv_hypercall: code 0x8 fast var_cnt 0x0 rep_cnt 0x0 idx 0x0 in 0xdbc89000 out 0x0
+    virtax-cpu-1-24242   [003] .....  4300.275029: kvm_hv_hypercall_done: result 0x0
+    virtax-cpu-1-24242   [003] d..1.  4300.275032: kvm_entry: vcpu 1, rip 0xfffff8066fc00003 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-24241   [001] d..1.  4300.275081: kvm_exit: vcpu 0 reason interrupt rip 0xfffff806e0e0911c info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-1-24242   [003] d..1.  4300.275082: kvm_exit: vcpu 1 reason interrupt rip 0xfffff806e0e0911c info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-24241   [001] d..1.  4300.275095: kvm_entry: vcpu 0, rip 0xfffff806e0e0911c intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-1-24242   [003] d..1.  4300.275098: kvm_entry: vcpu 1, rip 0xfffff806e0e0911c intr_info 0x00000000 error_code 0x00000000
