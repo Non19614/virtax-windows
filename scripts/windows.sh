@@ -48,6 +48,13 @@ said=$(in_windows build-1 powershell -NoProfile -Command '[DateTimeOffset]::UtcN
 still=$(in_windows build-1 powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); in_windows build-1 cmd /c 'type C:\Sashcord\sashcord.log'
 [ "${off#-}" -lt 2000 ] && [ "$still" = PING ]; say $? "D4 Windows slept, and woke with its program and the right time: $(cat "$OUT/wake.txt")"
 
+m=$(vx machine list | grep -w build-1 | id mch)
+
+part "D9 a Windows that says nothing"
+sashcord sleep build-1; node "$HERE/scripts/silence.mjs" wake build-1 | tee "$OUT/silence.txt"; still=$(in_windows build-1 powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); now=$(vx machine list | grep -w build-1 | id mch); echo "it was $m and is $now, and $pid in it is $still"
+[ "$still" = PING ] && [ "$now" != "$m" ] && grep -q 'at try 2' "$OUT/silence.txt" && [ "$(vx point list | grep -c asleep)" = 0 ]; say $? "D9 a wake that was made to say nothing was put back with its program: $(tail -1 "$OUT/silence.txt")"; m=$now
+node "$HERE/scripts/silence.mjs" start ready shy | tee "$OUT/silence-copy.txt"; still=$(in_windows shy powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); [ "$still" = PING ] && grep -q 'at try 2' "$OUT/silence-copy.txt"; say $? "D9 so was a copy: $(tail -1 "$OUT/silence-copy.txt")"; sashcord remove shy
+
 part "D5 no way out"
 c=$(vx machine list | grep copy-1 | id mch); vx machine egress "$c" eth0 --none
 in_windows copy-1 powershell -NoProfile -Command '$t = New-Object Net.Sockets.TcpClient; try { if ($t.ConnectAsync("1.1.1.1", 443).Wait(5000)) { "out" } else { "shut in" } } catch { "shut in" }' | tee "$OUT/shut.txt"

@@ -30,7 +30,7 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: [hunt-now-1, hunt-now-2, hunt-now-3, hunt-now-4, hunt-noshadow-1, hunt-noshadow-2, hunt-noshadow-3, hunt-noshadow-4, hunt-noshadow-5, hunt-one-1, hunt-one-2, hunt-one-3, hunt-one-4, hunt-filled-1, hunt-filled-2, hunt-filled-3, hunt-filled-4, hunt-filled-5] } }
+    strategy: { fail-fast: false, matrix: { run: [checks-1, checks-2, checks-3, hunt-kept-1, hunt-kept-2, hunt-kept-3, hunt-kept-4, hunt-kept-5, hunt-kept-6, hunt-kept-7, hunt-kept-8] } }
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     steps:

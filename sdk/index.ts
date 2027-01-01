@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { open } from "node:fs/promises";
 import { Duplex as NodeDuplex, Readable } from "node:stream";
 import { createGzip } from "node:zlib";
-import { GiB, MiB, type Client, type Device, type Disk, type DiskId, type Duplex, type EfiMachine, type EfiPoint, type Machine, type MachineId, type Network, type NodeName, type OciMachine, type PointId, type Ref } from "virtax";
+import { GiB, MiB, type Client, type Described, type Device, type Disk, type DiskId, type Duplex, type EfiMachine, type EfiPoint, type Machine, type MachineId, type Network, type NodeName, type OciMachine, type PointId, type Ref } from "virtax";
 
 export interface Said {
   readonly code: number;
@@ -37,6 +37,14 @@ export interface Status {
   readonly corrected?: number;
 }
 
+/** A Windows that was woken. */
+export interface Woken extends Status {
+  /** The machine it runs in now: the one that slept, or another with its name and a new id and address if that one said nothing. */
+  readonly machine: EfiMachine;
+  /** How many times it was put back from what was saved. */
+  readonly tries: number;
+}
+
 export class SashcordError extends Error {
   override readonly name = "SashcordError";
 }
@@ -44,6 +52,17 @@ export class SashcordError extends Error {
 const DOOR = "sashcord-door";
 const DOOR_PORT = 7411;
 const DOOR_IMAGE = "docker.io/library/busybox:1.37";
+
+/** How long to wait for a Windows that was put back from what was saved. */
+export interface Checked {
+  /** Seconds a Windows may say nothing before it is given up for silent: 10 after a wake and 30 in a new machine, unless given. */
+  patience?: number;
+  /** Told of each machine that said nothing, before another takes its place. */
+  onSilent?: (machine: EfiMachine) => void;
+}
+
+/** How often a Windows is put back from one saved state, before Sashcord gives up on it. */
+const TRIES = 3;
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -261,8 +280,30 @@ export class Sashcord {
     return this.#machine(made);
   }
 
-  /** Starts a Windows machine from a template: already running, with a name, an address and a clock of its own. */
-  async start(template: EfiPoint, name: string): Promise<EfiMachine> {
+  /**
+   * Starts a Windows machine from a template: already running, with a name, an address and a clock of its own. One that says nothing
+   * is ended, and another is started from the same template.
+   */
+  async start(template: EfiPoint, name: string, options: Checked = {}): Promise<EfiMachine> {
+    return (await this.#putBack(template, { name }, 1, options.patience ?? 30, options.onSilent)).machine;
+  }
+
+  /** Starts machines from `point` until Windows answers in one. Each that says nothing for its `patience`, in seconds, is removed. */
+  async #putBack(point: EfiPoint, as: Described & { name: string }, first: number, patience: number, onSilent?: Checked["onSilent"]): Promise<{ machine: EfiMachine; tries: number }> {
+    for (let tries = first; ; tries++, patience *= 2) {
+      const made = await this.#carryOn(point, as);
+      if (await this.#speaks(made.id, patience)) {
+        await this.ready(made.id);
+        return { machine: await this.#machine(made), tries };
+      }
+      onSilent?.(made);
+      await this.remove(made.id);
+      if (tries >= TRIES) throw new SashcordError(`Windows said nothing in "${as.name}", ${tries} times. What was saved is still there: ${point.id}`);
+    }
+  }
+
+  /** A machine that carries on from `point`, with disks of its own. */
+  async #carryOn(point: EfiPoint, as: Described & { name: string }): Promise<EfiMachine> {
     const client = this.#client;
     const { device } = client.machine;
     const devices: Device[] = [];
@@ -270,23 +311,36 @@ export class Sashcord {
     let boot: Disk | undefined;
     let made: EfiMachine | undefined;
     try {
-      for (const each of template.shape.devices) {
+      for (const each of point.shape.devices) {
         if (each.kind === "net") devices.push(device.net({ name: each.name, network: each.network, ...(each.egress ? { egress: each.egress } : {}) }));
         else {
-          const disk = await client.disk.copy(template.disks[each.name]!, { name: `${name}-${each.name}` });
+          const disk = await client.disk.copy(point.disks[each.name]!, { name: `${as.name}-${each.name}` });
           copies.push(disk);
           if (each.name === "boot") boot = disk;
           else devices.push(device.block({ name: each.name, disk }));
         }
       }
-      made = await client.machine.create({ name, from: await client.image.point(template, boot ? { disk: boot } : {}), devices });
+      made = await client.machine.create({ ...as, from: await client.image.point(point, boot ? { disk: boot } : {}), devices });
       await client.machine.until(made, "running");
-      await this.ready(made.id);
-      return await this.#machine(made);
+      return made;
     } catch (error) {
       if (made === undefined) for (const disk of copies) await client.disk.remove(disk).catch(() => {});
       throw error;
     }
+  }
+
+  /** Whether Windows says anything from now on, within `patience` seconds. What it said before does not count. */
+  async #speaks(machine: MachineId, patience: number): Promise<boolean> {
+    const since = performance.now();
+    let until = Infinity;
+    while (performance.now() < until) {
+      const { here, ago } = await this.status(machine);
+      if (here && (ago ?? Infinity) < performance.now() - since) return true;
+      // Counted from the first answer: the way to the host service may have had to be made first.
+      if (until === Infinity) until = performance.now() + patience * 1000;
+      await sleep(100);
+    }
+    return false;
   }
 
   /** Ends a Windows machine at once, and removes it with its disks. */
@@ -320,14 +374,32 @@ export class Sashcord {
     await this.#client.machine.hibernate(machine, { wait: true });
   }
 
-  /** Wakes it where it was, with the right time. */
-  async wake(machine: EfiMachine): Promise<Status> {
-    await this.#client.machine.wake(machine, { wait: true });
-    const awake = performance.now();
+  /**
+   * Wakes it where it was, with the right time. What was saved is kept until Windows answers. If it says nothing for `patience`
+   * seconds, it is put back from the same save in another machine with its name, and the silent one is removed. That one gets `again`
+   * seconds to say something, and a third twice as many.
+   */
+  async wake(machine: EfiMachine, options: Checked & { again?: number } = {}): Promise<Woken> {
+    const client = this.#client;
+    const name = machine.name ?? machine.id;
+    const saved = await client.machine.capture(machine, { name: `${name}-asleep` }, { wait: true });
+    let now = machine;
+    let tries = 1;
+    await client.machine.wake(machine, { wait: true });
+    if (!(await this.#speaks(machine.id, options.patience ?? 10))) {
+      options.onSilent?.(machine);
+      await client.machine.stop(machine, { force: true });
+      await client.machine.until(machine, "stopped");
+      await client.machine.update(machine, { name: `${name}-silent` });
+      ({ machine: now, tries } = await this.#putBack(saved, { name, ...(machine.labels ? { labels: machine.labels } : {}), ...(machine.tags ? { tags: machine.tags } : {}) }, 2, options.again ?? 30, options.onSilent));
+      await this.remove(machine);
+    }
     for (;;) {
-      const status = await this.ready(machine);
-      // What it said before it slept may still be fresh: only what it has said since counts.
-      if ((status.ago ?? Infinity) < performance.now() - awake && Math.abs(status.drift ?? Infinity) < 500) return status;
+      const status = await this.ready(now);
+      if (Math.abs(status.drift ?? Infinity) < 500) {
+        await client.point.remove(saved);
+        return { ...status, machine: await this.#machine(now), tries };
+      }
       await sleep(50);
     }
   }

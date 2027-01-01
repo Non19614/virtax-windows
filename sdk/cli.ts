@@ -3,7 +3,7 @@ import { createReadStream, createWriteStream } from "node:fs";
 import { basename } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { parseArgs } from "node:util";
-import { connect, type Client, type EfiPoint, type NetworkId } from "virtax";
+import { connect, type Client, type EfiMachine, type EfiPoint, type NetworkId } from "virtax";
 import { Sashcord, SashcordError } from "./index.js";
 
 const HELP = `sashcord: Windows machines on virtax
@@ -37,6 +37,7 @@ function split(rest: readonly string[]): { options: string[]; command: string[] 
   const at = rest.indexOf("--");
   return at < 0 ? { options: [], command: [...rest] } : { options: rest.slice(0, at), command: rest.slice(at + 1) };
 }
+const checked = { onSilent: (machine: EfiMachine): void => console.error(`${machine.id} said nothing: another is put back from the same save`) };
 const written = { onOutput: (bytes: Uint8Array, stream: "output" | "errors"): void => void (stream === "output" ? process.stdout : process.stderr).write(bytes) };
 
 async function template(client: Client, name: string): Promise<EfiPoint> {
@@ -99,7 +100,7 @@ async function main(): Promise<number> {
       case "start": {
         const [from = "", ...names] = need(2);
         const point = await template(client, from);
-        await Promise.all(names.map(async (name) => console.log(`${(await sashcord.start(point, name)).id}  ${name} answers under its own name after ${took()}`)));
+        await Promise.all(names.map(async (name) => console.log(`${(await sashcord.start(point, name, checked)).id}  ${name} answers under its own name after ${took()}`)));
         return 0;
       }
       case "load": {
@@ -141,8 +142,8 @@ async function main(): Promise<number> {
         console.log(`asleep after ${took()}`);
         return 0;
       case "wake": {
-        const status = await sashcord.wake(await sashcord.find(need(1)[0]!));
-        console.log(`awake after ${took()}, its clock right to ${Math.abs(status.drift ?? 0)} ms (it was ${Math.abs(status.corrected ?? 0)} ms wrong)`);
+        const status = await sashcord.wake(await sashcord.find(need(1)[0]!), checked);
+        console.log(`awake after ${took()}, ${status.tries > 1 ? `in ${status.machine.id}, at try ${status.tries}, ` : ""}its clock right to ${Math.abs(status.drift ?? 0)} ms (it was ${Math.abs(status.corrected ?? 0)} ms wrong)`);
         return 0;
       }
       default:

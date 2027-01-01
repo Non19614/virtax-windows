@@ -44,3 +44,11 @@ On an AMD EPYC 7763, D1, D2, D3, D5, D6 and **D7** passed, with 27.1 s for three
 | D8, one command in a Windows of its own | 14.8 s | 14.9 s | 16.8 s | 23.1 s | 17.8 s |
 
 Three more **FAILED**, one each at W3, D4 and D7. PASS-WINDOWS.md says why.
+
+## Written before the run on the branch check-every-wake, 1 January 2027
+
+On AMD a Windows that is put back from its saved state now and then says nothing (PASS-WINDOWS.md, "the silent wake"). The same saved state is good nearly every time, so Sashcord now keeps it until Windows answers, and puts it back again when it does not.
+
+- **D9** A Windows whose wake is made to say nothing (its machine is paused the moment it runs) is put back from the same save, with its name and the program that ran in it. So is a copy. No save is left behind.
+- **D1 to D8 and W7** as before, with a check at every wake.
+- **H1** On AMD, sleeps and copies for 50 minutes on each computer: no Windows lost, and none without its program. It says something only if some said nothing and were put back.

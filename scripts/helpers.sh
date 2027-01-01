@@ -46,6 +46,7 @@ naps() { # machine, how many
   for i in $(seq "$2"); do
     sashcord sleep "$1" >/dev/null; sleep $((i % 4 * 15 + 2)); now=$(date +%s%N); timeout 90 node "$HERE/dist/sdk/cli.js" wake "$1" > /tmp/woke 2>&1; now=$(since "$now"); [ "$now" -gt "$slowest" ] && slowest=$now
     sleep 12 # it fell over 9 seconds after it woke, when it did
+    grep -q 'said nothing' /tmp/woke && echo "  sleep $i: $(tail -1 /tmp/woke)"
     if ! in_windows "$1" tasklist /FI "PID eq $pid" | grep -qi ping; then
       echo "  sleep $i: $(cat /tmp/woke)"
       if answers "$1" 90; then crashed=$((crashed + 1)); echo "  sleep $i: Windows started again"; why "$1"
