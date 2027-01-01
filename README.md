@@ -8,6 +8,13 @@ $ sashcord run ready --put installer.ps1 'C:\installer.ps1' -- powershell -File 
 
 That starts a Windows Server 2025 that is already running, puts a file in it, runs a command, brings back the output and the exit code, and removes the machine.
 
+**Look here first:**
+
+- **What it does with virtax:** it uses points, hibernation, host services, tunnels and machines that start their own system, and it changes the hypervisor in two places.
+- **What was hard:** nothing said why Windows stopped. I found one cause by starting the same image in another hypervisor with one setting on and off, and the other from the stop code Windows wrote down. Both are in [How it works](#how-it-works).
+- **How I know it works:** each pass mark was written before its run, on computers anybody can use for free. The failed runs are still in [results/](results).
+- **How to run it:** [one command](#run-it) on an empty Linux server.
+
 ## The problem
 
 - virtax's home page shows a Windows machine. On 0.1.29, Windows Server 2025 stops as its kernel starts, and stays there. I saw it on Intel and on AMD.
@@ -62,9 +69,39 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 - **The service in Windows** ([windows/Sashcord.cs](windows/Sashcord.cs)) opens no port. It asks the host service once a second who it is and what time it is. After a copy or a sleep it puts the name and the clock right. Its commands come the same way.
 - **The door** is a small machine that passes virtax's tunnel on to the host service. Only a machine of that name may ask for anything, and only who holds an API key can make one.
 
-## Use it
+### Every wake is checked
 
-You need a virtax 0.1.29 cluster on x86-64, a way onto its workers, and Node 22.
+On AMD, a Windows that is put back from its saved state now and then says nothing ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows answers. When nothing is heard for 10 seconds, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. A new copy is checked the same way.
+
+## Run it
+
+On a Linux server that does nothing else, with KVM, Linux 6.17 or later (Ubuntu 26.04 has it), 12 GiB of memory and 90 GB free:
+
+```bash
+git clone https://github.com/Non19614/sashcord && cd sashcord
+./setup.sh --check   # only looks whether the server will do
+./setup.sh
+```
+
+It installs virtax and Sashcord, builds the changed hypervisor, installs Windows with nobody at the keyboard, and then starts a Windows, runs a command in it, puts it to sleep and wakes it. It asks before it changes anything. If it stops halfway, run it again: it goes on from there. Windows comes from Microsoft as the 180-day evaluation version, and going on means you accept Microsoft's terms.
+
+Then:
+
+```bash
+. ~/sashcord-server/env.sh
+sashcord create windows build-1                   # a Windows from the image
+sashcord exec build-1 -- hostname                 # a command in it
+sashcord template build-1 ready                   # keep it as it is now, running
+sashcord start ready test-1 test-2 test-3         # three more, already running
+sashcord sleep test-1 && sashcord wake test-1     # away, and back where it was
+```
+
+`sashcord help` lists the rest: `put`, `get`, `copy`, `run`, `remove`.
+
+<details>
+<summary>On a virtax cluster you already have</summary>
+
+It has to be virtax 0.1.29 on x86-64, and you need Node 22.
 
 ```bash
 git clone https://github.com/Non19614/sashcord && cd sashcord && npm ci && npm run build && npm link
@@ -79,18 +116,13 @@ bash scripts/install-vmm.sh vmm/virtax-vmm
 #    at = "10.64.255.200"
 #    image = "ghcr.io/non19614/sashcord-host:0.1.0"
 
-# 3. A Windows image, installed with nobody at the keyboard (about 10 minutes, on a Linux computer with KVM).
-#    It comes from Microsoft, as the 180-day evaluation version, and running this means you accept Microsoft's terms.
+# 3. A Windows image, and onto virtax.
 bash scripts/build-image.sh 2025 ~/windows
-
-# 4. Onto virtax, and running.
 export VIRTAX_API=... VIRTAX_API_KEY=...
 sashcord load ~/windows/windows.raw windows
-sashcord create windows build-1
-sashcord exec build-1 -- hostname
-sashcord template build-1 ready
-sashcord start ready test-1 test-2 test-3
 ```
+
+</details>
 
 From TypeScript:
 
@@ -104,11 +136,23 @@ const template = await sashcord.template(build);
 const { code, output } = await sashcord.run(template, ["powershell", "-File", "C:\\test.ps1"], { files: { "C:\\test.ps1": script } });
 ```
 
-`sashcord help` lists the rest: `put`, `get`, `copy`, `sleep`, `wake`, `remove`.
+## Questions
+
+**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes, so I report both faults to them. Once they are mended there, Sashcord needs only its host service.
+
+**Why not use SSH or WinRM?** Both need a port open in Windows, a password, and a network that lets you in. They also do not put the name and the clock right after a copy or a sleep. Sashcord opens no port, and works in a Windows that may reach nothing outside.
+
+**Can one Windows reach another through it?** No. virtax tells the host service which machine is calling, and a machine gets only its own calls. Another machine that asks is refused, which is check D6.
+
+**What happens to my programs in a copy or a sleep?** They go on where they were. The checks start a program first, and look for the same process afterwards.
+
+**Is the time in the table real?** It is from free GitHub computers, with virtax running inside a cloud machine. I have not measured a server of its own.
+
+**Can I see it run without a server?** Yes. Fork this repository and start the workflow "Windows on virtax" or "One command". The logs show each step.
 
 ## What it does not do
 
-- **On AMD, a machine that is put back from its saved state now and then says nothing, and I do not know why yet.** It happened at wakes and once at a copy, with and without the second change, and never on Intel. A run that looks for it is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), under "The silent wake".
+- **On AMD, a machine that is put back from its saved state now and then says nothing, and I do not know why yet.** It was lost in 22 of 2,594 restores, with and without the second change. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that answers first and crashes seconds later is not caught. What I tried is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), under "The silent wake".
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
 - **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. A machine that moves between workers was not tried.
 - **Commands run as SYSTEM.** There is no choice of user yet.
