@@ -1,0 +1,1 @@
+F3 without the second change, on a processor with shadow stacks: 2 of 10 sleeps lost it; the slowest wake took 41750 ms
