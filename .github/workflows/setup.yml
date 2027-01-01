@@ -1,0 +1,29 @@
+# setup.sh on an empty computer, as somebody would run it, and once more when all is there.
+name: One command
+on: { workflow_dispatch: , push: { paths: [setup.sh, .github/workflows/setup.yml] } }
+permissions: { contents: write } # only to keep the log
+jobs:
+  setup:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - { uses: oven-sh/setup-bun@v2, with: { bun-version: 1.4.4 } }
+      - name: Sashcord's host service as it is here, in a registry that forgets it after a day
+        run: |
+          npm ci --no-audit --no-fund; npm run host; image="ttl.sh/sashcord-setup-${{ github.run_id }}-${{ github.run_attempt }}:1d"
+          docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"; echo "SASHCORD_IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Take away what an empty server does not have
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup "$AGENT_TOOLSDIRECTORY" ~/.cargo ~/.rustup ~/.bun node_modules dist out
+          sudo rm -f /usr/local/bin/node /usr/local/bin/npm /usr/local/bin/npx /usr/bin/protoc /usr/local/bin/protoc; hash -r; for each in node cargo protoc bun; do command -v $each && echo "$each is still here"; done; df -h /
+      - name: One command
+        shell: bash
+        run: env -i HOME="$HOME" USER="$USER" TERM=dumb PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SASHCORD_IMAGE="$SASHCORD_IMAGE" ./setup.sh --yes 2>&1 | tee said.txt; exit "${PIPESTATUS[0]}"
+      - name: Again, when all is there
+        shell: bash
+        run: env -i HOME="$HOME" USER="$USER" TERM=dumb PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SASHCORD_IMAGE="$SASHCORD_IMAGE" ./setup.sh --yes 2>&1 | tee again.txt; exit "${PIPESTATUS[0]}"
+      - name: Keep the log at refs/logs/setup, where anybody can read it
+        if: always()
+        run: mkdir -p kept && cp -r ~/sashcord-server/logs said.txt again.txt kept/ 2>/dev/null; bash scripts/keep.sh kept setup
+        env: { LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }

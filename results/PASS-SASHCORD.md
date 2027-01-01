@@ -52,3 +52,8 @@ On AMD a Windows that is put back from its saved state now and then says nothing
 - **D9** A Windows whose wake is made to say nothing (its machine is paused the moment it runs) is put back from the same save, with its name and the program that ran in it. So is a copy. No save is left behind.
 - **D1 to D8 and W7** as before, with a check at every wake.
 - **H1** On AMD, sleeps and copies for 50 minutes on each computer: no Windows lost, and none without its program. It says something only if some said nothing and were put back.
+
+## Written before the first run of setup.sh, 1 January 2027
+
+- **S1** On an empty computer, with no Rust, Node or virtax, `./setup.sh --yes` ends with a Windows that started, ran a command, slept, woke and answered.
+- **S2** Run again, it does none of the finished steps twice, and ends well.
