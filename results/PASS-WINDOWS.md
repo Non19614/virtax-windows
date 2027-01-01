@@ -221,3 +221,18 @@ Stopped once every group had lost a Windows, since that was the question.
 
 So it is not the shadow stacks, not two processors waiting for each other, and not pages that come in while Windows runs. **I do not know the cause, and I stop looking for it here.** What can be said is that it happens on AMD, as a machine is put back, in about 1 restore of 100, and that the same saved state is good the next time. Sashcord is built on that last part: see PASS-SASHCORD.md, D9 and H1.
 
+## Written before the run on virtax 0.1.30, 1 January 2027
+
+virtax 0.1.30 came out on 1 January at 05:47 UTC, after all the runs above. Both changes are still needed there, and both still fit: the first as it was, the second with one line in another place. Two of virtax's own changes touch what a wake goes through:
+
+- A processor's nested state is now saved and put back. 0.1.29 left it out without saying so.
+- A machine that is held still now finishes what its processors had begun, such as a write across two pages. 0.1.29 stopped in the middle.
+
+So the silent wake may be gone. The same sleeps and copies as in the run of the wake check (`scripts/hunt.sh`), on as many AMD computers as GitHub gives. On 0.1.29 they said nothing 16 times of 2,040.
+
+- **G1** At least 1,500 wakes and copies, and **none** says nothing: 0.1.30 mended it. At the old rate, that would come by chance less than once in 100,000 times.
+- **G2** If one or more say nothing, neither change was the cause, and the README goes on saying that it is not known.
+- **G3** Whether Windows was ever seen to run a hypervisor of its own, which 0.1.30 writes down. If it never was, the nested state cannot have been the cause, whatever G1 says.
+- **W0 to W7, D1 to D9** all pass on 0.1.30, on Intel and on AMD. On 0.1.30 as released, Windows still does not start (W0).
+- **S1 and S2** setup.sh passes on an empty computer with 0.1.30.
+

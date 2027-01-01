@@ -27,5 +27,6 @@ while [ "$(date +%s)" -lt "$until" ]; do
   told > "$OUT/compare.txt"; bash "$HERE/scripts/keep.sh" "$OUT" "${ARM:-hunt-kept-1}"
 done
 told | tee "$OUT/compare.txt"; echo "left behind: $(vx point list | grep -c asleep) saves, $(vx machine list | grep -c silent) silent machines"
+echo "G3 virtax saw a hypervisor inside a machine $( { sudo journalctl --no-pager; sudo find /var/lib/virtax /var/log -type f -size -50M -name '*log*' -exec cat {} + 2>/dev/null; } | grep -ac 'runs a hypervisor of its own') times" | tee -a "$OUT/compare.txt"
 [ $wakes -gt 0 ] && [ $((lost + gone)) = 0 ] && [ "$(vx point list | grep -c asleep)" = 0 ]; say $? "H1 $(told)"
 whole=yes

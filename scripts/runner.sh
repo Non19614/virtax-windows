@@ -45,7 +45,7 @@ image = "'"$SASHCORD"'"'
 cat > cluster.toml <<T
 [release]
 url = "https://storage.googleapis.com/virtax-releases"
-version = "0.1.29"
+version = "0.1.30"
 [cluster]
 ssh = "$USER@$at"
 at = "$at"

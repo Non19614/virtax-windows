@@ -1,21 +1,21 @@
 diff --git a/worker/vmm/proto/virtax/vmm/saved.proto b/worker/vmm/proto/virtax/vmm/saved.proto
-index d1f7260..7f63092 100644
+index 5561794..cc86dd6 100644
 --- a/worker/vmm/proto/virtax/vmm/saved.proto
 +++ b/worker/vmm/proto/virtax/vmm/saved.proto
-@@ -44,6 +44,8 @@ message Processor {
+@@ -57,6 +57,8 @@ message Processor {
    bytes events = 10;
    uint32 tsc_khz = 11;
    // arm64: every register KVM_GET_REG_LIST names, as KVM_GET_ONE_REG reads it.
 +  // x86-64: where the shadow stack is, for a machine that has shadow stacks;
 +  // none in a state of a build before.
    repeated Register registers = 12;
- }
- 
+   // x86-64: what the processor holds of a hypervisor the machine runs itself
+   // (VMX operation, or its own guest running on it), as KVM_GET_NESTED_STATE
 diff --git a/worker/vmm/src/vm/arch/x86_64/state.rs b/worker/vmm/src/vm/arch/x86_64/state.rs
-index 7b5d163..144c796 100644
+index bfdd1f7..4f9741e 100644
 --- a/worker/vmm/src/vm/arch/x86_64/state.rs
 +++ b/worker/vmm/src/vm/arch/x86_64/state.rs
-@@ -139,6 +139,34 @@ fn read_msrs(vcpu: &VcpuFd, indices: &[u32]) -> anyhow::Result<Vec<kvm_msr_entry
+@@ -286,6 +286,34 @@ fn read_msrs(vcpu: &VcpuFd, indices: &[u32]) -> anyhow::Result<Vec<kvm_msr_entry
      Ok(read)
  }
  
@@ -48,22 +48,23 @@ index 7b5d163..144c796 100644
 +}
 +
  pub fn save_processor(vcpu: &VcpuFd, host: &Host) -> anyhow::Result<saved::Processor> {
-     let mut last = std::time::Instant::now();
-     let mut took = Vec::with_capacity(11);
-@@ -192,7 +220,7 @@ pub fn save_processor(vcpu: &VcpuFd, host: &Host) -> anyhow::Result<saved::Proce
-             .collect(),
-         events: bytes(&events),
-         tsc_khz,
--        registers: Vec::new(),
-+        registers: shadow_stack(vcpu, cpuid.as_slice())?,
-     })
+     save_processor_as(vcpu, host, crate::vm::InSmm::Refused).map(|(processor, _)| processor)
  }
- 
-@@ -375,6 +403,12 @@ pub fn restore_processor(
-             return Err(crate::vm::NotTaken(format!("MSR {:#x}", refused.index)).into());
+@@ -375,7 +403,7 @@ pub fn save_processor_as(
+                 .collect(),
+             events: bytes(&events),
+             tsc_khz,
+-            registers: Vec::new(),
++            registers: shadow_stack(vcpu, cpuid.as_slice())?,
+             nested,
+         },
+         without,
+@@ -743,6 +771,13 @@ pub fn restore_processor(
          }
      }
-+    // None in the state of a build before, which did not keep it.
+     set_nested_state(vcpu, saved, host)?;
++    // None in the state of a build before, which did not keep it. After the nested
++    // state, so that it is the shadow stack of whatever the processor ran.
 +    for register in &saved.registers {
 +        vcpu.set_one_reg(register.id, &register.value)
 +            .map_err(anyhow::Error::from)
@@ -72,7 +73,7 @@ index 7b5d163..144c796 100644
      let mut events: kvm_vcpu_events = read(&saved.events, "pending events")?;
      nmi_cut_short(&mut events);
      vcpu.set_vcpu_events(&events)
-@@ -1798,6 +1832,45 @@ mod tests {
+@@ -2685,6 +2720,45 @@ mod tests {
          );
      }
  

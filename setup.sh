@@ -7,7 +7,7 @@
 #   --check        only look whether this server will do
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; folder="$HOME/sashcord-server"; yes=; only_check=
-release=0.1.29; image="${SASHCORD_IMAGE:-ghcr.io/non19614/sashcord-host:0.1.0}"; releases=https://storage.googleapis.com/virtax-releases
+release=0.1.30; image="${SASHCORD_IMAGE:-ghcr.io/non19614/sashcord-host:0.1.0}"; releases=https://storage.googleapis.com/virtax-releases
 while [ $# -gt 0 ]; do
   case $1 in
     --yes) yes=1 ;; --check) only_check=1 ;; --folder) folder="${2:?--folder needs a folder}"; shift ;;

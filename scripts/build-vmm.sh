@@ -2,7 +2,7 @@
 # Builds virtax's hypervisor (virtax-vmm) with the change Windows needs: build-vmm.sh FOLDER
 # virtax's source is its own, under its own licence (the hypervisor: PolyForm Noncommercial 1.0.0 with virtax's exception for small companies).
 set -euo pipefail
-to=$(mkdir -p "$1" && cd "$1" && pwd); here="$(cd "$(dirname "$0")/.." && pwd)"; release=0.1.29; zig=0.17.1
+to=$(mkdir -p "$1" && cd "$1" && pwd); here="$(cd "$(dirname "$0")/.." && pwd)"; release=0.1.30; zig=0.17.1
 work=$(mktemp -d); cd "$work"
 sudo apt-get update -qq; sudo apt-get install -y -qq build-essential "linux-headers-$(uname -r)" xz-utils >/dev/null
 curl -fsSL -o zig.tar.xz "https://ziglang.org/download/$zig/zig-x86_64-linux-$zig.tar.xz"
