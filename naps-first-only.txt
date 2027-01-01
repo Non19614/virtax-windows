@@ -1,0 +1,41 @@
+  sleep 1: awake after 33670 ms, its clock right to 359 ms (it was 259 ms wrong)
+  sleep 1: Windows started again
+1001 2027-01-01T03:28:01 param1=0x00000050 (0xfffffffffffffff8, 0x0000000000000044, 0xfffff8067799eaf9, 0x000000000000000e) param2=C:\WINDOWS\MEMORY.DMP param3=3ae9ed4c-d178-42e8-baf7-309a4e403019
+41 2027-01-01T03:27:44 BugcheckCode=80 BugcheckParameter1=0xfffffffffffffff8 BugcheckParameter2=0x44 BugcheckParameter3=0xfffff8067799eaf9 BugcheckParameter4=0xe SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+C:\Windows\MEMORY.DMP 312811275
+C:\Windows\Minidump\010127-11031-01.dmp 467876
+  sleep 3: awake after 33907 ms, its clock right to 3 ms (it was 273 ms wrong)
+  sleep 3: Windows started again
+1001 2027-01-01T03:30:37 param1=0x00000050 (0xfffffffffffffff8, 0x0000000000000044, 0xfffff802e099eaf9, 0x000000000000000e) param2=C:\WINDOWS\MEMORY.DMP param3=6939a30d-d667-499f-9b7d-fa97cc03b317
+41 2027-01-01T03:30:21 BugcheckCode=80 BugcheckParameter1=0xfffffffffffffff8 BugcheckParameter2=0x44 BugcheckParameter3=0xfffff802e099eaf9 BugcheckParameter4=0xe SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+C:\Windows\MEMORY.DMP 277767733
+C:\Windows\Minidump\010127-10156-01.dmp 437556
+C:\Windows\Minidump\010127-11031-01.dmp 467876
+  sleep 4: awake after 39283 ms, its clock right to 1 ms (it was 373 ms wrong)
+  sleep 4: Windows started again
+1001 2027-01-01T03:31:48 param1=0x00000050 (0xfffffffffffffff8, 0x0000000000000044, 0xfffff801a759eaf9, 0x000000000000000e) param2=C:\WINDOWS\MEMORY.DMP param3=4088fde8-4c23-49c6-8af4-c11d385d65f5
+41 2027-01-01T03:31:31 BugcheckCode=80 BugcheckParameter1=0xfffffffffffffff8 BugcheckParameter2=0x44 BugcheckParameter3=0xfffff801a759eaf9 BugcheckParameter4=0xe SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+C:\Windows\MEMORY.DMP 282314757
+C:\Windows\Minidump\010127-10156-01.dmp 437556
+C:\Windows\Minidump\010127-10671-01.dmp 475060
+C:\Windows\Minidump\010127-11031-01.dmp 467876
+  sleep 9: awake after 31944 ms, its clock right to 122 ms (it was 15784 ms wrong)
+  sleep 9: Windows started again
+1001 2027-01-01T03:36:34 param1=0x00000050 (0xfffffffffffffff8, 0x0000000000000044, 0xfffff8057bb9eaf9, 0x000000000000000e) param2=C:\WINDOWS\MEMORY.DMP param3=5315866d-cd10-4f1a-897b-cb4c7759ee75
+41 2027-01-01T03:36:19 BugcheckCode=80 BugcheckParameter1=0xfffffffffffffff8 BugcheckParameter2=0x44 BugcheckParameter3=0xfffff8057bb9eaf9 BugcheckParameter4=0xe SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+C:\Windows\MEMORY.DMP 275749741
+C:\Windows\Minidump\010127-10156-01.dmp 437556
+C:\Windows\Minidump\010127-10671-01.dmp 475060
+C:\Windows\Minidump\010127-11031-01.dmp 467876
+C:\Windows\Minidump\010127-9125-01.dmp 466780
+  sleep 10: awake after 37145 ms, its clock right to 177 ms (it was 325 ms wrong)
+  sleep 10: Windows started again
+1001 2027-01-01T03:38:11 param1=0x00000050 (0xfffffffffffffff8, 0x0000000000000044, 0xfffff807cc39eaf9, 0x000000000000000e) param2=C:\WINDOWS\MEMORY.DMP param3=7975d3cb-d0ed-43aa-8bb3-d17e2571c32c
+41 2027-01-01T03:37:55 BugcheckCode=80 BugcheckParameter1=0xfffffffffffffff8 BugcheckParameter2=0x44 BugcheckParameter3=0xfffff807cc39eaf9 BugcheckParameter4=0xe SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+C:\Windows\MEMORY.DMP 279549845
+C:\Windows\Minidump\010127-10156-01.dmp 437556
+C:\Windows\Minidump\010127-10609-01.dmp 436844
+C:\Windows\Minidump\010127-10671-01.dmp 475060
+C:\Windows\Minidump\010127-11031-01.dmp 467876
+C:\Windows\Minidump\010127-9125-01.dmp 466780
+5 of 10 sleeps lost it (5 started again, 0 said nothing); the slowest wake took 39401 ms
