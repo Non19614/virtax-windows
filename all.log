@@ -1,0 +1,432 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 9V45 96-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  1 07:23 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  1 07:23 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  62 s, 2309 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  94 s, 4132 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  125 s, 4694 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  156 s, 4744 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  188 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  219 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  251 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  282 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  313 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  345 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  376 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  407 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  439 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  470 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  502 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  533 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  564 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  596 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  627 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  658 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  690 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  721 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  753 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  784 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  815 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  847 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  878 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  909 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  941 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  972 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1004 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1035 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1066 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1098 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1129 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1161 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1192 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1223 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1255 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1286 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1317 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1349 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1380 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1412 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1443 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1474 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1506 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+it took too long
+qemu-system-x86_64: terminating on signal 15 from pid 3967 ()
+once more
+installing
+  61 s, 2188 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  93 s, 3819 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  124 s, 4683 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  156 s, 4733 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  187 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  218 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  250 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  281 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  313 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  344 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  375 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  407 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  438 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  470 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  501 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  532 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  564 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  595 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  626 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  658 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  689 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  721 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  752 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  783 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  815 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  846 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  877 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  909 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  940 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  972 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1003 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1034 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1066 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1097 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1129 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1160 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1191 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1223 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1254 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1286 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1317 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1348 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1380 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1411 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1442 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1474 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  1505 s, 4770 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+it took too long
+qemu-system-x86_64: terminating on signal 15 from pid 6840 (pkill)
+and once more
+installing
+  62 s, 2391 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  93 s, 4378 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  125 s, 4810 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  156 s, 5501 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,D0B75E4C-93E5-4101-9A4E-C41A0280813A,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  187 s, 5716 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,D0B75E4C-93E5-4101-9A4E-C41A0280813A,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  219 s, 4872 MB written, The operation completed successfully.
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,D0B75E4C-93E5-4101-9A4E-C41A0280813A,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,D0B75E4C-93E5-4101-9A4E-C41A0280813A,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,D0B75E4C-93E5-4101-9A4E-C41A0280813A,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,D0B75E4C-93E5-4101-9A4E-C41A0280813A,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+READY Windows Server 2025 Standard Evaluation
+5000864 -rw-r--r-- 1 runner runner 25769803776 Jan  1 08:17 windows.raw
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (3376 s)
+/dev/root       145G   39G  106G  27% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.29 (the host module built on each worker from virtax-host-dkms_0.1.29_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.35)
+  ok: ingress-0 (runner@10.1.0.35)
+  ok: worker-0 (runner@10.1.0.35)
+  warning: runner@10.1.0.35: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.35:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.35 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.35...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.29_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.29_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 6 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 10 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 16 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 22 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.35...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.29 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.35:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (228 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 d1c2a2fb533ba4f0  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   d1c2a2fb533ba4f0  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   d1c2a2fb533ba4f0  5-16
+
+== R3 a small machine
+│ Waiting for the disk dsk_50e8a335f8857a316a6d…
+The disk dsk_50e8a335f8857a316a6d is ready.
+          ID: mch_f2d9dc62af036aaa0117
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_50e8a335f8857a316a6d
+              eth0  net  net_d151db8d30df3470ad82  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+│ Waiting for the machine mch_f2d9dc62af036aaa0117 to be running…
+          ID: mch_f2d9dc62af036aaa0117
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_50e8a335f8857a316a6d
+              eth0  net  net_d151db8d30df3470ad82  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+small
+PASS    R3 a small machine ran a command: small
+
+== R4 a whole operating system, started through firmware
+│ Waiting for the disk dsk_2c4de4e729f8392f37f1…
+The disk dsk_2c4de4e729f8392f37f1 is ready.
+          ID: mch_6f31fccc3e68fd358eb9
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_2c4de4e729f8392f37f1
+              eth0  net  net_d151db8d30df3470ad82  10.64.0.3  out: everything
+
+│ Waiting for the machine mch_6f31fccc3e68fd358eb9 to be running…
+          ID: mch_6f31fccc3e68fd358eb9
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_2c4de4e729f8392f37f1
+              eth0  net  net_d151db8d30df3470ad82  10.64.0.3  out: everything
+
+PASS    R4 Debian started by itself and asked for a login (11 s)
+;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrade…0m - Unattended Upgrades Shutdown.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39msystemd-update-ut… Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut… - Record Runlevel Change in UTMP.
+
+Debian GNU/Linux 12 localhost ttyS0
+
+localhost login:           ID: mch_6f31fccc3e68fd358eb9
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_2c4de4e729f8392f37f1
+              eth0  net  net_d151db8d30df3470ad82  10.64.0.3  out: everything
+
+
+== W2 the image, onto a disk of virtax's
+575 parts of the image hold something (25164 ms)
+written (149365 ms)
+the same on both sides: 816a125398de659ae5fbe2aeaa036e4657f060ef91300dcdf5e38243846bc24d (182467 ms)
+dsk_fe157570f599b9c4b227  windows
+PASS    W2 the image is on a disk of virtax's
+every machine started here from now on runs on 3602814b615026c3bbcdae20fa6e6537eb80c7d3a6d42af00f8a211c8353e32e. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 d1c2a2fb533ba4f0  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   d1c2a2fb533ba4f0  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   d1c2a2fb533ba4f0  5-16
+3602814b615026c3bbcdae20fa6e6537eb80c7d3a6d42af00f8a211c8353e32e is wanted, and these run:
+      2 3602814b615026c3bbcdae20fa6e6537eb80c7d3a6d42af00f8a211c8353e32e
+PASS    H0 every hypervisor is virtax-vmm-marks
+
+== H1 restores, one after the other
+mch_fa4ed10fa6980d6e279c  first-1 answers after 23723 ms
+pnt_b533258f74fc2f3be70a  ready-1 is kept after 7511 ms
+Stopping machine mch_fa4ed10fa6980d6e279c
+08:27:29 round 1: 3 restores, 0 said nothing, 0 started again
+08:28:04 round 2: 6 restores, 0 said nothing, 0 started again
+08:28:39 round 3: 9 restores, 0 said nothing, 0 started again
+08:29:16 round 4: 12 restores, 0 said nothing, 0 started again
+08:29:56 round 5: 15 restores, 0 said nothing, 0 started again
+  copy-6-2 answers, and its program is gone: it started at 2027-01-01T08:29:36, now 2027-01-01T08:30:46
+Get-WinEvent : No events were found that match the specified selection criteria.
+At C:\why.ps1:2 char:1
++ Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41, 1001 }  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (:) [Get-WinEvent], Exception
+    + FullyQualifiedErrorId : NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand
+ 
+08:31:56 round 6: 17 restores, 0 said nothing, 1 started again
+08:32:27 round 7: 20 restores, 0 said nothing, 1 started again
+08:33:01 round 8: 23 restores, 0 said nothing, 1 started again
+08:33:40 round 9: 26 restores, 0 said nothing, 1 started again
+08:34:20 round 10: 29 restores, 0 said nothing, 1 started again
+08:34:58 round 11: 32 restores, 0 said nothing, 1 started again
+08:35:39 round 12: 35 restores, 0 said nothing, 1 started again
+mch_7e3c39f9b6120b79819b  first-2 answers after 12981 ms
+pnt_0d52dab7929f96ea005f  ready-2 is kept after 6667 ms
+Stopping machine mch_7e3c39f9b6120b79819b
+08:36:37 round 13: 38 restores, 0 said nothing, 1 started again
+08:37:10 round 14: 41 restores, 0 said nothing, 1 started again
+08:37:46 round 15: 44 restores, 0 said nothing, 1 started again
+08:38:23 round 16: 47 restores, 0 said nothing, 1 started again
+08:39:02 round 17: 50 restores, 0 said nothing, 1 started again
+08:39:40 round 18: 53 restores, 0 said nothing, 1 started again
+08:40:18 round 19: 56 restores, 0 said nothing, 1 started again
+08:40:58 round 20: 59 restores, 0 said nothing, 1 started again
+08:41:37 round 21: 62 restores, 0 said nothing, 1 started again
+08:42:16 round 22: 65 restores, 0 said nothing, 1 started again
+08:42:56 round 23: 68 restores, 0 said nothing, 1 started again
+  copy-24-2 answers, and its program is gone: it started at 2027-01-01T08:42:43, now 2027-01-01T08:43:49
+Get-WinEvent : No events were found that match the specified selection criteria.
+At C:\why.ps1:2 char:1
++ Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41, 1001 }  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (:) [Get-WinEvent], Exception
+    + FullyQualifiedErrorId : NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand
+ 
+08:44:59 round 24: 70 restores, 0 said nothing, 2 started again
+mch_642a67596a79ee721c3a  first-3 answers after 16376 ms
+pnt_7f9c496a5f93ce9ef5f5  ready-3 is kept after 8194 ms
+Stopping machine mch_642a67596a79ee721c3a
+08:46:04 round 25: 73 restores, 0 said nothing, 2 started again
+08:46:38 round 26: 76 restores, 0 said nothing, 2 started again
+08:47:16 round 27: 79 restores, 0 said nothing, 2 started again
+08:47:58 round 28: 82 restores, 0 said nothing, 2 started again
+08:48:42 round 29: 85 restores, 0 said nothing, 2 started again
+08:49:28 round 30: 88 restores, 0 said nothing, 2 started again
+08:50:09 round 31: 91 restores, 0 said nothing, 2 started again
+08:50:57 round 32: 94 restores, 0 said nothing, 2 started again
+08:51:44 round 33: 97 restores, 0 said nothing, 2 started again
+08:52:29 round 34: 100 restores, 0 said nothing, 2 started again
+08:53:14 round 35: 103 restores, 0 said nothing, 2 started again
+08:54:00 round 36: 106 restores, 0 said nothing, 2 started again
+mch_83f0627d71746f23415b  first-4 answers after 22199 ms
+pnt_ec648f8f0f0ff8795388  ready-4 is kept after 8743 ms
+Stopping machine mch_83f0627d71746f23415b
+08:55:10 round 37: 109 restores, 0 said nothing, 2 started again
+08:55:46 round 38: 112 restores, 0 said nothing, 2 started again
+08:56:28 round 39: 115 restores, 0 said nothing, 2 started again
+08:57:12 round 40: 118 restores, 0 said nothing, 2 started again
+08:57:57 round 41: 121 restores, 0 said nothing, 2 started again
+08:58:40 round 42: 124 restores, 0 said nothing, 2 started again
+08:59:24 round 43: 127 restores, 0 said nothing, 2 started again
+09:00:06 round 44: 130 restores, 0 said nothing, 2 started again
+09:00:52 round 45: 133 restores, 0 said nothing, 2 started again
+09:01:37 round 46: 136 restores, 0 said nothing, 2 started again
+09:02:24 round 47: 139 restores, 0 said nothing, 2 started again
+09:03:10 round 48: 142 restores, 0 said nothing, 2 started again
+mch_71d649ae83e00094d307  first-5 answers after 22946 ms
+pnt_77ef2da3eb2f40b5120f  ready-5 is kept after 9921 ms
+Stopping machine mch_71d649ae83e00094d307
+09:04:31 round 49: 145 restores, 0 said nothing, 2 started again
+09:05:24 round 50: 148 restores, 0 said nothing, 2 started again
+09:06:16 round 51: 151 restores, 0 said nothing, 2 started again
+09:07:10 round 52: 154 restores, 0 said nothing, 2 started again
+09:08:06 round 53: 157 restores, 0 said nothing, 2 started again
+09:09:10 round 54: 160 restores, 0 said nothing, 2 started again
+09:10:13 round 55: 163 restores, 0 said nothing, 2 started again
+09:11:14 round 56: 166 restores, 0 said nothing, 2 started again
+09:12:17 round 57: 169 restores, 0 said nothing, 2 started again
+09:13:16 round 58: 172 restores, 0 said nothing, 2 started again
+09:14:17 round 59: 175 restores, 0 said nothing, 2 started again
+09:15:15 round 60: 178 restores, 0 said nothing, 2 started again
+mch_908a78190049f6eda04a  first-6 answers after 21645 ms
+pnt_18fa1b869f4d98bfec9c  ready-6 is kept after 7676 ms
+Stopping machine mch_908a78190049f6eda04a
+09:16:21 round 61: 181 restores, 0 said nothing, 2 started again
+09:16:57 round 62: 184 restores, 0 said nothing, 2 started again
+marks: 184 restores, 0 said nothing, 2 started again
+FAILED  H1 marks: 184 restores, 0 said nothing, 2 started again
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (3376 s)
+PASS    R2 virtax is installed, with its kernel module (228 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (11 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is virtax-vmm-marks
+FAILED  H1 marks: 184 restores, 0 said nothing, 2 started again
