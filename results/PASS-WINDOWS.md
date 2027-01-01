@@ -290,3 +290,20 @@ In the records of silent machines the processor that spins is asked again and ag
 - **V1** At least one silent machine whose stuck processor can be followed from its first instruction to the moment its interrupts stop.
 
 One thing to look for: an interrupt whose delivery a missing page cut short, and that was not given again. It would stay "in service" for ever, and hold back the clock's.
+
+
+## The processor's own paging (written 1 January 2027, before its run)
+
+Two of the recordings are in: machines that started again within a minute of being put back. What was put back into their processors was clean: no interrupt in service, none half given. Of 97 interrupts whose delivery a missing page cut short, in those and in healthy copies, all 97 were given again. So the guess above was wrong too. Memory, registers and interrupts are right when the machine starts, and it goes wrong a moment later.
+
+What is left between Windows and its memory is the processor's nested paging, and KVM's use of it. Reports to KVM's developers in 2026 tell of guests on AMD that read old translations after a page was given up, one of them cured by `npt=0` alone. Two groups, each with one thing changed:
+
+- **npt0**: KVM does without the processor's nested paging (`npt=0`), and keeps shadow page tables itself.
+- **oldmmu**: nested paging stays, and KVM uses its older code for it (`tdp_mmu=0`).
+
+Marks, each for a group by itself:
+
+- **P1** The setting holds from before virtax is installed until the end.
+- **P2** At least 1,000 wakes and copies, none silent and none without its program.
+
+npt0 passing says the fault is in nested paging on these computers, or in KVM's use of it, and not in what virtax saves or in my two changes. oldmmu passing as well says it is KVM's newer code. npt0 failing says it is neither.

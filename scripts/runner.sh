@@ -6,6 +6,7 @@ exec > >(tee "$OUT/all.log") 2>&1
 bad=0
 say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; }
 finish() {
+  grep -H . /sys/module/kvm_amd/parameters/npt /sys/module/kvm/parameters/tdp_mmu 2>/dev/null | tee "$OUT/paging.txt"
   # A script that fell over on its way has passed nothing it did not reach.
   [ -z "${WINDOWS:-}" ] || [ -n "${whole:-}" ] || say 1 "the run did not reach its end"
   sudo journalctl -u 'virtax-*' --no-pager -n 6000 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
@@ -18,6 +19,16 @@ echo "$PRETTY_NAME, kernel $kernel, $(nproc) processors, $(free -g | awk '/Mem/{
 sudo modprobe kvm_amd 2>/dev/null || sudo modprobe kvm_intel 2>/dev/null
 grep -H . /sys/module/kvm*/parameters/nested 2>/dev/null
 test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.17 ]; say $? "R1 it has KVM and a kernel of 6.17 or later: $kernel"
+
+case "${ARM:-}" in hunt-npt0-* | hunt-oldmmu-*)
+  # results/PASS-WINDOWS.md, "the processor's own paging"
+  part "P1 KVM with another way to a guest's memory"
+  echo 'options kvm_amd npt=0' > /tmp/other.conf; want=npt; in=kvm_amd
+  [[ "$ARM" == hunt-oldmmu-* ]] && { echo 'options kvm tdp_mmu=0' > /tmp/other.conf; want=tdp_mmu; in=kvm; }
+  sudo cp /tmp/other.conf /etc/modprobe.d/other-paging.conf; sudo modprobe -r kvm_amd; sudo modprobe -r kvm; sudo modprobe kvm_amd
+  grep -H . /sys/module/kvm_amd/parameters/npt /sys/module/kvm/parameters/tdp_mmu
+  [[ "$(cat /sys/module/$in/parameters/$want)" =~ ^(0|N)$ ]]; ok=$?; say $ok "P1 $want is off"; [ $ok = 0 ] || exit ;;
+esac
 
 if [ -n "${WINDOWS:-}" ]; then
   part "W1 a Windows image"
