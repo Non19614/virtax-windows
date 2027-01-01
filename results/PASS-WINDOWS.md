@@ -123,11 +123,23 @@ Two more AMD EPYC 9V74 computers **FAILED**:
 - **W3** on one: `sashcord create` asked its door before anything listened there. Sashcord now waits for that.
 - **D4** on the other: the silent wake, below. The script then fell over, and the run was counted as a success. A run that does not reach its end now fails.
 
+## Ninth run, 1 January 2027: W7 PASSED on five AMD computers
+
+| | Twenty sleeps with both changes | Ten sleeps with the first change only |
+|---|---|---|
+| AMD EPYC 9V74 | 0 lost | lost at the first, said nothing |
+| AMD EPYC 9V74 | 0 lost | 2 lost: 1 crashed, 1 said nothing |
+| AMD EPYC 9V74 | 0 lost | 2 crashed |
+| AMD EPYC 7763 | 0 lost | 3 crashed |
+| AMD EPYC 9V45 | 0 lost | 1 crashed |
+
+**0 of 100 with both changes.** The first row is the eighth run's. In the other four, each on the same computer as its left side, 7 of 40 sleeps crashed without the second change, all with the same stop: 0x50 at 0xfffffffffffffff8, access 0x44. With the seventh run that is 20 crashes of 80 sleeps on AMD without it, and none of 100 with it.
+
 ## The silent wake
 
-Windows with both changes woke from its first sleep and said nothing for five minutes. virtax had woken it as always. F3's loss looked the same, so it may have been this and not the shadow stack. I do not know the cause yet.
+Windows with both changes woke from its first sleep and said nothing for five minutes. virtax had woken it as always. Twice the same was seen with the first change only, so the second does not cause it. I do not know the cause yet.
 
-Both times it was the first sleep of a machine that had been busy until then.
+All three were on an AMD EPYC 9V74, two at a machine's first sleep and one at its tenth.
 
 ## Written before the next run
 

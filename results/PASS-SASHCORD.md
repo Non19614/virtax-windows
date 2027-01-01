@@ -33,3 +33,14 @@ On an AMD EPYC 7763, D1, D2, D3, D5, D6 and **D7** passed, with 27.1 s for three
 - **W2 and W3** now go through Sashcord: `sashcord load` puts the image on virtax and `sashcord create` starts it, each with one command.
 - **D8** `sashcord run` starts a Windows from the template, puts a script in it, runs it, brings back its output and exit code, and leaves no machine and no disk behind.
 
+## Ninth run, 1 January 2027: D1 to D8 PASSED on five AMD computers
+
+| | EPYC 9V74 | 9V74 | 9V74 | 7763 | 9V45 |
+|---|---|---|---|---|---|
+| W3, from nothing to an answer | 28.2 s | 22.3 s | 25.1 s | 20.4 s | 21.1 s |
+| D3, a copy ready | 5.7 s | 6.7 s | 6.6 s | 8.7 s | 7.0 s |
+| D4, awake after a minute's sleep | 1.3 s | 1.0 s | 0.8 s | 1.2 s | 0.8 s |
+| D7, three at once | 13.6 s | 13.1 s | 22.7 s | 21.3 s | 16.4 s |
+| D8, one command in a Windows of its own | 14.8 s | 14.9 s | 16.8 s | 23.1 s | 17.8 s |
+
+Two more **FAILED**, one at W3 and one at D4. PASS-WINDOWS.md says why.
