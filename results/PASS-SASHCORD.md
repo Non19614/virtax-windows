@@ -70,15 +70,17 @@ Part of the test suite of Python 3.14.11 for Windows, 24 files that touch the re
 
 ## Results, 1 January 2027
 
-**D1 to D9 and W7 PASSED** on an Intel Xeon 6975P-C and an AMD EPYC 9V45, each on its first run. The third computer was stopped by its time limit, before it reached a result.
+**D1 to D9 and W7 PASSED** on three computers, each on its first run.
 
-| | Xeon 6975P-C | EPYC 9V45 |
-|---|---|---|
-| D9, a wake made to say nothing: back with its program | 12.2 s | 14.7 s |
-| D9, a copy made to say nothing | 31.4 s | 31.5 s |
-| D4, awake after a minute's sleep | 0.3 s | 0.6 s |
-| D7, three at once | 5.3 s | 11.7 s |
-| W7, a program lost in 20 sleeps | 0 | 0 |
+| | Xeon 6975P-C | EPYC 9V45 | EPYC 9V45 |
+|---|---|---|---|
+| D9, a wake made to say nothing: back with its program | 12.2 s | 14.7 s | 14.6 s |
+| D9, a copy made to say nothing | 31.4 s | 31.5 s | 31.7 s |
+| D4, awake after a minute's sleep | 0.3 s | 0.6 s | 1.3 s |
+| D7, three at once | 5.3 s | 11.7 s | 14.2 s |
+| W7, a program lost in 20 sleeps | 0 | 0 | 0 |
+
+The third computer reached its time limit later, in F3. That part runs Windows without the second change, to compare. There the wake check cannot always help: one Windows was put back twice from the same save and crashed each time. It needs both changes.
 
 **J1, J2 and J3 PASSED** on an AMD EPYC 9V74 and an Intel Xeon 6973P-C. On both, 13,465 of Python's own tests gave the same results in all three ways, and no file failed.
 
