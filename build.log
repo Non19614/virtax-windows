@@ -1,0 +1,79 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  1 18:28 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  1 18:28 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  62 s, 0 MB written, 
+  93 s, 0 MB written, 
+  124 s, 0 MB written, 
+  156 s, 0 MB written, 
+  187 s, 0 MB written, 
+  218 s, 0 MB written, 
+  250 s, 0 MB written, 
+  281 s, 0 MB written, 
+  312 s, 0 MB written, 
+  344 s, 0 MB written, 
+  375 s, 0 MB written, 
+  407 s, 0 MB written, 
+  438 s, 0 MB written, 
+  469 s, 0 MB written, 
+  501 s, 0 MB written, 
+  532 s, 0 MB written, 
+  563 s, 0 MB written, 
+  595 s, 0 MB written, 
+  626 s, 0 MB written, 
+  657 s, 0 MB written, 
+  689 s, 0 MB written, 
+  720 s, 0 MB written, 
+  751 s, 0 MB written, 
+setup is stuck: see the last picture
+qemu-system-x86_64: terminating on signal 15 from pid 4047 (sudo)
+once more
+installing
+  61 s, 0 MB written, 
+  93 s, 0 MB written, 
+  124 s, 0 MB written, 
+  156 s, 0 MB written, 
+  187 s, 0 MB written, 
+  218 s, 0 MB written, 
+  250 s, 0 MB written, 
+  281 s, 0 MB written, 
+  312 s, 0 MB written, 
+  344 s, 0 MB written, 
+  375 s, 0 MB written, 
+  406 s, 0 MB written, 
+  438 s, 0 MB written, 
+  469 s, 0 MB written, 
+  500 s, 0 MB written, 
+  532 s, 0 MB written, 
+  563 s, 0 MB written, 
+  595 s, 0 MB written, 
+  626 s, 0 MB written, 
+  657 s, 0 MB written, 
+  689 s, 0 MB written, 
+  720 s, 0 MB written, 
+  751 s, 0 MB written, 
+setup is stuck: see the last picture
+qemu-system-x86_64: terminating on signal 15 from pid 4861 (sudo)
+and once more
+installing
+  61 s, 0 MB written, 
+  93 s, 0 MB written, 
+  124 s, 0 MB written, 
+  155 s, 0 MB written, 
+  187 s, 0 MB written, 
+  218 s, 0 MB written, 
