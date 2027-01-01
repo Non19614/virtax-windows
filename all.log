@@ -1,0 +1,340 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 9V74 80-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  1 17:08 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  1 17:08 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  62 s, 1856 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  93 s, 3282 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  125 s, 4636 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  156 s, 4839 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  187 s, 5503 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3A14B092-DBBE-4775-B448-0B559A0CD8C8,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  219 s, 5728 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3A14B092-DBBE-4775-B448-0B559A0CD8C8,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  250 s, 4878 MB written, Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,3A14B092-DBBE-4775-B448-0B559A0CD8C8,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3A14B092-DBBE-4775-B448-0B559A0CD8C8,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,3A14B092-DBBE-4775-B448-0B559A0CD8C8,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3A14B092-DBBE-4775-B448-0B559A0CD8C8,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+READY Windows Server 2025 Standard Evaluation
+5005412 -rw-r--r-- 1 runner runner 25769803776 Jan  1 17:13 windows.raw
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (678 s)
+/dev/root       145G   39G  106G  27% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.112)
+  ok: ingress-0 (runner@10.1.0.112)
+  ok: worker-0 (runner@10.1.0.112)
+  warning: runner@10.1.0.112: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.112:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.112 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.112...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.30_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.30_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 6.1 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 12.1 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 18.1 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.112...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.30 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.112:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (187 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+== R3 a small machine
+│ Waiting for the disk dsk_f4907a19c83ee264d9e2…
+The disk dsk_f4907a19c83ee264d9e2 is ready.
+          ID: mch_4d124f650c3ac00c7608
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_f4907a19c83ee264d9e2
+              eth0  net  net_0fe1a11fbf65d3a93541  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+│ Waiting for the machine mch_4d124f650c3ac00c7608 to be running…
+          ID: mch_4d124f650c3ac00c7608
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_f4907a19c83ee264d9e2
+              eth0  net  net_0fe1a11fbf65d3a93541  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+small
+PASS    R3 a small machine ran a command: small
+
+== R4 a whole operating system, started through firmware
+│ Waiting for the disk dsk_765f411659e1e96f9a65…
+The disk dsk_765f411659e1e96f9a65 is ready.
+          ID: mch_6f6eb85d6b50f4ccc485
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_765f411659e1e96f9a65
+              eth0  net  net_0fe1a11fbf65d3a93541  10.64.0.3  out: everything
+
+│ Waiting for the machine mch_6f6eb85d6b50f4ccc485 to be running…
+          ID: mch_6f6eb85d6b50f4ccc485
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_765f411659e1e96f9a65
+              eth0  net  net_0fe1a11fbf65d3a93541  10.64.0.3  out: everything
+
+PASS    R4 Debian started by itself and asked for a login (12 s)
+;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrade…0m - Unattended Upgrades Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39msystemd-update-ut… Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut… - Record Runlevel Change in UTMP.
+
+Debian GNU/Linux 12 localhost ttyS0
+
+localhost login:           ID: mch_6f6eb85d6b50f4ccc485
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_765f411659e1e96f9a65
+              eth0  net  net_0fe1a11fbf65d3a93541  10.64.0.3  out: everything
+
+
+== W2 the image, onto a disk of virtax's
+547 parts of the image hold something (27105 ms)
+written (215290 ms)
+the same on both sides: e1e410016b77361f72251f5b7fe8e124d4cdc9498aba70d81f195142d38903d2 (250384 ms)
+dsk_461c468ef80ee190a378  windows
+PASS    W2 the image is on a disk of virtax's
+every machine started here from now on runs on 39d93cfcb85527fd65e6c1ea308e5534115b35b7c1fd1b37311ca56ba88b727c. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+39d93cfcb85527fd65e6c1ea308e5534115b35b7c1fd1b37311ca56ba88b727c is wanted, and these run:
+      2 39d93cfcb85527fd65e6c1ea308e5534115b35b7c1fd1b37311ca56ba88b727c
+PASS    H0 every hypervisor is the one that writes down
+
+== H1 restores, one after the other
+mch_a4aca5f7f56482ebe2d5  first-1 answers after 22144 ms
+pnt_db58bd2f76c68a41fdf5  ready-1 is kept after 7530 ms
+Stopping machine mch_a4aca5f7f56482ebe2d5
+/run/virtax/vmm/vmm.18f6b502b531d215.log:2027-01-01T17:22:42.303350Z  INFO virtax_vmm::vm::arch::x86_64::state: watch when="put back" id=0 rip="0xfffff805b5f8a7f5" rsp="0xfffff3803b75e828" rflags="0x40282" cr8=0 tpr="0x0" ppr="0x0" in_service="" asked="" lvtt="0x200d1" first=13593 left=493 injected=0 nr=209 shadow=0 exception=0 exception_nr=0 nmi=0 nmi_masked=0 tsc=73027336356
+/run/virtax/vmm/vmm.18f6b502b531d215.log:2027-01-01T17:22:42.307622Z  INFO virtax_vmm::vm::arch::x86_64::state: watch when="put back" id=1 rip="0xfffff805b63edf1f" rsp="0xfffff3803a44f318" rflags="0x40286" cr8=0 tpr="0x0" ppr="0x0" in_service="" asked="" lvtt="0x200d1" first=13593 left=610 injected=0 nr=209 shadow=0 exception=0 exception_nr=0 nmi=0 nmi_masked=0 tsc=73027591078
+/run/virtax/vmm/vmm.18f6b50348117b7f.log:2027-01-01T17:22:42.267621Z  INFO virtax_vmm::vm::arch::x86_64::state: watch when="put back" id=0 rip="0xfffff805b5f8a7f5" rsp="0xfffff3803b75e828" rflags="0x40282" cr8=0 tpr="0x0" ppr="0x0" in_service="" asked="" lvtt="0x200d1" first=13593 left=493 injected=0 nr=209 shadow=0 exception=0 exception_nr=0 nmi=0 nmi_masked=0 tsc=73027336356
+/run/virtax/vmm/vmm.18f6b50348117b7f.log:2027-01-01T17:22:42.270182Z  INFO virtax_vmm::vm::arch::x86_64::state: watch when="put back" id=1 rip="0xfffff805b63edf1f" rsp="0xfffff3803a44f318" rflags="0x40286" cr8=0 tpr="0x0" ppr="0x0" in_service="" asked="" lvtt="0x200d1" first=13593 left=610 injected=0 nr=209 shadow=0 exception=0 exception_nr=0 nmi=0 nmi_masked=0 tsc=73027591078
+PASS    H2 what each processor was put back with can be read
+of 11281 11409 11457 11705 11733 11764  these are left: 11409 11457 11733 11764 
+grep: write error: Broken pipe
+grep: write error: Broken pipe
+grep: write error: Broken pipe
+17:23:33 round 1: 3 restores, 0 said nothing, 0 started again
+17:24:15 round 2: 6 restores, 0 said nothing, 0 started again
+17:25:14 round 3: 9 restores, 0 said nothing, 0 started again
+17:25:58 round 4: 12 restores, 0 said nothing, 0 started again
+17:26:44 round 5: 15 restores, 0 said nothing, 0 started again
+17:27:31 round 6: 18 restores, 0 said nothing, 0 started again
+17:28:18 round 7: 21 restores, 0 said nothing, 0 started again
+17:29:04 round 8: 24 restores, 0 said nothing, 0 started again
+17:29:52 round 9: 27 restores, 0 said nothing, 0 started again
+17:30:38 round 10: 30 restores, 0 said nothing, 0 started again
+17:31:25 round 11: 33 restores, 0 said nothing, 0 started again
+17:32:06 round 12: 36 restores, 0 said nothing, 0 started again
+mch_d4a9d224c987b7b0fea3  first-2 answers after 20941 ms
+pnt_a0bf4e503bbd769a7cd4  ready-2 is kept after 6769 ms
+Stopping machine mch_d4a9d224c987b7b0fea3
+17:33:14 round 13: 39 restores, 0 said nothing, 0 started again
+17:33:51 round 14: 42 restores, 0 said nothing, 0 started again
+17:34:31 round 15: 45 restores, 0 said nothing, 0 started again
+17:35:11 round 16: 48 restores, 0 said nothing, 0 started again
+17:35:51 round 17: 51 restores, 0 said nothing, 0 started again
+17:36:50 round 18: 54 restores, 0 said nothing, 0 started again
+17:37:32 round 19: 57 restores, 0 said nothing, 0 started again
+17:38:13 round 20: 60 restores, 0 said nothing, 0 started again
+17:38:55 round 21: 63 restores, 0 said nothing, 0 started again
+17:39:37 round 22: 66 restores, 0 said nothing, 0 started again
+17:40:18 round 23: 69 restores, 0 said nothing, 0 started again
+17:40:59 round 24: 72 restores, 0 said nothing, 0 started again
+mch_59b5c2570450a90af782  first-3 answers after 22689 ms
+pnt_e634eb97862569a2b21f  ready-3 is kept after 8025 ms
+Stopping machine mch_59b5c2570450a90af782
+17:42:14 round 25: 75 restores, 0 said nothing, 0 started again
+17:42:57 round 26: 78 restores, 0 said nothing, 0 started again
+17:43:43 round 27: 81 restores, 0 said nothing, 0 started again
+17:44:32 round 28: 84 restores, 0 said nothing, 0 started again
+17:45:24 round 29: 87 restores, 0 said nothing, 0 started again
+17:46:21 round 30: 90 restores, 0 said nothing, 0 started again
+17:47:12 round 31: 93 restores, 0 said nothing, 0 started again
+17:48:00 round 32: 96 restores, 0 said nothing, 0 started again
+17:48:49 round 33: 99 restores, 0 said nothing, 0 started again
+17:49:39 round 34: 102 restores, 0 said nothing, 0 started again
+17:50:29 round 35: 105 restores, 0 said nothing, 0 started again
+17:51:21 round 36: 108 restores, 0 said nothing, 0 started again
+mch_b076ca14eae035d887c3  first-4 answers after 18514 ms
+pnt_f6d3819d412f1c959abf  ready-4 is kept after 6619 ms
+Stopping machine mch_b076ca14eae035d887c3
+17:52:26 round 37: 111 restores, 0 said nothing, 0 started again
+17:53:08 round 38: 114 restores, 0 said nothing, 0 started again
+17:53:50 round 39: 117 restores, 0 said nothing, 0 started again
+17:54:32 round 40: 120 restores, 0 said nothing, 0 started again
+17:55:14 round 41: 123 restores, 0 said nothing, 0 started again
+17:55:57 round 42: 126 restores, 0 said nothing, 0 started again
+17:56:43 round 43: 129 restores, 0 said nothing, 0 started again
+17:57:28 round 44: 132 restores, 0 said nothing, 0 started again
+17:58:16 round 45: 135 restores, 0 said nothing, 0 started again
+17:59:02 round 46: 138 restores, 0 said nothing, 0 started again
+17:59:48 round 47: 141 restores, 0 said nothing, 0 started again
+18:00:34 round 48: 144 restores, 0 said nothing, 0 started again
+mch_f6e17933a2b04a727f12  first-5 answers after 22371 ms
+pnt_5cef423bc040f194bfd6  ready-5 is kept after 7406 ms
+Stopping machine mch_f6e17933a2b04a727f12
+18:01:45 round 49: 147 restores, 0 said nothing, 0 started again
+18:02:25 round 50: 150 restores, 0 said nothing, 0 started again
+18:03:08 round 51: 153 restores, 0 said nothing, 0 started again
+18:03:51 round 52: 156 restores, 0 said nothing, 0 started again
+18:04:37 round 53: 159 restores, 0 said nothing, 0 started again
+18:05:23 round 54: 162 restores, 0 said nothing, 0 started again
+18:06:10 round 55: 165 restores, 0 said nothing, 0 started again
+18:06:56 round 56: 168 restores, 0 said nothing, 0 started again
+18:07:42 round 57: 171 restores, 0 said nothing, 0 started again
+18:08:29 round 58: 174 restores, 0 said nothing, 0 started again
+18:09:16 round 59: 177 restores, 0 said nothing, 0 started again
+18:10:02 round 60: 180 restores, 0 said nothing, 0 started again
+mch_ae2b21c1fcaf1dbda6fb  first-6 answers after 22068 ms
+pnt_7f84285c6dcbb29c92fc  ready-6 is kept after 7067 ms
+Stopping machine mch_ae2b21c1fcaf1dbda6fb
+18:11:12 round 61: 183 restores, 0 said nothing, 0 started again
+18:11:54 round 62: 186 restores, 0 said nothing, 0 started again
+18:12:37 round 63: 189 restores, 0 said nothing, 0 started again
+18:13:41 round 64: 192 restores, 0 said nothing, 0 started again
+18:14:29 round 65: 195 restores, 0 said nothing, 0 started again
+18:15:43 round 66: 198 restores, 0 said nothing, 0 started again
+18:16:24 round 67: 201 restores, 0 said nothing, 0 started again
+18:17:08 round 68: 204 restores, 0 said nothing, 0 started again
+18:17:58 round 69: 207 restores, 0 said nothing, 0 started again
+18:18:46 round 70: 210 restores, 0 said nothing, 0 started again
+18:19:34 round 71: 213 restores, 0 said nothing, 0 started again
+18:20:21 round 72: 216 restores, 0 said nothing, 0 started again
+mch_f8140f19c8346b5dda9e  first-7 answers after 21451 ms
+pnt_ff319bc8107bddb7e4f2  ready-7 is kept after 7438 ms
+Stopping machine mch_f8140f19c8346b5dda9e
+18:21:36 round 73: 219 restores, 0 said nothing, 0 started again
+18:22:24 round 74: 222 restores, 0 said nothing, 0 started again
+watch: 222 restores, 0 said nothing, 0 started again
+PASS    H1 watch: 222 restores, 0 said nothing, 0 started again
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (678 s)
+PASS    R2 virtax is installed, with its kernel module (187 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (12 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is the one that writes down
+PASS    H2 what each processor was put back with can be read
+PASS    H1 watch: 222 restores, 0 said nothing, 0 started again
+scripts/runner.sh: line 11: exit: : numeric argument required
