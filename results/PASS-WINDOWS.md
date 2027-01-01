@@ -224,3 +224,5 @@ One of the silent machines had a single processor, and it still waited for a loc
 **So far, 1 January 2027: nohelper FAILED.** Without the hidden processor, one Windows said nothing and two started again, in 211 restores on three computers. It is not the cause.
 
 **marks, so far:** one copy started again in 192. Its memory was the same as that of its 35 sisters before it ran, in 1,023 of 1,024 parts. The other part differs in every copy, good ones too. So in this one case the memory was put back right, and the fault came after. The run goes on.
+
+**Later:** nohelper lost 11 of 508 restores on four computers (9 said nothing, 2 started again). marks lost 3 of 322 (1 said nothing, 2 started again). In all three the memory was the same as their sisters' before they ran, but for the one part that differs in every copy. So three times of three the memory was put back right, and the fault came after.
