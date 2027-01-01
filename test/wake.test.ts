@@ -28,7 +28,7 @@ function quiet(id: string): void {
 function run(machine: Made): void {
   machine.phase = "running";
   if (speaks.shift() === false) return;
-  const say = (): void => void request({ port, localAddress: machine.ip, path: `/me?computer=${computerName(machine.name, machine.id)}&booted=b&clock=${Date.now()}` }, (answer) => answer.resume()).on("error", () => {}).end();
+  const say = (): void => void request({ host: "127.0.0.1", port, localAddress: machine.ip, path: `/me?computer=${computerName(machine.name, machine.id)}&booted=b&clock=${Date.now()}` }, (answer) => answer.resume()).on("error", () => {}).end();
   say();
   voices.set(machine.id, setInterval(say, 100));
 }
