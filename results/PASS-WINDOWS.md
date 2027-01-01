@@ -368,3 +368,12 @@ Every silent Windows was so within seconds of being put back. So now the module 
 - **C5 FAILED.** A round took 1.9 times as long, where the mark allowed 1.25.
 
 So the silent wake seems to be this: an interrupt given to a Windows that was holding it back. The mending is not worth its price. It slows every wake by seconds, to spare about 1 in 130 of them the 13 seconds of being put back. **Sashcord does not use it**, and goes on putting silent machines back. The module stays on the branch `tpr`, for whoever wants to follow this into KVM or Hyper-V.
+
+## A Windows that started again (written before its run)
+
+On `main`, `hunt-1` met the other face of this fault: 1 copy of 369 wakes and copies crashed as it was put back (stop code 0xA), started again by itself and answered, with its name and the right time. Sashcord took it for good, and its program was gone. In the recordings above this came as often as silence.
+
+It can be seen without knowing the cause. Windows says when it started. One that has been up for no longer than since it was put back has started again, and is now put back from the save like a silent one.
+
+- **D10** A wake after which Windows is started again from its disk on purpose is put back, with its program.
+- **G5** `hunt`: at least 1,500 wakes and copies, none lost and **none without its program**.

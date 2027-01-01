@@ -194,7 +194,7 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
     if (machines !== "machines" || machine === undefined) return json(response, 404, { error: "no such thing" });
     const agent = agents.get(machine);
     if (what === undefined) {
-      return json(response, 200, here(agent) ? { here: true, ago: now() - agent.seen, computer: agent.computer, booted: agent.booted, drift: agent.drift, ...(agent.corrected === undefined ? {} : { corrected: agent.corrected }) } : { here: false });
+      return json(response, 200, here(agent) ? { here: true, ago: now() - agent.seen, computer: agent.computer, booted: agent.booted, up: now() - Date.parse(agent.booted), drift: agent.drift, ...(agent.corrected === undefined ? {} : { corrected: agent.corrected }) } : { here: false });
     }
     if (!here(agent)) return json(response, 409, { error: "Windows in this machine is not answering: it is starting, asleep, or has no Sashcord" });
     let task: Task;

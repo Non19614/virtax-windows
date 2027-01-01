@@ -29,6 +29,8 @@ export interface Status {
   readonly computer?: string;
   /** When Windows started, by its own clock at the time. */
   readonly booted?: string;
+  /** Milliseconds since Windows started, where its host service says it. */
+  readonly up?: number | null;
   /** Milliseconds since it last spoke. It speaks every second. */
   readonly ago?: number;
   /** By how many milliseconds its clock was ahead of its worker's then. */
@@ -57,12 +59,18 @@ const DOOR_IMAGE = "docker.io/library/busybox:1.37";
 export interface Checked {
   /** Seconds a Windows may say nothing before it is given up for silent: 10 after a wake and 30 in a new machine, unless given. */
   patience?: number;
-  /** Told of each machine that said nothing, before another takes its place. */
+  /** Told of each machine that said nothing or had started again, before another takes its place. */
   onSilent?: (machine: EfiMachine) => void;
 }
 
 /** How often a Windows is put back from one saved state, before Sashcord gives up on it. */
 const TRIES = 3;
+
+/**
+ * A Windows that was put back has been up since before that. One up for no longer than since then crashed and started again. Seconds, for
+ * the way to it, and for a clock that was off when it started; further below 0 than this, its clock was wrong, and nothing is known.
+ */
+const ROUND = 2;
 
 /** Seconds a Windows that goes on speaking may take for its name and its clock. */
 const SETTLED = 300;
@@ -335,7 +343,8 @@ export class Sashcord {
 
   /**
    * Waits until Windows speaks under the machine's own name, and, for a `clock`, with the right time. Nothing if it falls silent for
-   * `patience` seconds before that: one may say a word after it was put back, and no more. What it said before now does not count.
+   * `patience` seconds before that: one may say a word after it was put back, and no more. Nothing too if it crashed and started again
+   * since: it answers, and its programs are gone. What it said before now does not count.
    */
   async #settles(machine: MachineId, patience: number, clock = false): Promise<Status | undefined> {
     const since = performance.now();
@@ -348,6 +357,7 @@ export class Sashcord {
       const spoke = now - (status.ago ?? Infinity);
       if (status.here && spoke > since) {
         heard = spoke;
+        if (typeof status.up === "number" && Math.abs(status.up) < now - since + ROUND * 1000) return undefined;
         if (status.computer === wanted && (!clock || Math.abs(status.drift ?? Infinity) < 500)) return status;
       } else if (heard === Infinity) heard = now;
       if (now - heard > patience * 1000) return undefined;

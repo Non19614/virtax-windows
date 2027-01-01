@@ -8,7 +8,7 @@ use "$HERE/vmm/virtax-vmm"; only "$HERE/vmm/virtax-vmm"; say $? "H0 every hyperv
 copies=0; wakes=0; met=0; lost=0; gone=0
 # check NAME WHAT FILE: what Sashcord said of it, and whether its program is still there.
 check() {
-  local silent; silent=$(grep -c 'said nothing: another' "$3"); [ "$silent" = 0 ] || { echo "  $2: $silent said nothing, and was put back"; grep -v answers "$3" | sed 's/^/    /'; }; met=$((met + silent))
+  local silent; silent=$(grep -c 'another is put back from the same save' "$3"); [ "$silent" = 0 ] || { echo "  $2: $silent said nothing, and was put back"; grep -v answers "$3" | sed 's/^/    /'; }; met=$((met + silent))
   if ! answers "$1" 30; then lost=$((lost + 1)); echo "  $2: $1 LOST, it does not answer: $(tail -1 "$3")"; return 1; fi
   in_windows "$1" tasklist /FI "PID eq $pid" | grep -qi ping && return 0
   gone=$((gone + 1)); echo "  $2: $1 answers, and its program is GONE. It started at $(in_windows "$1" powershell -NoProfile -Command '(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime().ToString("s")'), now $(date -u +%FT%T)"; sleep 60; why "$1"; return 1

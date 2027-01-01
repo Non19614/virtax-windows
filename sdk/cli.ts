@@ -38,7 +38,7 @@ function split(rest: readonly string[]): { options: string[]; command: string[] 
   const at = rest.indexOf("--");
   return at < 0 ? { options: [], command: [...rest] } : { options: rest.slice(0, at), command: rest.slice(at + 1) };
 }
-const checked = { onSilent: (machine: EfiMachine): void => console.error(`${machine.id} said nothing: another is put back from the same save`) };
+const checked = { onSilent: (machine: EfiMachine): void => console.error(`${machine.id} said nothing, or had started again: another is put back from the same save`) };
 const written = { onOutput: (bytes: Uint8Array, stream: "output" | "errors"): void => void (stream === "output" ? process.stdout : process.stderr).write(bytes) };
 
 async function template(client: Client, name: string): Promise<EfiPoint> {
