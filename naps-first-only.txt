@@ -1,0 +1,8 @@
+  sleep 8: Windows started again. awake after 32524 ms, its clock right to 258 ms (it was 48232 ms wrong)
+1001 2027-01-01T00:25:11 param1=0x00000050 (0xfffffffffffffff8, 0x0000000000000044, 0xfffff8078559eaf9, 0x000000000000000e) param2=C:\WINDOWS\MEMORY.DMP param3=1964a608-02e9-47d6-b078-fc2d025f00fc
+41 2027-01-01T00:24:53 BugcheckCode=80 BugcheckParameter1=0xfffffffffffffff8 BugcheckParameter2=0x44 BugcheckParameter3=0xfffff8078559eaf9 BugcheckParameter4=0xe SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+C:\Windows\MEMORY.DMP 308931237
+C:\Windows\Minidump\010127-9359-01.dmp 502964
+  sleep 10: Windows started again. sashcord: Windows did not answer in time
+sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord
+2 of 10 sleeps lost it; the slowest wake took 302895 ms
