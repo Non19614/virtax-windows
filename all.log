@@ -1,0 +1,288 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 9V74 80-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  1 14:59 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  1 14:59 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  62 s, 1840 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  93 s, 3051 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  125 s, 4632 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  156 s, 4838 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  188 s, 5504 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,67C5EEEC-5DCA-4EDC-B9E7-58A0364039AA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  219 s, 5706 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,67C5EEEC-5DCA-4EDC-B9E7-58A0364039AA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  250 s, 4851 MB written, [SC] ChangeServiceConfig2 SUCCESS
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,67C5EEEC-5DCA-4EDC-B9E7-58A0364039AA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,67C5EEEC-5DCA-4EDC-B9E7-58A0364039AA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,67C5EEEC-5DCA-4EDC-B9E7-58A0364039AA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,67C5EEEC-5DCA-4EDC-B9E7-58A0364039AA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+READY Windows Server 2025 Standard Evaluation
+4977396 -rw-r--r-- 1 runner runner 25769803776 Jan  1 15:04 windows.raw
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (515 s)
+/dev/root       145G   39G  106G  27% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.32)
+  ok: ingress-0 (runner@10.1.0.32)
+  ok: worker-0 (runner@10.1.0.32)
+  warning: runner@10.1.0.32: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.32:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.32 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.32...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.30_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.30_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 6 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 12 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 16 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 22 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.32...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.30 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.32:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (189 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+== R3 a small machine
+│ Waiting for the disk dsk_026a90d282a684537c46…
+The disk dsk_026a90d282a684537c46 is ready.
+          ID: mch_70e2c9404d08ce4fd2ff
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_026a90d282a684537c46
+              eth0  net  net_0574155c206e27a4434d  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+│ Waiting for the machine mch_70e2c9404d08ce4fd2ff to be running…
+          ID: mch_70e2c9404d08ce4fd2ff
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_026a90d282a684537c46
+              eth0  net  net_0574155c206e27a4434d  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+small
+PASS    R3 a small machine ran a command: small
+
+== R4 a whole operating system, started through firmware
+│ Waiting for the disk dsk_41215b8da5353d8e75bf…
+The disk dsk_41215b8da5353d8e75bf is ready.
+          ID: mch_7054589be165eba1a482
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_41215b8da5353d8e75bf
+              eth0  net  net_0574155c206e27a4434d  10.64.0.3  out: everything
+
+│ Waiting for the machine mch_7054589be165eba1a482 to be running…
+          ID: mch_7054589be165eba1a482
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_41215b8da5353d8e75bf
+              eth0  net  net_0574155c206e27a4434d  10.64.0.3  out: everything
+
+PASS    R4 Debian started by itself and asked for a login (12 s)
+;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrade…0m - Unattended Upgrades Shutdown.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39msystemd-update-ut… Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut… - Record Runlevel Change in UTMP.
+
+Debian GNU/Linux 12 localhost ttyS0
+
+localhost login:           ID: mch_7054589be165eba1a482
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_41215b8da5353d8e75bf
+              eth0  net  net_0574155c206e27a4434d  10.64.0.3  out: everything
+
+
+== W2 the image, onto a disk of virtax's
+551 parts of the image hold something (26155 ms)
+written (184758 ms)
+the same on both sides: e8937f963ad744a2f70654a469079c9dc7d58bc83dda7f94daa3683820b53b4f (220011 ms)
+dsk_b46b0bc9e7a9f4ddf01d  windows
+PASS    W2 the image is on a disk of virtax's
+every machine started here from now on runs on 8b5c307595e38ed28f2f5eed9b9d1518ad3e5b8f1479a3aece9f2dc9a7c81a8b. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+8b5c307595e38ed28f2f5eed9b9d1518ad3e5b8f1479a3aece9f2dc9a7c81a8b is wanted, and these run:
+      2 8b5c307595e38ed28f2f5eed9b9d1518ad3e5b8f1479a3aece9f2dc9a7c81a8b
+PASS    H0 every hypervisor is ours
+
+== H1 sleeps and copies
+mch_c263b5bd5a01063b80c8  first answers after 26292 ms
+pnt_b83d18224c5e181cf375  ready is kept after 9034 ms
+Stopping machine mch_c263b5bd5a01063b80c8
+  wake 3: 1 said nothing, and was put back
+    mch_a920dd9c6f79a3c61850 said nothing: another is put back from the same save
+    awake after 15058 ms, in mch_56dbdd9e5009d5fcc53b, at try 2, its clock right to 4 ms (it was 14852 ms wrong)
+  wake 2: 1 said nothing, and was put back
+    mch_5c69843a1d1c910da84b said nothing: another is put back from the same save
+    awake after 13892 ms, in mch_e6cef9ff3b7cd09170b6, at try 2, its clock right to 10 ms (it was 13531 ms wrong)
+15:15:29 round 1: 9 wakes and 3 copies: 2 said nothing and were put back, 0 lost, 0 without their program
+  a copy: 1 said nothing, and was put back
+    mch_30e461d61198d7561cfd said nothing: another is put back from the same save
+  a copy: 1 said nothing, and was put back
+    mch_c043d9c5a8da2dd3585f said nothing: another is put back from the same save
+15:18:12 round 2: 18 wakes and 6 copies: 4 said nothing and were put back, 0 lost, 0 without their program
+15:19:56 round 3: 27 wakes and 9 copies: 4 said nothing and were put back, 0 lost, 0 without their program
+  a copy: 1 said nothing, and was put back
+    mch_8463642c26799fb65cb1 said nothing: another is put back from the same save
+15:22:02 round 4: 36 wakes and 12 copies: 5 said nothing and were put back, 0 lost, 0 without their program
+15:23:41 round 5: 45 wakes and 15 copies: 5 said nothing and were put back, 0 lost, 0 without their program
+15:25:21 round 6: 54 wakes and 18 copies: 5 said nothing and were put back, 0 lost, 0 without their program
+  wake 3: 1 said nothing, and was put back
+    mch_8b72a8444409c4d08aee said nothing: another is put back from the same save
+    awake after 14909 ms, in mch_1ff5990f1fa2ca14e51b, at try 2, its clock right to 8 ms (it was 14465 ms wrong)
+15:27:14 round 7: 63 wakes and 21 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:28:54 round 8: 72 wakes and 24 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:30:36 round 9: 81 wakes and 27 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:32:17 round 10: 90 wakes and 30 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:33:58 round 11: 99 wakes and 33 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:35:42 round 12: 108 wakes and 36 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:37:22 round 13: 117 wakes and 39 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:39:01 round 14: 126 wakes and 42 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+15:40:41 round 15: 135 wakes and 45 copies: 6 said nothing and were put back, 0 lost, 0 without their program
+  wake 3: 1 said nothing, and was put back
+    mch_ef496c08e728f7fd9a40 said nothing: another is put back from the same save
+    awake after 14935 ms, in mch_c2f71aa8c802c4d472e5, at try 2, its clock right to 5 ms (it was 14387 ms wrong)
+15:42:35 round 16: 144 wakes and 48 copies: 7 said nothing and were put back, 0 lost, 0 without their program
+  a copy: 1 said nothing, and was put back
+    mch_569d3029a48b0424b15d said nothing: another is put back from the same save
+15:44:44 round 17: 153 wakes and 51 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:46:37 round 18: 162 wakes and 54 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:48:18 round 19: 171 wakes and 57 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:50:02 round 20: 180 wakes and 60 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:51:46 round 21: 189 wakes and 63 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:53:31 round 22: 198 wakes and 66 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:55:13 round 23: 207 wakes and 69 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:56:56 round 24: 216 wakes and 72 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+15:58:42 round 25: 225 wakes and 75 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+16:00:24 round 26: 234 wakes and 78 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+16:02:08 round 27: 243 wakes and 81 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+16:03:52 round 28: 252 wakes and 84 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+252 wakes and 84 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+left behind: 0 saves, 0 silent machines
+G3 virtax saw a hypervisor inside a machine 0 times
+PASS    H1 252 wakes and 84 copies: 8 said nothing and were put back, 0 lost, 0 without their program
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (515 s)
+PASS    R2 virtax is installed, with its kernel module (189 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (12 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is ours
+PASS    H1 252 wakes and 84 copies: 8 said nothing and were put back, 0 lost, 0 without their program
