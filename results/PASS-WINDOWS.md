@@ -221,6 +221,18 @@ Stopped once every group had lost a Windows, since that was the question.
 
 So it is not the shadow stacks, not two processors waiting for each other, and not pages that come in while Windows runs. **I do not know the cause, and I stop looking for it here.** What can be said is that it happens on AMD, as a machine is put back, in about 1 restore of 100, and that the same saved state is good the next time. Sashcord is built on that last part: see PASS-SASHCORD.md, D9 and H1.
 
+## The run on the branch silent-wake, 1 January 2027: no cause found
+
+On virtax 0.1.29, two groups of AMD computers, with the same image and rounds as before. The patches and what each outcome would mean are on the branch [silent-wake](https://github.com/Non19614/sashcord/tree/silent-wake).
+
+| | Restores | Said nothing | Started again |
+|---|---|---|---|
+| **nohelper**: virtax makes no hidden processor beside the machine's own | 508 | 9 | 2 |
+| **marks**: a mark of every 2 MiB of a copy's memory is written down before it runs | 506 | 1 | 4 |
+
+- **The hidden processor is not the cause.** Without it the fault came as often.
+- **The memory looked right before the machine ran.** Copies of one template start from the same memory. In 4 of the 5 bad copies it was the same as in the good ones, but for the one part of 1,024 that differs in every copy. The fifth had one more part of its own, and so had some of the good ones. So the fault seems to come after the start, and five cases are not proof.
+
 ## Written before the run on virtax 0.1.30, 1 January 2027
 
 virtax 0.1.30 came out on 1 January at 05:47 UTC, after all the runs above. Both changes are still needed there, and both still fit: the first as it was, the second with one line in another place. Two of virtax's own changes touch what a wake goes through:
