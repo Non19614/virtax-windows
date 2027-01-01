@@ -80,7 +80,7 @@ Part of the test suite of Python 3.14.11 for Windows, 24 files that touch the re
 | D7, three at once | 5.3 s | 11.7 s |
 | W7, a program lost in 20 sleeps | 0 | 0 |
 
-**J1, J2 and J3 PASSED** on an AMD EPYC 9V74 and an Intel Xeon 6973P-C. 13,465 of Python's own tests gave the same results in all three ways on the EPYC, and no file failed.
+**J1, J2 and J3 PASSED** on an AMD EPYC 9V74 and an Intel Xeon 6973P-C. On both, 13,465 of Python's own tests gave the same results in all three ways, and no file failed.
 
 | | EPYC 9V74 | Xeon 6973P-C |
 |---|---|---|

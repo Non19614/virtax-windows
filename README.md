@@ -39,6 +39,17 @@ On free GitHub runners, 31 December 2026 and 1 January 2027, with virtax inside 
 
 **On AMD, Windows crashed in 25 of 99 sleeps without the second change, and in none of 137 with it.** Every crash had the same stop code. Intel computers, which were given no shadow stacks, lost none either way.
 
+### A real job: Python's own tests
+
+I ran 24 of the test files of Python 3.14.11 in Windows, in three parts ([examples/python-tests.ts](examples/python-tests.ts)). All 13,465 tests gave the same results each way, and no file failed.
+
+| | AMD EPYC 9V74 | Intel Xeon 6973P-C |
+|---|---|---|
+| A new Windows for each part, with Python installed each time | 10 min 23 s | 10 min 31 s |
+| Python installed once, then three copies at once. The installing is counted | **5 min 14 s** | **6 min 1 s** |
+
+Both computers have only 4 processors, which the three copies share. `bash scripts/job.sh` runs it again.
+
 To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
 
 ## How it works
@@ -72,6 +83,18 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 ### Every wake is checked
 
 On AMD, a Windows that is put back from its saved state now and then says nothing ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows answers. When nothing is heard for 10 seconds, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. A new copy is checked the same way.
+
+### Is it healthy?
+
+```
+$ sashcord metrics
+sashcord_windows 1
+sashcord_put_back_total{what="wake",result="answered"} 2
+sashcord_put_back_total{what="wake",result="silent"} 1
+sashcord_recovered_total{what="wake"} 1
+```
+
+These lines are from the run above, in the format Prometheus reads. They say how many Windows answer now, how far each clock is off, how many wakes and copies answered or said nothing, and how many were put back. The silent wake there was made on purpose.
 
 ## Run it
 
