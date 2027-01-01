@@ -1,0 +1,121 @@
+## the machine
+          ID: mch_01c2c3dc22df92073be2
+        Name: hunt-23
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_5730088facc15996efc2
+              eth0  net  net_95a50e98d20f24c42257  10.64.0.4  out: everything
+
+the host service says: {"error":"no machine of this worker has this address"}
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5880        3206          35        7277       10102
+## does its network answer?
+PING 10.64.0.4 (10.64.0.4) 56(84) bytes of data.
+
+--- 10.64.0.4 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2031ms
+
+## its hypervisor
+  26138 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.04 tokio-r+
+
+top - 02:37:37 up  2:01,  0 users,  load average: 2.62, 3.22, 3.36
+Threads:  16 total,   0 running,  16 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 33.5 us, 33.8 sy,  0.0 ni, 32.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15983.0 total,   3231.2 free,   5854.0 used,   7278.5 buff/cache     
+MiB Swap:   3072.0 total,   2866.8 free,    205.2 used.  10129.0 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  13494 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.36 virtax-+
+  13495 root      20   0 2085992 131716 129112 S   0.0   0.8   0:01.44 tokio-r+
+  13496 root      20   0 2085992 131716 129112 S   0.0   0.8   0:01.43 tokio-r+
+  13497 root      20   0 2085992 131716 129112 S   0.0   0.8   0:01.40 tokio-r+
+  13498 root      20   0 2085992 131716 129112 S   0.0   0.8   0:01.63 tokio-r+
+  13540 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.00 link-ds+
+  13541 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.00 changes+
+  13542 root      20   0 2085992 131716 129112 S   0.0   0.8   0:01.30 vhost-1+
+  13543 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.00 virtax-+
+  13544 root      20   0 2085992 131716 129112 S   0.0   0.8   0:22.96 virtax-+
+  13545 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.00 kvm-nx-+
+  13551 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.02 virtax-+
+  13554 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.00 virtax-+
+  13555 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.00 virtax-+
+  13556 root      20   0 2085992 131716 129112 S   0.0   0.8   0:01.60 virtax-+
+  26138 root      20   0 2085992 131716 129112 S   0.0   0.8   0:00.04 tokio-r+
+ls: cannot access '/sys/kernel/debug/kvm/13494-*': No such file or directory
+## what it said
+==> /run/virtax/vmm/vmm.18f6849f5ad38270.log <==
+[2m2027-01-01T02:35:21.159484Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6849f5ad38270.sock
+[2m2027-01-01T02:35:46.484942Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m138
+[2m2027-01-01T02:35:46.485305Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine's state is read [3massets_us[0m[2m=[0m3 [3mdecoded_us[0m[2m=[0m62 [3mbytes[0m[2m=[0m40525
+[2m2027-01-01T02:35:46.491551Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"carried on" [3mtotal_us[0m[2m=[0m6226 [3msteps_us[0m[2m=[0m"vm=473 memory=49 chip=349 disks=1950 nets=306 devices=46 processors=136 set=2764 started=143 told=1"
+[2m2027-01-01T02:35:46.491798Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m6608 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f684a5411c06ce.log <==
+[2m2027-01-01T02:35:46.486339Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f684a5411c06ce.sock
+
+==> /run/virtax/vmm/vmm.18f681e1f5451224.log <==
+[2m2027-01-01T01:45:08.675244Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f681e1f5451224.sock
+[2m2027-01-01T01:45:08.967750Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m2018
+[2m2027-01-01T01:45:09.032215Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m63583 [3msteps_us[0m[2m=[0m"vm=444 memory=1210 chip=67 disks=6476 nets=345 devices=72 processors=134 set=54689 started=135 told=0"
+[2m2027-01-01T01:45:09.032338Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m64248 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f681e19394975d.log <==
+[2m2027-01-01T01:45:07.029749Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f681e19394975d.sock
+## another sleep
+Hibernating machine mch_01c2c3dc22df92073be2
+│ Waiting for the machine mch_01c2c3dc22df92073be2 to be hibernated…
+          ID: mch_01c2c3dc22df92073be2
+        Name: hunt-23
+        Kind: efi
+Architecture: x86-64
+       Phase: hibernated
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_5730088facc15996efc2
+              eth0  net  net_95a50e98d20f24c42257  10.64.0.4  out: everything
+
+Waking machine mch_01c2c3dc22df92073be2
+│ Waiting for the machine mch_01c2c3dc22df92073be2 to be running…
+          ID: mch_01c2c3dc22df92073be2
+        Name: hunt-23
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_5730088facc15996efc2
+              eth0  net  net_95a50e98d20f24c42257  10.64.0.4  out: everything
+
+another sleep did not wake it
+## started again from its disk
+Stopping machine mch_01c2c3dc22df92073be2
+│ Waiting for the machine mch_01c2c3dc22df92073be2 to be stopped…
+          ID: mch_01c2c3dc22df92073be2
+        Name: hunt-23
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_5730088facc15996efc2
+              eth0  net  net_95a50e98d20f24c42257  10.64.0.4  out: everything
+
+Starting machine mch_01c2c3dc22df92073be2
+│ Waiting for the machine mch_01c2c3dc22df92073be2 to be running…
+          ID: mch_01c2c3dc22df92073be2
+        Name: hunt-23
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_5730088facc15996efc2
+              eth0  net  net_95a50e98d20f24c42257  10.64.0.4  out: everything
+
+41 2027-01-01T02:38:48 BugcheckCode=0 BugcheckParameter1=0x0 BugcheckParameter2=0x0 BugcheckParameter3=0x0 BugcheckParameter4=0x0 SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0

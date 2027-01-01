@@ -1,0 +1,300 @@
+[   10.795349] EXT4-fs (nvme0n1p1): resized filesystem to 39031035
+[   10.851442] ephemeral0: Can't lookup blockdev
+[   10.907451] systemd-fstab-generator[865]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   11.581914] ephemeral0: Can't lookup blockdev
+[   11.747494] kauditd_printk_skb: 174 callbacks suppressed
+[   11.747498] audit: type=1400 audit(1798763807.046:186): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/journal/socket" pid=1104 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[   11.747564] audit: type=1400 audit(1798763807.046:187): apparmor="DENIED" operation="capable" class="cap" profile="systemd-detect-virt" pid=1104 comm="systemd-detect-" capability=38  capname="perfmon"
+[   11.749529] audit: type=1400 audit(1798763807.048:188): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/notify" pid=1104 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[   11.755336] audit: type=1400 audit(1798763807.054:189): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="rsyslogd" pid=997 comm="apparmor_parser"
+[   11.937950] block nvme0n1: No UUID available providing old NGUID
+[   11.958866] loop0: detected capacity change from 0 to 8
+[   12.104129] audit: type=1400 audit(1798763807.403:190): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1260 comm="apparmor_parser"
+[   12.156258] NET: Registered PF_QIPCRTR protocol family
+[   12.815220] audit: type=1400 audit(1798763808.114:191): apparmor="STATUS" operation="profile_load" profile="unconfined" name="docker-default" pid=1482 comm="apparmor_parser"
+[   13.040180] Initializing XFRM netlink socket
+[   13.060576] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   13.065104] systemd-fstab-generator[1695]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   13.426719] systemd-fstab-generator[1843]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   13.713943] Adding 3145724k swap on /swapfile.  Priority:-1 extents:17 across:154894336k SS
+[   48.845354] hv_balloon: Max. dynamic memory size: 16384 MB
+[  196.961874] systemd-fstab-generator[3736]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  200.224258] audit: type=1400 audit(1798763995.529:192): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=3908 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  200.224265] audit: type=1400 audit(1798763995.529:193): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=3908 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  200.338922] audit: type=1400 audit(1798763995.643:194): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=3913 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  200.338933] audit: type=1400 audit(1798763995.643:195): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=3913 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3631.611635] audit: type=1400 audit(1798767426.993:196): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=7394 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3631.611650] audit: type=1400 audit(1798767426.993:197): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=7394 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3631.611752] audit: type=1400 audit(1798767426.993:198): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=7394 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3631.611755] audit: type=1400 audit(1798767426.993:199): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=7394 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3639.643412] systemd-fstab-generator[8268]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3639.915926] systemd-fstab-generator[8336]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3640.337784] systemd-fstab-generator[8464]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3640.629960] systemd-fstab-generator[8534]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3640.925218] systemd-fstab-generator[8624]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3690.146277] audit: type=1400 audit(1798767485.529:200): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=10813 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.146291] audit: type=1400 audit(1798767485.529:201): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=10813 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.146388] audit: type=1400 audit(1798767485.529:202): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=10813 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.146391] audit: type=1400 audit(1798767485.529:203): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=10813 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.146484] audit: type=1400 audit(1798767485.529:204): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=10813 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.146487] audit: type=1400 audit(1798767485.529:205): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=10813 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.261641] audit: type=1400 audit(1798767485.644:206): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=10818 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.261649] audit: type=1400 audit(1798767485.644:207): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=10818 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.261750] audit: type=1400 audit(1798767485.644:208): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=10818 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3690.261753] audit: type=1400 audit(1798767485.644:209): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=10818 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 3691.694273] virtax_host: loading out-of-tree module taints kernel.
+[ 3691.694281] virtax_host: module verification failed: signature and/or required key missing - tainting kernel
+[ 3694.520669] systemd-fstab-generator[11220]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3694.839110] systemd-fstab-generator[11303]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3695.149258] systemd-fstab-generator[11384]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3695.419886] systemd-fstab-generator[11453]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3822.687880] systemd-fstab-generator[12349]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3823.012924] systemd-fstab-generator[12432]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3823.315806] systemd-fstab-generator[12508]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3823.614457] systemd-fstab-generator[12590]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[ 3830.092051] kvm: kvm [12143]: vcpu0, guest rIP: 0xffffffffb6608fb3 Unhandled WRMSR(0xc0010007) = 0xffff
+[ 3873.444176] kvm: kvm [12863]: vcpu0, guest rIP: 0xffffffffa2c7f734 Unhandled WRMSR(0xc0010007) = 0xffff
+[ 3880.518557] kvm: kvm [12995]: vcpu0, guest rIP: 0xffffffff9c008fb3 Unhandled WRMSR(0xc0010007) = 0xffff
+[ 4114.107230] kvm: kvm [13494]: vcpu0, guest rIP: 0xffffffff98c08fb3 Unhandled WRMSR(0xc0010007) = 0xffff
+[ 4159.217079] kvm_amd: kvm [13514]: vcpu0, guest rIP: 0xfffff804d8a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4159.217210] kvm_amd: kvm [13514]: vcpu1, guest rIP: 0x7ffa32b863af Unhandled WRMSR(0x1d9) = 0x0
+[ 4186.011768] kvm_amd: kvm [13686]: vcpu0, guest rIP: 0xfffff804d86670e2 Unhandled WRMSR(0x1d9) = 0x0
+[ 4186.011928] kvm_amd: kvm [13686]: vcpu1, guest rIP: 0xfffff804d8a88c32 Unhandled WRMSR(0x1d9) = 0x0
+[ 4212.127613] kvm_amd: kvm [13840]: vcpu0, guest rIP: 0x7ffa326019d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 4212.127722] kvm_amd: kvm [13840]: vcpu1, guest rIP: 0xfffff804d8a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4241.935709] kvm_amd: kvm [14064]: vcpu0, guest rIP: 0xfffff804d8a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4241.935843] kvm_amd: kvm [14064]: vcpu1, guest rIP: 0xfffff804d8a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4301.128044] kvm_amd: kvm [14389]: vcpu0, guest rIP: 0xfffff802e860b34d Unhandled WRMSR(0x1d9) = 0x0
+[ 4301.128223] kvm_amd: kvm [14389]: vcpu1, guest rIP: 0xfffff802e846647e Unhandled WRMSR(0x1d9) = 0x0
+[ 4324.403588] kvm_amd: kvm [14541]: vcpu0, guest rIP: 0xfffff802e8886143 Unhandled WRMSR(0x1d9) = 0x0
+[ 4324.404118] kvm_amd: kvm [14541]: vcpu1, guest rIP: 0xfffff802e85253c0 Unhandled WRMSR(0x1d9) = 0x0
+[ 4350.699814] kvm_amd: kvm [14708]: vcpu0, guest rIP: 0xfffff802e8496464 Unhandled WRMSR(0x1d9) = 0x0
+[ 4350.699962] kvm_amd: kvm [14708]: vcpu1, guest rIP: 0xfffff802e85089fd Unhandled WRMSR(0x1d9) = 0x0
+[ 4380.545228] kvm_amd: kvm [14889]: vcpu0, guest rIP: 0x7ff964ee391a Unhandled WRMSR(0x1d9) = 0x0
+[ 4380.545368] kvm_amd: kvm [14889]: vcpu1, guest rIP: 0x7ff9bf7136e7 Unhandled WRMSR(0x1d9) = 0x0
+[ 4431.177825] kvm_amd: kvm [15218]: vcpu0, guest rIP: 0xfffff801e3c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4431.177928] kvm_amd: kvm [15218]: vcpu1, guest rIP: 0xfffff801e3c7b770 Unhandled WRMSR(0x1d9) = 0x0
+[ 4455.037807] kvm_amd: kvm [15368]: vcpu0, guest rIP: 0x7ff9d0104cbc Unhandled WRMSR(0x1d9) = 0x0
+[ 4455.038095] kvm_amd: kvm [15368]: vcpu1, guest rIP: 0x7ff9bfb618fe Unhandled WRMSR(0x1d9) = 0x0
+[ 4482.181042] kvm_amd: kvm [15573]: vcpu0, guest rIP: 0x7ff9bfb319d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 4482.181172] kvm_amd: kvm [15573]: vcpu1, guest rIP: 0xfffff801e3c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4511.578723] kvm_amd: kvm [15724]: vcpu0, guest rIP: 0xfffff801e3c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4511.578860] kvm_amd: kvm [15724]: vcpu1, guest rIP: 0xfffff801e3c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4564.302899] kvm_amd: kvm [16055]: vcpu0, guest rIP: 0xfffff80288eb075a Unhandled WRMSR(0x1d9) = 0x0
+[ 4564.303031] kvm_amd: kvm [16055]: vcpu1, guest rIP: 0x7ffba7442545 Unhandled WRMSR(0x1d9) = 0x0
+[ 4587.941521] kvm_amd: kvm [16232]: vcpu0, guest rIP: 0x7ffb974019d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 4587.941732] kvm_amd: kvm [16232]: vcpu1, guest rIP: 0xfffff8028900b34d Unhandled WRMSR(0x1d9) = 0x0
+[ 4614.235544] kvm_amd: kvm [16404]: vcpu0, guest rIP: 0x7ffb3c930350 Unhandled WRMSR(0x1d9) = 0x0
+[ 4614.235684] kvm_amd: kvm [16404]: vcpu1, guest rIP: 0xfffff80288e85f7e Unhandled WRMSR(0x1d9) = 0x0
+[ 4644.212391] kvm_amd: kvm [16590]: vcpu0, guest rIP: 0xfffff80288e08e05 Unhandled WRMSR(0x1d9) = 0x0
+[ 4644.212532] kvm_amd: kvm [16590]: vcpu1, guest rIP: 0x7ffb974019d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 4696.582349] kvm_amd: kvm [16928]: vcpu0, guest rIP: 0x7ffd83356331 Unhandled WRMSR(0x1d9) = 0x0
+[ 4696.582461] kvm_amd: kvm [16928]: vcpu1, guest rIP: 0xfffff801bbe6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4722.430942] kvm_amd: kvm [17087]: vcpu0, guest rIP: 0xfffff801bbe7b0a7 Unhandled WRMSR(0x1d9) = 0x0
+[ 4722.431082] kvm_amd: kvm [17087]: vcpu1, guest rIP: 0x7ffd92ba1eac Unhandled WRMSR(0x1d9) = 0x0
+[ 4748.968007] kvm_amd: kvm [17216]: vcpu0, guest rIP: 0xfffff801bbacd088 Unhandled WRMSR(0x1d9) = 0x0
+[ 4748.968135] kvm_amd: kvm [17216]: vcpu1, guest rIP: 0x7ffd82e0e8e5 Unhandled WRMSR(0x1d9) = 0x0
+[ 4778.042385] kvm_amd: kvm [17397]: vcpu0, guest rIP: 0xfffff801bbe6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4778.042648] kvm_amd: kvm [17397]: vcpu1, guest rIP: 0xfffff801bbe6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4835.926760] kvm_amd: kvm [17714]: vcpu0, guest rIP: 0x7ffa20b46300 Unhandled WRMSR(0x1d9) = 0x0
+[ 4835.927188] kvm_amd: kvm [17714]: vcpu1, guest rIP: 0x7ffa7a56905e Unhandled WRMSR(0x1d9) = 0x0
+[ 4835.941378] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[ 4859.813119] kvm_amd: kvm [17899]: vcpu0, guest rIP: 0xfffff80178a8c889 Unhandled WRMSR(0x1d9) = 0x0
+[ 4859.813566] kvm_amd: kvm [17899]: vcpu1, guest rIP: 0xfffff8017905c377 Unhandled WRMSR(0x1d9) = 0x0
+[ 4885.646526] kvm_amd: kvm [18068]: vcpu0, guest rIP: 0xfffff80178e7bc7a Unhandled WRMSR(0x1d9) = 0x0
+[ 4885.646941] kvm_amd: kvm [18068]: vcpu1, guest rIP: 0x7ffa79dd36e7 Unhandled WRMSR(0x1d9) = 0x0
+[ 4916.178108] kvm_amd: kvm [18294]: vcpu0, guest rIP: 0xfffff80178a28135 Unhandled WRMSR(0x1d9) = 0x0
+[ 4916.178535] kvm_amd: kvm [18294]: vcpu1, guest rIP: 0xfffff801109b1540 Unhandled WRMSR(0x1d9) = 0x0
+[ 4967.333576] kvm_amd: kvm [18609]: vcpu0, guest rIP: 0xfffff8078247b770 Unhandled WRMSR(0x1d9) = 0x0
+[ 4967.333996] kvm_amd: kvm [18609]: vcpu1, guest rIP: 0xfffff8078246df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4991.401187] kvm_amd: kvm [18730]: vcpu0, guest rIP: 0xfffff8078246df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 4991.401575] kvm_amd: kvm [18730]: vcpu1, guest rIP: 0xfffff80782488013 Unhandled WRMSR(0x1d9) = 0x0
+[ 5017.530106] kvm_amd: kvm [18898]: vcpu0, guest rIP: 0xfffff8078246df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5017.531437] kvm_amd: kvm [18898]: vcpu1, guest rIP: 0xfffff8078246df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5046.640104] kvm_amd: kvm [19085]: vcpu0, guest rIP: 0xfffff8078246df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5046.640401] kvm_amd: kvm [19085]: vcpu1, guest rIP: 0xfffff8078246df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5105.384695] kvm_amd: kvm [19403]: vcpu0, guest rIP: 0xfffff800b3640f43 Unhandled WRMSR(0x1d9) = 0x0
+[ 5105.384976] kvm_amd: kvm [19403]: vcpu1, guest rIP: 0xfffff800b380b34d Unhandled WRMSR(0x1d9) = 0x0
+[ 5105.401400] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+[ 5128.209269] kvm_amd: kvm [19589]: vcpu0, guest rIP: 0x7ffeba0c19d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 5128.209688] kvm_amd: kvm [19589]: vcpu1, guest rIP: 0xfffff800b3640fbe Unhandled WRMSR(0x1d9) = 0x0
+[ 5153.668999] kvm_amd: kvm [19800]: vcpu0, guest rIP: 0x7ffe5ecaa90a Unhandled WRMSR(0x1d9) = 0x0
+[ 5153.669374] kvm_amd: kvm [19800]: vcpu1, guest rIP: 0xfffff800b3627fd1 Unhandled WRMSR(0x1d9) = 0x0
+[ 5183.108859] kvm_amd: kvm [19937]: vcpu0, guest rIP: 0x7ffe5ecb87d4 Unhandled WRMSR(0x1d9) = 0x0
+[ 5183.109260] kvm_amd: kvm [19937]: vcpu1, guest rIP: 0xfffff800b36229ae Unhandled WRMSR(0x1d9) = 0x0
+[ 5233.675089] kvm_amd: kvm [20243]: vcpu0, guest rIP: 0x7ff9cf34b101 Unhandled WRMSR(0x1d9) = 0x0
+[ 5233.675448] kvm_amd: kvm [20243]: vcpu1, guest rIP: 0xfffff800e7c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5258.085546] kvm_amd: kvm [20433]: vcpu0, guest rIP: 0xfffff800e7c6e5de Unhandled WRMSR(0x1d9) = 0x0
+[ 5258.085857] kvm_amd: kvm [20433]: vcpu1, guest rIP: 0x7ff9cf596fef Unhandled WRMSR(0x1d9) = 0x0
+[ 5284.804365] kvm_amd: kvm [20569]: vcpu0, guest rIP: 0xfffff800e7c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5284.806453] kvm_amd: kvm [20569]: vcpu1, guest rIP: 0xfffff800e7c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5314.587269] kvm_amd: kvm [20746]: vcpu0, guest rIP: 0xfffff800e7c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5314.590608] kvm_amd: kvm [20746]: vcpu1, guest rIP: 0x7ff9df95a850 Unhandled WRMSR(0x1d9) = 0x0
+[ 5370.686828] kvm_amd: kvm [21100]: vcpu0, guest rIP: 0xfffff803ab406d29 Unhandled WRMSR(0x1d9) = 0x0
+[ 5370.687159] kvm_amd: kvm [21100]: vcpu1, guest rIP: 0x7ffa02ceb9f3 Unhandled WRMSR(0x1d9) = 0x0
+[ 5394.146574] kvm_amd: kvm [21245]: vcpu0, guest rIP: 0xfffff803ab51da98 Unhandled WRMSR(0x1d9) = 0x0
+[ 5394.148018] kvm_amd: kvm [21245]: vcpu1, guest rIP: 0x7ffa0363f0b4 Unhandled WRMSR(0x1d9) = 0x0
+[ 5420.113957] kvm_amd: kvm [21414]: vcpu0, guest rIP: 0xfffff803ab507762 Unhandled WRMSR(0x1d9) = 0x0
+[ 5420.114438] kvm_amd: kvm [21414]: vcpu1, guest rIP: 0xfffff803394b0003 Unhandled WRMSR(0x1d9) = 0x0
+[ 5449.603360] kvm_amd: kvm [21598]: vcpu0, guest rIP: 0x7ffa5d0419d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 5449.603803] kvm_amd: kvm [21598]: vcpu1, guest rIP: 0x7ffa02ea9d64 Unhandled WRMSR(0x1d9) = 0x0
+[ 5498.614690] kvm_amd: kvm [21921]: vcpu0, guest rIP: 0x7fffa9325268 Unhandled WRMSR(0x1d9) = 0x0
+[ 5498.615109] kvm_amd: kvm [21921]: vcpu1, guest rIP: 0xfffff805d5e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5522.906260] kvm_amd: kvm [22107]: vcpu0, guest rIP: 0xfffff805d5e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5522.906582] kvm_amd: kvm [22107]: vcpu1, guest rIP: 0x7fffa93e70a8 Unhandled WRMSR(0x1d9) = 0x0
+[ 5549.504432] kvm_amd: kvm [22243]: vcpu0, guest rIP: 0xfffff805d5e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5549.505175] kvm_amd: kvm [22243]: vcpu1, guest rIP: 0xfffff805d5e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5577.975247] kvm_amd: kvm [22465]: vcpu0, guest rIP: 0xfffff805d5e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5577.975641] kvm_amd: kvm [22465]: vcpu1, guest rIP: 0xfffff805d5e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5577.993795] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+[ 5635.394169] kvm_amd: kvm [22821]: vcpu0, guest rIP: 0x7ff8278546ce Unhandled WRMSR(0x1d9) = 0x0
+[ 5635.397372] kvm_amd: kvm [22821]: vcpu1, guest rIP: 0xfffff806ee40b34d Unhandled WRMSR(0x1d9) = 0x0
+[ 5670.367986] kvm_amd: kvm [23012]: vcpu0, guest rIP: 0xfffff806ee20c0c5 Unhandled WRMSR(0x1d9) = 0x0
+[ 5670.368406] kvm_amd: kvm [23012]: vcpu1, guest rIP: 0x7ff81ef1cede Unhandled WRMSR(0x1d9) = 0x0
+[ 5696.136154] kvm_amd: kvm [23185]: vcpu0, guest rIP: 0xfffff806ee687f4a Unhandled WRMSR(0x1d9) = 0x0
+[ 5696.139628] kvm_amd: kvm [23185]: vcpu1, guest rIP: 0xfffff806ee2c028e Unhandled WRMSR(0x1d9) = 0x0
+[ 5726.194143] kvm_amd: kvm [23369]: vcpu0, guest rIP: 0xfffff806ee2ce61b Unhandled WRMSR(0x1d9) = 0x0
+[ 5726.194667] kvm_amd: kvm [23369]: vcpu1, guest rIP: 0x7ff81a1831a5 Unhandled WRMSR(0x1d9) = 0x0
+[ 5776.801775] kvm_amd: kvm [23680]: vcpu0, guest rIP: 0x7ff9ef79df25 Unhandled WRMSR(0x1d9) = 0x0
+[ 5776.802206] kvm_amd: kvm [23680]: vcpu1, guest rIP: 0xfffff806d9e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5803.335723] kvm_amd: kvm [23874]: vcpu0, guest rIP: 0xfffff806d9e7bc77 Unhandled WRMSR(0x1d9) = 0x0
+[ 5803.336193] kvm_amd: kvm [23874]: vcpu1, guest rIP: 0xfffff806d9e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5828.823418] kvm_amd: kvm [24045]: vcpu0, guest rIP: 0xfffff806d9e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5828.823889] kvm_amd: kvm [24045]: vcpu1, guest rIP: 0xfffff806d9e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5857.569874] kvm_amd: kvm [24229]: vcpu0, guest rIP: 0xfffff806d9e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5857.570291] kvm_amd: kvm [24229]: vcpu1, guest rIP: 0xfffff806d9e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 5918.025494] kvm_amd: kvm [24525]: vcpu0, guest rIP: 0xfffff8048fb25b31 Unhandled WRMSR(0x1d9) = 0x0
+[ 5918.025940] kvm_amd: kvm [24525]: vcpu1, guest rIP: 0x7ffde26a1fd0 Unhandled WRMSR(0x1d9) = 0x0
+[ 5940.723703] kvm_amd: kvm [24700]: vcpu0, guest rIP: 0x7ffdd28c3591 Unhandled WRMSR(0x1d9) = 0x0
+[ 5940.724116] kvm_amd: kvm [24700]: vcpu1, guest rIP: 0xfffff8048fc7801a Unhandled WRMSR(0x1d9) = 0x0
+[ 5968.002390] kvm_amd: kvm [24873]: vcpu0, guest rIP: 0xfffff8048faee033 Unhandled WRMSR(0x1d9) = 0x0
+[ 5968.002719] kvm_amd: kvm [24873]: vcpu1, guest rIP: 0x7ffd79a21dcf Unhandled WRMSR(0x1d9) = 0x0
+[ 5997.197622] kvm_amd: kvm [25059]: vcpu0, guest rIP: 0x7ffde270b2b6 Unhandled WRMSR(0x1d9) = 0x0
+[ 5997.198044] kvm_amd: kvm [25059]: vcpu1, guest rIP: 0x7ffdd28dd2a7 Unhandled WRMSR(0x1d9) = 0x0
+[ 6048.326032] kvm_amd: kvm [25379]: vcpu0, guest rIP: 0x7ff85c7df24c Unhandled WRMSR(0x1d9) = 0x0
+[ 6048.326394] kvm_amd: kvm [25379]: vcpu1, guest rIP: 0xfffff8077f86df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6072.840563] kvm_amd: kvm [25543]: vcpu0, guest rIP: 0xfffff8077f888013 Unhandled WRMSR(0x1d9) = 0x0
+[ 6072.840938] kvm_amd: kvm [25543]: vcpu1, guest rIP: 0xfffff8077f86df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6099.520376] kvm_amd: kvm [25710]: vcpu0, guest rIP: 0xfffff8077f86df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6099.520789] kvm_amd: kvm [25710]: vcpu1, guest rIP: 0xfffff8077f86df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6128.403763] kvm_amd: kvm [25889]: vcpu0, guest rIP: 0xfffff8077f86df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6128.404189] kvm_amd: kvm [25889]: vcpu1, guest rIP: 0xfffff8077f86df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6190.251946] kvm_amd: kvm [26221]: vcpu0, guest rIP: 0xfffff807f022a31e Unhandled WRMSR(0x1d9) = 0x0
+[ 6190.252317] kvm_amd: kvm [26221]: vcpu1, guest rIP: 0xfffff80788451a05 Unhandled WRMSR(0x1d9) = 0x0
+[ 6213.723411] kvm_amd: kvm [26400]: vcpu0, guest rIP: 0x7ff869e519d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 6213.723807] kvm_amd: kvm [26400]: vcpu1, guest rIP: 0x7ff87a3028c4 Unhandled WRMSR(0x1d9) = 0x0
+[ 6240.474419] kvm_amd: kvm [26603]: vcpu0, guest rIP: 0xfffff807f022a6f7 Unhandled WRMSR(0x1d9) = 0x0
+[ 6240.474705] kvm_amd: kvm [26603]: vcpu1, guest rIP: 0x7ff8790a8648 Unhandled WRMSR(0x1d9) = 0x0
+[ 6269.938633] kvm_amd: kvm [26789]: vcpu0, guest rIP: 0xfffff807f085bc5b Unhandled WRMSR(0x1d9) = 0x0
+[ 6269.938936] kvm_amd: kvm [26789]: vcpu1, guest rIP: 0x7ff869e519d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 6319.781614] kvm_amd: kvm [27103]: vcpu0, guest rIP: 0x7ffbe8746087 Unhandled WRMSR(0x1d9) = 0x0
+[ 6319.782092] kvm_amd: kvm [27103]: vcpu1, guest rIP: 0xfffff804a966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6343.338371] kvm_amd: kvm [27267]: vcpu0, guest rIP: 0xfffff804a966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6343.338699] kvm_amd: kvm [27267]: vcpu1, guest rIP: 0x7ffbe87bc32c Unhandled WRMSR(0x1d9) = 0x0
+[ 6370.376361] kvm_amd: kvm [27394]: vcpu0, guest rIP: 0xfffff804a966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6370.376679] kvm_amd: kvm [27394]: vcpu1, guest rIP: 0xfffff804a966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6399.443948] kvm_amd: kvm [27574]: vcpu0, guest rIP: 0xfffff804a966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6399.444359] kvm_amd: kvm [27574]: vcpu1, guest rIP: 0xfffff804a966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6460.313596] kvm_amd: kvm [27907]: vcpu0, guest rIP: 0x7ff7acc277d2 Unhandled WRMSR(0x1d9) = 0x0
+[ 6460.314203] kvm_amd: kvm [27907]: vcpu1, guest rIP: 0xfffff800b002b6cc Unhandled WRMSR(0x1d9) = 0x0
+[ 6482.938690] kvm_amd: kvm [28118]: vcpu0, guest rIP: 0x7ff7ad0d7ef5 Unhandled WRMSR(0x1d9) = 0x0
+[ 6482.939076] kvm_amd: kvm [28118]: vcpu1, guest rIP: 0xfffff800b068922d Unhandled WRMSR(0x1d9) = 0x0
+[ 6510.027094] kvm_amd: kvm [28255]: vcpu0, guest rIP: 0x7ff7ad108818 Unhandled WRMSR(0x1d9) = 0x0
+[ 6510.027391] kvm_amd: kvm [28255]: vcpu1, guest rIP: 0x7ff80c2b7bd5 Unhandled WRMSR(0x1d9) = 0x0
+[ 6539.988422] kvm_amd: kvm [28448]: vcpu0, guest rIP: 0xfffff800b01273f5 Unhandled WRMSR(0x1d9) = 0x0
+[ 6539.988823] kvm_amd: kvm [28448]: vcpu1, guest rIP: 0x7ff7acb22120 Unhandled WRMSR(0x1d9) = 0x0
+[ 6589.707470] kvm_amd: kvm [28765]: vcpu0, guest rIP: 0xfffff8058ca6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6589.707775] kvm_amd: kvm [28765]: vcpu1, guest rIP: 0x7ffd4211f0aa Unhandled WRMSR(0x1d9) = 0x0
+[ 6612.773343] kvm_amd: kvm [28923]: vcpu0, guest rIP: 0x7ffd42367092 Unhandled WRMSR(0x1d9) = 0x0
+[ 6612.773779] kvm_amd: kvm [28923]: vcpu1, guest rIP: 0xfffff8058c84493e Unhandled WRMSR(0x1d9) = 0x0
+[ 6639.561784] kvm_amd: kvm [29093]: vcpu0, guest rIP: 0xfffff8058ca6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6639.562298] kvm_amd: kvm [29093]: vcpu1, guest rIP: 0xfffff8058ca6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6668.743093] kvm_amd: kvm [29281]: vcpu0, guest rIP: 0xfffff8058ca6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6668.743555] kvm_amd: kvm [29281]: vcpu1, guest rIP: 0xfffff8058c63f07f Unhandled WRMSR(0x1d9) = 0x0
+[ 6668.766360] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+[ 6724.289877] kvm_amd: kvm [29643]: vcpu0, guest rIP: 0xfffff805e0a69bd4 Unhandled WRMSR(0x1d9) = 0x0
+[ 6724.290256] kvm_amd: kvm [29643]: vcpu1, guest rIP: 0x7ffa242826ef Unhandled WRMSR(0x1d9) = 0x0
+[ 6748.215825] kvm_amd: kvm [29789]: vcpu0, guest rIP: 0x7ffa242536e7 Unhandled WRMSR(0x1d9) = 0x0
+[ 6748.216180] kvm_amd: kvm [29789]: vcpu1, guest rIP: 0x7ff9ca1d7827 Unhandled WRMSR(0x1d9) = 0x0
+[ 6774.873280] kvm_amd: kvm [29991]: vcpu0, guest rIP: 0x7ffa30f16811 Unhandled WRMSR(0x1d9) = 0x0
+[ 6774.873681] kvm_amd: kvm [29991]: vcpu1, guest rIP: 0xfffff805784b4aef Unhandled WRMSR(0x1d9) = 0x0
+[ 6804.594650] kvm_amd: kvm [30171]: vcpu0, guest rIP: 0x7ff9ca16a2d4 Unhandled WRMSR(0x1d9) = 0x0
+[ 6804.595049] kvm_amd: kvm [30171]: vcpu1, guest rIP: 0x7ffa24253761 Unhandled WRMSR(0x1d9) = 0x0
+[ 6855.319968] kvm_amd: kvm [30494]: vcpu0, guest rIP: 0x7ffb8ff80a47 Unhandled WRMSR(0x1d9) = 0x0
+[ 6855.321397] kvm_amd: kvm [30494]: vcpu1, guest rIP: 0xfffff802a866df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6881.125267] kvm_amd: kvm [30617]: vcpu0, guest rIP: 0x7ffb8fda65a0 Unhandled WRMSR(0x1d9) = 0x0
+[ 6881.125586] kvm_amd: kvm [30617]: vcpu1, guest rIP: 0xfffff802a8284c87 Unhandled WRMSR(0x1d9) = 0x0
+[ 6906.111380] kvm_amd: kvm [30780]: vcpu0, guest rIP: 0xfffff802a866df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6906.111787] kvm_amd: kvm [30780]: vcpu1, guest rIP: 0x7ffb8fcf1964 Unhandled WRMSR(0x1d9) = 0x0
+[ 6935.071655] kvm_amd: kvm [30966]: vcpu0, guest rIP: 0xfffff802a866df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6935.071988] kvm_amd: kvm [30966]: vcpu1, guest rIP: 0xfffff802a866df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 6994.227030] kvm_amd: kvm [31338]: vcpu0, guest rIP: 0xfffff804d0006d29 Unhandled WRMSR(0x1d9) = 0x0
+[ 6994.230248] kvm_amd: kvm [31338]: vcpu1, guest rIP: 0xfffff804d010e201 Unhandled WRMSR(0x1d9) = 0x0
+[ 7017.220766] kvm_amd: kvm [31482]: vcpu0, guest rIP: 0x7ff841cf292a Unhandled WRMSR(0x1d9) = 0x0
+[ 7017.221202] kvm_amd: kvm [31482]: vcpu1, guest rIP: 0xfffff804d00ee081 Unhandled WRMSR(0x1d9) = 0x0
+[ 7044.726412] kvm_amd: kvm [31688]: vcpu0, guest rIP: 0xfffff804d008632e Unhandled WRMSR(0x1d9) = 0x0
+[ 7044.726848] kvm_amd: kvm [31688]: vcpu1, guest rIP: 0x7ff7d9203f71 Unhandled WRMSR(0x1d9) = 0x0
+[ 7074.162153] kvm_amd: kvm [31828]: vcpu0, guest rIP: 0xfffff804d002688b Unhandled WRMSR(0x1d9) = 0x0
+[ 7074.162745] kvm_amd: kvm [31828]: vcpu1, guest rIP: 0x7ff8345919d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 7125.663598] kvm_amd: kvm [32140]: vcpu0, guest rIP: 0xfffff802c4c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7125.664066] kvm_amd: kvm [32140]: vcpu1, guest rIP: 0x7ffc923875d6 Unhandled WRMSR(0x1d9) = 0x0
+[ 7151.029747] kvm_amd: kvm [32335]: vcpu0, guest rIP: 0xfffff802c4c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7151.030160] kvm_amd: kvm [32335]: vcpu1, guest rIP: 0x7ffc92061e0e Unhandled WRMSR(0x1d9) = 0x0
+[ 7283.739980] kvm_amd: kvm [32469]: vcpu0, guest rIP: 0xfffff802c480911c Unhandled WRMSR(0x1d9) = 0x0
+[ 7283.740352] kvm_amd: kvm [32469]: vcpu1, guest rIP: 0xfffff802c480911c Unhandled WRMSR(0x1d9) = 0x0
+[ 7399.344391] kvm_amd: kvm [35545]: vcpu0, guest rIP: 0xfffff8000bfbc680 Unhandled WRMSR(0x1d9) = 0x0
+[ 7399.344842] kvm_amd: kvm [35545]: vcpu1, guest rIP: 0xfffff8007422b6cc Unhandled WRMSR(0x1d9) = 0x0
+[ 7421.744696] kvm_amd: kvm [35743]: vcpu0, guest rIP: 0x7ffc3ffd0b26 Unhandled WRMSR(0x1d9) = 0x0
+[ 7421.746670] kvm_amd: kvm [35743]: vcpu1, guest rIP: 0x7ffc363036e7 Unhandled WRMSR(0x1d9) = 0x0
+[ 7447.876804] kvm_amd: kvm [35918]: vcpu0, guest rIP: 0xfffff8007429647a Unhandled WRMSR(0x1d9) = 0x0
+[ 7447.877257] kvm_amd: kvm [35918]: vcpu1, guest rIP: 0xfffff8007467bcce Unhandled WRMSR(0x1d9) = 0x0
+[ 7477.338835] kvm_amd: kvm [36103]: vcpu0, guest rIP: 0x7ffc36885ff0 Unhandled WRMSR(0x1d9) = 0x0
+[ 7477.339171] kvm_amd: kvm [36103]: vcpu1, guest rIP: 0xfffff8007467bc77 Unhandled WRMSR(0x1d9) = 0x0
+[ 7526.937426] kvm_amd: kvm [36445]: vcpu0, guest rIP: 0x7ffaa56f75d6 Unhandled WRMSR(0x1d9) = 0x0
+[ 7526.938420] kvm_amd: kvm [36445]: vcpu1, guest rIP: 0xfffff805c966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7553.401988] kvm_amd: kvm [36570]: vcpu0, guest rIP: 0xfffff805c966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7553.402607] kvm_amd: kvm [36570]: vcpu1, guest rIP: 0x7ffaa543b3cf Unhandled WRMSR(0x1d9) = 0x0
+[ 7579.224368] kvm_amd: kvm [36757]: vcpu0, guest rIP: 0x7ffab4e0fcf4 Unhandled WRMSR(0x1d9) = 0x0
+[ 7579.224798] kvm_amd: kvm [36757]: vcpu1, guest rIP: 0x7ffaa54326a4 Unhandled WRMSR(0x1d9) = 0x0
+[ 7607.931580] kvm_amd: kvm [36945]: vcpu0, guest rIP: 0xfffff805c966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7607.932155] kvm_amd: kvm [36945]: vcpu1, guest rIP: 0xfffff805c966df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7669.898082] kvm_amd: kvm [37260]: vcpu0, guest rIP: 0xfffff807b7e27b9e Unhandled WRMSR(0x1d9) = 0x0
+[ 7669.899652] kvm_amd: kvm [37260]: vcpu1, guest rIP: 0x7ffa06b51088 Unhandled WRMSR(0x1d9) = 0x0
+[ 7693.061235] kvm_amd: kvm [37445]: vcpu0, guest rIP: 0xfffff807b8488d03 Unhandled WRMSR(0x1d9) = 0x0
+[ 7693.064422] kvm_amd: kvm [37445]: vcpu1, guest rIP: 0x7ff9a080eb53 Unhandled WRMSR(0x1d9) = 0x0
+[ 7720.227010] kvm_amd: kvm [37646]: vcpu0, guest rIP: 0xfffff8074fdf15b1 Unhandled WRMSR(0x1d9) = 0x0
+[ 7720.227477] kvm_amd: kvm [37646]: vcpu1, guest rIP: 0x7ff9a0886af1 Unhandled WRMSR(0x1d9) = 0x0
+[ 7749.471414] kvm_amd: kvm [37790]: vcpu0, guest rIP: 0x7ff9a00ad2b1 Unhandled WRMSR(0x1d9) = 0x0
+[ 7749.471875] kvm_amd: kvm [37790]: vcpu1, guest rIP: 0xfffff807b7ed1720 Unhandled WRMSR(0x1d9) = 0x0
+[ 7799.715133] kvm_amd: kvm [38136]: vcpu0, guest rIP: 0xfffff807d1c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7799.715669] kvm_amd: kvm [38136]: vcpu1, guest rIP: 0x7ff95e89343f Unhandled WRMSR(0x1d9) = 0x0
+[ 7824.599916] kvm_amd: kvm [38260]: vcpu0, guest rIP: 0xfffff807d19dcd6e Unhandled WRMSR(0x1d9) = 0x0
+[ 7824.603975] kvm_amd: kvm [38260]: vcpu1, guest rIP: 0x7ff95e0f2fdd Unhandled WRMSR(0x1d9) = 0x0
+[ 7849.871059] kvm_amd: kvm [38426]: vcpu0, guest rIP: 0x7ff95e0631bd Unhandled WRMSR(0x1d9) = 0x0
+[ 7849.871515] kvm_amd: kvm [38426]: vcpu1, guest rIP: 0xfffff807d1c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7879.111763] kvm_amd: kvm [38614]: vcpu0, guest rIP: 0xfffff807d1c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7879.112106] kvm_amd: kvm [38614]: vcpu1, guest rIP: 0xfffff807d1c6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 7939.875295] kvm_amd: kvm [38941]: vcpu0, guest rIP: 0xfffff800c4a79eb0 Unhandled WRMSR(0x1d9) = 0x0
+[ 7939.875718] kvm_amd: kvm [38941]: vcpu1, guest rIP: 0xfffff800c467d901 Unhandled WRMSR(0x1d9) = 0x0
+[ 7972.555446] kvm_amd: kvm [39129]: vcpu0, guest rIP: 0xfffff80055090003 Unhandled WRMSR(0x1d9) = 0x0
+[ 7972.555808] kvm_amd: kvm [39129]: vcpu1, guest rIP: 0xfffff800c4a7b3f3 Unhandled WRMSR(0x1d9) = 0x0
+[ 7998.423685] kvm_amd: kvm [39298]: vcpu0, guest rIP: 0x7ffa8eb836e7 Unhandled WRMSR(0x1d9) = 0x0
+[ 7998.424021] kvm_amd: kvm [39298]: vcpu1, guest rIP: 0x7ffa3526d8d4 Unhandled WRMSR(0x1d9) = 0x0
+[ 8028.337178] kvm_amd: kvm [39524]: vcpu0, guest rIP: 0xfffff800c46cf5c5 Unhandled WRMSR(0x1d9) = 0x0
+[ 8028.337576] kvm_amd: kvm [39524]: vcpu1, guest rIP: 0x7ffa8eb836e7 Unhandled WRMSR(0x1d9) = 0x0
+[ 8078.398232] kvm_amd: kvm [39814]: vcpu0, guest rIP: 0x7ffaf82e0a47 Unhandled WRMSR(0x1d9) = 0x0
+[ 8078.399642] kvm_amd: kvm [39814]: vcpu1, guest rIP: 0xfffff80775a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 8104.875258] kvm_amd: kvm [39967]: vcpu0, guest rIP: 0x7ffb07d06fbe Unhandled WRMSR(0x1d9) = 0x0
+[ 8104.875713] kvm_amd: kvm [39967]: vcpu1, guest rIP: 0xfffff80775a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 8130.310940] kvm_amd: kvm [40141]: vcpu0, guest rIP: 0xfffff80775a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 8130.311261] kvm_amd: kvm [40141]: vcpu1, guest rIP: 0xfffff80775a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 8159.074414] kvm_amd: kvm [40322]: vcpu0, guest rIP: 0xfffff80775a6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 8159.074839] kvm_amd: kvm [40322]: vcpu1, guest rIP: 0x7ffb07e3f954 Unhandled WRMSR(0x1d9) = 0x0
+[ 8219.537898] kvm_amd: kvm [40664]: vcpu0, guest rIP: 0xfffff803c82b075a Unhandled WRMSR(0x1d9) = 0x0
+[ 8219.538321] kvm_amd: kvm [40664]: vcpu1, guest rIP: 0xfffff803c82063ed Unhandled WRMSR(0x1d9) = 0x0
+[ 8252.505184] kvm_amd: kvm [40817]: vcpu0, guest rIP: 0x7ffe257511f5 Unhandled WRMSR(0x1d9) = 0x0
+[ 8252.505601] kvm_amd: kvm [40817]: vcpu1, guest rIP: 0xfffff803c8325b31 Unhandled WRMSR(0x1d9) = 0x0
+[ 8277.819274] kvm_amd: kvm [41021]: vcpu0, guest rIP: 0xfffff803c840bd7a Unhandled WRMSR(0x1d9) = 0x0
+[ 8277.819716] kvm_amd: kvm [41021]: vcpu1, guest rIP: 0x7ffe17a919d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 8307.637033] kvm_amd: kvm [41167]: vcpu0, guest rIP: 0x7ffe1d361af3 Unhandled WRMSR(0x1d9) = 0x0
+[ 8307.637451] kvm_amd: kvm [41167]: vcpu1, guest rIP: 0x7ffe17a936e7 Unhandled WRMSR(0x1d9) = 0x0
