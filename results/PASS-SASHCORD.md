@@ -70,7 +70,7 @@ Part of the test suite of Python 3.14.11 for Windows, 24 files that touch the re
 
 ## Results, 1 January 2027
 
-**D1 to D9 and W7 PASSED** on an Intel Xeon 6975P-C and an AMD EPYC 9V45, each on its first run. The third computer was still working when this was written.
+**D1 to D9 and W7 PASSED** on an Intel Xeon 6975P-C and an AMD EPYC 9V45, each on its first run. The third computer was stopped by its time limit, before it reached a result.
 
 | | Xeon 6975P-C | EPYC 9V45 |
 |---|---|---|
@@ -87,3 +87,13 @@ Part of the test suite of Python 3.14.11 for Windows, 24 files that touch the re
 | A new Windows for each part, Python installed every time | 623.3 s | 631.4 s |
 | Prepare one Windows | 57.1 s | 55.6 s |
 | Three copies of it at once | 256.7 s | 305.8 s |
+
+**H1 PASSED** on the six AMD computers that finished (EPYC 9V74 and 9V45). One more was stopped by its time limit before it began, and one was an Intel computer, which has nothing to do here.
+
+| | |
+|---|---|
+| Wakes | 1,530 |
+| Copies | 510 |
+| Said nothing | 16 |
+| Put back, with their program | **16** |
+| Lost | **0** |

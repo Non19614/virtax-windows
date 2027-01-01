@@ -84,6 +84,8 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 On AMD, a Windows that is put back from its saved state now and then says nothing ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows answers. When nothing is heard for 10 seconds, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. A new copy is checked the same way.
 
+On six AMD computers, **16 of 2,040 wakes and copies said nothing. All 16 were put back with their program, and none was lost** ([H1](results/PASS-SASHCORD.md)). When I made one say nothing on purpose, it was back after 12 to 15 seconds, and a copy after 31.
+
 ### Is it healthy?
 
 ```
