@@ -150,3 +150,33 @@ The three copies came from one saved state, and two of them were well. So what w
 ## Written before the next run
 
 - **H1** On every AMD computer GitHub gives: a new Windows, asleep as soon as it answers, four times, then the next new Windows, for 70 minutes. Every second one has both processors busy. None may be lost. When one says nothing, its processors, its interrupts, its network and Windows' own record are kept.
+
+## Tenth run, 1 January 2027: H1 FAILED, and what the silent wake is
+
+GitHub gave five AMD computers. One **FAILED** at W1: Windows was not installed in 84 minutes. The other four:
+
+| | First sleeps of new machines | Said nothing |
+|---|---|---|
+| AMD EPYC 7763 | 120 | 1 |
+| AMD EPYC 7763 | 63 | 4 |
+| AMD EPYC 9V74 | 124 | 0 |
+| AMD EPYC 9V74 | 124 | 0 |
+
+**5 of 431.** On one more EPYC 7763 every other check passed: W7 lost none of 20 with both changes, and Windows crashed in 3 of 10 without the second.
+
+Windows is not dead in any of the five. Both its processors run, and each waits for a lock that never opens: 80,000 to 90,000 times in 5 seconds Windows told its host that it waits long for one (hypercall 8). Its timer still ticks. Another sleep does not help, and Windows has no crash on record.
+
+A lock that one processor has opened and the other still sees shut would look like this. It would mean that a processor goes on using an old page of memory. Two things could do that, and both are in KVM on AMD:
+
+1. **KVM's answer to Windows' own flush requests.** Windows may ask its host by hypercall to make the other processors forget old addresses. Linux before 7.2 does that on AMD with an instruction, INVLPGA, that was seen to corrupt Windows' memory ([the change to Linux](https://lkml.iu.edu/2607.2/15363.html)). These computers run 7.0. My first change is what tells Windows to ask in that way.
+2. **Hyper-V under KVM.** GitHub's computers are Hyper-V machines, and KVM then uses a shortcut of Hyper-V's to flush its guests' page tables. A server of one's own has none of this.
+
+## Written before the next run
+
+Three groups of AMD computers, with the same image and the same rounds of copies and sleeps (`scripts/hunt.sh`):
+
+- **now**: virtax with both changes, as before
+- **plain**: the same, and KVM without Hyper-V's shortcut
+- **noflush**: Windows is no longer told to ask for its flushes by hypercall
+
+**H1** in a group: none lost. A group answers the question only if **now** loses some again. If plain and noflush both lose some, neither reading is right.

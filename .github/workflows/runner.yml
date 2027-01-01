@@ -30,7 +30,7 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: [a, hunt-1, hunt-2, hunt-3, hunt-4, hunt-5, hunt-6, hunt-7, hunt-8] } }
+    strategy: { fail-fast: false, matrix: { run: [a, hunt-now-1, hunt-now-2, hunt-now-3, hunt-now-4, hunt-now-5, hunt-plain-1, hunt-plain-2, hunt-plain-3, hunt-plain-4, hunt-plain-5, hunt-noflush-1, hunt-noflush-2, hunt-noflush-3, hunt-noflush-4, hunt-noflush-5, hunt-noflush-6, hunt-noflush-7] } }
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     steps:
@@ -49,7 +49,7 @@ jobs:
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
         if: steps.computer.outputs.wanted
-        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || 'windows' }}" }
+        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || 'windows' }}", ARM: "${{ matrix.run }}" }
       - name: Keep the log on the branch log-sashcord-${{ matrix.run }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: |

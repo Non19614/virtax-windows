@@ -15,4 +15,7 @@ git apply "$here/virtax/2-shadow-stack.patch"; git diff --stat
 cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | tail -4
 sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored --nocapture 2>&1 | grep -E "^test |result|shadow|panicked"
 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"
+# To compare, in scripts/hunt.sh: Windows is not told to ask for its TLB flushes by hypercall.
+sed -i 's/^        1 << 1 | 1 << 2 | 1 << 3 | 1 << 5/        1 << 3 | 1 << 5/' worker/vmm/src/vm/arch/x86_64/cpu.rs; git diff | grep -c '^+        1 << 3 | 1 << 5'
+cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-no-flush"
 sha256sum "$to"/*
