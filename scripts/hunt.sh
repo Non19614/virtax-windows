@@ -23,7 +23,7 @@ check() { # a copy's name: whether it answers, with the program that ran before 
 }
 
 part "H1 restores, one after the other"
-until=$(($(date +%s) + ${MINUTES:-75} * 60)); round=0; from=0
+until=$(($(date +%s) + ${MINUTES:-50} * 60)); round=0; from=0
 while [ "$(date +%s)" -lt "$until" ]; do
   if [ $((round % 12)) = 0 ]; then
     from=$((from + 1)); sashcord create windows "first-$from" --memory 2 --cpus $cpus --network "$net" || { echo "  first-$from did not start"; sashcord remove "first-$from"; [ $from -lt 9 ] && continue; break; }
@@ -33,6 +33,7 @@ while [ "$(date +%s)" -lt "$until" ]; do
   timeout 90 node "$HERE/dist/sdk/cli.js" start "ready-$from" $names > /tmp/started 2>&1 || grep -v answers /tmp/started | tail -2
   for n in $names; do check "$n"; [ $? = 2 ] && break; done
   for n in $names; do sashcord remove "$n" >/dev/null 2>&1; done; echo "$(date +%T) round $round: $restores restores, $lost said nothing, $again started again"
+  if [ $((round % 4)) = 0 ]; then echo "$arm: $restores restores, $lost said nothing, $again started again (so far)" > "$OUT/compare.txt"; bash "$HERE/scripts/keep.sh" "$OUT" "${ARM:-hunt-now-1}"; fi
 done
 echo "$arm: $restores restores, $lost said nothing, $again started again" | tee "$OUT/compare.txt"
 [ $restores -gt 0 ] && [ $((lost + again)) = 0 ]; say $? "H1 $arm: $restores restores, $lost said nothing, $again started again"

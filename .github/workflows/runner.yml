@@ -49,10 +49,8 @@ jobs:
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
         if: steps.computer.outputs.wanted
-        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || 'windows' }}", ARM: "${{ matrix.run }}" }
-      - name: Keep the log on the branch log-sashcord-${{ matrix.run }}, where anybody can read it
+        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
+      - name: Keep the log at refs/logs/${{ matrix.run }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
-        run: |
-          mkdir -p out; cd out && git init -q -b log && git config user.name runner && git config user.email runner@localhost
-          git add . && git commit -qm "Run ${{ github.run_number }} of ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/log-sashcord-${{ matrix.run }}
+        run: mkdir -p out && bash scripts/keep.sh out "${{ matrix.run }}"
+        env: { LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
