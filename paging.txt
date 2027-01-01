@@ -1,0 +1,2 @@
+/sys/module/kvm_amd/parameters/npt:N
+/sys/module/kvm/parameters/tdp_mmu:N
