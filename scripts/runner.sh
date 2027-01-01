@@ -6,6 +6,8 @@ exec > >(tee "$OUT/all.log") 2>&1
 bad=0
 say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; }
 finish() {
+  if [[ "${ARM:-}" == *cr8* ]] && grep -q AuthenticAMD /proc/cpuinfo; then
+    n=$(cat /sys/module/cr8_watch/parameters/asked 2>/dev/null || echo 0); [ "$n" -gt 1000 ]; say $? "C1 KVM was made to look $n times"; fi
   # A script that fell over on its way has passed nothing it did not reach.
   [ -z "${WINDOWS:-}" ] || [ -n "${whole:-}" ] || say 1 "the run did not reach its end"
   sudo journalctl -u 'virtax-*' --no-pager -n 6000 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
@@ -18,6 +20,13 @@ echo "$PRETTY_NAME, kernel $kernel, $(nproc) processors, $(free -g | awk '/Mem/{
 sudo modprobe kvm_amd 2>/dev/null || sudo modprobe kvm_intel 2>/dev/null
 grep -H . /sys/module/kvm*/parameters/nested 2>/dev/null
 test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.17 ]; say $? "R1 it has KVM and a kernel of 6.17 or later: $kernel"
+
+if [[ "${ARM:-}" == *cr8* ]] && grep -q AuthenticAMD /proc/cpuinfo; then
+  part "C1 KVM looks at every write to CR8"
+  sudo apt-get update -qq; sudo apt-get install -y -qq "linux-headers-$kernel" gcc make >/dev/null 2>&1
+  cp -r host/cr8-watch /tmp/cr8-watch && make -s -C "/lib/modules/$kernel/build" M=/tmp/cr8-watch modules && sudo insmod /tmp/cr8-watch/cr8_watch.ko; sudo dmesg | tail -3
+  lsmod | grep cr8_watch; ok=$?; say $ok "C1 the module is loaded"; [ $ok = 0 ] || exit
+fi
 
 if [ -n "${WINDOWS:-}" ]; then
   part "W1 a Windows image"

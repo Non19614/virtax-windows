@@ -290,3 +290,56 @@ In the records of silent machines the processor that spins is asked again and ag
 - **V1** At least one silent machine whose stuck processor can be followed from its first instruction to the moment its interrupts stop.
 
 One thing to look for: an interrupt whose delivery a missing page cut short, and that was not given again. It would stay "in service" for ever, and hold back the clock's.
+
+## The processor's own paging (written 1 January 2027, before its run)
+
+Two of the recordings are in: machines that started again within a minute of being put back. What was put back into their processors was clean: no interrupt in service, none half given. Of 97 interrupts whose delivery a missing page cut short, in those and in healthy copies, all 97 were given again. So the guess above was wrong too. Memory, registers and interrupts are right when the machine starts, and it goes wrong a moment later.
+
+What is left between Windows and its memory is the processor's nested paging, and KVM's use of it. Reports to KVM's developers in 2026 tell of guests on AMD that read old translations after a page was given up, one of them cured by `npt=0` alone. Two groups, each with one thing changed:
+
+- **npt0**: KVM does without the processor's nested paging (`npt=0`), and keeps shadow page tables itself.
+- **oldmmu**: nested paging stays, and KVM uses its older code for it (`tdp_mmu=0`).
+
+Marks, each for a group by itself:
+
+- **P1** The setting holds from before virtax is installed until the end.
+- **P2** At least 1,000 wakes and copies, none silent and none without its program.
+
+npt0 passing says the fault is in nested paging on these computers, or in KVM's use of it, and not in what virtax saves or in my two changes. oldmmu passing as well says it is KVM's newer code. npt0 failing says it is neither.
+
+### What it gave (run 53178076719, stopped when oldmmu had failed)
+
+- **oldmmu: P1 passed, P2 FAILED.** 7 of 408 were silent.
+- **npt0: no answer.** P1 passed, and then not even Debian started on virtax within four minutes, so Windows was never tried.
+
+## Found: an interrupt that Windows was holding back (1 January 2027, run 53168968264)
+
+**V1 passed.** One of the two silent machines recorded, copy 12-3 of `hunt-watch-4`, went wrong inside the recording, 77 ms after its first processor began. Its first processor was in a stretch of the kernel that the clock's interrupt must not enter. Windows holds interrupts back by writing a priority to CR8, and lowers it at the end of that stretch. Before it got there:
+
+1. A write in that stretch had to wait for a page.
+2. The clock's interrupt (vector 209) came, and KVM gave it to Windows at that same instruction.
+3. The clock's handler waited for a lock, and the processor never left that wait.
+
+What the lock is I take from where the code goes, and not from Windows' source.
+
+In the 28 recordings a clock's interrupt came four times while a processor was in that stretch:
+
+| Did KVM look at the write to CR8 that began the stretch? | Interrupt held back | Interrupt given |
+|---|---|---|
+| yes (`write_cr8` is in the record) | 2 | 0 |
+| no | 0 | 2 |
+
+The second one given was to a copy that went on well: its write had not happened yet.
+
+On AMD, KVM looks at a guest's writes to CR8 only while an interrupt waits. Otherwise the guest writes unseen, and KVM reads the value from the processor's VMCB at the next exit (`sync_cr8_to_lapic` in `arch/x86/kvm/svm/svm.c`). Here that value seems not to arrive. Who loses it I cannot see: KVM's code for it reads right to me, and under it is the Hyper-V these computers run on. Intel's processors do this another way.
+
+## Every write looked at (written before its run)
+
+`host/cr8-watch` is a small kernel module. It makes KVM look at every write to CR8 and changes nothing else. Three groups on AMD:
+
+- **C1** The module is loaded before virtax is, and was used more than 1,000 times by the end.
+- **C2** `hunt-cr8`: at least 1,500 wakes and copies, none silent, none lost. On 0.1.30 without it, 55 of about 7,200 were silent, so by chance this comes about once in 100,000 times.
+- **C3** `hunt-watchcr8`, three copies at once: at least 600 restores, none silent, and none that started again. Without the module there were 2 and 7 in 1,379.
+- **C4** `checks-cr8`: every check W and D passes with the module, and what it costs in time is written down.
+
+C1 to C3 together say that this is the cause, and that looking mends it. If C2 fails, it is not, or not the only one.
