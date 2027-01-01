@@ -248,3 +248,45 @@ So the silent wake may be gone. The same sleeps and copies as in the run of the 
 - **W0 to W7, D1 to D9** all pass on 0.1.30, on Intel and on AMD. On 0.1.30 as released, Windows still does not start (W0).
 - **S1 and S2** setup.sh passes on an empty computer with 0.1.30.
 
+### What 0.1.30 gave (1 January 2027, run 53153993154)
+
+| | wakes | copies | silent, and put back | lost |
+|---|---|---|---|---|
+| `hunt-30`, 8 AMD computers | 1,953 | 651 | 21 | 1 |
+
+- **G1 FAILED.** 21 of 2,604 were silent. 0.1.30 does not cure it.
+- **G3** virtax never saw Windows run a hypervisor of its own, so its nested state had nothing to do with it.
+- **W0 to W7, D1 to D9** passed in all three `checks`, and **S1, S2** in `One command`.
+- **One wake was lost, and that fault was Sashcord's.** The Windows said one word after it was put back, and nothing after that. Sashcord took the one word for an answer, waited five minutes for the rest and gave up. What was saved was still there, and the caller got an error. Now a Windows counts as back only once it speaks under its own name with the right time, and one that falls silent before that is put back (`#settles` in `sdk/index.ts`, two tests in `test/wake.test.ts`).
+- **G4** (written before the run that tries it) At least 1,500 wakes and copies with that change, and none lost.
+
+## The shortcut (written 1 January 2027, before its first run)
+
+Our AMD computers are virtual machines on Hyper-V, and their kernels say `Hyper-V enlightened NPT TLB flush enabled`. With it, a flush by KVM clears what a guest's own page tables gave, and leaves the mappings from the guest's memory to the computer's to the Hyper-V below. A Windows that has just been put back has its shared pages swapped for its own as it writes to them, and each swap needs that second kind cleared. If one were missed, a processor would go on reading the old page, and could wait for ever on a lock that is free. That would be on AMD only, at random, and with nothing wrong in the saved state. **This is an idea. Nothing yet shows it.**
+
+`host/full-flush` takes the shortcut back before `kvm_amd` is loaded. Nothing else differs from the `hunt-30` group.
+
+- **F1** In each `hunt-full` computer the shortcut was on offer, and KVM was loaded again without it.
+- **F2** At least 1,000 wakes and copies in `hunt-full`, with none silent and none without its program.
+- **F3** `hunt-30`, with the shortcut, has silent ones at about the old rate (16 of 2,040).
+
+F2 and F3 together say the shortcut is the cause. F2 without F3 says nothing about it. If F2 fails, the idea is wrong, and that is written here.
+
+### What it gave (run 53157543319)
+
+| | wakes | copies | silent |
+|---|---|---|---|
+| `hunt-full`, 5 AMD computers, without the shortcut | 1,170 | 390 | 11 |
+| `hunt-30`, 8 AMD computers, with it | 1,953 | 651 | 21 |
+
+**F1 passed, F3 passed, F2 FAILED.** Windows was silent as often without the shortcut. The idea was wrong. The code is on the branch `full-flush`, and not in Sashcord.
+
+## The first moments (written 1 January 2027, before its run)
+
+In the records of silent machines the processor that spins is asked again and again to take its clock's interrupt (vector 209) and is not given it, where the record shows that processor at all; the other processor takes its own. Something holds interrupts back from it. What, and since when, those records cannot say: they were begun a minute too late.
+
+`scripts/watch.sh` writes down every exit and interrupt from before three copies start until they answer, and `virtax/compare/watch.patch` what each processor's local APIC held when it was kept and when it was put back. This is a look and not a fix, so it has one mark:
+
+- **V1** At least one silent machine whose stuck processor can be followed from its first instruction to the moment its interrupts stop.
+
+One thing to look for: an interrupt whose delivery a missing page cut short, and that was not given again. It would stay "in service" for ever, and hold back the clock's.

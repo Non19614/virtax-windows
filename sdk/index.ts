@@ -64,6 +64,9 @@ export interface Checked {
 /** How often a Windows is put back from one saved state, before Sashcord gives up on it. */
 const TRIES = 3;
 
+/** Seconds a Windows that goes on speaking may take for its name and its clock. */
+const SETTLED = 300;
+
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 const BLOCK = 1 << 20;
@@ -292,8 +295,7 @@ export class Sashcord {
   async #putBack(point: EfiPoint, as: Described & { name: string }, what: "wake" | "copy", first: number, patience: number, onSilent?: Checked["onSilent"]): Promise<{ machine: EfiMachine; tries: number }> {
     for (let tries = first; ; tries++, patience *= 2) {
       const made = await this.#carryOn(point, as);
-      if (await this.#speaks(made.id, patience)) {
-        await this.ready(made.id);
+      if (await this.#settles(made.id, patience, what === "wake")) {
         await this.#count(made.id, what, true, tries);
         return { machine: await this.#machine(made), tries };
       }
@@ -331,18 +333,26 @@ export class Sashcord {
     }
   }
 
-  /** Whether Windows says anything from now on, within `patience` seconds. What it said before does not count. */
-  async #speaks(machine: MachineId, patience: number): Promise<boolean> {
+  /**
+   * Waits until Windows speaks under the machine's own name, and, for a `clock`, with the right time. Nothing if it falls silent for
+   * `patience` seconds before that: one may say a word after it was put back, and no more. What it said before now does not count.
+   */
+  async #settles(machine: MachineId, patience: number, clock = false): Promise<Status | undefined> {
     const since = performance.now();
-    let until = Infinity;
-    while (performance.now() < until) {
-      const { here, ago } = await this.status(machine);
-      if (here && (ago ?? Infinity) < performance.now() - since) return true;
-      // Counted from the first answer: the way to the host service may have had to be made first.
-      if (until === Infinity) until = performance.now() + patience * 1000;
-      await sleep(100);
+    const { name, id } = await this.#machine(machine);
+    const wanted = (await import("../host/names.js")).computerName(name ?? "", id);
+    // Counted from the first answer: the way to the host service may have had to be made first.
+    for (let heard = Infinity; ; await sleep(100)) {
+      const status = await this.status(id);
+      const now = performance.now();
+      const spoke = now - (status.ago ?? Infinity);
+      if (status.here && spoke > since) {
+        heard = spoke;
+        if (status.computer === wanted && (!clock || Math.abs(status.drift ?? Infinity) < 500)) return status;
+      } else if (heard === Infinity) heard = now;
+      if (now - heard > patience * 1000) return undefined;
+      if (now - since > SETTLED * 1000) throw new SashcordError(`Windows answers, and still calls itself ${status.computer}, not ${wanted}, or has the wrong time`);
     }
-    return false;
   }
 
   /** Ends a Windows machine at once, and removes it with its disks. */
@@ -388,7 +398,7 @@ export class Sashcord {
     let now = machine;
     let tries = 1;
     await client.machine.wake(machine, { wait: true });
-    if (!(await this.#speaks(machine.id, options.patience ?? 10))) {
+    if (!(await this.#settles(machine.id, options.patience ?? 10, true))) {
       await this.#count(machine.id, "wake", false, 1);
       options.onSilent?.(machine);
       await client.machine.stop(machine, { force: true });
