@@ -123,7 +123,7 @@ Two more AMD EPYC 9V74 computers **FAILED**:
 - **W3** on one: `sashcord create` asked its door before anything listened there. Sashcord now waits for that.
 - **D4** on the other: the silent wake, below. The script then fell over, and the run was counted as a success. A run that does not reach its end now fails.
 
-## Ninth run, 1 January 2027: W7 PASSED on five AMD computers
+## Ninth run, 1 January 2027: W7 PASSED on six AMD computers and FAILED on one
 
 | | Twenty sleeps with both changes | Ten sleeps with the first change only |
 |---|---|---|
@@ -132,14 +132,20 @@ Two more AMD EPYC 9V74 computers **FAILED**:
 | AMD EPYC 9V74 | 0 lost | 2 crashed |
 | AMD EPYC 7763 | 0 lost | 3 crashed |
 | AMD EPYC 9V45 | 0 lost | 1 crashed |
+| AMD EPYC 7763 | 0 lost | 3 crashed, then 1 said nothing at the ninth |
+| AMD EPYC 7763 | **FAILED**: said nothing at the seventeenth | 2 crashed |
 
-**0 of 100 with both changes.** The first row is the eighth run's. In the other four, each on the same computer as its left side, 7 of 40 sleeps crashed without the second change, all with the same stop: 0x50 at 0xfffffffffffffff8, access 0x44. With the seventh run that is 20 crashes of 80 sleeps on AMD without it, and none of 100 with it.
+**No crash in 137 sleeps with both changes, and one silent wake.** The first row is the eighth run's. Without the second change every crash had the same stop: 0x50 at 0xfffffffffffffff8, access 0x44.
+
+D7 also **FAILED** on one EPYC 7763. Three machines were started from one template. Two answered, and the third said nothing.
 
 ## The silent wake
 
 Windows with both changes woke from its first sleep and said nothing for five minutes. virtax had woken it as always. Twice the same was seen with the first change only, so the second does not cause it. I do not know the cause yet.
 
-All three were on an AMD EPYC 9V74, two at a machine's first sleep and one at its tenth.
+Seen so far: two machines at their first sleep, one at its ninth, one at its tenth, one at its seventeenth, and one copy of three. All were on AMD, on EPYC 9V74 and 7763, and none on Intel.
+
+The three copies came from one saved state, and two of them were well. So what was saved was good, and it is the putting back that goes wrong now and then.
 
 ## Written before the next run
 

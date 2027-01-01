@@ -11,7 +11,7 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 ## The problem
 
 - virtax's home page shows a Windows machine. On 0.1.29, Windows Server 2025 stops as its kernel starts, and stays there. I saw it on Intel and on AMD.
-- Once it starts, it can crash after a sleep on AMD processors that have shadow stacks: 20 sleeps of 80 on five AMD computers, each with the same stop code.
+- Once it starts, it can crash after a sleep on AMD processors that have shadow stacks: 25 sleeps of 99 on seven AMD computers, each with the same stop code.
 - A machine that starts its own system runs nothing of virtax's, so `vx machine exec`, `fs` and `tunnel` do not work in it, and nothing tells it that it was copied or was asleep. A copy keeps the first one's name. A Windows that slept for 20 seconds came back 21 seconds behind, and stayed so.
 - Fresh Windows machines are slow elsewhere too: Depot puts GitHub's Windows runners at [2 to 5 minutes to start](https://depot.dev/blog/windows-github-actions-runners), and SuperCI measured [about 1 minute 45 seconds](https://superci.dev/blog/github-actions-windows-runners). Sandboxes built on Firecracker [cannot start Windows at all](https://github.com/kvcache-ai/AgentENV/issues/390).
 
@@ -27,10 +27,10 @@ On free GitHub runners, 31 December 2026 and 1 January 2027, with virtax inside 
 | Three from one template at once | 5.9 s | 13.6 s |
 | One command in a Windows started for it and removed after it | 10.8 s | 14.8 s |
 | Awake after a minute's sleep, with the right time | 0.9 s | 1.3 s |
-| Twenty sleeps in a row, with both changes | 20 lived | 20 lived, and the same on four more AMD computers |
+| Twenty sleeps in a row, with both changes | 20 lived | 20 lived; on seven AMD computers, 136 of 137 |
 | 200 MB into Windows, and out | 1.3 s, 1.2 s | 1.7 s, 1.3 s |
 
-**On AMD, 20 of 80 sleeps crashed Windows without the second change, and 0 of 100 with it.** Every crash had the same stop code. Intel computers, which were given no shadow stacks, lost none either way.
+**On AMD, Windows crashed in 25 of 99 sleeps without the second change, and in none of 137 with it.** Every crash had the same stop code. Intel computers, which were given no shadow stacks, lost none either way.
 
 To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
 
@@ -108,7 +108,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
-- **Windows can wake and say nothing, rarely, and I do not know why yet.** I saw it three times, all on an AMD EPYC 9V74, with and without the second change. A run that looks for it is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), under "The silent wake".
+- **On AMD, a machine that is put back from its saved state now and then says nothing, and I do not know why yet.** It happened at wakes and once at a copy, with and without the second change, and never on Intel. A run that looks for it is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), under "The silent wake".
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
 - **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. A machine that moves between workers was not tried.
 - **Commands run as SYSTEM.** There is no choice of user yet.

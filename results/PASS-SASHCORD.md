@@ -43,4 +43,4 @@ On an AMD EPYC 7763, D1, D2, D3, D5, D6 and **D7** passed, with 27.1 s for three
 | D7, three at once | 13.6 s | 13.1 s | 22.7 s | 21.3 s | 16.4 s |
 | D8, one command in a Windows of its own | 14.8 s | 14.9 s | 16.8 s | 23.1 s | 17.8 s |
 
-Two more **FAILED**, one at W3 and one at D4. PASS-WINDOWS.md says why.
+Three more **FAILED**, one each at W3, D4 and D7. PASS-WINDOWS.md says why.
