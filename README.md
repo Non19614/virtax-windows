@@ -48,7 +48,7 @@ I ran 24 of the test files of Python 3.14.11 in Windows, in three parts ([exampl
 | A new Windows for each part, with Python installed each time | 10 min 23 s | 10 min 31 s |
 | Python installed once, then three copies at once. The installing is counted | **5 min 14 s** | **6 min 1 s** |
 
-Both computers have only 4 processors, which the three copies share. `bash scripts/job.sh` runs it again.
+Both computers have only 4 processors, which the three copies share. The workflow below runs it again, as job-1 to job-3.
 
 To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
 
@@ -94,7 +94,7 @@ sashcord_put_back_total{what="wake",result="silent"} 1
 sashcord_recovered_total{what="wake"} 1
 ```
 
-These lines are from the run above, in the format Prometheus reads. They say how many Windows answer now, how far each clock is off, how many wakes and copies answered or said nothing, and how many were put back. The silent wake there was made on purpose.
+These are some of the lines from the run above, in the format Prometheus reads. They say how many Windows answer now, how far each clock is off, how many wakes and copies answered or said nothing, and how many were put back. The silent wake there was made on purpose.
 
 ## Run it
 
