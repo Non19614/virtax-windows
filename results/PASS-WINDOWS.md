@@ -258,7 +258,7 @@ So the silent wake may be gone. The same sleeps and copies as in the run of the 
 - **G3** virtax never saw Windows run a hypervisor of its own, so its nested state had nothing to do with it.
 - **W0 to W7, D1 to D9** passed in all three `checks`, and **S1, S2** in `One command`.
 - **One wake was lost, and that fault was Sashcord's.** The Windows said one word after it was put back, and nothing after that. Sashcord took the one word for an answer, waited five minutes for the rest and gave up. What was saved was still there, and the caller got an error. Now a Windows counts as back only once it speaks under its own name with the right time, and one that falls silent before that is put back (`#settles` in `sdk/index.ts`, two tests in `test/wake.test.ts`).
-- **G4** (written before the run that tries it) At least 1,500 wakes and copies with that change, and none lost.
+- **G4** (written before the run that tries it) At least 1,500 wakes and copies with that change, and none lost. **Passed** (run 53169177460): 2,340 wakes and 780 copies on ten AMD computers, 24 silent, all put back, none lost. All three `checks` passed again with it.
 
 ## The shortcut (written 1 January 2027, before its first run)
 
