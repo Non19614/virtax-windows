@@ -83,7 +83,7 @@ git clone https://github.com/Non19614/sashcord && cd sashcord
 ./setup.sh
 ```
 
-It installs virtax and Sashcord, builds the changed hypervisor, installs Windows with nobody at the keyboard, and then starts a Windows, runs a command in it, puts it to sleep and wakes it. It asks before it changes anything. If it stops halfway, run it again: it goes on from there. Windows comes from Microsoft as the 180-day evaluation version, and going on means you accept Microsoft's terms.
+It installs virtax and Sashcord, builds the changed hypervisor, installs Windows with nobody at the keyboard, and then starts a Windows, runs a command in it, puts it to sleep and wakes it. It took 24 minutes on a free GitHub computer with 4 processors. It asks before it changes anything. If it stops halfway, run it again: it goes on from there. Windows comes from Microsoft as the 180-day evaluation version, and going on means you accept Microsoft's terms.
 
 Then:
 
@@ -152,7 +152,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
-- **On AMD, a machine that is put back from its saved state now and then says nothing, and I do not know why yet.** It was lost in 22 of 2,594 restores, with and without the second change. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that answers first and crashes seconds later is not caught. What I tried is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), under "The silent wake".
+- **On AMD, a machine that is put back from its saved state now and then says nothing, and I do not know why yet.** It is not the shadow stacks, nor the second processor, nor Hyper-V's shortcuts: I took each away in turn, and it still happened, in about 1 restore of 100. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that answers first and crashes seconds later is not caught. What I tried is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), under "The silent wake".
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
 - **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. A machine that moves between workers was not tried.
 - **Commands run as SYSTEM.** There is no choice of user yet.

@@ -207,3 +207,17 @@ Every AMD computer so far gave Windows shadow stacks, and no Intel one did. Four
 - **filled**: all of the machine's memory is put in place before it runs (`virtax/compare/filled.patch`)
 
 **H1** in a group: none lost. Again it says something only if **now** loses some.
+
+## Twelfth run, 1 January 2027: H1 FAILED in every group
+
+Stopped once every group had lost a Windows, since that was the question.
+
+| | Restores | Said nothing | Started again |
+|---|---|---|---|
+| now: EPYC 7763 | 70 | 1 | 1 |
+| noshadow: EPYC 9V74, 7763 | 82 | 1 | 0 |
+| one: EPYC 9V45, 9V74 | 252 | 1 | 2 |
+| filled: EPYC 9V45, 7763 | 192 | 0 | 3 |
+
+So it is not the shadow stacks, not two processors waiting for each other, and not pages that come in while Windows runs. **I do not know the cause, and I stop looking for it here.** What can be said is that it happens on AMD, as a machine is put back, in about 1 restore of 100, and that the same saved state is good the next time. Sashcord is built on that last part: see PASS-SASHCORD.md, D9 and H1.
+

@@ -166,7 +166,7 @@ sashcord remove "$try"; done_ "it started, ran a command, slept, woke and is rem
 
 cat <<T
 
-Ready after $((($(date +%s) - began + 59) / 60)) minutes. In a new terminal:
+Ready after $((($(date +%s) - began) / 60)) min $((($(date +%s) - began) % 60)) s. In a new terminal:
 
   . $folder/env.sh
   sashcord create windows build-1

@@ -58,6 +58,8 @@ On AMD a Windows that is put back from its saved state now and then says nothing
 - **S1** On an empty computer, with no Rust, Node or virtax, `./setup.sh --yes` ends with a Windows that started, ran a command, slept, woke and answered.
 - **S2** Run again, it does none of the finished steps twice, and ends well.
 
+**S1 and S2 PASSED** in the first run, on a free GitHub computer (Ubuntu 26.04, 4 processors, 16 GiB) with its Rust, Node and protoc taken away first. From nothing to a Windows that had run a command, slept and woken: 24 minutes, of which 9 were Windows' own installation and 7 building and testing the hypervisor. The second time: 41 s for a new Windows, and 7 s to look over its packages and Sashcord's again. virtax, the hypervisor, Windows and the image were left as they were.
+
 ## Written before the first run of scripts/job.sh, 1 January 2027
 
 Part of the test suite of Python 3.14.11 for Windows, 24 files that touch the registry, files, processes, sockets and devices, chosen before any was run. Three parts, each in a Windows of its own.
