@@ -162,7 +162,9 @@ GitHub gave five AMD computers. One **FAILED** at W1: Windows was not installed 
 | AMD EPYC 9V74 | 124 | 0 |
 | AMD EPYC 9V74 | 124 | 0 |
 
-**5 of 431.** On one more EPYC 7763 every other check passed: W7 lost none of 20 with both changes, and Windows crashed in 3 of 10 without the second.
+Two more came late: an EPYC 9V74 with 1 of 118, and an EPYC 7763 with 0 of 64, whose run was cut short.
+
+**6 of 613.** On one more EPYC 7763 every other check passed: W7 lost none of 20 with both changes, and Windows crashed in 3 of 10 without the second.
 
 Windows is not dead in any of the five. Both its processors run, and each waits for a lock that never opens: 80,000 to 90,000 times in 5 seconds Windows told its host that it waits long for one (hypercall 8). Its timer still ticks. Another sleep does not help, and Windows has no crash on record.
 
@@ -180,3 +182,28 @@ Three groups of AMD computers, with the same image and the same rounds of copies
 - **noflush**: Windows is no longer told to ask for its flushes by hypercall
 
 **H1** in a group: none lost. A group answers the question only if **now** loses some again. If plain and noflush both lose some, neither reading is right.
+
+## Eleventh run, 1 January 2027: H1 FAILED in every group
+
+| | Restores | Said nothing | Started again |
+|---|---|---|---|
+| now: EPYC 9V74 | 273 | 3 | 1 |
+| plain: EPYC 9V74, 9V74, 7763, 9V45 | 1,223 | 11 | 1 |
+| noflush: EPYC 9V45, 9V45, 9V74 | 1,098 | 3 | 3 |
+
+**Neither reading is right.** Windows is lost without Hyper-V's shortcut, and it is lost when it is not told to flush by hypercall. noflush lost the fewest, but on other processors than the rest, so that says little. The first change stays as it was. (`scripts/hunt.sh` of this run, and the small module for plain, are at commit c200026.)
+
+What it did show: 12 of the 22 were copies of a template that other copies started from without harm, so one saved state is good nearly every time and bad now and then.
+
+In the same run W7 passed on an EPYC 9V45, 0 of 20 lost with both changes, and Windows crashed in 5 of 10 without the second.
+
+## Written before the next run
+
+Every AMD computer so far gave Windows shadow stacks, and no Intel one did. Four groups on AMD, each starting copies of one template over and over:
+
+- **now**: virtax with both changes
+- **noshadow**: Windows is shown no shadow stacks (`virtax/compare/noshadow.patch`)
+- **one**: one processor instead of two
+- **filled**: all of the machine's memory is put in place before it runs (`virtax/compare/filled.patch`)
+
+**H1** in a group: none lost. Again it says something only if **now** loses some.

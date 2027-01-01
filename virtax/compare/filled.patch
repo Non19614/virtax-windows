@@ -1,0 +1,36 @@
+diff --git a/worker/vmm/src/vm/mod.rs b/worker/vmm/src/vm/mod.rs
+index 1e90998..e6075dc 100644
+--- a/worker/vmm/src/vm/mod.rs
++++ b/worker/vmm/src/vm/mod.rs
+@@ -1590,6 +1590,31 @@ impl Built {
+             )
+             .context("cannot tell the machine it was carried on")?;
+         }
++        // To compare: every page of a restored machine is written to, unchanged, before any of its processors runs.
++        if how != How::Booted {
++            use vm_memory::GuestMemoryRegion;
++            let began = std::time::Instant::now();
++            let mut left = size;
++            for region in guest.iter() {
++                let whole = region.len().min(left);
++                left -= whole;
++                let at = region
++                    .get_host_address(vm_memory::MemoryRegionAddress(0))
++                    .context("a region of the machine's memory has no address")?;
++                for page in (0..whole).step_by(4096) {
++                    // SAFETY: the byte is in the region, which `guest` keeps mapped, and no processor runs yet.
++                    unsafe {
++                        (*at.add(usize::try_from(page)?).cast::<std::sync::atomic::AtomicU8>())
++                            .fetch_or(0, std::sync::atomic::Ordering::SeqCst);
++                    }
++                }
++            }
++            tracing::info!(
++                bytes = size - left,
++                ms = began.elapsed().as_millis(),
++                "compare: the machine's memory is in place before it runs"
++            );
++        }
+         let processors = Processors::start(gate, vcpus, buses.clone(), endings)?;
+         steps.mark("started");
+         if how != How::Booted {

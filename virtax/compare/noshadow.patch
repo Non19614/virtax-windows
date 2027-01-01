@@ -1,0 +1,18 @@
+diff --git a/worker/vmm/src/vm/arch/x86_64/cpu.rs b/worker/vmm/src/vm/arch/x86_64/cpu.rs
+index c39b57e..001134d 100644
+--- a/worker/vmm/src/vm/arch/x86_64/cpu.rs
++++ b/worker/vmm/src/vm/arch/x86_64/cpu.rs
+@@ -179,6 +179,13 @@ pub fn with_hyperv(cpuid: &CpuId) -> anyhow::Result<CpuId> {
+ /// `supported`, as [`cpuid`] gives it.
+ pub(super) fn shown(supported: &[kvm_cpuid_entry2], id: u32, count: u32) -> Vec<kvm_cpuid_entry2> {
+     let mut entries = with_every_level(supported);
++    // To compare: no shadow stacks (ECX bit 7) and no indirect branch tracking (EDX bit 20).
++    for entry in &mut entries {
++        if entry.function == 7 && entry.index == 0 {
++            entry.ecx &= !(1 << 7);
++            entry.edx &= !(1 << 20);
++        }
++    }
+     place(&mut entries, id, count);
+     entries
+ }
