@@ -1,0 +1,9 @@
+[  232.041970] full_flush: loading out-of-tree module taints kernel.
+[  232.041979] full_flush: module verification failed: signature and/or required key missing - tainting kernel
+[  232.042197] full_flush: Hyper-V's shortcut was on offer, and is off
+[  232.116389] kvm_amd: TSC scaling supported
+[  232.116400] kvm_amd: Nested Virtualization enabled
+[  232.116403] kvm_amd: Nested Paging enabled
+[  232.116410] kvm_amd: kvm_amd: Hyper-V Direct TLB Flush enabled
+[  232.116412] kvm_amd: Virtual VMLOAD VMSAVE supported
+[  232.116414] kvm_amd: PMU virtualization is disabled
