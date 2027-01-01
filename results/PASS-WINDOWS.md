@@ -104,3 +104,31 @@ KVM gives that pointer in a register of its own (`KVM_REG_GUEST_SSP`, since Linu
 - **F3** compares: ten sleeps with the first change only, on the same computer.
 - On KVM, a processor saved with its shadow stack in use has it back after a restore (a new test in virtax's own suite).
 
+
+## Eighth run, 1 January 2027: both changes, on AMD
+
+An AMD EPYC 9V74, which has shadow stacks:
+
+| | |
+|---|---|
+| W3, one command starts Windows | 28.2 s |
+| D4, awake after a minute's sleep | 1.3 s, its clock put right by 61.5 s |
+| **W7, twenty sleeps with both changes** | **0 lost**, the slowest wake 1.7 s |
+| F3, the first change only | Windows was lost at its first sleep and did not come back |
+
+F3's own line says "10 of 10 sleeps lost it". **That line is wrong, and the mistake was in my script**: Windows never answered again after the first sleep, and the other nine found the same dead machine. It is one loss and not ten. The script now puts a lost machine on its feet before the next sleep, and says whether Windows started again or said nothing.
+
+Two more AMD EPYC 9V74 computers **FAILED**:
+
+- **W3** on one: `sashcord create` asked its door before anything listened there. Sashcord now waits for that.
+- **D4** on the other: the silent wake, below. The script then fell over, and the run was counted as a success. A run that does not reach its end now fails.
+
+## The silent wake
+
+Windows with both changes woke from its first sleep and said nothing for five minutes. virtax had woken it as always. F3's loss looked the same, so it may have been this and not the shadow stack. I do not know the cause yet.
+
+Both times it was the first sleep of a machine that had been busy until then.
+
+## Written before the next run
+
+- **H1** On every AMD computer GitHub gives: a new Windows, asleep as soon as it answers, four times, then the next new Windows, for 70 minutes. Every second one has both processors busy. None may be lost. When one says nothing, its processors, its interrupts, its network and Windows' own record are kept.

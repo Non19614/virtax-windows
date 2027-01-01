@@ -5,7 +5,10 @@ cd "$(dirname "$0")/.." && mkdir -p out && HERE="$PWD" OUT="$PWD/out"
 exec > >(tee "$OUT/all.log") 2>&1
 bad=0
 say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; }
-finish() { sudo journalctl -u 'virtax-*' --no-pager -n 1500 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
+finish() {
+  # A script that fell over on its way has passed nothing it did not reach.
+  [ -z "${WINDOWS:-}" ] || [ -n "${whole:-}" ] || say 1 "the run did not reach its end"
+  sudo journalctl -u 'virtax-*' --no-pager -n 6000 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
 trap finish EXIT
 part() { echo; echo "== $*"; }
 

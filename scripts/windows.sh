@@ -1,25 +1,5 @@
 # The Windows part of runner.sh: it runs inside it, once virtax is up and /mnt/image/windows.raw is built.
-sashcord() { node "$HERE/dist/sdk/cli.js" "$@"; }
-address() { vx machine get "$1" | grep -oE '\b10\.[0-9]+\.[0-9]+\.[0-9]+\b' | head -1; }
-since() { echo $((($(date +%s%N) - $1) / 1000000)); }
-use() { # a build of virtax's hypervisor, for every machine started from now on
-  for i in $(vx machine list | awk '/running/ {print $1}'); do vx machine stop "$i" --force; vx machine wait "$i" stopped; done
-  bash "$HERE/scripts/install-vmm.sh" "$1"
-  for i in $(seq 30); do vx node list 2>/dev/null | grep -q worker-0 && break; sleep 2; done; vx node list
-}
-only() { # a build: whether every hypervisor that runs is this one
-  local want got; want=$(sha256sum "$1" | cut -d' ' -f1); got=$(for i in $(pgrep -x virtax-vmm); do sudo sha256sum "/proc/$i/exe" | cut -d' ' -f1; done | sort | uniq -c); echo "$want is wanted, and these run:"; echo "$got"
-  [ "$(echo "$got" | awk '{print $2}')" = "$want" ]
-}
-answers() { # name, seconds: whether Windows in it answers Sashcord
-  local end=$(($(date +%s) + $2)); while [ "$(date +%s)" -lt "$end" ]; do sashcord exec "$1" -- hostname </dev/null >/dev/null 2>&1 && return 0; sleep 0.5; done; return 1
-}
-start() { # name, seconds: starts Windows from a new copy of the image, in $m
-  local d; d=$(vx disk copy "$win" --name "$1" | id dsk); began=$(date +%s%N)
-  m=$(vx machine create "$d" --kind efi --name "$1" --cpus 2 --memory 3G --net "eth0=$net" | tee /dev/stderr | id mch); vx machine wait "$m" running
-  watch "$m" "$2" "$OUT/$1-console.txt" & answers "$1" "$2"
-}
-in_windows() { local name=$1; shift; sashcord exec "$name" -- "$@" </dev/null 2>&1 | tr -d '\r'; }
+. "$HERE/scripts/helpers.sh"
 vx host-service list
 
 sudo cp /usr/local/bin/virtax-vmm "$HERE/vmm/released"
@@ -63,7 +43,8 @@ echo "the first is $first at $(address "$m"), the copy is $second, and $pid in i
 
 part "D4 asleep for a minute, and awake"
 sashcord sleep build-1; sleep 60; sashcord wake build-1 | tee "$OUT/wake.txt"
-said=$(in_windows build-1 powershell -NoProfile -Command '[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()'); off=$((said - $(date +%s%3N))); echo "its clock is $off ms from this computer's"
+in_windows build-1 hostname | grep -q BUILD-1 || { silent build-1 build-1-silent.txt; say 1 "D4 Windows woke from its sleep and then said nothing (build-1-silent.txt)"; exit; }
+said=$(in_windows build-1 powershell -NoProfile -Command '[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()'); off=999999; [[ $said =~ ^[0-9]+$ ]] && off=$((said - $(date +%s%3N))); echo "its clock is $off ms from this computer's"
 still=$(in_windows build-1 powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); in_windows build-1 cmd /c 'type C:\Sashcord\sashcord.log'
 [ "${off#-}" -lt 2000 ] && [ "$still" = PING ]; say $? "D4 Windows slept, and woke with its program and the right time: $(cat "$OUT/wake.txt")"
 
@@ -94,24 +75,10 @@ d=$(vx disk copy "$disk" --name debian-2 | id dsk); m=$(vx machine create "$d" -
 watch "$m" 120 "$OUT/debian-2-console.txt" & for i in $(seq 120); do grep -aq 'login:' "$OUT/debian-2-console.txt" 2>/dev/null && break; sleep 1; done
 grep -aq 'login:' "$OUT/debian-2-console.txt"; say $? "W6 Debian still starts with the change"
 
-# Does Windows live through every sleep? A program started before the first has to be there after the last.
-naps() { # machine, how many
-  local pid i lost=0 slowest=0 now; pid=$(program "$1"); in_windows "$1" wevtutil cl System
-  for i in $(seq "$2"); do
-    sashcord sleep "$1" >/dev/null; sleep $((i % 4 * 15 + 2)); now=$(date +%s%N); sashcord wake "$1" > /tmp/woke 2>&1; now=$(since "$now"); [ "$now" -gt "$slowest" ] && slowest=$now
-    sleep 12 # it fell over 9 seconds after it woke, when it did
-    if ! in_windows "$1" tasklist /FI "PID eq $pid" | grep -qi ping; then
-      lost=$((lost + 1)); echo "  sleep $i: Windows started again. $(cat /tmp/woke)"; sleep 20; pid=$(program "$1")
-      sashcord put "$HERE/scripts/why.ps1" "$1" 'C:\why.ps1'; in_windows "$1" powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\why.ps1'
-    fi
-  done
-  echo "$lost of $2 sleeps lost it; the slowest wake took $slowest ms"
-}
-program() { in_windows "$1" powershell -NoProfile -Command '(Start-Process ping -ArgumentList "-t","127.0.0.1" -WindowStyle Hidden -PassThru).Id'; }
-
 part "W7 twenty sleeps"
 sashcord create windows sleeper --memory 3 --network "$net"; naps sleeper 20 | tee "$OUT/naps.txt"; grep -q '^0 of 20' "$OUT/naps.txt"; say $? "W7 a program in Windows lived through twenty sleeps: $(tail -1 "$OUT/naps.txt")"
 
 part "F3 ten sleeps without the second change"
 use "$HERE/vmm/virtax-vmm-first-only"; sashcord create windows sleeper-2 --memory 3 --network "$net"; naps sleeper-2 10 | tee "$OUT/naps-first-only.txt"
 echo "F3 without the second change, on a processor $(grep -qE 'user_shstk' /proc/cpuinfo && echo with || echo without) shadow stacks: $(tail -1 "$OUT/naps-first-only.txt")" | tee "$OUT/compare.txt"
+whole=yes
