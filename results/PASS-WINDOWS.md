@@ -343,3 +343,13 @@ On AMD, KVM looks at a guest's writes to CR8 only while an interrupt waits. Othe
 - **C4** `checks-cr8`: every check W and D passes with the module, and what it costs in time is written down.
 
 C1 to C3 together say that this is the cause, and that looking mends it. If C2 fails, it is not, or not the only one.
+
+### Stopped, and made cheaper (written before its run)
+
+That run (53184249393) was stopped after 76 minutes and answered nothing. The module held, and none of its `hunt` computers had got as far as its first round, which takes about 12 minutes without it: the image alone is an installation, and every write to CR8 had become an exit. A mending that costs this much is not one.
+
+I had also claimed too much above. Over all recordings, the value a guest wrote unseen was there at the next exit in hundreds of cases, some of which look like the two that went wrong. So it is lost seldom, and the two cases do not prove the cause.
+
+Every silent Windows was so within seconds of being put back. So now the module looks only for a processor's first 60 seconds. Marks C1 to C4 stay as they are, with one more:
+
+- **C5** The image, the copies and the wakes take no more than a quarter longer than without the module, by the middle of `checks` and `hunt`.
