@@ -1,0 +1,196 @@
+## events
+  12507  kvm_exit:
+  12507  kvm_entry:
+  10267  kvm_page_fault:
+   4281  kvm_unmap_hva_range:
+   2052  kvm_hv_stimer_cleanup:
+   1026  kvm_write_tsc_offset:
+   1026  kvm_track_tsc:
+   1024  kvm_fpu:
+    855  kvm_cr:
+    513  kvm_update_master_clock:
+    501  kvm_msr:
+    342  kvm_cpuid:
+    341  kvm_userspace_exit:
+    178  kvm_emulate_insn:
+    171  kvm_inj_exception:
+    171  kvm_apicv_inhibit_changed:
+    139  kvm_hv_timer_state:
+     74  kvm_pv_tlb_flush:
+     74  kvm_inj_virq:
+     74  kvm_eoi:
+     74  kvm_apic_accept_irq:
+     68  kvm_vcpu_wakeup:
+     64  kvm_wait_lapic_expire:
+     59  kvm_pv_eoi:
+     15  kvm_apic:
+## why it left the guest, and where
+   8721 reason npf rip 0x4ffca3
+   1026 reason npf rip 0x4ffe3d
+    171 reason write_cr4 rip 0x4fffb1
+    171 reason write_cr4 rip 0x4ffdb6
+    171 reason shutdown rip 0x4d36a4
+    171 reason read_cr4 rip 0x4ffdaf
+    171 reason npf rip 0x4fffd0
+    171 reason npf rip 0x4fff64
+    171 reason npf rip 0x4d3699
+    171 reason msr rip 0x4ffdc4
+    171 reason msr rip 0x4ffdbe
+    171 reason cr0_sel_write rip 0x4fff9e
+    171 reason cr0_sel_write rip 0x4ffdcd
+    171 reason cpuid rip 0x4ffe08
+    171 reason cpuid rip 0x4ffdfa
+    139 reason msr rip 0xffffffff97a677e3
+     68 reason hlt rip 0xffffffff98d97a0e
+     62 reason interrupt rip 0x4ffca3
+     15 reason msr rip 0xffffffff97a6e5cd
+     13 reason interrupt rip 0xffffffff97801470
+     12 reason interrupt rip 0xffffffff97a677e5
+      9 reason interrupt rip 0x4fffd0
+      7 reason npf rip 0xffffffff98137090
+      5 reason msr rip 0xffffffff97a66531
+      3 reason interrupt rip 0x4ffe3d
+      2 reason interrupt rip 0x7ffad0014fc2
+      2 reason interrupt rip 0x4fffb4
+      2 reason interrupt rip 0x4fff64
+      2 reason interrupt rip 0x4ffdb2
+      1 reason vintr rip 0xffffffff98da4e77
+      1 reason vintr rip 0xffffffff98d97a0f
+      1 reason vintr rip 0xffffffff97ae071b
+      1 reason interrupt rip 0xffffffff98da4f76
+      1 reason interrupt rip 0xffffffff98d9d954
+      1 reason interrupt rip 0xffffffff98d99330
+      1 reason interrupt rip 0xffffffff97b6d1d1
+      1 reason interrupt rip 0xffffffff97b4f165
+      1 reason interrupt rip 0xffffffff97affe3d
+      1 reason interrupt rip 0xffffffff97afb6af
+      1 reason interrupt rip 0xffffffff97af5864
+## ports
+## memory of devices
+      7 mmio write len 2 gpa 0xc0013004 val 0x1
+## msrs
+    171 msr_write c0000080 = 0x100
+    171 msr_read c0000080 = 0x0
+     15 msr_write 80b = 0x0
+      5 msr_read 3b = 0x0
+      2 msr_write 6e0 = 0x13183c7f7f4
+      2 msr_write 6e0 = 0x130c1690a7b
+      2 msr_write 6e0 = 0x12f9b8e3e9c
+      1 msr_write 6e0 = 0x1321dc9dfaf
+      1 msr_write 6e0 = 0x13215de3144
+      1 msr_write 6e0 = 0x1320e4399e5
+      1 msr_write 6e0 = 0x131e127c05f
+      1 msr_write 6e0 = 0x131a14be717
+      1 msr_write 6e0 = 0x131a14be5ed
+      1 msr_write 6e0 = 0x13196cd43c5
+      1 msr_write 6e0 = 0x131963801af
+      1 msr_write 6e0 = 0x13195aafc00
+      1 msr_write 6e0 = 0x13195aafad4
+      1 msr_write 6e0 = 0x13194783c0b
+      1 msr_write 6e0 = 0x13193e2fa24
+      1 msr_write 6e0 = 0x131934db949
+      1 msr_write 6e0 = 0x131934db92f
+      1 msr_write 6e0 = 0x131934db83c
+      1 msr_write 6e0 = 0x131934db826
+      1 msr_write 6e0 = 0x1318e0e672c
+      1 msr_write 6e0 = 0x1318d792511
+      1 msr_write 6e0 = 0x1318ce64022
+      1 msr_write 6e0 = 0x1318c4ea155
+      1 msr_write 6e0 = 0x1318bb95f41
+      1 msr_write 6e0 = 0x1318b61e448
+      1 msr_write 6e0 = 0x131854f8a75
+      1 msr_write 6e0 = 0x13184ba48a2
+      1 msr_write 6e0 = 0x13184250671
+      1 msr_write 6e0 = 0x13183c7f824
+      1 msr_write 6e0 = 0x13183c7f80f
+      1 msr_write 6e0 = 0x13183c7f6f9
+      1 msr_write 6e0 = 0x13178d11090
+      1 msr_write 6e0 = 0x13157d575f2
+      1 msr_write 6e0 = 0x131574033be
+      1 msr_write 6e0 = 0x13156aaf1be
+      1 msr_write 6e0 = 0x13149a6d774
+## cpuid
+    171 func 8000001f idx 444d4163 rax 0 rbx 0 rcx 0 rdx 0, cpuid entry found
+    171 func 80000000 idx 4d7436 rax 80000021 rbx 68747541 rcx 444d4163 rdx 69746e65, cpuid entry found
+## faults
+    171 kvm_page_fault: vcpu 0 rip 0x4fffd0 address 0x00000000004ff000 error_code 0x100000014
+    171 kvm_page_fault: vcpu 0 rip 0x4fff64 address 0x000000000080f000 error_code 0x100000006
+    171 kvm_page_fault: vcpu 0 rip 0x4ffe3d address 0x0000000000805ffc error_code 0x100000006
+    171 kvm_page_fault: vcpu 0 rip 0x4ffe3d address 0x0000000000804ffc error_code 0x100000006
+    171 kvm_page_fault: vcpu 0 rip 0x4ffe3d address 0x0000000000803ffc error_code 0x100000006
+    171 kvm_page_fault: vcpu 0 rip 0x4ffe3d address 0x0000000000802ffc error_code 0x100000006
+    171 kvm_page_fault: vcpu 0 rip 0x4ffe3d address 0x0000000000801ffc error_code 0x100000006
+    171 kvm_page_fault: vcpu 0 rip 0x4ffe3d address 0x0000000000800ffc error_code 0x100000006
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004fe010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004fd010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004fc010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004fb010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004fa010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004f9010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004f8010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004f7010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004f6010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004f5010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004f4010 error_code 0x100000004
+    171 kvm_page_fault: vcpu 0 rip 0x4ffca3 address 0x00000000004f3010 error_code 0x100000004
+## the last of it
+    virtax-cpu-0-193947  [003] .....  3840.948000: kvm_page_fault: vcpu 0 rip 0x4d3699 address 0x000000000080b000 error_code 0x100000004
+    virtax-cpu-0-193947  [003] d..1.  3840.948005: kvm_entry: vcpu 0, rip 0x4d3699 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-193947  [003] d..1.  3840.948012: kvm_exit: vcpu 0 reason UD excp rip 0x4d36a4 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-193947  [003] .....  3840.948016: kvm_emulate_insn: 0:4d36a4:66 0f 01 cc (prot64)
+    virtax-cpu-0-193947  [003] .....  3840.948017: kvm_inj_exception: #UD
+    virtax-cpu-0-193947  [003] d..1.  3840.948018: kvm_entry: vcpu 0, rip 0x4d36a4 intr_info 0x80000306 error_code 0x00000000
+    virtax-cpu-0-193947  [003] d..1.  3840.948023: kvm_exit: vcpu 0 reason shutdown rip 0x4d36a4 info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x80000b08 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-193947  [003] .....  3840.948028: kvm_fpu: unload
+    virtax-cpu-0-193947  [003] .....  3840.948030: kvm_fpu: load
+    virtax-cpu-0-193947  [003] .....  3840.948032: kvm_fpu: unload
+    virtax-cpu-0-193947  [003] .....  3840.948033: kvm_userspace_exit: reason KVM_EXIT_SHUTDOWN (8)
+    virtax-cpu-0-193947  [003] .....  3840.948050: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef505d000 -- 0x007fcef5060000
+    virtax-cpu-0-193947  [003] .....  3840.948063: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fce1f7fc000 -- 0x007fce1f9f7000
+    virtax-cpu-1-193948  [001] .....  3840.948092: kvm_fpu: unload
+    virtax-cpu-1-193948  [001] .....  3840.948093: kvm_userspace_exit: reason restart (4)
+    virtax-cpu-1-193948  [001] .....  3840.948112: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef505a000 -- 0x007fcef505d000
+    virtax-cpu-1-193948  [001] .....  3840.948119: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fce1f5fb000 -- 0x007fce1f7f6000
+    virtax-cpu-0-21447   [003] .....  3840.948440: kvm_halt_poll_ns: vcpu 0: halt_poll_ns 0 (shrink 10000)
+    virtax-cpu-0-21447   [003] .....  3840.948441: kvm_vcpu_wakeup: wait time 1402751 ns, polling valid
+    virtax-cpu-0-21447   [003] .....  3840.948442: kvm_apic_accept_irq: apicid 0 vec 236 (Fixed|edge)
+    virtax-cpu-0-21447   [003] .....  3840.948443: kvm_pv_tlb_flush: vcpu 0 need_flush_tlb false
+    virtax-cpu-0-21447   [003] .....  3840.948445: kvm_inj_virq: IRQ 0xec
+    virtax-cpu-0-21447   [003] d..1.  3840.948451: kvm_entry: vcpu 0, rip 0xffffffff98d97a0f intr_info 0x800000ec error_code 0x00000000
+    virtax-cpu-0-21447   [003] d..1.  3840.948452: kvm_wait_lapic_expire: vcpu 0: delta 99111 (late)
+    virtax-cpu-0-21447   [003] d..1.  3840.948467: kvm_exit: vcpu 0 reason msr rip 0xffffffff97a677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-21447   [003] d..2.  3840.948469: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-21447   [003] d..1.  3840.948469: kvm_msr: msr_write 6e0 = 0x13196cd43c5
+    virtax-cpu-0-21447   [003] d..1.  3840.948470: kvm_entry: vcpu 0, rip 0xffffffff97a677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-21447   [003] d..1.  3840.948478: kvm_exit: vcpu 0 reason msr rip 0xffffffff97a677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-21447   [003] d..2.  3840.948479: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-21447   [003] d..1.  3840.948479: kvm_msr: msr_write 6e0 = 0x131a14be5ed
+    virtax-cpu-0-21447   [003] d..1.  3840.948479: kvm_entry: vcpu 0, rip 0xffffffff97a677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-21447   [003] d..1.  3840.948484: kvm_exit: vcpu 0 reason hlt rip 0xffffffff98d97a0e info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-21447   [003] .....  3840.948485: kvm_eoi: apicid 0 vector 236
+    virtax-cpu-0-21447   [003] .....  3840.948486: kvm_pv_eoi: apicid 0 vector 236
+ tokio-rt-worker-46044   [000] .....  3840.953164: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef506c000 -- 0x007fcef506f000
+ tokio-rt-worker-46044   [000] .....  3840.953180: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef5069000 -- 0x007fcef506c000
+ changes-dsk_cb9-193943  [003] .....  3840.953245: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef506f000 -- 0x007fcef5072000
+ changes-dsk_cb9-193943  [003] .....  3840.953256: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fce1f9fd000 -- 0x007fce1fbf8000
+ link-dsk_cb9fd2-193942  [001] .....  3840.953669: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef5072000 -- 0x007fcef5075000
+ link-dsk_cb9fd2-193942  [001] .....  3840.953678: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fce1fdff000 -- 0x007fce1fffa000
+ tokio-rt-worker-193950  [003] .....  3840.953680: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef5072000 -- 0x007fcef5073000
+ tokio-rt-worker-193950  [003] .....  3840.954034: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef5072000 -- 0x007fcef5075000
+ tokio-rt-worker-193950  [003] .....  3840.954044: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fce1f9fd000 -- 0x007fce1fbf8000
+   virtax-refill-193946  [003] .....  3840.963548: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fce20000000 -- 0x007fcee0000000
+   virtax-refill-193946  [003] .....  3840.963760: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef5060000 -- 0x007fcef5063000
+   virtax-refill-193946  [003] .....  3840.963770: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef41fa000 -- 0x007fcef43f5000
+ tokio-rt-worker-46044   [002] .....  3840.963803: kvm_unmap_hva_range: mmu notifier unmap range: 0x007fcef5066000 -- 0x007fcef5069000
+ tokio-rt-worker-46044   [002] .....  3840.964239: kvm_hv_stimer_cleanup: vcpu_id 0 timer 0
+ tokio-rt-worker-46044   [002] .....  3840.964240: kvm_hv_stimer_cleanup: vcpu_id 0 timer 1
+ tokio-rt-worker-46044   [002] .....  3840.964240: kvm_hv_stimer_cleanup: vcpu_id 0 timer 2
+ tokio-rt-worker-46044   [002] .....  3840.964241: kvm_hv_stimer_cleanup: vcpu_id 0 timer 3
+ tokio-rt-worker-46044   [002] .....  3840.964283: kvm_hv_stimer_cleanup: vcpu_id 1 timer 0
+ tokio-rt-worker-46044   [002] .....  3840.964284: kvm_hv_stimer_cleanup: vcpu_id 1 timer 1
+ tokio-rt-worker-46044   [002] .....  3840.964285: kvm_hv_stimer_cleanup: vcpu_id 1 timer 2
+ tokio-rt-worker-46044   [002] .....  3840.964285: kvm_hv_stimer_cleanup: vcpu_id 1 timer 3
+ tokio-rt-worker-46044   [002] .....  3840.964297: kvm_hv_stimer_cleanup: vcpu_id 2 timer 0
+ tokio-rt-worker-46044   [002] .....  3840.964297: kvm_hv_stimer_cleanup: vcpu_id 2 timer 1
+ tokio-rt-worker-46044   [002] .....  3840.964297: kvm_hv_stimer_cleanup: vcpu_id 2 timer 2
+ tokio-rt-worker-46044   [002] .....  3840.964298: kvm_hv_stimer_cleanup: vcpu_id 2 timer 3

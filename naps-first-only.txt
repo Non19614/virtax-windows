@@ -1,0 +1,11 @@
+  sleep 2: mch_06f278284ff459766682 said nothing: another is put back from the same save
+  sleep 2: mch_f66e2d775302da16314d said nothing: another is put back from the same save
+mch_06f278284ff459766682 said nothing: another is put back from the same save
+  sleep 2: Windows started again
+41 2027-01-01T21:11:58 BugcheckCode=80 BugcheckParameter1=0xfffffffffffffff8 BugcheckParameter2=0x44 BugcheckParameter3=0xfffff807c1b9eaf9 BugcheckParameter4=0xe SleepInProgress=0 PowerButtonTimestamp=0 BootAppStatus=0 Checkpoint=0 ConnectedStandbyInProgress=false SystemSleepTransitionsToOn=0 CsEntryScenarioInstanceId=0 BugcheckInfoFromEFI=false CheckpointStatus=0 CsEntryScenarioInstanceIdV2=0 LongPowerButtonPressDetected=false LidReliability=false InputSuppressionState=0 PowerButtonSuppressionState=0 LidState=3 WHEABootErrorCount=0
+C:\Windows\MEMORY.DMP 308473555
+C:\Windows\Minidump\010127-20109-01.dmp 0
+  sleep 3: mch_388c69e44e0329f8751a said nothing: another is put back from the same save
+  sleep 3: mch_055ef57a69db11fd27ab said nothing: another is put back from the same save
+mch_388c69e44e0329f8751a said nothing: another is put back from the same save
+  sleep 3: Windows says nothing

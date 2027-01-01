@@ -1,0 +1,105 @@
+## the machine
+          ID: mch_f66e2d775302da16314d
+        Name: sleeper-2-silent
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_694c4712fa4b6244055f
+              eth0  net  net_a0edea0591dbcd6c4bf0  10.64.0.12  out: everything
+
+the host service says: {"error":"no machine of this worker has this address"}
+               total        used        free      shared  buff/cache   available
+Mem:           15983        6523         356          44        9491        9459
+## does its network answer?
+PING 10.64.0.12 (10.64.0.12) 56(84) bytes of data.
+
+--- 10.64.0.12 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2034ms
+
+## its hypervisor
+
+top - 21:17:10 up  1:03,  0 users,  load average: 2.49, 2.29, 2.04
+Threads:  17 total,   0 running,  17 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  5.9 us, 13.4 sy,  0.0 ni, 80.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15983.0 total,    402.6 free,   6475.9 used,   9493.9 buff/cache     
+MiB Swap:   3072.0 total,   2945.0 free,    127.0 used.   9507.1 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  21397 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.16 virtax-+
+  21399 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.58 tokio-r+
+  21400 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.60 tokio-r+
+  21401 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.60 tokio-r+
+  21402 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.63 tokio-r+
+  21442 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.00 link-ds+
+  21443 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.00 changes+
+  21444 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.65 vhost-2+
+  21446 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.00 virtax-+
+  21447 root      20   0 2086036 132428 129884 S   0.0   0.8   0:10.82 virtax-+
+  21448 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.00 kvm-nx-+
+  21454 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.03 virtax-+
+  21457 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.00 virtax-+
+  21458 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.00 virtax-+
+  21459 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.78 virtax-+
+  21460 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.03 tokio-r+
+  25253 root      20   0 2086036 132428 129884 S   0.0   0.8   0:00.00 tokio-r+
+ls: cannot access '/sys/kernel/debug/kvm/21397-*': No such file or directory
+## what it said
+==> /run/virtax/vmm/vmm.18f6c1ab81a7aa2d.log <==
+[2m2027-01-01T21:17:19.835068Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:19.840536Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5443 [3msteps_us[0m[2m=[0m"vm=349 memory=62 chip=89 disks=1657 nets=353 devices=29 processors=117 set=2671 started=105 told=0"
+[2m2027-01-01T21:17:19.847384Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771046
+[2m2027-01-01T21:17:19.847469Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:19.863024Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:19.868833Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5769 [3msteps_us[0m[2m=[0m"vm=412 memory=110 chip=72 disks=1613 nets=379 devices=36 processors=148 set=2880 started=110 told=0"
+[2m2027-01-01T21:17:19.875708Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771047
+[2m2027-01-01T21:17:19.875790Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:19.890092Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:19.895769Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5644 [3msteps_us[0m[2m=[0m"vm=403 memory=44 chip=60 disks=1640 nets=343 devices=35 processors=135 set=2868 started=107 told=0"
+[2m2027-01-01T21:17:19.902619Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771048
+[2m2027-01-01T21:17:19.902704Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:19.917092Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:19.922737Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5618 [3msteps_us[0m[2m=[0m"vm=390 memory=45 chip=60 disks=1701 nets=380 devices=46 processors=179 set=2698 started=110 told=0"
+[2m2027-01-01T21:17:19.929596Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771049
+[2m2027-01-01T21:17:19.929670Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:19.947026Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:19.952691Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5639 [3msteps_us[0m[2m=[0m"vm=387 memory=65 chip=88 disks=1774 nets=343 devices=41 processors=169 set=2656 started=107 told=1"
+[2m2027-01-01T21:17:19.959586Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771050
+[2m2027-01-01T21:17:19.959656Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:19.976080Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:19.981749Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5646 [3msteps_us[0m[2m=[0m"vm=390 memory=137 chip=70 disks=1617 nets=355 devices=33 processors=123 set=2806 started=105 told=1"
+[2m2027-01-01T21:17:19.988629Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771051
+[2m2027-01-01T21:17:19.988702Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:20.003103Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:20.008769Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5636 [3msteps_us[0m[2m=[0m"vm=373 memory=39 chip=47 disks=1660 nets=386 devices=33 processors=120 set=2859 started=110 told=1"
+[2m2027-01-01T21:17:20.015861Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771052
+[2m2027-01-01T21:17:20.015939Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:20.029020Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:20.034479Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m5435 [3msteps_us[0m[2m=[0m"vm=361 memory=36 chip=45 disks=1635 nets=330 devices=31 processors=137 set=2750 started=101 told=1"
+[2m2027-01-01T21:17:20.041259Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771053
+[2m2027-01-01T21:17:20.041335Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:20.056080Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:20.062569Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m6459 [3msteps_us[0m[2m=[0m"vm=404 memory=62 chip=76 disks=2022 nets=467 devices=55 processors=161 set=3092 started=110 told=1"
+[2m2027-01-01T21:17:20.070163Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771054
+[2m2027-01-01T21:17:20.070250Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+[2m2027-01-01T21:17:20.086038Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine restarts itself [3mmachine[0m[2m=[0mmch_1c403d3ca0ce6b807fa3
+[2m2027-01-01T21:17:20.092301Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m6221 [3msteps_us[0m[2m=[0m"vm=449 memory=42 chip=58 disks=1561 nets=979 devices=43 processors=183 set=2780 started=116 told=1"
+[2m2027-01-01T21:17:20.099925Z[0m [32m INFO[0m [2mvirtax_vmm::storage[0m[2m:[0m the storage server had given the volume a later attachment: this one let nothing go [3mvolume[0m[2m=[0mdsk_cb9fd23765369a0c7357 [3mattachment[0m[2m=[0m1798835745324771055
+[2m2027-01-01T21:17:20.100046Z[0m [32m INFO[0m [2mvirtax_vmm::vm::virtio::net[0m[2m:[0m the frames left unread on the tap as the vmm lets it go, those it dropped, and the tap's queues attached or detached [3mtap[0m[2m=[0mvirtax-x689a423 [3munread[0m[2m=[0m0 [3mdropped[0m[2m=[0mSome(0) [3mchanges[0m[2m=[0m0
+
+==> /run/virtax/vmm/vmm.18f6c1b2bed03a18.log <==
+[2m2027-01-01T21:14:34.639709Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6c1b2bed03a18.sock
+
+==> /run/virtax/vmm/vmm.18f6c15d6a0871c7.log <==
+[2m2027-01-01T21:08:28.152149Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6c15d6a0871c7.sock
+[2m2027-01-01T21:08:28.423165Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m59
+[2m2027-01-01T21:08:28.444965Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m21185 [3msteps_us[0m[2m=[0m"vm=1328 memory=273 chip=613 disks=5008 nets=368 devices=65 processors=649 set=12741 started=130 told=0"
+[2m2027-01-01T21:08:28.445068Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m21609 [3mpaused[0m[2m=[0mfalse
+
+==> /run/virtax/vmm/vmm.18f6c15d2111b963.log <==
+[2m2027-01-01T21:08:26.918678Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6c15d2111b963.sock
+## another sleep
+error: the machine cannot do this in the phase it is in
+  phase: stopped
+│ Waiting for the machine mch_f66e2d775302da16314d to be hibernated…

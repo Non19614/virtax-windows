@@ -1,0 +1,21 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    C1 the module is loaded
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (489 s)
+PASS    R2 virtax is installed, with its kernel module (127 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (13 s)
+PASS    W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address (227 s)
+PASS    W0 on the hypervisor as released, Windows does not start (no answer in 120097 ms)
+PASS    W3 one command started Windows on virtax with the change, and it answered Sashcord (61313 ms)
+PASS    D1 a command runs in Windows, which has its machine's name: nt authority\system on BUILD-1, Microsoft Windows Server 2025 Standard Evaluation
+PASS    D2 a file of 200 MB went into Windows in 2143 ms and came out in 1723 ms, the same
+PASS    D3 a copy of the running Windows has a name of its own and the first one's running program (kept in 5876 ms, copy ready after 10323 ms)
+FAILED  D4 Windows slept, and woke with its program and the right time: awake after 755 ms, its clock right to 49 ms (it was 61085 ms wrong)
+PASS    D9 a wake that was made to say nothing was put back with its program: awake after 19976 ms in mch_9b697a66f1e808f5269b, at try 2, its clock right to 9 ms
+PASS    D9 so was a copy: ready after 31310 ms in mch_d0f7ab72f8335d80754c, at try 2
+PASS    D5 Sashcord works in a Windows that can reach nothing else
+PASS    D6 another machine may not ask Sashcord for anything
+PASS    D7 three Windows machines from one template, each with its own name, after 62831 ms
+PASS    D8 one command ran in a Windows of its own, which is gone (42605 ms in all)
+PASS    W6 Debian still starts with the change
+PASS    W7 a program in Windows lived through twenty sleeps: 0 of 20 sleeps lost it (0 started again, 0 said nothing); the slowest wake took 1867 ms
