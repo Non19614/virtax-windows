@@ -220,3 +220,7 @@ One of the silent machines had a single processor, and it still waited for a loc
 - A silent machine's marks differ from those of its two good sisters in a part where the sisters agree: the memory is put back wrong, and the fault is in virtax's storage or its module.
 - They do not differ: the memory was right, and the fault comes after, in KVM or in the processor's state.
 - **H1** nohelper loses none of at least 500, while marks loses some: the helper is the cause. If nohelper loses some too, it is not.
+
+**So far, 1 January 2027: nohelper FAILED.** Without the hidden processor, one Windows said nothing and two started again, in 211 restores on three computers. It is not the cause.
+
+**marks, so far:** one copy started again in 192. Its memory was the same as that of its 35 sisters before it ran, in 1,023 of 1,024 parts. The other part differs in every copy, good ones too. So in this one case the memory was put back right, and the fault came after. The run goes on.
