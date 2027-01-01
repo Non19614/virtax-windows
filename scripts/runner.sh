@@ -19,6 +19,17 @@ sudo modprobe kvm_amd 2>/dev/null || sudo modprobe kvm_intel 2>/dev/null
 grep -H . /sys/module/kvm*/parameters/nested 2>/dev/null
 test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.17 ]; say $? "R1 it has KVM and a kernel of 6.17 or later: $kernel"
 
+if [[ "${ARM:-}" == *-full-* ]]; then
+  # results/PASS-WINDOWS.md, "the shortcut": KVM clears page mappings itself, and does not leave it to the Hyper-V below.
+  part "F1 without Hyper-V's shortcut"
+  echo "before: $(sudo dmesg | grep -c 'enlightened NPT TLB flush enabled') times 'enlightened NPT TLB flush enabled'"
+  sudo apt-get update -qq; sudo apt-get install -y -qq "linux-headers-$kernel" gcc make >/dev/null 2>&1
+  cp -r host/full-flush /tmp/full-flush && make -s -C "/lib/modules/$kernel/build" M=/tmp/full-flush modules
+  sudo modprobe -r kvm_amd && sudo dmesg -C && sudo insmod /tmp/full-flush/full_flush.ko && sudo modprobe kvm_amd; sudo dmesg | tee "$OUT/full-flush.txt"
+  grep -q 'was on offer, and is off' "$OUT/full-flush.txt" && grep -q 'Nested Paging enabled' "$OUT/full-flush.txt" && ! grep -q 'enlightened NPT TLB flush enabled' "$OUT/full-flush.txt"; ok=$?
+  say $ok "F1 KVM was loaded again without the shortcut"; [ $ok = 0 ] || exit
+fi
+
 if [ -n "${WINDOWS:-}" ]; then
   part "W1 a Windows image"
   began=$(date +%s); OUT="$OUT" bash "$HERE/scripts/build-image.sh" "$WINDOWS" /mnt/image 2>&1 | tee "$OUT/build.log"; ok=${PIPESTATUS[0]}

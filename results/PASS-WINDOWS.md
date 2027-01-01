@@ -248,3 +248,15 @@ So the silent wake may be gone. The same sleeps and copies as in the run of the 
 - **W0 to W7, D1 to D9** all pass on 0.1.30, on Intel and on AMD. On 0.1.30 as released, Windows still does not start (W0).
 - **S1 and S2** setup.sh passes on an empty computer with 0.1.30.
 
+
+## The shortcut (written 1 January 2027, before its first run)
+
+Our AMD computers are virtual machines on Hyper-V, and their kernels say `Hyper-V enlightened NPT TLB flush enabled`. With it, a flush by KVM clears what a guest's own page tables gave, and leaves the mappings from the guest's memory to the computer's to the Hyper-V below. A Windows that has just been put back has its shared pages swapped for its own as it writes to them, and each swap needs that second kind cleared. If one were missed, a processor would go on reading the old page, and could wait for ever on a lock that is free. That would be on AMD only, at random, and with nothing wrong in the saved state. **This is an idea. Nothing yet shows it.**
+
+`host/full-flush` takes the shortcut back before `kvm_amd` is loaded. Nothing else differs from the `hunt-30` group.
+
+- **F1** In each `hunt-full` computer the shortcut was on offer, and KVM was loaded again without it.
+- **F2** At least 1,000 wakes and copies in `hunt-full`, with none silent and none without its program.
+- **F3** `hunt-30`, with the shortcut, has silent ones at about the old rate (16 of 2,040).
+
+F2 and F3 together say the shortcut is the cause. F2 without F3 says nothing about it. If F2 fails, the idea is wrong, and that is written here.
