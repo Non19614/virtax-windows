@@ -290,3 +290,81 @@ In the records of silent machines the processor that spins is asked again and ag
 - **V1** At least one silent machine whose stuck processor can be followed from its first instruction to the moment its interrupts stop.
 
 One thing to look for: an interrupt whose delivery a missing page cut short, and that was not given again. It would stay "in service" for ever, and hold back the clock's.
+
+## The processor's own paging (written 1 January 2027, before its run)
+
+Two of the recordings are in: machines that started again within a minute of being put back. What was put back into their processors was clean: no interrupt in service, none half given. Of 97 interrupts whose delivery a missing page cut short, in those and in healthy copies, all 97 were given again. So the guess above was wrong too. Memory, registers and interrupts are right when the machine starts, and it goes wrong a moment later.
+
+What is left between Windows and its memory is the processor's nested paging, and KVM's use of it. Reports to KVM's developers in 2026 tell of guests on AMD that read old translations after a page was given up, one of them cured by `npt=0` alone. Two groups, each with one thing changed:
+
+- **npt0**: KVM does without the processor's nested paging (`npt=0`), and keeps shadow page tables itself.
+- **oldmmu**: nested paging stays, and KVM uses its older code for it (`tdp_mmu=0`).
+
+Marks, each for a group by itself:
+
+- **P1** The setting holds from before virtax is installed until the end.
+- **P2** At least 1,000 wakes and copies, none silent and none without its program.
+
+npt0 passing says the fault is in nested paging on these computers, or in KVM's use of it, and not in what virtax saves or in my two changes. oldmmu passing as well says it is KVM's newer code. npt0 failing says it is neither.
+
+### What it gave (run 53178076719, stopped when oldmmu had failed)
+
+- **oldmmu: P1 passed, P2 FAILED.** 7 of 408 were silent.
+- **npt0: no answer.** P1 passed, and then not even Debian started on virtax within four minutes, so Windows was never tried.
+
+## Found: an interrupt that Windows was holding back (1 January 2027, run 53168968264)
+
+**V1 passed.** One of the two silent machines recorded, copy 12-3 of `hunt-watch-4`, went wrong inside the recording, 77 ms after its first processor began. Its first processor was in a stretch of the kernel that the clock's interrupt must not enter. Windows holds interrupts back by writing a priority to CR8, and lowers it at the end of that stretch. Before it got there:
+
+1. A write in that stretch had to wait for a page.
+2. The clock's interrupt (vector 209) came, and KVM gave it to Windows at that same instruction.
+3. The clock's handler waited for a lock, and the processor never left that wait.
+
+What the lock is I take from where the code goes, and not from Windows' source.
+
+In the 28 recordings a clock's interrupt came four times while a processor was in that stretch:
+
+| Did KVM look at the write to CR8 that began the stretch? | Interrupt held back | Interrupt given |
+|---|---|---|
+| yes (`write_cr8` is in the record) | 2 | 0 |
+| no | 0 | 2 |
+
+The second one given was to a copy that went on well: its write had not happened yet.
+
+On AMD, KVM looks at a guest's writes to CR8 only while an interrupt waits. Otherwise the guest writes unseen, and KVM reads the value from the processor's VMCB at the next exit (`sync_cr8_to_lapic` in `arch/x86/kvm/svm/svm.c`). Here that value seems not to arrive. Who loses it I cannot see: KVM's code for it reads right to me, and under it is the Hyper-V these computers run on. Intel's processors do this another way.
+
+## Every write looked at (written before its run)
+
+`host/cr8-watch` is a small kernel module. It makes KVM look at every write to CR8 and changes nothing else. Three groups on AMD:
+
+- **C1** The module is loaded before virtax is, and was used more than 1,000 times by the end.
+- **C2** `hunt-cr8`: at least 1,500 wakes and copies, none silent, none lost. On 0.1.30 without it, 55 of about 7,200 were silent, so by chance this comes about once in 100,000 times.
+- **C3** `hunt-watchcr8`, three copies at once: at least 600 restores, none silent, and none that started again. Without the module there were 2 and 7 in 1,379.
+- **C4** `checks-cr8`: every check W and D passes with the module, and what it costs in time is written down.
+
+C1 to C3 together say that this is the cause, and that looking mends it. If C2 fails, it is not, or not the only one.
+
+### Stopped, and made cheaper (written before its run)
+
+That run (53184249393) was stopped after 76 minutes and answered nothing. The module held, and none of its `hunt` computers had got as far as its first round, which takes about 12 minutes without it: the image alone is an installation, and every write to CR8 had become an exit. A mending that costs this much is not one.
+
+I had also claimed too much above. Over all recordings, the value a guest wrote unseen was there at the next exit in hundreds of cases, some of which look like the two that went wrong. So it is lost seldom, and the two cases do not prove the cause.
+
+Every silent Windows was so within seconds of being put back. So now the module looks only for a processor's first 60 seconds. Marks C1 to C4 stay as they are, with one more:
+
+- **C5** The image, the copies and the wakes take no more than a quarter longer than without the module, by the middle of `checks` and `hunt`.
+
+### What it gave (run 53193826167)
+
+| | wakes | copies | silent | the middle round of 12 took |
+|---|---|---|---|---|
+| `hunt-cr8`, 7 AMD computers, with the module | 963 | 321 | **0** | 212 s |
+| `hunt-30`, 9 of its 10 computers, without it | | | 24 of 3,120 in all ten | 111 s |
+
+- **C1 passed.** The module was there to the end on each computer that finished.
+- **C2 is not met as written.** None of 1,284 was silent, and the mark asked for 1,500: the computers were too slow to get there. At the rate without the module there would have been about 10, and none by chance once in 20,000 times.
+- **C3 is not met either:** 93 restores by the time I stopped reading, none silent and none started again. The mark asked for 600.
+- **C4** had no answer from an AMD computer when I stopped reading.
+- **C5 FAILED.** A round took 1.9 times as long, where the mark allowed 1.25.
+
+So the silent wake seems to be this: an interrupt given to a Windows that was holding it back. The mending is not worth its price. It slows every wake by seconds, to spare about 1 in 130 of them the 13 seconds of being put back. **Sashcord does not use it**, and goes on putting silent machines back. The module stays on the branch `tpr`, for whoever wants to follow this into KVM or Hyper-V.
