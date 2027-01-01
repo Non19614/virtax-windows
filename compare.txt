@@ -1,0 +1,2 @@
+216 wakes and 72 copies: 1 said nothing and were put back, 0 lost, 0 without their program
+G3 virtax saw a hypervisor inside a machine 0 times
