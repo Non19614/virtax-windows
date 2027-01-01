@@ -7,9 +7,9 @@ use "$HERE/vmm/virtax-vmm-watch"; only "$HERE/vmm/virtax-vmm-watch"; say $? "H0 
 T=/sys/kernel/tracing; raw=/mnt/image/first.txt
 record() { # the first of it is kept, and not the last
   sudo sh -c "echo 0 > $T/tracing_on; echo 0 > $T/options/overwrite; echo 65536 > $T/buffer_size_kb; echo > $T/trace; for e in kvm_exit kvm_entry kvm_inj_virq kvm_eoi kvm_pv_eoi kvm_apic_accept_irq kvm_apic kvm_apic_ipi kvm_page_fault kvm_inj_exception kvm_mmio kvm_msr; do echo 1 > $T/events/kvm/\$e/enable; done; echo 1 > $T/tracing_on"; }
-said() { sudo sh -c "grep -H 'watch' /run/virtax/vmm/*.log /run/virtax/*/*.log 2>/dev/null" | grep -E 'put back|kept' | sort -u; }
+said() { sudo sh -c "grep -H 'watch' /run/virtax/vmm/*.log /run/virtax/*/*.log 2>/dev/null" | sed 's/\x1b\[[0-9;]*m//g' | grep -E 'put back|kept' | sort -u; }
 keep() { # a name for it, a hypervisor's pid: the first moments of each of its processors
-  for thread in $(ls "/proc/$2/task"); do name=$(cat "/proc/$2/task/$thread/comm"); case $name in virtax-cpu*) grep -E -- "-$thread +\[" $raw | head -${3:-9000} | gzip > "$OUT/$1-${name##*-}.txt.gz" ;; esac; done; }
+  for thread in $(ls "/proc/$2/task"); do name=$(cat "/proc/$2/task/$thread/comm"); case $name in virtax-cpu*) grep -E -- "-$thread +\[" $raw | head -${3:-40000} | gzip > "$OUT/$1-${name##*-}.txt.gz" ;; esac; done; }
 restores=0; lost=0; again=0; healthy=0
 part "H1 restores, one after the other"
 until=$(($(date +%s) + ${MINUTES:-60} * 60)); round=0; from=0
@@ -28,7 +28,7 @@ while [ "$(date +%s)" -lt "$until" ]; do
     in_windows "$n" tasklist /FI "PID eq $pid" | grep -qi ping || { again=$((again + 1)); bad="$n again"; echo "  $n started again"; break; }
   done
   if [ -n "$bad" ] || [ $healthy = 0 ]; then
-    set -- ${bad:-"copy-$round-1 healthy"}; all=$(pgrep -x virtax-vmm | tr '\n' ' '); sudo cat $T/trace > $raw; said > "$OUT/$2-$1-said.txt"
+    [ -n "$bad" ] || bad="copy-$round-1 healthy"; set -- $bad; all=$(pgrep -x virtax-vmm | tr '\n' ' '); sudo cat $T/trace > $raw; said > "$OUT/$2-$1-said.txt"
     for other in $names; do [ "$other" = "$1" ] || sashcord remove "$other" >/dev/null 2>&1; done; sleep 4
     # Every machine of the round is kept, and this one is told by its being the last that runs.
     left=$(pgrep -x virtax-vmm | tr '\n' ' '); echo "of $all these are left: $left" | tee -a "$OUT/$2-$1-said.txt"
