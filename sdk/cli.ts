@@ -20,6 +20,7 @@ const HELP = `sashcord: Windows machines on virtax
   sashcord start TEMPLATE NAME...                start machines from a template
   sashcord run TEMPLATE [--put FILE PATH]... -- COMMAND
                                                  run a command in a Windows started for it, and removed after it
+  sashcord metrics                               how many Windows answer, went silent and were put back, for Prometheus
   sashcord remove MACHINE...                     end machines and remove them with their disks
   sashcord sleep MACHINE                         put it to sleep
   sashcord wake MACHINE                          wake it where it was
@@ -63,6 +64,11 @@ async function main(): Promise<number> {
           const address = machine.devices.flatMap((device) => (device.kind === "net" ? [device.ip] : [])).join(" ");
           console.log([machine.id, machine.name ?? "", machine.phase, address, status.here ? status.computer : "-"].join("  "));
         }
+        return 0;
+      }
+      case "metrics": {
+        const workers = new Set((await client.machine.list({ phase: "running" })).map((machine) => machine.on));
+        for (const worker of workers) process.stdout.write(`# worker ${worker}\n${await sashcord.metrics(worker)}`);
         return 0;
       }
       case "exec": {

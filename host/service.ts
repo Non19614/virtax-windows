@@ -68,6 +68,41 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
   const agents = new Map<string, Agent>();
   const calls = new Map<string, Call>();
   let made = 0;
+  let corrections = 0;
+  /** How often each thing happened since this started, by its name and labels as Prometheus writes them. */
+  const counted = new Map<string, number>();
+  const count = (what: string): void => void counted.set(what, (counted.get(what) ?? 0) + 1);
+
+  /** What a monitor reads, in the text format Prometheus and OpenTelemetry's collector take. */
+  function metrics(): string {
+    const heard = [...agents.entries()].filter(([, agent]) => here(agent));
+    const label = (text: string): string => JSON.stringify(text);
+    const several = (name: string): string[] => [...counted].filter(([what]) => what.startsWith(`${name}{`)).map(([what, times]) => `${what} ${times}`).sort();
+    return [
+      "# HELP sashcord_windows Windows machines on this worker that answer now.",
+      "# TYPE sashcord_windows gauge",
+      `sashcord_windows ${heard.length}`,
+      "# HELP sashcord_clock_off_seconds How far each Windows' clock was from its worker's when it last spoke.",
+      "# TYPE sashcord_clock_off_seconds gauge",
+      ...heard.map(([id, agent]) => `sashcord_clock_off_seconds{machine=${label(id)},computer=${label(agent.computer)}} ${agent.drift / 1000}`),
+      "# HELP sashcord_clock_corrections_total Times a Windows' clock was put right, as after a sleep or a copy.",
+      "# TYPE sashcord_clock_corrections_total counter",
+      `sashcord_clock_corrections_total ${corrections}`,
+      "# HELP sashcord_put_back_total Windows put back from a saved state, by whether it answered.",
+      "# TYPE sashcord_put_back_total counter",
+      ...several("sashcord_put_back_total"),
+      "# HELP sashcord_recovered_total Windows that said nothing and answered once put back again.",
+      "# TYPE sashcord_recovered_total counter",
+      ...several("sashcord_recovered_total"),
+      "# HELP sashcord_calls_total Commands run and files moved.",
+      "# TYPE sashcord_calls_total counter",
+      ...several("sashcord_calls_total"),
+      "# HELP sashcord_calls_now Commands and files under way.",
+      "# TYPE sashcord_calls_now gauge",
+      `sashcord_calls_now ${calls.size}`,
+      "",
+    ].join("\n");
+  }
 
   const agentOf = (machine: string): Agent => {
     let agent = agents.get(machine);
@@ -90,7 +125,10 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
       agent.booted = url.searchParams.get("booted") ?? "";
       agent.drift = Number(url.searchParams.get("clock") ?? now()) - now();
       const corrected = url.searchParams.get("corrected");
-      if (corrected !== null) agent.corrected = Number(corrected);
+      if (corrected !== null) {
+        agent.corrected = Number(corrected);
+        corrections++;
+      }
       const gone = [...agent.gone];
       agent.gone.clear();
       return json(response, 200, { machine: caller.id, name: caller.name, computer: computerName(caller.name, caller.id), now: now(), gone });
@@ -145,6 +183,13 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
 
   /** What the SDK asks, through a door. */
   async function doorAsks(url: URL, request: IncomingMessage, response: ServerResponse): Promise<void> {
+    if (url.pathname === "/put-back" && request.method === "POST") {
+      const { what, answered, tries } = JSON.parse(await text(request)) as { what?: string; answered?: boolean; tries?: number };
+      if (what !== "wake" && what !== "copy") return json(response, 400, { error: "a wake or a copy" });
+      count(`sashcord_put_back_total{what="${what}",result="${answered === true ? "answered" : "silent"}"}`);
+      if (answered === true && (tries ?? 1) > 1) count(`sashcord_recovered_total{what="${what}"}`);
+      return json(response, 200, {});
+    }
     const [, machines, machine, what] = url.pathname.split("/");
     if (machines !== "machines" || machine === undefined) return json(response, 404, { error: "no such thing" });
     const agent = agents.get(machine);
@@ -159,6 +204,7 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
 
     const call: Call = { id: `${process.pid}-${++made}`, machine, task, from: request, to: response, taken: false, over: false };
     calls.set(call.id, call);
+    count(`sashcord_calls_total{kind="${task.kind}"}`);
     response.on("close", () => {
       if (call.over) return;
       end(call);
@@ -179,7 +225,9 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
         const address = (request.socket.remoteAddress ?? "").replace(/^::ffff:/, "");
         const caller = await whoIs(address);
         const url = new URL(request.url ?? "/", "http://sashcord");
-        if (caller === undefined) json(response, 403, { error: "no machine of this worker has this address" });
+        // A door may read it, and the worker itself, whose own address is no machine's. Another machine may not: it names machines.
+        if (url.pathname === "/metrics" && (caller === undefined || (caller.kind === "oci" && caller.name === DOOR))) response.writeHead(200, { "content-type": "text/plain; version=0.0.4" }).end(metrics());
+        else if (caller === undefined) json(response, 403, { error: "no machine of this worker has this address" });
         else if (caller.kind === "efi") await agentAsks(caller, url, request, response);
         else if (caller.name === DOOR) await doorAsks(url, request, response);
         else json(response, 403, { error: "this machine is no door of Sashcord's" });

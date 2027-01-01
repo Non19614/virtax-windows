@@ -285,17 +285,19 @@ export class Sashcord {
    * is ended, and another is started from the same template.
    */
   async start(template: EfiPoint, name: string, options: Checked = {}): Promise<EfiMachine> {
-    return (await this.#putBack(template, { name }, 1, options.patience ?? 30, options.onSilent)).machine;
+    return (await this.#putBack(template, { name }, "copy", 1, options.patience ?? 30, options.onSilent)).machine;
   }
 
   /** Starts machines from `point` until Windows answers in one. Each that says nothing for its `patience`, in seconds, is removed. */
-  async #putBack(point: EfiPoint, as: Described & { name: string }, first: number, patience: number, onSilent?: Checked["onSilent"]): Promise<{ machine: EfiMachine; tries: number }> {
+  async #putBack(point: EfiPoint, as: Described & { name: string }, what: "wake" | "copy", first: number, patience: number, onSilent?: Checked["onSilent"]): Promise<{ machine: EfiMachine; tries: number }> {
     for (let tries = first; ; tries++, patience *= 2) {
       const made = await this.#carryOn(point, as);
       if (await this.#speaks(made.id, patience)) {
         await this.ready(made.id);
+        await this.#count(made.id, what, true, tries);
         return { machine: await this.#machine(made), tries };
       }
+      await this.#count(made.id, what, false, tries);
       onSilent?.(made);
       await this.remove(made.id);
       if (tries >= TRIES) throw new SashcordError(`Windows said nothing in "${as.name}", ${tries} times. What was saved is still there: ${point.id}`);
@@ -387,21 +389,38 @@ export class Sashcord {
     let tries = 1;
     await client.machine.wake(machine, { wait: true });
     if (!(await this.#speaks(machine.id, options.patience ?? 10))) {
+      await this.#count(machine.id, "wake", false, 1);
       options.onSilent?.(machine);
       await client.machine.stop(machine, { force: true });
       await client.machine.until(machine, "stopped");
       await client.machine.update(machine, { name: `${name}-silent` });
-      ({ machine: now, tries } = await this.#putBack(saved, { name, ...(machine.labels ? { labels: machine.labels } : {}), ...(machine.tags ? { tags: machine.tags } : {}) }, 2, options.again ?? 30, options.onSilent));
+      ({ machine: now, tries } = await this.#putBack(saved, { name, ...(machine.labels ? { labels: machine.labels } : {}), ...(machine.tags ? { tags: machine.tags } : {}) }, "wake", 2, options.again ?? 30, options.onSilent));
       await this.remove(machine);
     }
     for (;;) {
       const status = await this.ready(now);
       if (Math.abs(status.drift ?? Infinity) < 500) {
         await client.point.remove(saved);
+        if (tries === 1) await this.#count(now.id, "wake", true, 1);
         return { ...status, machine: await this.#machine(now), tries };
       }
       await sleep(50);
     }
+  }
+
+  /** What Sashcord's host service on `worker` counts, as Prometheus reads it: Windows that answer, silent ones, and ones it put back. */
+  async metrics(worker: NodeName): Promise<string> {
+    let said = "";
+    for await (const chunk of await this.#through(worker, "GET", "/metrics")) said += (chunk as Buffer).toString("utf8");
+    return said;
+  }
+
+  /** Has the host service count a Windows that was put back. That it is not counted, as by an older host service, harms nothing. */
+  async #count(machine: MachineId, what: "wake" | "copy", answered: boolean, tries: number): Promise<void> {
+    try {
+      const { on } = await this.#machine(machine);
+      (await this.#through(on, "POST", "/put-back", { body: JSON.stringify({ what, answered, tries }) })).resume();
+    } catch { /* it goes uncounted */ }
   }
 
   async #machine(machine: EfiMachine | MachineId): Promise<EfiMachine> {
@@ -466,12 +485,22 @@ export class Sashcord {
     options: { headers?: Record<string, string>; body?: string | Uint8Array | AsyncIterable<Uint8Array>; signal?: AbortSignal } = {},
   ): Promise<IncomingMessage> {
     const { id, on } = await this.#machine(machine);
-    const door = await this.#door(on);
+    return this.#through(on, method, `/machines/${id}${path === "" ? "" : `/${path}`}`, options);
+  }
+
+  /** Asks the host service on `worker`. */
+  async #through(
+    worker: NodeName,
+    method: string,
+    path: string,
+    options: { headers?: Record<string, string>; body?: string | Uint8Array | AsyncIterable<Uint8Array>; signal?: AbortSignal } = {},
+  ): Promise<IncomingMessage> {
+    const door = await this.#door(worker);
     const tunnel = streamOf(await this.#client.machine.tunnel(door, DOOR_PORT));
     const response = await new Promise<IncomingMessage>((resolve, reject) => {
       const request = ask({
         method,
-        path: `/machines/${id}${path === "" ? "" : `/${path}`}`,
+        path,
         headers: { host: "sashcord", connection: "close", ...options.headers },
         createConnection: () => tunnel as never,
         ...(options.signal ? { signal: options.signal } : {}),

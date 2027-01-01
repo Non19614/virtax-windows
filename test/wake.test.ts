@@ -144,3 +144,22 @@ test("a silent copy is replaced by another of the same template, which stays", a
   expect(asked.map((each) => each.replace(/mch_\d+/, "M"))).toEqual(["create M from pnt_1", "remove M", "create M from pnt_1"]);
   expect(points.size).toBe(1);
 });
+
+test("what was put back is counted, for a door and the worker and no other machine", async () => {
+  const said = await sashcord.metrics("worker-0" as never);
+  // From the tests above: a wake that went well, one put back once, and one given up after three. A copy put back once.
+  for (const line of [
+    'sashcord_put_back_total{what="wake",result="answered"} 2',
+    'sashcord_put_back_total{what="wake",result="silent"} 4',
+    'sashcord_recovered_total{what="wake"} 1',
+    'sashcord_put_back_total{what="copy",result="answered"} 1',
+    'sashcord_put_back_total{what="copy",result="silent"} 1',
+    'sashcord_recovered_total{what="copy"} 1',
+  ]) expect(said.split("\n")).toContain(line);
+  // Every series has its help and its type, and every line is one a monitor reads.
+  for (const line of said.trim().split("\n")) expect(line).toMatch(/^(# (HELP|TYPE) sashcord_\w+ .+|sashcord_\w+(\{\w+="[^"]*"(,\w+="[^"]*")*\})? -?[\d.]+(e-?\d+)?)$/);
+  const from = (address: string): Promise<number> => new Promise((resolve, reject) => void request({ host: "127.0.0.1", port, localAddress: address, path: "/metrics" }, (answer) => (answer.resume(), resolve(answer.statusCode ?? 0))).on("error", reject).end());
+  expect(await from("127.0.0.3")).toBe(200); // the worker itself: no machine has this address
+  const machine = [...machines.values()].find((each) => !gone.has(each.id))!;
+  expect(await from(machine.ip)).toBe(410); // a Windows machine gets its own calls here and nothing else
+});

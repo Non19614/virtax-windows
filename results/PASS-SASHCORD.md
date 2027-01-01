@@ -57,3 +57,11 @@ On AMD a Windows that is put back from its saved state now and then says nothing
 
 - **S1** On an empty computer, with no Rust, Node or virtax, `./setup.sh --yes` ends with a Windows that started, ran a command, slept, woke and answered.
 - **S2** Run again, it does none of the finished steps twice, and ends well.
+
+## Written before the first run of scripts/job.sh, 1 January 2027
+
+Part of the test suite of Python 3.14.11 for Windows, 24 files that touch the registry, files, processes, sockets and devices, chosen before any was run. Three parts, each in a Windows of its own.
+
+- **J1** The same tests run and the same files fail in all three ways: in new Windows machines with Python installed every time, in copies of one prepared Windows one after another, and in three copies at once. Some files may fail on a Windows Server Core for reasons of their own. They have to be the same ones each time.
+- **J2** Preparing once and running three at once takes less time than three new Windows machines one after another, with the preparing counted.
+- **J3** The host service's numbers show a Windows that answers, a wake that was made to say nothing, and that it was put back. The worker itself can read them too.
