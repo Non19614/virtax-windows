@@ -1,0 +1,3 @@
+mch_fc10abf282b1695826e0 is paused
+mch_fc10abf282b1695826e0 said nothing
+awake after 12930 ms in mch_960e28a1770f379c1dd7, at try 2, its clock right to 4 ms
