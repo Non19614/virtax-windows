@@ -30,7 +30,7 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: [checks-1, checks-2, checks-3, hunt-30-1, hunt-30-2, hunt-30-3, hunt-30-4, hunt-30-5, hunt-30-6, hunt-30-7, hunt-30-8, hunt-30-9, hunt-30-10, hunt-30-11, hunt-30-12] } }
+    strategy: { fail-fast: false, matrix: { run: [hunt-watch-1, hunt-watch-2, hunt-watch-3, hunt-watch-4, hunt-watch-5, hunt-watch-6, hunt-watch-7, hunt-watch-8, hunt-watch-9, hunt-watch-10, hunt-watch-11, hunt-watch-12] } }
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     steps:
@@ -49,7 +49,7 @@ jobs:
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
         if: steps.computer.outputs.wanted
-        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
+        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt-watch') && 'watch' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
       - name: Keep the log at refs/logs/${{ matrix.run }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "${{ matrix.run }}"

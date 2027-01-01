@@ -15,4 +15,5 @@ git apply "$here/virtax/2-shadow-stack.patch"; git diff --stat
 cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | tail -4
 sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored --nocapture 2>&1 | grep -E "^test |result|shadow|panicked"
 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"
+git add -A; git apply "$here/virtax/compare/watch.patch"; cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-watch" # in scripts/watch.sh
 sha256sum "$to"/*

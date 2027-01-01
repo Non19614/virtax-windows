@@ -248,3 +248,14 @@ So the silent wake may be gone. The same sleeps and copies as in the run of the 
 - **W0 to W7, D1 to D9** all pass on 0.1.30, on Intel and on AMD. On 0.1.30 as released, Windows still does not start (W0).
 - **S1 and S2** setup.sh passes on an empty computer with 0.1.30.
 
+
+
+## The first moments (written 1 January 2027, before its run)
+
+In the records of silent machines the processor that spins is asked again and again to take its clock's interrupt (vector 209) and is not given it, where the record shows that processor at all; the other processor takes its own. Something holds interrupts back from it. What, and since when, those records cannot say: they were begun a minute too late.
+
+`scripts/watch.sh` writes down every exit and interrupt from before three copies start until they answer, and `virtax/compare/watch.patch` what each processor's local APIC held when it was kept and when it was put back. This is a look and not a fix, so it has one mark:
+
+- **V1** At least one silent machine whose stuck processor can be followed from its first instruction to the moment its interrupts stop.
+
+One thing to look for: an interrupt whose delivery a missing page cut short, and that was not given again. It would stay "in service" for ever, and hold back the clock's.

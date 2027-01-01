@@ -1,0 +1,119 @@
+diff --git a/worker/vmm/src/vm/arch/x86_64/state.rs b/worker/vmm/src/vm/arch/x86_64/state.rs
+index 4f9741e..8475f32 100644
+--- a/worker/vmm/src/vm/arch/x86_64/state.rs
++++ b/worker/vmm/src/vm/arch/x86_64/state.rs
+@@ -384,30 +384,29 @@ pub fn save_processor_as(
+         msrs = msrs.len(),
+         "a processor's state is read"
+     );
+-    Ok((
+-        saved::Processor {
+-            cpuid: cpuid.as_slice().iter().map(bytes).collect(),
+-            mp_state: bytes(&mp_state),
+-            regs: bytes(&regs),
+-            sregs: bytes(&sregs),
+-            xsave: bytes(&xsave),
+-            xcrs: bytes(&xcrs),
+-            debug_regs: bytes(&debug_regs),
+-            lapic: bytes(&lapic),
+-            msrs: msrs
+-                .iter()
+-                .map(|entry| saved::Msr {
+-                    index: entry.index,
+-                    data: entry.data,
+-                })
+-                .collect(),
+-            events: bytes(&events),
+-            tsc_khz,
+-            registers: shadow_stack(vcpu, cpuid.as_slice())?,
+-            nested,
+-        },
+-        without,
+-    ))
++    let saved = saved::Processor {
++        cpuid: cpuid.as_slice().iter().map(bytes).collect(),
++        mp_state: bytes(&mp_state),
++        regs: bytes(&regs),
++        sregs: bytes(&sregs),
++        xsave: bytes(&xsave),
++        xcrs: bytes(&xcrs),
++        debug_regs: bytes(&debug_regs),
++        lapic: bytes(&lapic),
++        msrs: msrs
++            .iter()
++            .map(|entry| saved::Msr {
++                index: entry.index,
++                data: entry.data,
++            })
++            .collect(),
++        events: bytes(&events),
++        tsc_khz,
++        registers: shadow_stack(vcpu, cpuid.as_slice())?,
++        nested,
++    };
++    watch("kept", &saved)?;
++    Ok((saved, without))
+ }
+ 
+ /// What the processor holds of a hypervisor its machine runs itself, as
+@@ -701,11 +700,60 @@ pub(super) fn nmi_cut_short(events: &mut kvm_vcpu_events) {
+ 
+ const NMI_VECTOR: u8 = 2;
+ 
++/// To compare: where a processor is, and what its local APIC holds back, as one line of the log.
++fn watch(when: &'static str, saved: &saved::Processor) -> anyhow::Result<()> {
++    let regs: kvm_bindings::kvm_regs = read(&saved.regs, "registers")?;
++    let sregs: kvm_bindings::kvm_sregs = read(&saved.sregs, "special registers")?;
++    let events: kvm_vcpu_events = read(&saved.events, "pending events")?;
++    let word = |at: usize| {
++        saved.lapic.get(at..at + 4).map_or(0, |four| {
++            u32::from_le_bytes([four[0], four[1], four[2], four[3]])
++        })
++    };
++    let vectors = |from: usize| {
++        (0..256_usize)
++            .filter(|vector| word(from + vector / 32 * 0x10) >> (vector % 32) & 1 == 1)
++            .map(|vector| format!("{vector:#x}"))
++            .collect::<Vec<_>>()
++            .join("+")
++    };
++    tracing::info!(
++        when,
++        id = word(0x20) >> 24,
++        rip = format!("{:#x}", regs.rip),
++        rsp = format!("{:#x}", regs.rsp),
++        rflags = format!("{:#x}", regs.rflags),
++        cr8 = sregs.cr8,
++        tpr = format!("{:#x}", word(0x80)),
++        ppr = format!("{:#x}", word(0xa0)),
++        in_service = vectors(0x100),
++        asked = vectors(0x200),
++        lvtt = format!("{:#x}", word(0x320)),
++        first = word(0x380),
++        left = word(0x390),
++        injected = events.interrupt.injected,
++        nr = events.interrupt.nr,
++        shadow = events.interrupt.shadow,
++        exception = events.exception.injected,
++        exception_nr = events.exception.nr,
++        nmi = events.nmi.injected,
++        nmi_masked = events.nmi.masked,
++        tsc = saved
++            .msrs
++            .iter()
++            .find(|msr| msr.index == TSC)
++            .map_or(0, |msr| msr.data),
++        "watch"
++    );
++    Ok(())
++}
++
+ pub fn restore_processor(
+     vcpu: &VcpuFd,
+     saved: &saved::Processor,
+     host: &Host,
+ ) -> anyhow::Result<()> {
++    watch("put back", saved)?;
+     let entries = entries(saved)?;
+     check_features(&entries, &host.cpuid)?;
+     let cpuid = CpuId::from_entries(&entries).map_err(|error| anyhow::anyhow!("{error:?}"))?;
