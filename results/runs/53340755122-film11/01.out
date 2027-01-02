@@ -1,0 +1,4 @@
+Script started on 2027-01-02 19:13:14+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/sashcord/sashcord'; sashcord create windows-11 pc-1 --memory 4 --network $net" <not executed on terminal>]
+mch_39acba5808028cdaf615  pc-1 answers after 68820 ms
+
+Script done on 2027-01-02 19:14:23+00:00 [COMMAND_EXIT_CODE="0"]

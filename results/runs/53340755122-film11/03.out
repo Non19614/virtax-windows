@@ -1,0 +1,4 @@
+Script started on 2027-01-02 19:15:52+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/sashcord/sashcord'; sashcord exec pc-1 -- powershell -NoProfile -ExecutionPolicy Bypass -File C:/tpm.ps1 make" <not executed on terminal>]
+present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+
+Script done on 2027-01-02 19:16:13+00:00 [COMMAND_EXIT_CODE="0"]

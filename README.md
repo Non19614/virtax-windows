@@ -33,10 +33,15 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 ## For judges
 
-1. **See it fail as released, and pass with the changes:** [a full run](https://github.com/Non19614/sashcord/actions/runs/53332639531), on Intel and on AMD. What it gave is kept in [results/runs](results/runs/53332639531). One of its nine jobs is red: ten Windows at once did not hold on one computer ([below](#what-i-measured-and-where-to-check-it)).
+1. **See it fail as released, and pass with the changes:** [a full run](https://github.com/Non19614/sashcord/actions/runs/53332639531), on Intel and on AMD. What it gave is kept in [results/runs](results/runs/53332639531). Three of its nine jobs are not green, and [why](results/PASS-WINDOWS.md#the-full-run-on-main-run-53332639531) is written down.
 2. **Read the three changes to virtax:** [Windows starts](virtax/1-windows-starts.patch), [shadow stacks](virtax/2-shadow-stack.patch) and [a TPM](virtax/3-tpm.patch), and [why each was needed](#how-it-works).
 3. **Read what failed:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
-4. **Run it yourself:** [fork this repository](https://github.com/Non19614/sashcord/fork), open Actions in your fork and allow workflows there, choose "For judges, one press", and press "Run workflow". It needs no secret and no server. On two free computers it installs Windows Server 2025 and Windows 11, shows that virtax as released does not start Windows, changes virtax, and runs the checks. Or use [one command](#run-it) on a Linux server with KVM.
+4. **Run it yourself.** It needs no secret, no server and no money:
+   1. [Fork this repository](https://github.com/Non19614/sashcord/fork).
+   2. In your fork, open **Actions** and press "I understand my workflows, go ahead and enable them".
+   3. Choose **For judges, one press** on the left, press **Run workflow**, and press it again in the box that opens.
+
+   On two free computers it installs Windows Server 2025 and Windows 11, shows that virtax as released does not start Windows, changes virtax, and runs the checks. I had this done from another account's fork on 2 January. Every check passed: Windows Server's in **42 minutes**, and Windows 11's in **107**, of which that computer took 76 to install it (on others it took 12 to 21). What it gave: [results/runs/fork-of-2-january](results/runs/fork-of-2-january). Or use [one command](#run-it) on a Linux server with KVM.
 
 | Judged on | Where it is met |
 |---|---|
@@ -65,7 +70,7 @@ Every row is from a real run on free GitHub computers. The rows with a W or a D 
 | The second change ends the crashes at a shadow stack (stop 0x50) on AMD | 25 of 99 sleeps crashed without it, 0 of 137 with it | [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
 | The watch makes silent wakes and copies rare on AMD. It does not end them | With it 2 faults in 7,308, without it 18 in 3,468. On and off in turn, on the same computers: 0 of 1,356 against 8 of 1,344, and 1.002 times as long | [S2](results/runs/53302383622), [S1](results/runs/53289971089), [L1, which FAILED](results/runs/53322398638), [G5](results/runs/53205977668) |
 | Without the watch, none is lost either | 1,593 wakes and 531 copies: 10 silent, all put back, 0 lost | G5 in [runs/53205977668](results/runs/53205977668) |
-| Python's own 13,465 tests, on prepared copies | 5 min 14 s, against 10 min 23 s on new machines, on 1 January. 5 min 28 s against 10 min 51 s on 2 January | J1 to J3 in [PASS-SASHCORD.md](results/PASS-SASHCORD.md), and [job-2.txt](results/runs/53270345166/job-2.txt) |
+| Python's own 13,465 tests, on prepared copies | 5 min 14 s, against 10 min 23 s on new machines, on 1 January. 5 min 28 s against 10 min 51 s, and 4 min 48 s against 9 min 50 s, on 2 January | J1 to J3 in [PASS-SASHCORD.md](results/PASS-SASHCORD.md), [job-2.txt](results/runs/53270345166/job-2.txt) and [job-1.txt](results/runs/53332639531/job-1.txt) |
 
 The workflow "Windows on virtax" runs all of this again.
 
@@ -222,6 +227,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 - **On AMD a wake or copy can still fall silent, or start again: 2 in 7,308 with the watch.** One was put back from the same save, as Sashcord does, and has a new id and a new address. **The other was lost.** It had woken and answered, froze in the seconds after, and was put to sleep frozen, so what was saved of it was silent at every try. Since then Sashcord refuses to put a Windows to sleep that has stopped answering. I tried that on four computers with a Windows that **I held still on purpose**, and it refused after 15 seconds (D17). It has not yet met one that froze by itself. So it can tell you sooner, **it does not bring a frozen Windows back, and I have not shown that it prevents a loss**. My mark for that run was that none is lost, and it [FAILED](results/PASS-WINDOWS.md#the-long-run-written-before-its-run). My computers were themselves virtual machines on Hyper-V, and I have not tried an AMD server of its own.
 - **Only a wake or a copy through Sashcord is checked.** One by `vx machine wake`, or by virtax itself when a connection comes for a sleeping machine, is not.
+- **A copy of Windows 11 made soon after its first start is slow**: 74 seconds to more than 4 minutes, since Windows is still busy with itself. Ten made later took 20 to 41 seconds. In one run the copy answered and the next command got nothing for 40 minutes. I do not know why, and that check [FAILED](results/PASS-WINDOWS.md#the-full-run-on-main-run-53332639531).
 - **The TPM lives as long as its machine does.** What it holds is in memory and in virtax's saved states, and not on a disk. A machine that is stopped and started has a new, empty TPM, as if the chip had been changed: keys in it are gone, and BitLocker would ask for its recovery key. A copy has the keys its first one had, and no maker's certificate says the TPM is genuine, so it cannot prove itself to a service that asks.
 - **Secure Boot here stops what starts before Windows, and not Windows' own kernel.** The firmware keeps its keys in the machine's memory, without the processor mode that would guard them, and has them anew at each start.
 - **A saved state with a TPM needs the changed hypervisor.** One as released takes it, and leaves the TPM out without a word. virtax has a version number in its states for this. Raising it needs a change to its worker too, which I left.
