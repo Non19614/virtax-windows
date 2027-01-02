@@ -1,0 +1,5 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 84 (53330414507), came back from the cache (12 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+FAILED  T1 virtax runs on both, as one cluster
+FAILED  the run did not reach its end

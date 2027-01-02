@@ -137,7 +137,7 @@ Virtax 0.1.30 is up!
   operator API key: ./.virtax-state/api-key
   control API for callers: 192.168.77.3:7400
   web console: http://192.168.77.3:7480
-::add-mask::vxk_235c206028b03c52efd6551926b82389f7b5b42e628e2876cabe0a87f619c054
+::add-mask::(the key of a computer that is gone)
 NAME      KIND     ARCHITECTURE  ADDRESS       MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
 ctl-0     control  x86-64        192.168.77.3                                 dba406df9d07b3d9  5-16
 worker-0  worker   x86-64        192.168.77.1  serving     included   alive   dba406df9d07b3d9  5-16
