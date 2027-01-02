@@ -22,7 +22,7 @@ jobs:
           image="ttl.sh/sashcord-${{ github.run_id }}-${{ github.run_attempt }}:1d"
           docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"; echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          kept="ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/sashcord-host:0.1.0"; docker tag "$image" "$kept" && docker push -q "$kept"
+          kept="ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/sashcord-host:0.1.0"; [ "${{ github.ref_name }}" != main ] || { docker tag "$image" "$kept" && docker push -q "$kept"; } # a branch has not passed yet
       - run: bash scripts/build-vmm.sh vmm 2>&1 | tee vmm-build.log; exit "${PIPESTATUS[0]}"
         shell: bash
       - { uses: actions/upload-artifact@v4, with: { name: built, path: "vmm*" } }
@@ -30,14 +30,14 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: [checks-1, checks-2, job-1, job-2, job-3, hunt-1, hunt-2, hunt-3] } }
+    strategy: { fail-fast: false, matrix: { run: [checks-1, checks-2, checks-amd-1, checks-amd-2, checks-amd-3, job-1, job-2, job-3, hunt-1, hunt-2, hunt-3] } }
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     steps:
       - id: computer
         run: |
           grep -m1 'model name' /proc/cpuinfo; grep -oE -m1 'user_shstk' /proc/cpuinfo || true
-          case "${{ matrix.run }}" in hunt-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
+          case "${{ matrix.run }}" in hunt-* | *-amd-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         if: steps.computer.outputs.wanted
       - { uses: actions/setup-node@v4, with: { node-version: 22 }, if: steps.computer.outputs.wanted }

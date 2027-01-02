@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { spawn, type ChildProcess } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
-import { connect, type AddressInfo, type Server } from "node:net";
+import { connect, createServer, type AddressInfo, type Server, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Client, Duplex, EfiMachine } from "virtax";
@@ -113,6 +113,101 @@ test("many at once do not mix", async () => {
   const said = await Promise.all(Array.from({ length: 20 }, (_, each) => sashcord.exec(machine, ["echo", String(each)])));
   expect(said.map((each) => each.output.trim())).toEqual(Array.from({ length: 20 }, (_, each) => String(each)));
 }, 20_000);
+
+/** A program inside Windows that listens, for one test. */
+async function listening(serve: (socket: Socket) => void): Promise<{ at: number; open: Set<Socket>; close: () => void }> {
+  const open = new Set<Socket>();
+  const inside = createServer({ allowHalfOpen: true }, (socket) => {
+    open.add(socket.on("error", () => {}).on("close", () => open.delete(socket)));
+    serve(socket);
+  }).listen(0, "127.0.0.1");
+  await new Promise((resolve) => inside.once("listening", resolve));
+  return { at: (inside.address() as AddressInfo).port, open, close: () => void inside.close() };
+}
+/** All a side says. To iterate over it instead would close it both ways at its end. */
+const all = (from: NodeJS.ReadableStream): Promise<Buffer> =>
+  new Promise((resolve, reject) => {
+    const parts: Buffer[] = [];
+    from.on("data", (part: Buffer) => parts.push(part)).on("end", () => resolve(Buffer.concat(parts))).on("error", reject);
+  });
+
+test("a connection to a program in Windows carries both ways at once, and its end", async () => {
+  // It speaks first, as SSH does, and answers only once it has been told that nothing more comes.
+  const program = await listening((socket) => {
+    socket.write("hello\n");
+    void all(socket).then((heard) => socket.end(createHash("sha256").update(heard).digest("hex")));
+  });
+  const link = await sashcord.connect(machine, program.at);
+  const sent = randomBytes(5_000_000);
+  const first = await new Promise<Buffer>((resolve) => link.once("data", resolve));
+  expect(first.toString()).toBe("hello\n");
+  const rest = all(link);
+  link.end(sent);
+  expect((await rest).toString()).toBe(createHash("sha256").update(sent).digest("hex"));
+  program.close();
+}, 20_000);
+
+test("much comes out of it whole, and each word as it is said", async () => {
+  const much = randomBytes(20_000_000);
+  const program = await listening((socket) => void socket.end(much));
+  const link = await sashcord.connect(machine, program.at);
+  link.end();
+  expect(createHash("sha256").update(await all(link)).digest("hex")).toBe(createHash("sha256").update(much).digest("hex"));
+  program.close();
+
+  const echo = await listening((socket) => void socket.pipe(socket));
+  const talk = await sashcord.connect(machine, echo.at);
+  const began = performance.now();
+  for (let each = 0; each < 50; each++) {
+    const back = new Promise<Buffer>((resolve) => talk.once("data", resolve));
+    talk.write(`word ${each}`);
+    expect((await back).toString()).toBe(`word ${each}`);
+  }
+  expect(performance.now() - began).toBeLessThan(2000);
+  talk.end();
+  await all(talk);
+  echo.close();
+}, 30_000);
+
+test("thirty connections at once do not mix", async () => {
+  const echo = await listening((socket) => void socket.pipe(socket));
+  const back = await Promise.all(Array.from({ length: 30 }, async (_, each) => {
+    const link = await sashcord.connect(machine, echo.at);
+    link.end(`${each} `.repeat(1000));
+    return (await all(link)).toString();
+  }));
+  expect(back).toEqual(Array.from({ length: 30 }, (_, each) => `${each} `.repeat(1000)));
+  echo.close();
+}, 30_000);
+
+test("a port nothing listens on is an error with its reason, and no port is no port", async () => {
+  const gone = await listening(() => {});
+  gone.close();
+  expect(sashcord.connect(machine, gone.at)).rejects.toThrow(`nothing in Windows answers on port ${gone.at}`);
+  await Bun.sleep(100);
+  for (const port of [0, 65536, 1.5]) expect(sashcord.connect(machine, port)).rejects.toThrow("no port");
+});
+
+test("when either side leaves, the other is told", async () => {
+  const program = await listening((socket) => {
+    socket.on("end", () => socket.end()).resume();
+    socket.write("hi");
+  });
+  const link = await sashcord.connect(machine, program.at);
+  await new Promise((resolve) => link.once("data", resolve));
+  expect(program.open.size).toBe(1);
+  link.destroy();
+  for (let wait = 0; program.open.size > 0 && wait < 40; wait++) await Bun.sleep(100);
+  expect(program.open.size).toBe(0);
+
+  const other = await sashcord.connect(machine, program.at);
+  await new Promise((resolve) => other.once("data", resolve));
+  const closed = new Promise((resolve) => other.on("error", () => {}).once("close", resolve));
+  other.resume();
+  for (const socket of program.open) socket.destroy();
+  await closed;
+  program.close();
+}, 15_000);
 
 test("only a door may ask, and no machine for another", async () => {
   from = "127.0.0.3";

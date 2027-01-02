@@ -387,3 +387,23 @@ It can be seen without knowing the cause. Windows says when it started. One that
 ### The last round (2 January 2027, run 53224393381)
 
 Every check, W0 to W7 and D1 to D10, passed to its end on three AMD computers: one EPYC 7763 and two EPYC 9V74. In F3, without the second change, Windows was lost at the first sleep on all three, and putting it back from that save did not help. So both changes are still needed on 0.1.30.
+
+## A tunnel (written before its first run)
+
+`sashcord tunnel MACHINE PORT` opens what listens inside Windows at an address of one's own computer. Sashcord reaches it from the inside, so Windows' firewall can stay shut to the network. Until now Sashcord's image opened the port of Remote Desktop to the network, and nothing used it. It no longer does.
+
+- **D11** A page served inside Windows, on Windows' own address only, opens through the tunnel. A port nothing listens on is an error with its reason.
+- **D12** 200 MB through it comes out and goes in with the same SHA-256, and 50 connections at once each get their own right answer.
+- **D13** Windows' own screen opens through it, and a command typed there is done in Windows. From the network the same port is not reached, though it is once Windows' firewall is opened, so the refusal is the firewall's.
+- **D14** After a sleep and a wake the same tunnel, never restarted, opens the same page.
+- Every older check, W and D, passes as before.
+
+### What it gave (run 53264045508)
+
+D11 to D14 and every older check **passed** on both computers that ran them, an Intel Xeon 6975P-C and a Xeon 8573C. 200 MB came out in 1.6 and 4.4 s and went in in 1.3 and 2.1 s, the same, and 50 connections of 50 were right. Both were Intel, by chance: AMD is still to try. So there are checks now that take nothing but AMD, and one more mark, written before their run:
+
+- **D15** The same page served inside a copy says the copy's name, while the first says its own. The time to the first byte is written down.
+
+### What it gave (run 53270345166)
+
+**D15 and every other check, W and D, passed** on two AMD EPYC 9V45 and an Intel Xeon 6975P-C, whose results are kept in [runs/53270345166](runs/53270345166). The first byte of an answer over a new connection came after 0.08 s on Intel, and 0.22 and 0.31 s on AMD, the middle of 21 tries each. One job, `hunt-3`, failed before it began: its download of Windows broke off.
