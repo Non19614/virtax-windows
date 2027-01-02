@@ -97,6 +97,7 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 - **The host service** ([host/](host)) is one of virtax's own kind, so every machine reaches it at one address, even one that may send nothing to the outside. virtax tells it which machine is calling, so no machine can pass for another.
 - **The service in Windows** ([windows/Sashcord.cs](windows/Sashcord.cs)) opens no port. It asks the host service once a second who it is and what time it is. After a copy or a sleep it puts the name and the clock right. Its commands come the same way.
+- **A tunnel** goes the same way. The service in Windows connects to the program from the inside, and passes on what each side says. So a website, a database or Windows' own screen opens at a port of your computer, while Windows' firewall stays shut.
 - **The door** is a small machine that passes virtax's tunnel on to the host service. Only a machine of that name may ask for anything, and only who holds an API key can make one.
 
 ### Every wake is checked
@@ -138,9 +139,12 @@ sashcord exec build-1 -- hostname                 # a command in it
 sashcord template build-1 ready                   # keep it as it is now, running
 sashcord start ready test-1 test-2 test-3         # three more, already running
 sashcord sleep test-1 && sashcord wake test-1     # away, and back where it was
+sashcord tunnel build-1 8080 13389:3389           # a website in it, and its screen, on this computer's own ports
 ```
 
 `sashcord help` lists the rest: `put`, `get`, `copy`, `run`, `remove`.
+
+For the screen, open `127.0.0.1:13389` in any Remote Desktop program, as `Administrator`. The password is in `~/sashcord-server/windows/administrator.txt`.
 
 <details>
 <summary>On a virtax cluster you already have</summary>
@@ -177,6 +181,7 @@ import { Sashcord } from "sashcord";
 const sashcord = new Sashcord(await connect());
 const build = await sashcord.find("build-1");
 const template = await sashcord.template(build);
+const website = await sashcord.connect(build, 8080); // a stream, to a program that listens in Windows
 const { code, output } = await sashcord.run(template, ["powershell", "-File", "C:\\test.ps1"], { files: { "C:\\test.ps1": script } });
 ```
 

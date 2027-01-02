@@ -35,4 +35,10 @@ typed=$(in_windows build-1 cmd /c 'type C:\typed.txt' | tr -d '\000\n' | grep -o
 
 part "D14 the same tunnel after a sleep"
 sashcord sleep build-1; sashcord wake build-1; page=$(curl -s -m 20 http://127.0.0.1:18080/ | tr -d '\r'); [ "$page" = BUILD-1 ]; say $? "D14 after a sleep the same tunnel opens the same page: $page"
+
+part "D15 a website in a copy"
+sashcord copy build-1 twin; node "$HERE/dist/sdk/cli.js" tunnel twin 18090:8080 > "$OUT/tunnel-twin.txt" 2>&1 & twin=$!; for i in $(seq 90); do grep -q '^127' "$OUT/tunnel-twin.txt" && break; sleep 1; done
+page=$(curl -s -m 20 http://127.0.0.1:18090/ | tr -d '\r'); first=$(curl -s -m 20 http://127.0.0.1:18080/ | tr -d '\r')
+for i in $(seq 21); do curl -s -o /dev/null -m 20 -w '%{time_starttransfer}\n' -d x http://127.0.0.1:18090/sum; done | sort -n > "$OUT/first-byte.txt"; byte=$(sed -n 11p "$OUT/first-byte.txt"); kill $twin; sashcord remove twin
+[ "$page" = TWIN ] && [ "$first" = BUILD-1 ]; say $? "D15 the same page in a copy says $page, and in the first $first. The first byte of an answer came after $byte s, the middle of 21"
 m=$(vx machine list | grep -w build-1 | id mch); kill $tunnel; rm -rf /tmp/many

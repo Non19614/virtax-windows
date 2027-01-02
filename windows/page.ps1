@@ -8,7 +8,7 @@ while ($true) {
         if ($path -eq '/file') {
             $file = [IO.File]::OpenRead('C:\data\page.bin'); $at.Response.ContentLength64 = $file.Length; $file.CopyTo($at.Response.OutputStream); $file.Close()
         } else {
-            $said = $env:COMPUTERNAME
+            $said = (hostname) # asked anew each time: a copy has a name of its own
             if ($path -eq '/sum') { $said = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($at.Request.InputStream)).Replace('-', '').ToLower() }
             $bytes = [Text.Encoding]::ASCII.GetBytes("$said`n"); $at.Response.OutputStream.Write($bytes, 0, $bytes.Length)
         }
