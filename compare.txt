@@ -1,0 +1,1 @@
+C1 passed: the image is 8948137627 bytes, compressed in 73 s, under 9 GB
