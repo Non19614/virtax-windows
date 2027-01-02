@@ -1,0 +1,12 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows 11, which installed itself in run 63 (53309992768), came back from the cache (65 s)
+PASS    R2 virtax is installed, with its kernel module (197 s)
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+PASS    W2 the image is on a disk of virtax's (547 s)
+PASS    E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 started on virtax and answered Sashcord (68666 ms)
+PASS    E3 Windows says its TPM is there and ready and that Secure Boot is on, and a key that stays in the TPM signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    E4 after a sleep the same key signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True (awake after 2495 ms, its clock right to 35 ms (it was 55095 ms wrong))
+PASS    E5 a copy, ready after 212001 ms and called PC-2, has the key in a TPM of its own, and so has the first
+PASS    E6 after Windows restarted itself the same key signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    D16 the command that restarted Windows ended, and said why: sashcord: Windows started again before this ended
+PASS    E8 Windows changed the firmware's keys while it ran, and went on running: left to do: 64

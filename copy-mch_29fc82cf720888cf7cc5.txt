@@ -1,0 +1,6 @@
+Script started on 2027-01-02 15:19:05+00:00 [COMMAND="timeout 100 vx machine console mch_29fc82cf720888cf7cc5" <not executed on terminal>]
+[34m│[0m Connected to the console of the machine; press Ctrl-] to leave
+
+[32m│[0m The machine mch_29fc82cf720888cf7cc5 stopped, or its serial port closed
+
+Script done on 2027-01-02 15:20:05+00:00 [COMMAND_EXIT_CODE="0"]

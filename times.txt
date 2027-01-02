@@ -1,0 +1,12 @@
+96 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
+163 s  W1 Windows 11, which installed itself in run 63 (53309992768
+373 s  R2 virtax is installed, with its kernel module (197 s)
+376 s  E1 Windows 11 installed itself on a computer with a TPM and 
+924 s  W2 the image is on a disk of virtax's (547 s)
+1030 s  E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 s
+1061 s  E3 Windows says its TPM is there and ready and that Secure B
+1183 s  E4 after a sleep the same key signs: present=True ready=True
+1606 s  E5 a copy, ready after 212001 ms and called PC-2, has the ke
+1823 s  E6 after Windows restarted itself the same key signs: presen
+1824 s  D16 the command that restarted Windows ended, and said why: 
+1929 s  E8 Windows changed the firmware's keys while it ran, and wen
