@@ -1,0 +1,323 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 7763 64-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows 11 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  2 10:29 ./virtio.iso
+-rw-r--r-- 1 runner runner 8225329152 Jan  2 10:29 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38  ./windows.iso
+installing
+  63 s, 1063 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  95 s, 2135 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  127 s, 3187 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  159 s, 4408 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  191 s, 5330 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  222 s, 6944 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  254 s, 8723 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  286 s, 9236 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  318 s, 9958 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  349 s, 10097 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  381 s, 10139 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  413 s, 10128 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  445 s, 10181 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  476 s, 10293 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  508 s, 10885 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  540 s, 10263 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  572 s, 10490 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  603 s, 10638 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  636 s, 10692 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  667 s, 10812 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  698 s, 10826 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  730 s, 9789 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  763 s, 9747 MB written, first.ps1 from E:\
+  795 s, 9798 MB written, READY Windows 10 Enterprise Evaluation
+  826 s, 9759 MB written, READY Windows 10 Enterprise Evaluation
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,05B40AC0-A39F-4BEF-8528-10B2D989F37F,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+asked of it: True for a ready TPM, True for Secure Boot, and 0 checks turned off
+READY Windows 10 Enterprise Evaluation
+10489980 -rw-r--r-- 1 runner runner 68719476736 Jan  2 10:43 windows.raw
+PASS    W1 Windows 11 was installed by itself, and is ready (1006 s)
+/dev/root       145G   45G  101G  31% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.249)
+  ok: ingress-0 (runner@10.1.0.249)
+  ok: worker-0 (runner@10.1.0.249)
+  warning: worker 'worker-0''s put_away file /var/lib/virtax/put-away, on the same file system as its layers, may still take 24 GiB, which would leave 0 MiB of the 20 GiB the worker keeps free: once it is made, its machines' writes wait for room
+  warning: runner@10.1.0.249: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.249:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.249 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.249...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.30_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.30_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 11.8 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 23.4 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.249...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.30 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.249:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (139 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+== R3 a small machine
+│ Waiting for the disk dsk_b47506eca50dd2882da3…
+The disk dsk_b47506eca50dd2882da3 is ready.
+          ID: mch_72cdc482937f8bc4923d
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_b47506eca50dd2882da3
+              eth0  net  net_a686697a6c8b093eadd9  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+│ Waiting for the machine mch_72cdc482937f8bc4923d to be running…
+          ID: mch_72cdc482937f8bc4923d
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_b47506eca50dd2882da3
+              eth0  net  net_a686697a6c8b093eadd9  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+small
+PASS    R3 a small machine ran a command: small
+
+== R4 a whole operating system, started through firmware
+│ Waiting for the disk dsk_175c8852b3412f73ae2e…
+The disk dsk_175c8852b3412f73ae2e is ready.
+          ID: mch_33fee6d758c17f76fbf2
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_175c8852b3412f73ae2e
+              eth0  net  net_a686697a6c8b093eadd9  10.64.0.3  out: everything
+
+│ Waiting for the machine mch_33fee6d758c17f76fbf2 to be running…
+          ID: mch_33fee6d758c17f76fbf2
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_175c8852b3412f73ae2e
+              eth0  net  net_a686697a6c8b093eadd9  10.64.0.3  out: everything
+
+PASS    R4 Debian started by itself and asked for a login (13 s)
+;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrade…0m - Unattended Upgrades Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39msystemd-update-ut… Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut… - Record Runlevel Change in UTMP.
+
+Debian GNU/Linux 12 localhost ttyS0
+
+localhost login:           ID: mch_33fee6d758c17f76fbf2
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_175c8852b3412f73ae2e
+              eth0  net  net_a686697a6c8b093eadd9  10.64.0.3  out: everything
+
+
+== E1 how it was installed
+asked of it: True for a ready TPM, True for Secure Boot, and 0 checks turned off
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+
+== W2 the image, onto a disk of virtax's
+1381 parts of the image hold something (80127 ms)
+written (461078 ms)
+the same on both sides: 965fa09ebeb34204bcca986e1d37607f98e108156535821b78b10f68080d9882 (556482 ms)
+dsk_03db85fe43773a5af3e4  windows
+PASS    W2 the image is on a disk of virtax's (558 s)
+
+== E2 Windows 11 on virtax, and its TPM
+every machine started here from now on runs on 5f684a640a27e95e1997ed7f79c4b876eae4b271aeb3144340e03c8db75f254c. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+sashcord: the request leaves out on
+5f684a640a27e95e1997ed7f79c4b876eae4b271aeb3144340e03c8db75f254c is wanted, and these run:
+      3 5f684a640a27e95e1997ed7f79c4b876eae4b271aeb3144340e03c8db75f254c
+FAILED  E2 sashcord: the request leaves out on started on virtax and answered Sashcord (14137 ms)
+Script started on 2027-01-02 10:56:29+00:00 [COMMAND="timeout 20 vx machine console mch_6ae3b99a0d874f2b62c1" <not executed on terminal>]
+[31m[1merror:[0m the machine cannot do this in the phase it is in
+  phase: stopped
+
+Script done on 2027-01-02 10:56:29+00:00 [COMMAND_EXIT_CODE="4"]
+## events
+    258  kvm_exit:
+    258  kvm_entry:
+    165  kvm_msr:
+    160  kvm_hv_timer_state:
+     85  kvm_pv_eoi:
+     85  kvm_inj_virq:
+     85  kvm_eoi:
+     85  kvm_apic_accept_irq:
+     79  kvm_vcpu_wakeup:
+     79  kvm_pv_tlb_flush:
+     76  kvm_wait_lapic_expire:
+      9  kvm_msi_set_irq:
+      6  kvm_page_fault:
+      6  kvm_mmio:
+      6  kvm_halt_poll_ns:
+      6  kvm_emulate_insn:
+## why it left the guest, and where
+    160 reason msr rip 0xffffffff9ae677e3
+     79 reason hlt rip 0xffffffff9c197a0e
+      6 reason npf rip 0xffffffff9b537090
+      5 reason msr rip 0xffffffff9ae66531
+      1 reason interrupt rip 0xffffffff9bc96574
+      1 reason interrupt rip 0xffffffff9af8b5c0
+      1 reason interrupt rip 0xffffffff9ae677e5
+      1 reason interrupt rip 0x7f9c2b91d73d
+      1 reason interrupt rip 0x7f9c2b83f38a
+      1 reason interrupt rip 0x7f9c2b82c302
+      1 reason interrupt rip 0x7f9c2b829ff5
+      1 reason interrupt rip 0x7f9c2b81fc94
+## ports
+## memory of devices
+      6 mmio write len 2 gpa 0xc0013004 val 0x1
+## msrs
+      5 msr_read 3b = 0x0
+      2 msr_write 6e0 = 0xc768c8a80
+      2 msr_write 6e0 = 0xbffec7a56
+      1 msr_write 6e0 = 0xdff8c2284
+      1 msr_write 6e0 = 0xddee5ec8f
+      1 msr_write 6e0 = 0xdb65dcd52
+      1 msr_write 6e0 = 0xdb4eb87fa
+      1 msr_write 6e0 = 0xda0bd126f
+      1 msr_write 6e0 = 0xd97d1ca9e
+      1 msr_write 6e0 = 0xd763b8651
+      1 msr_write 6e0 = 0xd75a64450
+      1 msr_write 6e0 = 0xd75110278
+      1 msr_write 6e0 = 0xd6a4969d8
+      1 msr_write 6e0 = 0xd559520b8
+      1 msr_write 6e0 = 0xd54ffdecf
+      1 msr_write 6e0 = 0xd546a9cf4
+      1 msr_write 6e0 = 0xd2b9a9e47
+      1 msr_write 6e0 = 0xd2b055c60
+      1 msr_write 6e0 = 0xd2a701be5
+      1 msr_write 6e0 = 0xd2a701aa9
+      1 msr_write 6e0 = 0xd2a701a90
+      1 msr_write 6e0 = 0xd2a701a79
+      1 msr_write 6e0 = 0xd185d228d
+      1 msr_write 6e0 = 0xd17c7e087
+      1 msr_write 6e0 = 0xd17c21ec9
+      1 msr_write 6e0 = 0xd17329eba
+FAILED  the run did not reach its end
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows 11 was installed by itself, and is ready (1006 s)
+PASS    R2 virtax is installed, with its kernel module (139 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (13 s)
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+PASS    W2 the image is on a disk of virtax's (558 s)
+FAILED  E2 sashcord: the request leaves out on started on virtax and answered Sashcord (14137 ms)
+FAILED  the run did not reach its end

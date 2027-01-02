@@ -1,0 +1,5 @@
+Script started on 2027-01-02 10:56:29+00:00 [COMMAND="timeout 20 vx machine console mch_6ae3b99a0d874f2b62c1" <not executed on terminal>]
+[31m[1merror:[0m the machine cannot do this in the phase it is in
+  phase: stopped
+
+Script done on 2027-01-02 10:56:29+00:00 [COMMAND_EXIT_CODE="4"]

@@ -1,0 +1,138 @@
+## events
+    258  kvm_exit:
+    258  kvm_entry:
+    165  kvm_msr:
+    160  kvm_hv_timer_state:
+     85  kvm_pv_eoi:
+     85  kvm_inj_virq:
+     85  kvm_eoi:
+     85  kvm_apic_accept_irq:
+     79  kvm_vcpu_wakeup:
+     79  kvm_pv_tlb_flush:
+     76  kvm_wait_lapic_expire:
+      9  kvm_msi_set_irq:
+      6  kvm_page_fault:
+      6  kvm_mmio:
+      6  kvm_halt_poll_ns:
+      6  kvm_emulate_insn:
+## why it left the guest, and where
+    160 reason msr rip 0xffffffff9ae677e3
+     79 reason hlt rip 0xffffffff9c197a0e
+      6 reason npf rip 0xffffffff9b537090
+      5 reason msr rip 0xffffffff9ae66531
+      1 reason interrupt rip 0xffffffff9bc96574
+      1 reason interrupt rip 0xffffffff9af8b5c0
+      1 reason interrupt rip 0xffffffff9ae677e5
+      1 reason interrupt rip 0x7f9c2b91d73d
+      1 reason interrupt rip 0x7f9c2b83f38a
+      1 reason interrupt rip 0x7f9c2b82c302
+      1 reason interrupt rip 0x7f9c2b829ff5
+      1 reason interrupt rip 0x7f9c2b81fc94
+## ports
+## memory of devices
+      6 mmio write len 2 gpa 0xc0013004 val 0x1
+## msrs
+      5 msr_read 3b = 0x0
+      2 msr_write 6e0 = 0xc768c8a80
+      2 msr_write 6e0 = 0xbffec7a56
+      1 msr_write 6e0 = 0xdff8c2284
+      1 msr_write 6e0 = 0xddee5ec8f
+      1 msr_write 6e0 = 0xdb65dcd52
+      1 msr_write 6e0 = 0xdb4eb87fa
+      1 msr_write 6e0 = 0xda0bd126f
+      1 msr_write 6e0 = 0xd97d1ca9e
+      1 msr_write 6e0 = 0xd763b8651
+      1 msr_write 6e0 = 0xd75a64450
+      1 msr_write 6e0 = 0xd75110278
+      1 msr_write 6e0 = 0xd6a4969d8
+      1 msr_write 6e0 = 0xd559520b8
+      1 msr_write 6e0 = 0xd54ffdecf
+      1 msr_write 6e0 = 0xd546a9cf4
+      1 msr_write 6e0 = 0xd2b9a9e47
+      1 msr_write 6e0 = 0xd2b055c60
+      1 msr_write 6e0 = 0xd2a701be5
+      1 msr_write 6e0 = 0xd2a701aa9
+      1 msr_write 6e0 = 0xd2a701a90
+      1 msr_write 6e0 = 0xd2a701a79
+      1 msr_write 6e0 = 0xd185d228d
+      1 msr_write 6e0 = 0xd17c7e087
+      1 msr_write 6e0 = 0xd17c21ec9
+      1 msr_write 6e0 = 0xd17329eba
+      1 msr_write 6e0 = 0xd169d5ce9
+      1 msr_write 6e0 = 0xd169d5cd0
+      1 msr_write 6e0 = 0xd166f2220
+      1 msr_write 6e0 = 0xd16405648
+      1 msr_write 6e0 = 0xd0e73c3d0
+      1 msr_write 6e0 = 0xd0dde81b7
+      1 msr_write 6e0 = 0xd0d54f99a
+      1 msr_write 6e0 = 0xd0d54f900
+      1 msr_write 6e0 = 0xd0d54f8c4
+      1 msr_write 6e0 = 0xd0d54f7cd
+      1 msr_write 6e0 = 0xd0d54f7b8
+      1 msr_write 6e0 = 0xce0f9b63b
+      1 msr_write 6e0 = 0xce064743b
+      1 msr_write 6e0 = 0xcdfcf327d
+## cpuid
+## faults
+      6 kvm_page_fault: vcpu 0 rip 0xffffffff9b537090 address 0x00000000c0013004 error_code 0x10000000f
+## the last of it
+    virtax-cpu-0-11591   [002] d..1.  1959.217393: kvm_msr: msr_write 6e0 = 0xddee5ec8f
+    virtax-cpu-0-11591   [002] d..1.  1959.217394: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.217412: kvm_exit: vcpu 0 reason msr rip 0xffffffff9ae677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] d..2.  1959.217412: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-11591   [002] d..1.  1959.217413: kvm_msr: msr_write 6e0 = 0xd54ffdecf
+    virtax-cpu-0-11591   [002] d..1.  1959.217413: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.217434: kvm_exit: vcpu 0 reason hlt rip 0xffffffff9c197a0e info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] .....  1959.217436: kvm_eoi: apicid 0 vector 236
+    virtax-cpu-0-11591   [002] .....  1959.217437: kvm_pv_eoi: apicid 0 vector 236
+    virtax-cpu-0-11591   [002] .....  1959.221323: kvm_vcpu_wakeup: wait time 3884490 ns, polling valid
+    virtax-cpu-0-11591   [002] .....  1959.221323: kvm_apic_accept_irq: apicid 0 vec 236 (Fixed|edge)
+    virtax-cpu-0-11591   [002] .....  1959.221325: kvm_pv_tlb_flush: vcpu 0 need_flush_tlb false
+    virtax-cpu-0-11591   [002] .....  1959.221325: kvm_inj_virq: IRQ 0xec
+    virtax-cpu-0-11591   [002] d..1.  1959.221328: kvm_entry: vcpu 0, rip 0xffffffff9c197a0f intr_info 0x800000ec error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.221329: kvm_wait_lapic_expire: vcpu 0: delta 53685 (late)
+    virtax-cpu-0-11591   [002] d..1.  1959.221340: kvm_exit: vcpu 0 reason msr rip 0xffffffff9ae677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] d..2.  1959.221341: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-11591   [002] d..1.  1959.221341: kvm_msr: msr_write 6e0 = 0xd559520b8
+    virtax-cpu-0-11591   [002] d..1.  1959.221342: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.221350: kvm_exit: vcpu 0 reason msr rip 0xffffffff9ae677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] d..2.  1959.221352: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-11591   [002] d..1.  1959.221352: kvm_msr: msr_write 6e0 = 0xd75110278
+    virtax-cpu-0-11591   [002] d..1.  1959.221352: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.221357: kvm_exit: vcpu 0 reason hlt rip 0xffffffff9c197a0e info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] .....  1959.221358: kvm_eoi: apicid 0 vector 236
+    virtax-cpu-0-11591   [002] .....  1959.221359: kvm_pv_eoi: apicid 0 vector 236
+    virtax-cpu-0-11591   [002] .....  1959.441324: kvm_vcpu_wakeup: wait time 219963385 ns, polling valid
+    virtax-cpu-0-11591   [002] .....  1959.441326: kvm_apic_accept_irq: apicid 0 vec 236 (Fixed|edge)
+    virtax-cpu-0-11591   [002] .....  1959.441330: kvm_pv_tlb_flush: vcpu 0 need_flush_tlb false
+    virtax-cpu-0-11591   [002] .....  1959.441331: kvm_inj_virq: IRQ 0xec
+    virtax-cpu-0-11591   [002] d..1.  1959.441340: kvm_entry: vcpu 0, rip 0xffffffff9c197a0f intr_info 0x800000ec error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.441341: kvm_wait_lapic_expire: vcpu 0: delta 82962 (late)
+    virtax-cpu-0-11591   [002] d..1.  1959.441384: kvm_exit: vcpu 0 reason msr rip 0xffffffff9ae677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] d..2.  1959.441386: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-11591   [002] d..1.  1959.441387: kvm_msr: msr_write 6e0 = 0xdff8c2284
+    virtax-cpu-0-11591   [002] d..1.  1959.441388: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.441404: kvm_exit: vcpu 0 reason msr rip 0xffffffff9ae677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] d..2.  1959.441405: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-11591   [002] d..1.  1959.441405: kvm_msr: msr_write 6e0 = 0xd75a64450
+    virtax-cpu-0-11591   [002] d..1.  1959.441405: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.441423: kvm_exit: vcpu 0 reason hlt rip 0xffffffff9c197a0e info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] .....  1959.441424: kvm_eoi: apicid 0 vector 236
+    virtax-cpu-0-11591   [002] .....  1959.441425: kvm_pv_eoi: apicid 0 vector 236
+    virtax-cpu-0-11591   [002] .....  1959.445319: kvm_vcpu_wakeup: wait time 3892706 ns, polling valid
+    virtax-cpu-0-11591   [002] .....  1959.445320: kvm_apic_accept_irq: apicid 0 vec 236 (Fixed|edge)
+    virtax-cpu-0-11591   [002] .....  1959.445321: kvm_pv_tlb_flush: vcpu 0 need_flush_tlb false
+    virtax-cpu-0-11591   [002] .....  1959.445322: kvm_inj_virq: IRQ 0xec
+    virtax-cpu-0-11591   [002] d..1.  1959.445326: kvm_entry: vcpu 0, rip 0xffffffff9c197a0f intr_info 0x800000ec error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.445327: kvm_wait_lapic_expire: vcpu 0: delta 48542 (late)
+    virtax-cpu-0-11591   [002] d..1.  1959.445341: kvm_exit: vcpu 0 reason msr rip 0xffffffff9ae677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] d..2.  1959.445342: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-11591   [002] d..1.  1959.445343: kvm_msr: msr_write 6e0 = 0xd763b8651
+    virtax-cpu-0-11591   [002] d..1.  1959.445343: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.445350: kvm_exit: vcpu 0 reason msr rip 0xffffffff9ae677e3 info1 0x0000000000000001 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] d..2.  1959.445351: kvm_hv_timer_state: vcpu_id 0 hv_timer 0
+    virtax-cpu-0-11591   [002] d..1.  1959.445351: kvm_msr: msr_write 6e0 = 0xdb65dcd52
+    virtax-cpu-0-11591   [002] d..1.  1959.445352: kvm_entry: vcpu 0, rip 0xffffffff9ae677e5 intr_info 0x00000000 error_code 0x00000000
+    virtax-cpu-0-11591   [002] d..1.  1959.445356: kvm_exit: vcpu 0 reason hlt rip 0xffffffff9c197a0e info1 0x0000000000000000 info2 0x0000000000000000 intr_info 0x00000000 error_code 0x00000000 requests 0x0000000000000000
+    virtax-cpu-0-11591   [002] .....  1959.445357: kvm_eoi: apicid 0 vector 236
+    virtax-cpu-0-11591   [002] .....  1959.445357: kvm_pv_eoi: apicid 0 vector 236

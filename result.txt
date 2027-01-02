@@ -1,0 +1,9 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows 11 was installed by itself, and is ready (1006 s)
+PASS    R2 virtax is installed, with its kernel module (139 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (13 s)
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+PASS    W2 the image is on a disk of virtax's (558 s)
+FAILED  E2 sashcord: the request leaves out on started on virtax and answered Sashcord (14137 ms)
+FAILED  the run did not reach its end
