@@ -19,7 +19,11 @@ sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ig
 sudo apt-get install -y -qq autoconf automake libtool pkg-config gawk libssl-dev >/dev/null; mkdir "$work/tpms"; cd "$work"
 git clone -q --depth 1 --branch v0.10.1 https://github.com/stefanberger/libtpms; cd libtpms; [ "$(git rev-parse HEAD)" = 56c9f8b0b816391135f5a3112cb2feac4298caac ]
 (./autogen.sh --with-openssl --with-tpm2 --without-tpm1 --disable-shared --enable-static --with-pic CFLAGS='-O2 -Wno-error' && make -j"$(nproc)") > "$to/libtpms.log" 2>&1 || { tail -30 "$to/libtpms.log"; exit 1; }
-cp src/.libs/libtpms.a "$(gcc -print-file-name=libcrypto.a)" "$work/tpms/"; export VIRTAX_LIBTPMS="$work/tpms"; cd "$work/virtax"
+cp src/.libs/libtpms.a "$work/tpms/"
+# A newer Ubuntu's OpenSSL leans on three more libraries. Where they are there, they go into the one file.
+sudo apt-get install -y -qq libzstd-dev zlib1g-dev >/dev/null; sudo apt-get install -y -qq libjitterentropy3-dev >/dev/null 2>&1 || sudo apt-get install -y -qq libjitterentropy-dev >/dev/null 2>&1 || true
+{ echo "CREATE $work/tpms/libcrypto.a"; for each in crypto zstd z jitterentropy; do file=$(gcc -print-file-name="lib$each.a"); [ "$file" = "lib$each.a" ] || echo "ADDLIB $file"; done; echo SAVE; echo END; } | ar -M; ls -l "$work/tpms"
+export VIRTAX_LIBTPMS="$work/tpms"; cd "$work/virtax"
 git apply "$here/virtax/3-tpm.patch"; cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | grep -E "tpm|test result|FAILED|panicked"
 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"; ldd "$to/virtax-vmm"
 sha256sum "$to"/*

@@ -25,5 +25,5 @@ jobs:
         run: env -i HOME="$HOME" USER="$USER" TERM=dumb PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SASHCORD_IMAGE="$SASHCORD_IMAGE" ./setup.sh --yes 2>&1 | tee again.txt; exit "${PIPESTATUS[0]}"
       - name: Keep the log at refs/logs/setup, where anybody can read it
         if: always()
-        run: mkdir -p kept && cp -r ~/sashcord-server/logs said.txt again.txt kept/ 2>/dev/null; bash scripts/keep.sh kept setup
+        run: mkdir -p kept && cp -r ~/sashcord-server/logs said.txt again.txt kept/ 2>/dev/null || true; bash scripts/keep.sh kept setup
         env: { LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
