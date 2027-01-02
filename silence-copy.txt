@@ -1,0 +1,3 @@
+mch_25087c065e21abcc14e1 is paused
+mch_25087c065e21abcc14e1 said nothing
+ready after 31614 ms in mch_17e115b3212e5c36bac1, at try 2
