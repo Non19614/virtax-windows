@@ -73,6 +73,7 @@ const client = {
       points.set(point.id, point);
       return point;
     },
+    hibernate: async (machine: { id: string }) => void (asked.push(`hibernate ${machine.id}`), quiet(at(machine).id), (at(machine).phase = "hibernated")),
     wake: async (machine: { id: string }) => void (asked.push(`wake ${machine.id}`), run(at(machine))),
     create: async ({ name, from, labels }: { name: string; from: { point: string }; labels?: Record<string, string> }) => {
       const machine = add(name, { from: from.point, ...(labels ? { labels } : {}) });
@@ -231,3 +232,16 @@ test("a copy leaves no template behind, and a network made for a machine goes wi
   await sashcord.remove(fourth);
   expect(asked).toEqual([`remove ${fourth.id}`, "remove net_1"]);
 });
+
+test("a Windows that answers is put to sleep, and one that is silent already is not", async () => {
+  const well = add("awake");
+  run(well);
+  await sashcord.sleep(well as unknown as EfiMachine);
+  expect(asked).toEqual([`hibernate ${well.id}`]);
+  const silent = add("frozen");
+  speaks = [false];
+  run(silent);
+  asked = [];
+  expect(await sashcord.sleep(silent as unknown as EfiMachine).then(() => "it slept", (error: Error) => error.message)).toContain("is not put to sleep");
+  expect(asked).toEqual([]);
+}, 40_000);

@@ -1,0 +1,39 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 87G free,  AMD EPYC 9V45 96-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (671 s)
+PASS    R2 virtax is installed, with its kernel module (192 s)
+PASS    C1 the module is in place
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is ours
+270 wakes and 90 copies: 0 said nothing and were put back, 0 lost, 0 without their program
+# each round: watch, milliseconds, silent, wakes and copies
+on 94880 0 12
+on 101465 0 12
+on 100682 0 12
+on 96714 0 12
+on 92679 0 12
+on 93527 0 12
+on 94903 0 12
+on 91694 0 12
+on 92342 0 12
+on 91001 0 12
+on 92726 0 12
+on 89981 0 12
+on 92046 0 12
+on 96182 0 12
+on 96047 0 12
+on 95268 0 12
+on 91565 0 12
+on 93717 0 12
+on 91904 0 12
+on 92347 0 12
+on 93653 0 12
+on 92939 0 12
+on 91651 0 12
+on 91441 0 12
+on 93869 0 12
+on 95639 0 12
+on 90162 0 12
+on 92326 0 12
+on 93328 0 12
+on 90131 0 12

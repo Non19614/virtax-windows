@@ -489,8 +489,14 @@ export class Sashcord {
     await this.#client.point.remove(template);
   }
 
-  /** Puts Windows' memory away, so that it uses no worker. */
+  /**
+   * Puts Windows' memory away, so that it uses no worker. One that has stopped answering is left as it is, with an error: what would be
+   * saved of it would be silent too, each time it is woken.
+   */
   async sleep(machine: EfiMachine): Promise<void> {
+    await this.ready(machine, { timeout: 15 }).catch((error: unknown) => {
+      throw new SashcordError(`"${machine.name ?? machine.id}" is not put to sleep, for it does not answer now and would not when it wakes: ${error instanceof Error ? error.message : String(error)}`);
+    });
     await this.#client.machine.hibernate(machine, { wait: true });
   }
 

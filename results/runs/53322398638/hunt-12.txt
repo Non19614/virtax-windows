@@ -1,0 +1,44 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 87G free,  AMD EPYC 9V45 96-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (331 s)
+PASS    R2 virtax is installed, with its kernel module (201 s)
+PASS    C1 the module is in place
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is ours
+270 wakes and 90 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+  wake 3: 3 said nothing, and was put back
+    mch_15e95b160c5dfc59eea6 said nothing, or had started again: another is put back from the same save
+    mch_cb9fea1058ee3374259d said nothing, or had started again: another is put back from the same save
+    mch_8fe745d165a56b5d90ac said nothing, or had started again: another is put back from the same save
+  wake 3: k3-2 LOST, it does not answer: sashcord: Windows said nothing in "k3-2", 3 times. What was saved is still there: pnt_db8f376d8ac6b7e4da76
+# each round: watch, milliseconds, silent, wakes and copies
+on 92031 0 12
+on 95654 0 12
+on 219954 3 12
+on 95733 0 12
+on 97043 0 12
+on 95853 0 12
+on 95161 0 12
+on 99595 0 12
+on 96837 0 12
+on 98376 0 12
+on 100197 0 12
+on 100900 0 12
+on 101938 0 12
+on 103598 0 12
+on 106299 0 12
+on 102490 0 12
+on 104741 0 12
+on 101898 0 12
+on 106815 0 12
+on 102420 0 12
+on 102537 0 12
+on 99304 0 12
+on 102837 0 12
+on 100457 0 12
+on 102052 0 12
+on 99830 0 12
+on 100919 0 12
+on 97852 0 12
+on 99190 0 12
+on 100881 0 12

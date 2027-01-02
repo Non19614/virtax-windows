@@ -635,6 +635,15 @@ What this does not prove: that I know whose fault it is. All of these computers 
 
 - **L1** At least **10,000** wakes and copies on AMD, over all computers GitHub gives, with everything as `setup.sh` installs it: **none lost, and none without its program**. How many were silent and put back is counted. With the watch I expect none.
 
+**L1 FAILED** (run 53322398638, results in [runs/53322398638](runs/53322398638)). On 13 AMD computers, after 2,754 wakes and 918 copies, **one Windows was lost**. I ended the run there, short of its 10,000.
+
+- **The one that was lost** (`hunt-12`, EPYC 9V45) woke and answered, and its program was there. It was put to sleep seconds later, and said nothing at its next wake, in three tries from that save. So it had frozen between the two, after the 250 ms that are watched, and was saved frozen. Cloud Hypervisor's second run ended the same way.
+- **One copy was silent** (`hunt-16`, EPYC 7763), and was put back from the same save.
+
+Both had the watch in place. So S1 and S2 stand as they were measured, and what I had read into them was too much: the watch makes the fault rare and does not end it. Over all runs, 2 faults in 7,308 with it, and 18 in 3,468 without (10 of 2,124 in G5, 8 of 1,344 in S2).
+
+Sashcord now asks a Windows whether it still answers before it puts it to sleep, and leaves one that does not as it is, with an error. That finds a frozen one sooner. It does not bring it back.
+
 ## What a review by AI found (2 January 2027)
 
 Three AI reviewers, one for each of the hackathon's points, read the repository without knowing it. I checked each fault at its source before I mended it. Among them:
