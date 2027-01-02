@@ -60,7 +60,7 @@ sudo qemu-system-x86_64 -name install -machine "$machine,accel=${ACCEL:-kvm}" -c
   -vga std -display none -serial "file:$to/serial.txt" -monitor "unix:$to/monitor,server,nowait" &
 q=$!; sleep 2; for i in $(seq "${KEYS:-45}"); do look "sendkey ret"; sleep 1; done # "press any key to boot from CD"
 while [ -d /proc/$q ]; do
-  t=$(($(date +%s) - began)); picture "install-$((t / 300))"; echo "  $t s, $(du -m windows.raw | cut -f1) MB written, $(tr -d '\r' < serial.txt | tail -1)"
+  t=$(($(date +%s) - began)); picture "install-$((t / 300))"; [ -z "${ARM:-}" ] || [ $((t / 300)) = "${shown:-}" ] || { shown=$((t / 300)); bash "$here/scripts/keep.sh" "$out" "$ARM" || true; }; echo "  $t s, $(du -m windows.raw | cut -f1) MB written, $(tr -d '\r' < serial.txt | tail -1)"
   [ $t -gt 720 ] && [ "$(du -m windows.raw | cut -f1)" -lt 500 ] && { echo "setup is stuck: see the last picture"; sudo pkill -f '[q]emu-system.*-name install'; return 1; }
   grep -aq "enter the Boot Manager Menu" serial.txt && { echo "setup fell over and started again from nothing"; sudo pkill -f '[q]emu-system.*-name install'; sleep 3; return 1; }
   [ $t -gt "${LONGEST:-1500}" ] && { echo "it took too long"; sudo pkill -f '[q]emu-system.*-name install'; return 1; }; sleep 30

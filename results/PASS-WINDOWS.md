@@ -404,6 +404,10 @@ D11 to D14 and every older check **passed** on both computers that ran them, an 
 
 - **D15** The same page served inside a copy says the copy's name, while the first says its own. The time to the first byte is written down.
 
+### What it gave (run 53270345166)
+
+**D15 and every other check, W and D, passed** on two AMD EPYC 9V45 and an Intel Xeon 6975P-C, whose results are kept in [runs/53270345166](runs/53270345166). The first byte of an answer over a new connection came after 0.08 s on Intel, and 0.22 and 0.31 s on AMD, the middle of 21 tries each. One job, `hunt-3`, failed before it began: its download of Windows broke off.
+
 ## Windows 11, with a TPM and Secure Boot (written before its first run)
 
 virtax's own comparison with VMware names "Windows 11 guests with a virtual TPM" as a reason to take vSphere. virtax has no TPM, and its firmware has Secure Boot and the TPM's part turned off. The third change to its hypervisor gives each machine that starts through firmware a TPM 2.0 (`virtax/3-tpm.patch`), and `scripts/build-firmware.sh` builds the same firmware with both on.
@@ -419,3 +423,18 @@ What the TPM holds is in the machine's saved state, and so is the place its rand
 - **E7** Windows Server 2025 and Debian pass every check they passed before, W and D, with the new hypervisor and firmware.
 
 If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops there.
+
+## A running Windows, moved between two servers (written before its first run)
+
+virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.
+
+- **T1** virtax runs on both servers, as one cluster.
+- **T2** A small Linux machine moves from one to the other while it runs.
+- **T3** Windows starts on the second server and answers.
+- **T4** That running Windows moves to the first server. Its program goes on, a connection that was open from another machine stays open with no word lost, its name is right, and its clock is within 2 seconds.
+
+If Windows does not run on the second server, T3 FAILED, with what happened, and this stops there.
+
+## Many on one computer (written before its first run)
+
+- **M1** From one template, at least **6** running Windows of 2 GB each answer under their own name at once on one free computer with 4 processors and 16 GB, each with the program of the first. The most that do, the time and the memory used are written down.

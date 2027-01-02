@@ -12,7 +12,7 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 
 **For judges, four steps:**
 
-1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53224393381): on three AMD computers, W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D10 passed. Its results, without signing in: `git fetch https://github.com/Non19614/sashcord refs/logs/checks-1 && git show FETCH_HEAD:result.txt` (also `checks-2`, `checks-3`).
+1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53270345166): W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D15, on Intel and on AMD. Its results are kept in [results/runs](results/runs/53270345166).
 2. **Read the two changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch) and [2-shadow-stack.patch](virtax/2-shadow-stack.patch), and [why each was needed](#how-it-works).
 3. **Read what failed on the way:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
 4. **Run it yourself:** fork this repository and start the workflow "Windows on virtax" (no secret, no server), or [one command](#run-it) on a Linux server with KVM.
@@ -21,40 +21,43 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 |---|---|
 | What it does with virtax | Two changes to virtax's hypervisor, and Sashcord on virtax's points, hibernation, host services and tunnels: [How it works](#how-it-works) |
 | How hard the problem is | Two faults that nothing reported, found from a hypervisor comparison and from Windows' own stop code: [Why Windows did not start](#why-windows-did-not-start), [Why it crashed after a sleep](#why-it-crashed-after-a-sleep) |
-| How well it is built | Pass marks written before each run, failures kept, a test added to virtax's own suite, counted runs: [What I measured](#what-i-measured), [Every wake is checked](#every-wake-is-checked) |
+| How well it is built | Pass marks written before each run, failures kept, a test added to virtax's own suite, counted runs: [What I measured](#what-i-measured-and-where-to-check-it), [Every wake is checked](#every-wake-is-checked) |
 
-**Look here first:**
+## What I measured, and where to check it
 
-- **What it does with virtax:** it uses points, hibernation, host services, tunnels and machines that start their own system, and it changes the hypervisor in two places.
-- **What was hard:** nothing said why Windows stopped. I found one cause by starting the same image in another hypervisor with one setting on and off, and the other from the stop code Windows wrote down. Both are in [How it works](#how-it-works).
-- **How I know it works:** each pass mark was written before its run, on computers anybody can use for free. The failed runs are still in [results/](results).
-- **How to run it:** [one command](#run-it) on an empty Linux server.
+Every row is from a real run on free GitHub computers. The times are from one run, of 2 January 2027: an Intel Xeon 6975P-C and two AMD EPYC 9V45, whose whole results are in [results/runs/53270345166](results/runs/53270345166).
+
+| Claim | Measured | How to check |
+|---|---|---|
+| virtax as released does not start Windows | no answer in 120 s | W0 in [checks-2.txt](results/runs/53270345166/checks-2.txt) |
+| With my changes, one command starts it | Intel 15.0 s, AMD 21.3 and 22.2 s | W3 |
+| A copy of a running Windows answers under its own name | Intel 2.9 s, AMD 4.8 and 5.5 s | D3 |
+| Three copies at once | Intel 5.2 s, AMD 13.9 and 36.4 s | D7 |
+| One command in a Windows made for it and removed after it | Intel 14.4 s, AMD 11.7 and 20.0 s | D8 |
+| Awake after a minute's sleep, its clock right to 0.03 s | Intel 0.7 s, AMD 0.9 and 1.0 s | D4 |
+| 200 MB into Windows, and out | 1.3 to 1.4 s, and 1.0 to 1.2 s, the same bytes | D2 |
+| The same through a tunnel, out and in | 1.5 to 2.1 s, and 1.4 to 1.5 s, the same bytes. 50 connections at once, 50 right answers | D12 |
+| Windows' own screen, with its firewall shut | opened, and what was typed there was done | D13 |
+| The second change ends the crashes on AMD | 25 of 99 sleeps crashed without it, 0 of 137 with it | [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
+| No Windows is lost, over a long run on AMD | 1,593 wakes and 531 copies: 10 silent, all put back, 0 lost | G5 in [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
+| Python's own 13,465 tests, on prepared copies | 5 min 14 s, against 10 min 23 s on new machines | J1 to J3 in [PASS-SASHCORD.md](results/PASS-SASHCORD.md) |
+
+To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
 
 ## The problem
 
 - virtax's home page shows a Windows machine. Windows Server 2025 stops there as its kernel starts, and stays stopped. I saw it on Intel and on AMD, on 0.1.29 and again on 0.1.30, which came out on 1 January 2027.
 - Once it starts, it can crash after a sleep on AMD processors that have shadow stacks: 25 sleeps of 99 on seven AMD computers, each with the same stop code.
-- A machine that starts its own system runs nothing of virtax's, so `vx machine exec`, `fs` and `tunnel` do not work in it, and nothing tells it that it was copied or was asleep. A copy keeps the first one's name. A Windows that slept for 20 seconds came back 21 seconds behind, and stayed so.
+- A machine that starts its own system runs nothing of virtax's, so `vx machine exec`, `fs` and `tunnel` do not work in it (Sashcord has its own `exec`, `put`, `get` and `tunnel`), and nothing tells it that it was copied or was asleep. A copy keeps the first one's name. A Windows that slept for 20 seconds came back 21 seconds behind, and stayed so.
 - Fresh Windows machines are slow elsewhere too: Depot puts GitHub's Windows runners at [2 to 5 minutes to start](https://depot.dev/blog/windows-github-actions-runners), and SuperCI measured [about 1 minute 45 seconds](https://superci.dev/blog/github-actions-windows-runners). Sandboxes built on Firecracker [cannot start Windows at all](https://github.com/kvcache-ai/AgentENV/issues/390).
 
-## What I measured
+## The longer runs
 
-On free GitHub runners, 31 December 2026 and 1 January 2027, with virtax 0.1.29 inside the runner. Every pass mark was written before its run, and the failures are still there: [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), [results/PASS-SASHCORD.md](results/PASS-SASHCORD.md).
-
-| | Intel Xeon 6975P-C | AMD EPYC 9V74 |
-|---|---|---|
-| Windows on virtax as released | no answer in 120 s | no answer in 120 s |
-| The same image with my changes: one command, from nothing to an answer | 14.7 s | 28.2 s |
-| A copy of a running Windows, from its template to an answer under its own name | 2.1 s | 5.7 s |
-| Three from one template at once | 5.9 s | 13.6 s |
-| One command in a Windows started for it and removed after it | 10.8 s | 14.8 s |
-| Awake after a minute's sleep, with the right time | 0.9 s | 1.3 s |
-| Twenty sleeps in a row, with both changes | 20 lived | 20 lived; on seven AMD computers, 136 of 137 |
-| 200 MB into Windows, and out | 1.3 s, 1.2 s | 1.7 s, 1.3 s |
+Every pass mark was written before its run, and the failures are still there: [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), [results/PASS-SASHCORD.md](results/PASS-SASHCORD.md).
 
 **On AMD, Windows crashed in 25 of 99 sleeps without the second change, and in none of 137 with it.** Every crash had the same stop code. Intel computers, which were given no shadow stacks, lost none either way.
 
-**On 0.1.30** both changes are still needed, and every check passes again with them, in three runs of three.
+**On 0.1.30** both changes are still needed, and every check passes again with them, on AMD and on Intel.
 
 ### A real job: Python's own tests
 
@@ -66,8 +69,6 @@ I ran 24 of the test files of Python 3.14.11 in Windows, in three parts ([exampl
 | Python installed once, then three copies at once. The installing is counted | **5 min 14 s** | **6 min 1 s** |
 
 Both computers have only 4 processors, which the three copies share. The workflow below runs it again, as job-1 to job-3.
-
-To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
 
 ## How it works
 
