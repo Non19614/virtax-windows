@@ -92,13 +92,15 @@ timeout 1800 vx machine exec "$client" --no-terminal -- nc "$at" 7000 > "$OUT/co
 goes() {
   local from lines longest still name off moved took b; from=$(where "$m"); echo "before: $(tail -1 "$OUT/count.txt")"; sed '$d' "$OUT/count.txt" | tr -d '\r' | tail -1 | cut -d' ' -f1 > /tmp/first
   began=$(date +%s%N); move "$m" "$1" | tee "$OUT/move-$2.txt" | tail -8; moved=${PIPESTATUS[0]}; took=$(since "$began"); b=$(where "$m"); sleep 30; echo "after: $(tail -1 "$OUT/count.txt")"
+  # One that is silent for now: does it come to itself? The mark is not changed by it.
+  answers pc 1 || { for i in $(seq 30); do answers pc 10 && { echo "silent at first, it answered $(since "$began") ms after the move began" | tee -a "$OUT/compare.txt"; break; }; done; }
   read -r lines longest < <(tr -d '\r' < "$OUT/count.txt" | sed '$d' | awk -v f="$(cat /tmp/first)" '$1 < f {next} got {gap = $2 - last; if (gap > most) most = gap; if ($1 != n + 1) broken = 1} {got++; n = $1; last = $2} END {print (broken ? "broken" : got), most + 0}')
   still=$(timeout 200 node "$HERE/dist/sdk/cli.js" exec pc -- powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName" </dev/null 2>&1 | tr -d '\r'); name=$(timeout 100 node "$HERE/dist/sdk/cli.js" exec pc -- hostname </dev/null 2>&1 | tr -d '\r'); off=$(sashcord_off)
   echo "on $b after $took ms, and virtax's own answer was $moved; $lines words in a row over one connection, the longest gap $longest ms; program $still; name $name; clock $off ms off"
   [ "$moved" = 0 ] && [ "$from" != "$b" ] && [ "$b" = "$1" ] && [ "$still" = PING ] && [ "$name" = PC ] && [ "$lines" != broken ] && [ "${lines:-0}" -gt 60 ] && [[ $off =~ ^-?[0-9]+$ ]] && [ "${off#-}" -lt 2000 ]; say $? "$2 a running Windows moved from $from to $b in $took ms. Its program went on, a connection stayed open ($lines words in a row, the longest gap $longest ms), and its name ($name) and clock ($off ms) are right"; }
-sashcord_off() { local said; said=$(timeout 100 node "$HERE/dist/sdk/cli.js" exec pc -- powershell -NoProfile -Command '[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()' </dev/null 2>/dev/null | tr -d '\r'); [[ $said =~ ^[0-9]+$ ]] && echo $((said - $(date +%s%3N))); } # the command's own way back is counted as an error of the clock
+sashcord_off() { sashcord metrics 2>/dev/null | sed -n 's/^sashcord_clock_off_seconds{.*computer="PC"} \(-\{0,1\}[0-9.]*\)$/\1/p' | tail -1 | awk '{printf "%d", $1 * 1000}'; } # as Sashcord measures it each second: a command's slow way back is no error of the clock
 part "T6 moved to the second server while it runs"
 goes worker-1 T6
-part "T7 and back"
+echo; echo "== T7 and back" # also when T6 failed: on the first server everything can be seen faster
 goes worker-0 T7
 whole=yes

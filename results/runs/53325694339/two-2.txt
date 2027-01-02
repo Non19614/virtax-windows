@@ -1,0 +1,16 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 84G free,  INTEL(R) XEON(R) PLATINUM 8573C
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 76 (53321515235), came back from the cache (27 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+PASS    T1 virtax runs on both, as one cluster
+PASS    T2 a small machine moved from worker-1 to worker-0 while it ran
+PASS    T5 Windows, made on worker-1, finished its start on worker-0 and answered (51716 ms)
+FAILED  T6 a running Windows moved from worker-0 to worker-1 in 4317 ms. Its program went on, a connection stayed open (130 words in a row, the longest gap 2990 ms), and its name (PC) and clock (-2595 ms) are right
+│ Moving machine mch_922c854246a0d4e6989f
+The machine mch_922c854246a0d4e6989f is on worker-1.
+== T6 moved to the second server while it runs
+before: 71 14849
+│ Moving machine mch_922c854246a0d4e6989f
+The machine mch_922c854246a0d4e6989f is on worker-1.
+after: 200 49033
+on worker-1 after 4317 ms, and virtax's own answer was 0; 130 words in a row over one connection, the longest gap 2990 ms; program PING; name PC; clock -2595 ms off

@@ -570,6 +570,13 @@ So Windows has to be made on the lesser one. It does not finish its start there,
 
 Run 53322980503: **T5 FAILED** on an Intel Xeon 8370C, by my script: it asked for the move before virtax had started the machine, and was refused. But that Windows, made on the second server and left there, **answered after 165 seconds**, three levels deep. So on that computer it was slow, and not stopped. The script now waits until the machine runs, and the marks are the same.
 
+Run 53325694339, on two Intel Xeon 8573C:
+
+- **T5 passed on both.** Windows was made on the second server, moved to the first in its first seconds, finished its start there and answered after 59 and 52 seconds.
+- **T6 FAILED on both.** virtax moved the running Windows each time, and held it still for 41 ms on the first computer. There it said nothing more once it was on the second server. On the second computer **it went on**: the same program, 130 words in a row over the connection that was open before, with no pause longer than 3.0 seconds, and the right name. Its clock was 2,595 ms off, and the mark allows 2,000.
+
+How I measured the clock was wrong for a server this slow: a command asked Windows for the time, and the time its answer took on its way was counted as the clock's error. Sashcord measures the clock itself, once a second, by a question that is timed. The next run uses that. The mark is still 2 seconds.
+
 ### What it gave (run 53311554986), and a wrong guess
 
 On an AMD EPYC 9V45, E5 passed after 187 seconds and two tries given up. Then a copy that was given 200 seconds answered after **32.6 seconds**, at its first try, and three copies that look for drivers only at home after 21.4, 29.6 and 28.7. So **E9's mark is met there, and its guess is wrong**: looking at home changed little. What Windows wrote down says where the time goes. Its new network card was there at once and was taken up 23 seconds later. In between it was busy with itself, as Windows 11 is in its first minutes: a survey of its programs, pictures and properties of its devices. The earlier the copy is taken, the longer it takes. So those tries were slow and not silent, and Sashcord gave up too soon.
