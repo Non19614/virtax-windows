@@ -1,0 +1,8 @@
+Script started on 2027-01-02 01:10:12+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/virtax-windows/virtax-windows'; vx machine list" <not executed on terminal>]
+[1mID[0m                        [1mNAME[0m           [1mKIND[0m  [1mPHASE[0m    [1mCPUS[0m  [1mMEMORY[0m  [1mWORKER[0m
+[35mmch_fe1c8f210e54b0759d7c[0m  small          oci   stopped  1     1 GiB
+[35mmch_395d935bdd68fca07dfd[0m  whole          efi   stopped  2     2 GiB
+[35mmch_fa29feaf1b0175bd0967[0m  as-released    efi   running  2     3 GiB   worker-0
+[35mmch_34d9b4a8f94864dd4d66[0m  sashcord-door  oci   running  1     1 GiB   worker-0
+
+Script done on 2027-01-02 01:10:12+00:00 [COMMAND_EXIT_CODE="0"]

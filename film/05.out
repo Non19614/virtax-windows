@@ -1,0 +1,6 @@
+Script started on 2027-01-02 01:10:49+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/virtax-windows/virtax-windows'; sashcord exec build-1 -- powershell -NoProfile "(Get-CimInstance Win32_OperatingSystem).Caption; hostname; whoami"" <not executed on terminal>]
+Microsoft Windows Server 2025 Standard Evaluation
+BUILD-1
+nt authority\system
+
+Script done on 2027-01-02 01:10:56+00:00 [COMMAND_EXIT_CODE="0"]
