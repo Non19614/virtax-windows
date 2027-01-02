@@ -429,6 +429,8 @@ If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops th
 - **E1 passed**, on an AMD EPYC 7763: Windows 11 Enterprise installed itself in 1,006 seconds. At its first start it says that its TPM is ready and Secure Boot is on, and that no check was turned off. The tries before it stopped at a page that asks for the country, which now has its answer.
 - **E2 FAILED.** Windows 11 fell over 14 seconds after its start on virtax. KVM gave up on it, at a fetch of an instruction from 0xc0000000, which is no memory. **E7 FAILED** with it: Windows Server 2025 fell over at the same place, on three AMD computers, and had not without the third change.
 
+**Why** (run 53285736413). My first idea was that Windows starts Microsoft's own hypervisor under itself once it has a TPM and Secure Boot. That was wrong. On three AMD computers, Windows Server started on virtax's own firmware, and on none of four built by `build-firmware.sh`: with both parts, with one of them, and with neither. The processor's registers were the same each time. The fault came before Windows: the firmware's first part looks for the next one by walking down from itself, and takes the first volume it meets. I had put the variables in between. They are now below both.
+
 ## A running Windows, moved between two servers (written before its first run)
 
 virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.
