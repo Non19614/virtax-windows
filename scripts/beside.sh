@@ -23,8 +23,10 @@ while [ "$(date +%s)" -lt "$until" ]; do
     kill -9 $vmm 2>/dev/null; wait $vmm 2>/dev/null; rm -f $api; sleep $((RANDOM % 3)).$((RANDOM % 10)); now=$(date +%s%3N); wakes=$((wakes + 1))
     ./cloud-hypervisor-static --api-socket $api --restore source_url="file://$to" >> "$OUT/ch.log" 2>&1 & vmm=$!
     for i in $(seq 100); do [ -S $api ] && remote resume >/dev/null 2>&1 && break; kill -0 $vmm 2>/dev/null || break; sleep 0.1; done
-    heard "$now" 20 && break; silent=$((silent + 1)); echo "  wake $wakes, try $try: nothing heard in 20 s, $(calls "$now") calls"; tail -3 "$OUT/ch.log"; if heard "$now" 120; then again=$((again + 1)); echo "    and then it called again: it was slow, or had started again"; fi
+    heard "$now" 20 && break; kill -0 $vmm 2>/dev/null || { wakes=$((wakes - 1)); ended="Cloud Hypervisor itself ended"; break; } # which is no silent Windows
+    silent=$((silent + 1)); echo "  wake $wakes, try $try: nothing heard in 20 s, $(calls "$now") calls"; tail -3 "$OUT/ch.log"; if heard "$now" 120; then again=$((again + 1)); echo "    and then it called again: it was slow, or had started again"; fi
   done
+  [ -z "${ended:-}" ] || { tail -8 "$OUT/ch.log"; say 1 "V1 $ended after $wakes wakes"; break; }
   [ "$try" = 3 ] && ! heard "$now" 1 && { echo "three tries from one save said nothing"; break; }
   [ $((wakes % 10)) != 0 ] || { echo "$wakes wakes: $silent silent, $again of them called again later" | tee "$OUT/compare.txt"; bash "$HERE/scripts/keep.sh" "$OUT" "$ARM" >/dev/null 2>&1; }
 done
