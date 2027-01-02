@@ -516,6 +516,10 @@ First, the order in which a processor is put back. Cloud Hypervisor gives its re
 
 **What it gave** (run 53313909311, results in [runs/53313909311](runs/53313909311)): on one AMD computer Cloud Hypervisor restored the same Windows **1,053 times, and once nothing was heard from it**. That Windows did not speak later either, and the next try from the same save did. By the mark, one says neither. So it is run again, with the same script and the same mark, counted from nothing.
 
+The second time (run 53321515235) one AMD computer came to **55 restores and then FAILED**: from the 53rd on, nothing was heard, in three tries of one save. The 52nd had answered, and was saved a moment later. So that Windows had gone wrong after its restore and before its save, and the three are one fault and not three.
+
+Together that is two faults in 1,108 restores with no virtax anywhere. The mark wanted 600 restores in a run with two or more, so it is **not met**, and I do not claim it. It is a hint that the fault is below virtax.
+
 ## Memory, and KSM (written before its first run)
 
 - **K1** On one free computer, the most copies of one template that answer together, up to 15, and the memory they use, with Linux's KSM off and then on. This is a count and has no mark to pass. What I expect: no change, for KSM looks only at memory a program offers to it, and virtax's machines get theirs from virtax's own kernel module, where the copies of one point share its pages already.
