@@ -26,16 +26,16 @@ chmod -R u+w cd virtio; rm -rf virtio cd/drivers/*/*.pdb
 word="Vx-$(openssl rand -hex 12)"; umask 077; echo "$word" > administrator.txt; umask 022
 sed "s/@WORD@/$word/g" "$here/windows/autounattend.xml" > cd/autounattend.xml
 # Windows 11's own setup asks more of a person, and its administrator is off.
-[ "$which" != 11 ] || sed -i -e 's|<HideEULAPage>true</HideEULAPage>|&<HideOnlineAccountScreens>true</HideOnlineAccountScreens><HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>|' -e "/<settings pass=\"specialize\">/r $here/windows/eleven.xml" cd/autounattend.xml
+[ "$which" != 11 ] || sed -i -e 's|<HideEULAPage>true</HideEULAPage>|&<HideOnlineAccountScreens>true</HideOnlineAccountScreens><HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>|' -e "/<settings pass=\"specialize\">/r $here/windows/eleven.xml" -e "/<settings pass=\"oobeSystem\">/r $here/windows/eleven-first.xml" cd/autounattend.xml
 cp "$here/windows/first.ps1" "$here/windows/Sashcord.cs" cd/
 genisoimage -quiet -J -r -V ANSWERS -o answers.iso cd
 
 truncate -s 64M spare.raw
 code=/usr/share/OVMF/OVMF_CODE_4M.fd; [ -f "$code" ] || code=/usr/share/OVMF/OVMF_CODE.fd
-size=24G; machine=q35; tpm=(); net=
+size=24G; machine=q35; tpm=()
 if [ "$which" = 11 ]; then
   # What Windows 11's setup asks for, and looks at: a TPM 2.0, Secure Boot, 64 GB of disk, 4 GB of memory. None of its checks is turned off.
-  size=64G; machine=q35,smm=on; net=,restrict=on; code=$(ls /usr/share/OVMF/OVMF_CODE_4M.ms.fd /usr/share/OVMF/OVMF_CODE_4M.secboot.fd 2>/dev/null | head -1)
+  size=64G; machine=q35,smm=on; code=$(ls /usr/share/OVMF/OVMF_CODE_4M.ms.fd /usr/share/OVMF/OVMF_CODE_4M.secboot.fd 2>/dev/null | head -1)
   tpm=(-global driver=cfi.pflash01,property=secure,value=on -chardev "socket,id=t,path=$to/tpm/socket" -tpmdev emulator,id=t,chardev=t -device tpm-crb,tpmdev=t)
   cp "$(command -v swtpm)" swtpm-here # under another name, for the system lets the first write only to folders of its own
 fi
@@ -56,7 +56,7 @@ sudo qemu-system-x86_64 -name install -machine "$machine,accel=${ACCEL:-kvm}" -c
   -drive if=none,id=c,media=cdrom,readonly=on,file=windows.iso -device ide-cd,bus=ide.1,drive=c,bootindex=1 \
   -drive if=none,id=a,media=cdrom,readonly=on,file=answers.iso -device ide-cd,bus=ide.2,drive=a \
   -drive if=none,id=s,format=raw,file=spare.raw -device virtio-blk-pci,drive=s,disable-legacy=on \
-  -netdev "user,id=n$net" -device virtio-net-pci,netdev=n,disable-legacy=on,romfile= \
+  -netdev user,id=n -device virtio-net-pci,netdev=n,disable-legacy=on,romfile= \
   -vga std -display none -serial "file:$to/serial.txt" -monitor "unix:$to/monitor,server,nowait" &
 q=$!; sleep 2; for i in $(seq "${KEYS:-45}"); do look "sendkey ret"; sleep 1; done # "press any key to boot from CD"
 while [ -d /proc/$q ]; do
