@@ -89,7 +89,7 @@ grep -aq 'login:' "$OUT/debian-2-console.txt"; say $? "W6 Debian still starts wi
 part "W7 twenty sleeps"
 sashcord create windows sleeper --memory 3 --network "$net"; naps sleeper 20 | tee "$OUT/naps.txt"; grep -q '^0 of 20' "$OUT/naps.txt"; say $? "W7 a program in Windows lived through twenty sleeps: $(tail -1 "$OUT/naps.txt")"
 
-part "F3 ten sleeps without the second change"
-use "$HERE/vmm/virtax-vmm-first-only"; sashcord create windows sleeper-2 --memory 3 --network "$net"; naps sleeper-2 10 | tee "$OUT/naps-first-only.txt"
+part "F3 without the second change, until a sleep loses it, and ten at most"
+use "$HERE/vmm/virtax-vmm-first-only"; sashcord create windows sleeper-2 --memory 3 --network "$net"; FIRST=1 naps sleeper-2 10 | tee "$OUT/naps-first-only.txt"
 echo "F3 without the second change, on a processor $(grep -qE 'user_shstk' /proc/cpuinfo && echo with || echo without) shadow stacks: $(tail -1 "$OUT/naps-first-only.txt")" | tee "$OUT/compare.txt"
 whole=yes

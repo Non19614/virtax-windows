@@ -84,9 +84,9 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 ### Every wake is checked
 
-On AMD, a Windows that is put back from its saved state now and then says nothing ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows speaks under its own name with the right time. When nothing is heard for 10 seconds before that, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. A new copy is checked the same way.
+On AMD, a Windows that is put back from its saved state now and then says nothing, or crashes and starts again without its programs ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows speaks under its own name with the right time. When nothing is heard for 10 seconds before that, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. It does the same when Windows answers but has been up for no longer than since it was put back, because then it started again. A new copy is checked the same way.
 
-On ten AMD computers with virtax 0.1.30, **24 of 3,120 wakes and copies said nothing. All 24 were put back with their program, and none was lost** ([G4](results/PASS-WINDOWS.md)). The run before that lost one of 2,604: a Windows that said one word and fell silent, which Sashcord had taken for an answer. When I made one say nothing on purpose, it was back after 12 to 15 seconds, and a copy after 31.
+On six AMD computers with virtax 0.1.30, **10 of 2,124 wakes and copies went wrong. All 10 were put back, none was lost, and each had the program that ran in it** ([G5](results/PASS-WINDOWS.md)). Two runs before that each found a hole, which I closed: a Windows that said one word and fell silent, and one that had started again and answered as if nothing had happened. When I made one say nothing on purpose, it was back after 12 to 15 seconds, and a copy after 31. One that I started again on purpose was back after 15 to 19.
 
 ### Is it healthy?
 
@@ -179,7 +179,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
-- **On AMD, a machine that is put back from its saved state now and then says nothing**, in about 1 of 130. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that has answered under its name with the right time, and crashes after that, is not caught.
+- **On AMD, a machine that is put back from its saved state now and then says nothing, or starts again**, in about 1 of 130. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that has answered under its name with the right time, and crashes after that, is not caught.
 - **I think I know the cause, and its mending costs too much.** In a recording of one, the clock's interrupt was given to Windows while it was holding interrupts back, and it never got out again. With a module that makes KVM watch for that, none of 1,284 was silent, and everything took twice as long. So I left it out. All of it, with the ideas that were wrong, is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). My computers were themselves virtual machines on Hyper-V. I have not tried an AMD server of its own.
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
 - **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. A machine that moves between workers was not tried.

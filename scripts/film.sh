@@ -10,7 +10,7 @@ export DISK; DISK=$(vx disk copy "$(vx disk list | grep -w windows | id dsk)" --
 part "as released"
 shown 'vx machine create $DISK --kind efi --name as-released --cpus 2 --memory 3G --net eth0=$net'; m=$(vx machine list | grep as-released | id mch); vx machine wait "$m" running
 watch "$m" 30 "$OUT/film/console.txt"; cat -v "$OUT/film/console.txt" | tail -5
-shown 'timeout 120 sashcord exec as-released -- hostname || echo "no answer in 120 seconds"'; shown 'vx machine list'
+answers as-released 1 && { say 1 "as released it answered"; exit; }; shown 'sleep 120; sashcord exec as-released -- hostname'; shown 'vx machine list'
 part "changed"
 use "$HERE/vmm/virtax-vmm"
 shown 'time sashcord create windows build-1 --memory 3 --network $net'; ok=$?; say $ok "one command started Windows"; [ $ok = 0 ] || exit
@@ -19,7 +19,7 @@ pid=$(program build-1); export pid
 shown 'sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"'
 shown 'sashcord template build-1 ready'
 shown 'time sashcord start ready test-1 test-2 test-3'
-shown 'for i in 1 2 3; do sashcord exec test-$i -- cmd /c "hostname & tasklist /NH /FI \"IMAGENAME eq ping.exe\""; done'
+shown 'for i in 1 2 3; do sashcord exec test-$i -- powershell -NoProfile "hostname; (Get-Process ping).Id"; done'
 for i in 1 2 3; do sashcord remove "test-$i"; done
 shown 'sashcord sleep build-1; sleep 60; time sashcord wake build-1'
 shown 'sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"'
@@ -27,6 +27,6 @@ shown 'sashcord sleep build-1; node scripts/silence.mjs wake build-1'
 shown 'sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"'
 shown 'sashcord sleep build-1; AGAIN=1 node scripts/silence.mjs wake build-1'
 shown 'sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"'
-shown 'time sashcord run ready -- powershell -NoProfile "\"hello from $(hostname)\""'
+shown 'time sashcord run ready -- hostname'
 shown 'sashcord metrics | grep -v "^#"'
 say 0 "the film's commands were written down"; whole=yes

@@ -377,3 +377,9 @@ It can be seen without knowing the cause. Windows says when it started. One that
 
 - **D10** A wake after which Windows is started again from its disk on purpose is put back, with its program.
 - **G5** `hunt`: at least 1,500 wakes and copies, none lost and **none without its program**.
+
+### What it gave (run 53205977668)
+
+- **D10 passed** on all three computers, one with Intel and two with AMD: back with its program after 15 to 19 seconds. So did every other check, W and D.
+- **G5 passed.** 1,593 wakes and 531 copies on six AMD computers: 10 put back, **none lost and none without its program**.
+- The two AMD `checks` were cut off by their time limit after all of that, in F3, which takes the second change away to compare. Without it every try from the same save fails, so putting back does not help there, and the script waited long each time. F3 now ends at the first loss.
