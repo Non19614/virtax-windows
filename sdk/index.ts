@@ -78,6 +78,8 @@ const SETTLED = 300;
 
 /** Seconds a command may take to say how it ended, after its time was up. */
 const LATE = 15;
+/** Milliseconds in which the host service answers a short question, or does not. */
+const SOON = 15_000;
 /** Seconds between two looks at whether the machine a command runs in is still there. */
 const LOOK = 5;
 /** What a template is marked with whose copies need longer than 30 seconds: how many. */
@@ -150,30 +152,27 @@ export class Sashcord {
   /** Runs a command in Windows, as SYSTEM, and answers once it has ended. */
   async exec(machine: EfiMachine | MachineId, command: readonly string[], options: ExecOptions = {}): Promise<Said> {
     const { input, signal, onOutput, ...rest } = options;
-    // Windows ends the command when its time is up, and says so. One that is gone says nothing: then it is ended here. A machine that
-    // sleeps is not gone, and its command goes on when it wakes.
+    if (rest.timeout !== undefined && !(rest.timeout > 0 && rest.timeout < 2_000_000)) throw new SashcordError(`a command's time is a number of seconds under 2,000,000, and not ${rest.timeout}`);
+    // Windows ends the command when its time is up, and says so. If it does not, the command is given up here.
     const cut = new AbortController();
-    const timers = [setInterval(() => void this.#gone(machine).then((why) => why !== undefined && cut.abort(new SashcordError(why))), LOOK * 1000)];
-    if (rest.timeout !== undefined) timers.push(setTimeout(() => cut.abort(new SashcordError("the command took longer than it was given, and Windows did not say that it ended")), (rest.timeout + LATE) * 1000));
+    const late = rest.timeout === undefined ? undefined : setTimeout(() => cut.abort(new SashcordError("the command took longer than it was given, and Windows did not say that it ended")), (rest.timeout + LATE) * 1000);
     try {
       return await this.#said(await this.#ask(machine, "POST", "exec", {
         headers: { "x-sashcord": Buffer.from(JSON.stringify({ command, ...rest })).toString("base64") },
         body: input ?? "",
         signal: signal ? AbortSignal.any([signal, cut.signal]) : cut.signal,
       }), onOutput);
-    } catch (error) {
-      throw cut.signal.aborted ? cut.signal.reason : error;
     } finally {
-      for (const timer of timers) clearTimeout(timer);
+      clearTimeout(late);
     }
   }
 
   /** Why nothing can come from this machine any more, when that is so. */
   async #gone(machine: EfiMachine | MachineId): Promise<string | undefined> {
     try {
-      return (await this.#machine(machine)).phase === "stopped" ? "the machine was stopped before the command ended" : undefined;
+      return (await this.#machine(machine)).phase === "stopped" ? "the machine was stopped before this ended" : undefined;
     } catch (error) {
-      return failed(error, "missing") ? "the machine was removed before the command ended" : undefined; // no answer for a moment says nothing
+      return failed(error, "missing") ? "the machine was removed before this ended" : undefined; // no answer for a moment says nothing
     }
   }
 
@@ -236,7 +235,7 @@ export class Sashcord {
   }
 
   async status(machine: EfiMachine | MachineId): Promise<Status> {
-    const response = await this.#ask(machine, "GET", "");
+    const response = await this.#ask(machine, "GET", "", { signal: AbortSignal.timeout(SOON) });
     let said = "";
     for await (const chunk of response) said += (chunk as Buffer).toString("utf8");
     return JSON.parse(said) as Status;
@@ -248,7 +247,8 @@ export class Sashcord {
     const { name, id } = await this.#machine(machine);
     const wanted = (await import("../host/names.js")).computerName(name ?? "", id);
     for (;;) {
-      const status = await this.status(id);
+      // No answer to one question is no answer yet. Only the last one counts.
+      const status = await this.status(id).catch((error: unknown) => { if (Date.now() > until) throw error; return { here: false } as Status; });
       if (status.here && status.computer === wanted) return status;
       if (Date.now() > until) throw new SashcordError(status.here ? `Windows still calls itself ${status.computer}, not ${wanted}` : "Windows did not answer in time");
       await sleep(100);
@@ -434,7 +434,8 @@ export class Sashcord {
     const wanted = (await import("../host/names.js")).computerName(name ?? "", id);
     // Counted from the first answer: the way to the host service may have had to be made first.
     for (let heard = Infinity; ; await sleep(100)) {
-      const status = await this.status(id);
+      let wrong: unknown;
+      const status = await this.status(id).catch((error: unknown) => { wrong = error; return { here: false } as Status; });
       const now = performance.now();
       const spoke = now - (status.ago ?? Infinity);
       if (status.here && spoke > since) {
@@ -442,7 +443,8 @@ export class Sashcord {
         if (typeof status.up === "number" && Math.abs(status.up) < now - since + ROUND * 1000) return undefined;
         if (status.computer === wanted && (!clock || Math.abs(status.drift ?? Infinity) < 500)) return status;
       } else if (heard === Infinity) heard = now;
-      if (now - heard > patience * 1000) return undefined;
+      // That Sashcord itself could not be asked says nothing of Windows.
+      if (now - heard > patience * 1000) { if (wrong !== undefined) throw wrong; return undefined; }
       if (now - since > SETTLED * 1000) throw new SashcordError(`Windows answers, and still calls itself ${status.computer}, not ${wanted}, or has the wrong time`);
     }
   }
@@ -467,7 +469,8 @@ export class Sashcord {
     const { files, ...rest } = options;
     const machine = await this.start(template, `run-${Date.now().toString(36)}-${Math.floor(Math.random() * 1296).toString(36)}`);
     try {
-      for (const [path, bytes] of Object.entries(files ?? {})) await this.write(machine, path, bytes);
+      rest.signal?.throwIfAborted();
+      for (const [path, bytes] of Object.entries(files ?? {})) await this.write(machine, path, bytes, rest.signal ? { signal: rest.signal } : {});
       return await this.exec(machine, command, rest);
     } finally {
       await this.remove(machine);
@@ -558,8 +561,14 @@ export class Sashcord {
     const client = this.#client;
     const found = (await client.machine.list({ on: worker, phase: "running", kind: "oci" })).find((each) => each.name === DOOR);
     if (found !== undefined) {
-      await this.#listens(found as OciMachine);
-      return found as OciMachine;
+      try {
+        await this.#listens(found as OciMachine);
+        return found as OciMachine;
+      } catch {
+        // It runs and passes nothing on. Another takes its place.
+        await client.machine.stop(found, { force: true }).catch(() => {});
+        await client.machine.remove(found).catch(() => {});
+      }
     }
     const { address } = await client.hostService.get(this.#service);
     const network = (await client.network.list()).find((each) => each.name === DOOR) ?? (await client.network.create({ name: DOOR }));
@@ -600,7 +609,19 @@ export class Sashcord {
     options: { headers?: Record<string, string>; body?: string | Uint8Array | AsyncIterable<Uint8Array>; signal?: AbortSignal } = {},
   ): Promise<IncomingMessage> {
     const { id, on } = await this.#machine(machine);
-    return this.#through(on, method, `/machines/${id}${path === "" ? "" : `/${path}`}`, options);
+    // Whoever is gone says nothing. So while this is under way it is looked whether the machine is still there. One that sleeps is, and
+    // goes on when it wakes.
+    const cut = new AbortController();
+    const look = setInterval(() => void this.#gone(id).then((why) => why !== undefined && cut.abort(new SashcordError(why))), LOOK * 1000);
+    const over = (): void => clearInterval(look);
+    try {
+      const response = await this.#through(on, method, `/machines/${id}${path === "" ? "" : `/${path}`}`, { ...options, signal: options.signal ? AbortSignal.any([options.signal, cut.signal]) : cut.signal });
+      response.once("close", over).once("end", over).once("error", over);
+      return response;
+    } catch (error) {
+      over();
+      throw error;
+    }
   }
 
   /** Asks the host service on `worker`. */
@@ -613,7 +634,8 @@ export class Sashcord {
     let door = await this.#door(worker);
     // A door that was there may be gone since. Then there is another to be had.
     const tunnel = streamOf(await this.#client.machine.tunnel(door, DOOR_PORT).catch(async () => {
-      this.#doors.delete(worker);
+      // Another call may have found a new one meanwhile.
+      if ((await this.#doors.get(worker)?.catch(() => undefined)) === door) this.#doors.delete(worker);
       door = await this.#door(worker);
       return this.#client.machine.tunnel(door, DOOR_PORT);
     }));
@@ -623,9 +645,22 @@ export class Sashcord {
         path,
         headers: { host: "sashcord", connection: "close", ...options.headers },
         createConnection: () => tunnel as never,
-        ...(options.signal ? { signal: options.signal } : {}),
       });
-      request.on("response", resolve).on("error", reject);
+      const { signal } = options;
+      let answer: IncomingMessage | undefined;
+      const stop = (): void => {
+        reject(signal!.reason);
+        answer?.destroy(signal!.reason);
+        request.destroy(signal!.reason);
+        tunnel.destroy();
+      };
+      if (signal?.aborted) stop();
+      signal?.addEventListener("abort", stop, { once: true });
+      request.on("response", (response) => {
+        answer = response;
+        response.once("close", () => signal?.removeEventListener("abort", stop));
+        resolve(response);
+      }).on("error", reject);
       const { body } = options;
       if (body === undefined || typeof body === "string" || body instanceof Uint8Array) request.end(body);
       else {

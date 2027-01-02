@@ -237,12 +237,37 @@ test("a command ends when Windows or Sashcord in it starts again, when its machi
 
   const [second] = await taken();
   who["127.0.0.1"] = { ...windows, phase: "stopped" } as Caller;
-  expect(await second!).toContain("was stopped before the command ended");
+  expect(await second!).toContain("was stopped before this ended");
+  who["127.0.0.1"] = { ...windows };
+
+  // So do a file on its way in, one on its way out, and a connection.
+  await me("three", 2031);
+  const why = (call: Promise<unknown>): Promise<string> => call.then(() => "it ended", (error: Error) => error.message);
+  const calls = [why(sashcord.write(mute, "a", "b")), why(sashcord.read(mute, "a")), why(sashcord.connect(mute, 80))];
+  for (const _ of calls) await say("/next");
+  who["127.0.0.1"] = { ...windows, phase: "stopped" } as Caller;
+  for (const each of calls) expect(await each).toContain("was stopped before this ended");
   who["127.0.0.1"] = { ...windows };
 
   const [third] = await taken({ timeout: 1 });
   expect(await third!).toContain("did not say that it ended");
 }, 40_000);
+
+test("all a command wrote arrives, however slow the one who reads it", async () => {
+  let paused = false;
+  let had = 0;
+  const { code } = await sashcord.exec(machine, ["sh", "-c", "head -c 3000000 /dev/zero"], {
+    onOutput: (bytes) => {
+      had += bytes.length;
+      if (!paused) { paused = true; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000); } // nothing here is read meanwhile
+    },
+  });
+  expect([code, had]).toEqual([0, 3_000_000]);
+}, 20_000);
+
+test("no time is no time a command can have", async () => {
+  for (const timeout of [0, -1, Infinity, Number.NaN, 2_592_000]) expect(sashcord.exec(machine, ["true"], { timeout })).rejects.toThrow("number of seconds");
+});
 
 test("only a door may ask, and no machine for another", async () => {
   from = "127.0.0.3";

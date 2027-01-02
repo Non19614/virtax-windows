@@ -635,3 +635,12 @@ Three AI reviewers, one for each of the hackathon's points, read the repository 
 - A command longer than about 12,000 letters failed without a word. An exit code of 256 became 0. `run` left its Windows behind when it was cancelled. `copy` left a template behind.
 - In the changes to virtax: one bit told Windows to flush its own TLB by a call to the hypervisor, which is slower and was not meant. A TPM command that lied about its length turned the TPM off until the next start.
 - This README said too much in places: about moves, about what "every wake" means, and about which run a number came from.
+
+A second round, with three new reviewers, found more, which I checked and mended the same way:
+
+- Only commands ended when their machine was gone. A file on its way and a tunnel waited for ever. They end now too, and the test above has them.
+- `run` removed its Windows after a cancel only once its files were in. Output could be cut short, with exit code 0, when its reader was slow: 2,981,888 of 3,000,000 bytes came. Each has a test, or ends at once.
+- A question to Sashcord's host service had no time limit of its own. A door that runs and passes nothing on was picked again each time.
+- The image of the host service was passed on by a name that anybody can give away in that registry. It is taken by its digest now.
+- `install-vmm.sh` could say that all was well when no hypervisor ran.
+- The README gave one number the wrong run, and said that copies do not share a TPM's keys, where they do share the ones from before. Both are corrected.

@@ -225,13 +225,15 @@ class Sashcord : ServiceBase
             if (call.TryGetValue("timeout", out value)) timer = new Timer(_ => { late = true; Kill(process); }, null, (long)(Convert.ToDouble(value) * 1000), Timeout.Infinite);
             try
             {
-                var output = new Thread(() => Pour(id, "out", process.StandardOutput.BaseStream));
-                var errors = new Thread(() => Pour(id, "err", process.StandardError.BaseStream));
+                bool[] outBusy = { false }, errBusy = { false };
+                var output = new Thread(() => Pour(id, "out", process.StandardOutput.BaseStream, outBusy));
+                var errors = new Thread(() => Pour(id, "err", process.StandardError.BaseStream, errBusy));
                 output.Start(); errors.Start();
                 new Thread(() => Feed(id, process)) { IsBackground = true }.Start();
                 process.WaitForExit();
                 // What the command left running may hold its output open for ever.
-                output.Join(2000); errors.Join(2000);
+                // So it is waited for while some of it is on its way, however slow the reader, and for two seconds of silence after.
+                Drain(output, outBusy); Drain(errors, errBusy);
                 if (late) throw new Exception("the command took longer than it was given, and was ended");
                 return process.ExitCode;
             }
@@ -254,18 +256,25 @@ class Sashcord : ServiceBase
         catch (Exception) { try { process.StandardInput.Close(); } catch (Exception) { } } // it ended without reading it all
     }
 
+    static void Drain(Thread pour, bool[] busy)
+    {
+        for (var idle = 0; idle < 4 && !pour.Join(500);) idle = Volatile.Read(ref busy[0]) ? 0 : idle + 1;
+    }
+
     // Each piece as it comes, so that whoever waits sees it at once.
-    static void Pour(string id, string to, Stream from)
+    static void Pour(string id, string to, Stream from, bool[] busy)
     {
         try
         {
             var bytes = new byte[65536];
             for (int read; (read = from.Read(bytes, 0, bytes.Length)) > 0;)
             {
-                var request = Ask("POST", "/calls/" + id + "/out?to=" + to, 60000);
+                Volatile.Write(ref busy[0], true);
+                var request = Ask("POST", "/calls/" + id + "/out?to=" + to, 600000);
                 request.ContentLength = read;
                 using (var stream = request.GetRequestStream()) stream.Write(bytes, 0, read);
                 request.GetResponse().Close();
+                Volatile.Write(ref busy[0], false);
             }
         }
         catch (Exception) { End(id); }

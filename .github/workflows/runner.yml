@@ -10,8 +10,8 @@ on:
 # A newer run of the same thing on the same branch ends the older one. Two different things may run beside each other.
 concurrency: { group: "windows-${{ github.ref }}-${{ inputs.only || inputs.runs || 'all' }}", cancel-in-progress: true }
 # To keep each run's log, on a branch of its own. The installed Windows image is kept in one place only: this repository's own Actions cache,
-# which nobody outside the repository can download, and for the 180 days of the evaluation at most. So this workflow must never run on
-# pull_request, and the image must never go into an artifact, a release or a registry.
+# for the 180 days of the evaluation at most. Somebody outside could read that cache only with a pull request whose workflow I let run, and
+# the repository asks me for each. So this workflow must never run on pull_request by itself, and the image must never go into an artifact, a release or a registry.
 permissions: { contents: write, packages: write }
 jobs:
   build:
@@ -41,7 +41,9 @@ jobs:
         id: image
         run: |
           image="ttl.sh/sashcord-${{ github.run_id }}-${{ github.run_attempt }}:1d"
-          docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"; echo "image=$image" >> "$GITHUB_OUTPUT"
+          docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"
+          # By its digest: that registry lets anybody write, and a name can be given to something else.
+          echo "image=$image@$(docker inspect -f '{{index .RepoDigests 0}}' "$image" | cut -d@ -f2)" | tee -a "$GITHUB_OUTPUT"
       - name: The changed hypervisor, from an earlier run when nothing in it has changed
         id: vmm
         uses: actions/cache@v4
@@ -101,7 +103,7 @@ jobs:
       - name: Keep the log at refs/logs/${{ env.ARM }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "$ARM"
-  # Only what passed every check gets the name that setup.sh asks for.
+  # Only what passed the checks of this run gets the name that setup.sh asks for.
   publish:
     needs: [build, windows]
     if: github.event_name != 'workflow_call' && !inputs.runs && contains(fromJSON('["all", "server"]'), needs.build.outputs.only) && contains(fromJSON('["refs/heads/main", "refs/heads/windows-11"]'), github.ref)

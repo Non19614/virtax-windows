@@ -229,8 +229,8 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 - **Commands run as SYSTEM.** There is no choice of user yet.
 - **A name changed while Windows runs is not whole.** What asks for the computer's name gets the new one. A program that read it before keeps the old one, and Windows takes it fully at its next start.
 - **Copies share what Windows made at its first start**, such as its machine SID. Do not join copies to one domain.
-- **The clock is right to about a tenth of a second**, checked once a second. A program that reads it in the first moment after a wake may still see the old time.
-- **Windows images are yours to license.** Never publish one. My own test image is kept in one place, this repository's Actions cache, which nobody outside the repository can download, for the 180 days of the evaluation at most. That is why `load` exists: virtax fetches an image only from a public address.
+- **The clock is right to about two tenths of a second**, checked once a second. A program that reads it in the first moment after a wake may still see the old time.
+- **Windows images are yours to license.** Never publish one. My own test image is kept in one place, this repository's Actions cache, for the days of the evaluation at most. Somebody outside could read it only through a pull request whose workflow I let run, and the repository asks me for each one. That is why `load` exists: virtax fetches an image only from a public address.
 
 ## What is new
 

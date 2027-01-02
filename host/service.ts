@@ -110,7 +110,11 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
 
   const agentOf = (machine: string): Agent => {
     let agent = agents.get(machine);
-    if (agent === undefined) agents.set(machine, (agent = { seen: 0, computer: "", drift: 0, booted: "", run: "", edition: "", calls: [], gone: new Set() }));
+    if (agent === undefined) {
+      // Machines come and go. One that has said nothing for a week is forgotten, and known again at its first word.
+      for (const [id, each] of agents) if (each.calls.length === 0 && now() - each.seen > 604_800_000) agents.delete(id);
+      agents.set(machine, (agent = { seen: 0, computer: "", drift: 0, booted: "", run: "", edition: "", calls: [], gone: new Set() }));
+    }
     return agent;
   };
   const here = (agent: Agent | undefined): agent is Agent => agent !== undefined && now() - agent.seen < SILENT;
