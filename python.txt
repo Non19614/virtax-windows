@@ -1,0 +1,2 @@
+each in a new Windows, Python installed every time: 558 s, 13465 tests, failed files: none (parts: 151.7 s, 173.6 s, 101.9 s)
+prepared once: 46 s
