@@ -564,6 +564,8 @@ So Windows has to be made on the lesser one. It does not finish its start there,
 - **T5** Windows is made on the second server, moves to the first while its firmware still runs, finishes its start there, and answers.
 - **T6** and **T7** as before.
 
+Run 53322980503: **T5 FAILED** on an Intel Xeon 8370C, by my script: it asked for the move before virtax had started the machine, and was refused. But that Windows, made on the second server and left there, **answered after 165 seconds**, three levels deep. So on that computer it was slow, and not stopped. The script now waits until the machine runs, and the marks are the same.
+
 ### What it gave (run 53311554986), and a wrong guess
 
 On an AMD EPYC 9V45, E5 passed after 187 seconds and two tries given up. Then a copy that was given 200 seconds answered after **32.6 seconds**, at its first try, and three copies that look for drivers only at home after 21.4, 29.6 and 28.7. So **E9's mark is met there, and its guess is wrong**: looking at home changed little. What Windows wrote down says where the time goes. Its new network card was there at once and was taken up 23 seconds later. In between it was busy with itself, as Windows 11 is in its first minutes: a survey of its programs, pictures and properties of its devices. The earlier the copy is taken, the longer it takes. So those tries were slow and not silent, and Sashcord gave up too soon.

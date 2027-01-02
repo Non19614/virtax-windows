@@ -82,7 +82,7 @@ sashcord load /mnt/image/windows.raw windows; rm -f /mnt/image/windows.raw; vx n
 # A machine is shown the processor of the server it is made on, and may go only where all of that is there. The second server, a virtual
 # machine, has a little less than the first. So Windows is made there, and goes to the first while its firmware still runs.
 began=$(date +%s%N); sashcord create windows pc --memory 3 --network "$net" & making=$!
-for i in $(seq 100); do m=$(vx machine list | grep -w pc | grep running | id mch); [ -n "$m" ] && break; sleep 0.2; done; vx node undrain worker-0; move "$m" worker-0 | tail -5; wait $making; ok=$?; took=$(since "$began")
+for i in $(seq 300); do m=$(vx machine list | grep -w pc | id mch); [ -n "$m" ] && break; sleep 0.2; done; timeout 60 vx machine wait "$m" running | tail -1; vx node undrain worker-0; sleep 2; move "$m" worker-0 | tail -5; wait $making; ok=$?; took=$(since "$began")
 m=$(vx machine list | grep -w pc | id mch); a=$(where "$m"); [ $ok = 0 ] && [ "$a" = worker-0 ]; ok=$?; say $ok "T5 Windows, made on worker-1, finished its start on $a and answered ($took ms)"; [ $ok = 0 ] || exit
 pid=$(program pc); sashcord put "$HERE/windows/count.ps1" pc 'C:\count.ps1'; in_windows pc netsh advfirewall firewall add rule name=count dir=in action=allow protocol=TCP localport=7000
 in_windows pc powershell -NoProfile -Command 'Start-Process powershell -ArgumentList "-NoProfile","-ExecutionPolicy","Bypass","-File","C:\count.ps1" -WindowStyle Hidden'; sleep 15; at=$(address "$m")
