@@ -19,7 +19,10 @@ virt-fw-vars --input /usr/share/OVMF/OVMF_VARS_4M.fd --output "$to/vars.fd" --en
 git checkout -q OvmfPkg/CloudHv; cd OvmfPkg/CloudHv # the image is loaded at 1 MiB, so 0x1000 in it is 0x101000 in the machine
 sed -i 's/^DEFINE FVMAIN_SIZE  .*0x00348000/DEFINE FVMAIN_SIZE       = 0x00347000/; s/\(PcdOvmfFlashNvStorageVariableBase = \)$(FW_BASE_ADDRESS)/\10x00101000/' CloudHvDefines.fdf.inc
 sed -i 's/^0x00001000|$(FVMAIN_SIZE)/0x00001000|$(VARS_SIZE)\r\nFILE = OvmfPkg\/CloudHv\/Vars.bin\r\n\r\n0x00085000|$(FVMAIN_SIZE)/' CloudHvX64.fdf
-cd ../..; git --no-pager diff --stat; [ "$(git diff --numstat | awk '{a+=$1; d+=$2} END {print a" "d}')" = "6 3" ]
+# Windows changes Secure Boot's keys while it runs, and the firmware's driver checks who signed the change. OpenSSL 3, which it is built with,
+# keeps pointers that are wrong once Windows has given the firmware new addresses: Windows fell over in its get_and_lock. Mbed TLS keeps none.
+sed -i 's|^  BaseCryptLib.CryptoPkg/Library/BaseCryptLib/RuntimeCryptLib.inf|  BaseCryptLib\|CryptoPkg/Library/BaseCryptLibMbedTls/RuntimeCryptLib.inf\r\n  MbedTlsLib\|CryptoPkg/Library/MbedTlsLib/MbedTlsLib.inf|' CloudHvX64.dsc
+cd ../..; git --no-pager diff --stat; [ "$(git diff --numstat | awk '{a+=$1; d+=$2} END {print a" "d}')" = "8 4" ]
 set +eu; . edksetup.sh >/dev/null; set -eu; make -s -C BaseTools -j"$(nproc)" >/dev/null 2>&1
 OvmfPkg/build.sh -p OvmfPkg/CloudHv/CloudHvX64.dsc -a X64 -b "${BUILD:-RELEASE}" -n "$(nproc)" -D SECURE_BOOT_ENABLE=TRUE -D TPM2_ENABLE=TRUE -D TPM1_ENABLE=FALSE -D NETWORK_ENABLE=FALSE > "$to/firmware-build.log" 2>&1 || { tail -40 "$to/firmware-build.log"; exit 1; }
 cp "$(ls Build/CloudHvX64/*/FV/CLOUDHV.fd | head -1)" "$to/CLOUDHV.fd"

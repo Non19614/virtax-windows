@@ -431,6 +431,11 @@ If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops th
 
 **Why** (run 53285736413). My first idea was that Windows starts Microsoft's own hypervisor under itself once it has a TPM and Secure Boot. That was wrong. On three AMD computers, Windows Server started on virtax's own firmware, and on none of four built by `build-firmware.sh`: with both parts, with one of them, and with neither. The processor's registers were the same each time. The fault came before Windows: the firmware's first part looks for the next one by walking down from itself, and takes the first volume it meets. I had put the variables in between. They are now below both.
 
+### The second try (run 53289896108)
+
+- Windows Server 2025 started with the TPM and Secure Boot, in 22.7 and 25.1 seconds on two AMD computers (W3). Then **D1 FAILED, and E7 with it**: seconds after its first answer it stopped with 0x1E, at a read of a physical address in the firmware's own memory.
+- **Why.** After it has started, Windows gives the firmware's services new addresses, and goes on using them. It also renews Secure Boot's keys while it runs, and the firmware's driver checks who signed the change. The read was in `get_and_lock`, which is OpenSSL's: the driver is built with OpenSSL 3, which keeps pointers of its own from before. EDK II has the same functions on Mbed TLS, which keeps none, and the driver is now built with that.
+
 ## A running Windows, moved between two servers (written before its first run)
 
 virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.
