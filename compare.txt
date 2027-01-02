@@ -1,0 +1,4 @@
+504 wakes and 168 copies: 1 said nothing and were put back, 0 lost, 0 without their program
+watch on: 336 wakes and copies, 0 silent, the middle round of 28 took 109054 ms
+watch off: 336 wakes and copies, 1 silent, the middle round of 28 took 108735 ms
+G3 virtax saw a hypervisor inside a machine 0 times
