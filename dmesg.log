@@ -1,0 +1,300 @@
+[    1.151762] Freeing unused kernel image (rodata/data gap) memory: 1700K
+[    1.222423] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    1.222626] Run /sbin/init as init process
+[    1.222782]   with arguments:
+[    1.222785]     /sbin/init
+[    1.222787]   with environment:
+[    1.222788]     HOME=/
+[    1.222790]     TERM=linux
+[    1.594010] systemd[1]: Inserted module 'autofs4'
+[    1.597258] NET: Registered PF_VSOCK protocol family
+[    1.598705] hv_vmbus: registering driver hv_sock
+[    1.947165] systemd[1]: systemd 259.9-0ubuntu0.1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    1.947797] systemd[1]: Detected virtualization microsoft.
+[    1.947970] systemd[1]: Detected architecture x86-64.
+[    1.955189] systemd[1]: Hostname set to <runnervmtxfie>.
+[    2.006356] hv_pci 00000001-7870-47b5-b203-907d12ca697e: PCI VMBus probing: Using version 0x10004
+[    2.009253] hv_pci 00000001-7870-47b5-b203-907d12ca697e: PCI host bridge to bus 7870:00
+[    2.009516] pci_bus 7870:00: root bus resource [mem 0xfc2000000-0xfc4007fff window]
+[    2.009722] pci_bus 7870:00: No busn resource found for root bus, will use [bus 00-ff]
+[    2.012751] pci 7870:00:00.0: [1414:00ba] type 00 class 0x020000 PCIe Endpoint
+[    2.017492] pci 7870:00:00.0: BAR 0 [mem 0xfc2000000-0xfc3ffffff 64bit pref]
+[    2.018361] pci 7870:00:00.0: BAR 4 [mem 0xfc4000000-0xfc4007fff 64bit pref]
+[    2.019225] pci 7870:00:00.0: enabling Extended Tags
+[    2.053736] pci_bus 7870:00: busn_res: [bus 00-ff] end is updated to 00
+[    2.055350] pci 7870:00:00.0: BAR 0 [mem 0xfc2000000-0xfc3ffffff 64bit pref]: assigned
+[    2.057163] pci 7870:00:00.0: BAR 4 [mem 0xfc4000000-0xfc4007fff 64bit pref]: assigned
+[    2.062400] mana 7870:00:00.0: enabling device (0000 -> 0002)
+[    2.076988] mana 7870:00:00.0: Microsoft Azure Network Adapter protocol version: 0.1.1
+[    2.078461] hv_netvsc f8615163-0000-1000-2000-e4fade202366 eth0: VF registering: eth1
+[    2.078681] mana 7870:00:00.0 eth1: joined to eth0
+[    2.080074] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[    2.156627] systemd[1]: /usr/lib/systemd/system/system-xfs_scrub.slice:15: Support for option CPUAccounting= has been removed and it is ignored
+[    2.181016] systemd[1]: /usr/lib/systemd/system/walinuxagent.service:21: Support for option CPUAccounting= has been removed and it is ignored
+[    2.193390] systemd[1]: /usr/lib/systemd/system/xfs_scrub_all.service:26: Support for option CPUAccounting= has been removed and it is ignored
+[    2.271452] systemd[1]: Queued start job for default target graphical.target.
+[    2.280789] systemd[1]: Unnecessary job was removed for sys-devices-virtual-misc-vmbus\x21hv_vss.device - /sys/devices/virtual/misc/vmbus!hv_vss.
+[    2.281211] systemd[1]: Unnecessary job was removed for sys-devices-virtual-misc-vmbus\x21hv_fcopy.device - /sys/devices/virtual/misc/vmbus!hv_fcopy.
+[    2.282990] systemd[1]: Created slice azure.slice - Slice for Azure VM Agent and Extensions.
+[    2.287821] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    2.291350] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    2.293927] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[    2.297455] systemd[1]: Created slice system-xfs_scrub.slice - xfs_scrub background service slice.
+[    2.299217] systemd[1]: Created slice user.slice - User and Session Slice.
+[    2.301985] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    2.303329] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[    2.306943] systemd[1]: Expecting device dev-disk-by\x2dlabel-BOOT.device - /dev/disk/by-label/BOOT...
+[    2.309919] systemd[1]: Expecting device dev-disk-by\x2duuid-6EA9\x2dDCA6.device - /dev/disk/by-uuid/6EA9-DCA6...
+[    2.312923] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+[    2.314919] systemd[1]: Expecting device sys-devices-virtual-misc-vmbus\x21hv_kvp.device - /sys/devices/virtual/misc/vmbus!hv_kvp...
+[    2.317950] systemd[1]: Reached target imports.target - Image Downloads.
+[    2.319931] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[    2.321659] systemd[1]: Reached target slices.target - Slice Units.
+[    2.323940] systemd[1]: Reached target snapd.mounts-pre.target - Mounting snaps.
+[    2.324863] systemd[1]: Reached target snapd.mounts.target - Mounted snaps.
+[    2.326573] systemd[1]: Reached target swap.target - Swaps.
+[    2.327704] systemd[1]: Reached target time-set.target - System Time Set.
+[    2.328911] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[    2.330175] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+[    2.333034] systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[    2.334566] systemd[1]: Listening on syslog.socket - Syslog Socket.
+[    2.337687] systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[    2.341809] systemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.
+[    2.345446] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    2.349552] systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[    2.353016] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    2.354667] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    2.356809] systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[    2.358309] systemd[1]: Listening on systemd-networkd-varlink.socket - Network Management Varlink Socket.
+[    2.360038] systemd[1]: Listening on systemd-networkd.socket - Network Management Netlink Socket.
+[    2.362950] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    2.363422] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    2.363983] systemd[1]: Listening on systemd-resolved-monitor.socket - Resolve Monitor Varlink Socket.
+[    2.367974] systemd[1]: Listening on systemd-resolved-varlink.socket - Resolve Service Varlink Socket.
+[    2.369401] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    2.371966] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    2.374975] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    2.378106] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    2.379855] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    2.387094] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    2.389657] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    2.394561] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    2.396805] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[    2.399808] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    2.403359] systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+[    2.405512] systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    2.407284] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    2.410197] systemd-journald[166]: Collecting audit messages is disabled.
+[    2.410715] systemd[1]: Starting modprobe@dm_multipath.service - Load Kernel Module dm_multipath...
+[    2.413014] systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    2.416285] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    2.419980] systemd[1]: modprobe@fuse.service - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[    2.424109] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    2.428513] systemd[1]: Starting modprobe@nvme_fabrics.service - Load Kernel Module nvme_fabrics...
+[    2.429356] pstore: Using crash dump compression: deflate
+[    2.429568] systemd[1]: netplan-ovs-cleanup.service - OpenVSwitch configuration for cleanup skipped, unmet condition check ConditionFileIsExecutable=/usr/bin/ovs-vsctl
+[    2.431965] systemd[1]: Starting systemd-fsck-root.service - File System Check on Root Device...
+[    2.434130] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    2.437674] pstore: Registered efi_pstore as persistent store backend
+[    2.438605] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    2.440178] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    2.440845] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    2.441431] systemd[1]: systemd-pcrnvdone.service - TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[    2.442023] systemd[1]: systemd-pcrproduct.service - TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    2.446585] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    2.452535] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    2.457061] systemd[1]: Started systemd-journald.service - Journal Service.
+[    2.458078] i2c_dev: i2c /dev entries driver
+[    2.520285] EXT4-fs (nvme0n1p1): re-mounted b6302398-9a36-4946-bad8-b7c20472a367 r/w.
+[    2.542381] systemd-journald[166]: Received client request to flush runtime journal.
+[    2.809675] mana 7870:00:00.0 ens1: renamed from eth1
+[    2.881629] nvme nvme0: using unchecked data buffer
+[    2.938734] hv_vmbus: registering driver hyperv_drm
+[    2.940578] hyperv_drm 5620e0c7-8062-4dce-aeb7-520c7ef76171: [drm] Synthvid Version major 3, minor 5
+[    2.964950] Console: switching to colour dummy device 80x25
+[    2.971534] hv_vmbus: registering driver hyperv_keyboard
+[    2.975643] input: AT Translated Set 2 keyboard as /devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/d34b2567-b9b6-42b9-8778-0a4ec0b955bf/serio0/input/input0
+[    2.983097] hid: raw HID events driver (C) Jiri Kosina
+[    2.984982] hyperv_drm 5620e0c7-8062-4dce-aeb7-520c7ef76171: [drm] Registered 1 planes with drm panic
+[    2.988934] [drm] Initialized hyperv_drm 1.0.0 for 5620e0c7-8062-4dce-aeb7-520c7ef76171 on minor 1
+[    3.008421] Console: switching to colour frame buffer device 128x48
+[    3.025420] hyperv_drm 5620e0c7-8062-4dce-aeb7-520c7ef76171: [drm] fb0: hyperv_drmdrmfb frame buffer device
+[    3.029109] hv_vmbus: registering driver hid_hyperv
+[    3.030589] input: Microsoft Vmbus HID-compliant Mouse as /devices/0006:045E:0621.0001/input/input1
+[    3.030696] hid-hyperv 0006:045E:0621.0001: input: VIRTUAL HID v0.01 Mouse [Microsoft Vmbus HID-compliant Mouse] on 
+[    3.128848] kvm_amd: TSC scaling supported
+[    3.128856] kvm_amd: Nested Virtualization enabled
+[    3.128858] kvm_amd: Nested Paging enabled
+[    3.128863] kvm_amd: kvm_amd: Hyper-V enlightened NPT TLB flush enabled
+[    3.128864] kvm_amd: kvm_amd: Hyper-V Direct TLB Flush enabled
+[    3.128865] kvm_amd: Virtual VMLOAD VMSAVE supported
+[    3.128866] kvm_amd: PMU virtualization is disabled
+[    3.329687] hv_utils: KVP IC version 4.0
+[    3.468730] EXT4-fs (nvme0n1p13): Supports (experimental) DIO atomic writes awu_min: 4096, awu_max: 4096
+[    3.479729] EXT4-fs (nvme0n1p13): mounted filesystem 1322da51-7e2e-4866-8933-666bc393a247 r/w with ordered data mode. Quota mode: none.
+[    3.557347] audit: type=1400 audit(1798904970.026:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name=4D6F6E676F444220436F6D70617373 pid=390 comm="apparmor_parser"
+[    3.557697] audit: type=1400 audit(1798904970.026:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="1password" pid=388 comm="apparmor_parser"
+[    3.558545] audit: type=1400 audit(1798904970.027:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name="Discord" pid=389 comm="apparmor_parser"
+[    3.559440] audit: type=1400 audit(1798904970.028:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name="QtWebEngineProcess" pid=391 comm="apparmor_parser"
+[    3.562544] audit: type=1400 audit(1798904970.031:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="balena-etcher" pid=396 comm="apparmor_parser"
+[    3.568316] audit: type=1400 audit(1798904970.037:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="babeld" pid=395 comm="apparmor_parser"
+[    3.568756] audit: type=1400 audit(1798904970.037:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="alsamixer" pid=394 comm="apparmor_parser"
+[    3.573579] audit: type=1400 audit(1798904970.040:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="bfdd" pid=399 comm="apparmor_parser"
+[    3.573584] audit: type=1400 audit(1798904970.041:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="bgpd" pid=400 comm="apparmor_parser"
+[    3.705876] /dev/sr0: Can't lookup blockdev
+[    3.743088] mana 7870:00:00.0 ens1: Configured vPort 0 PD 18 DB 16
+[    3.749080] mana 7870:00:00.0 ens1: Configured steering vPort 0 entries 64
+[    3.749706] hv_netvsc f8615163-0000-1000-2000-e4fade202366 eth0: Data path switched to VF: ens1
+[    3.750286] mana 7870:00:00.0 mana_0: Port: 1 Link ACTIVE
+[    3.764974] 8021q: 802.1Q VLAN Support v1.8
+[    3.808620] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.809112] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.809217] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.809274] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    3.809280] cfg80211: failed to load regulatory.db
+[    5.423923] hv_netvsc f8615163-0000-1000-2000-e4fade202366 eth0: Data path switched from VF: ens1
+[    5.424097] mana 7870:00:00.0 ens1: Configured steering vPort 0 entries 64
+[    5.453489] mana 7870:00:00.0 mana_0: Port: 1 Link DOWN
+[    5.880250] mana 7870:00:00.0 ens1: Configured vPort 0 PD 18 DB 16
+[    5.886384] mana 7870:00:00.0 ens1: Configured steering vPort 0 entries 64
+[    5.886909] hv_netvsc f8615163-0000-1000-2000-e4fade202366 eth0: Data path switched to VF: ens1
+[    5.887057] mana 7870:00:00.0 mana_0: Port: 1 Link ACTIVE
+[    7.080012] EXT4-fs (nvme0n1p1): resizing filesystem from 19370235 to 39031035 blocks
+[    7.987016] EXT4-fs (nvme0n1p1): resized filesystem to 39031035
+[    8.040005] ephemeral0: Can't lookup blockdev
+[    8.085608] systemd-fstab-generator[853]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[    8.740258] ephemeral0: Can't lookup blockdev
+[    8.887898] kauditd_printk_skb: 175 callbacks suppressed
+[    8.887904] audit: type=1400 audit(1798904975.356:186): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/journal/socket" pid=1103 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[    8.887953] audit: type=1400 audit(1798904975.357:187): apparmor="DENIED" operation="capable" class="cap" profile="systemd-detect-virt" pid=1103 comm="systemd-detect-" capability=38  capname="perfmon"
+[    8.889082] audit: type=1400 audit(1798904975.358:188): apparmor="DENIED" operation="sendmsg" class="file" profile="systemd-detect-virt" name="/att/systemd-detect-virt/run/systemd/notify" pid=1103 comm="systemd-detect-" requested_mask="w" denied_mask="w" fsuid=0 ouid=0
+[    8.918459] audit: type=1400 audit(1798904975.387:189): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="rsyslogd" pid=1030 comm="apparmor_parser"
+[    9.043548] block nvme0n1: No UUID available providing old NGUID
+[    9.089721] loop0: detected capacity change from 0 to 8
+[    9.144314] NET: Registered PF_QIPCRTR protocol family
+[    9.289597] audit: type=1400 audit(1798904975.758:190): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1268 comm="apparmor_parser"
+[    9.632218] audit: type=1400 audit(1798904976.101:191): apparmor="STATUS" operation="profile_load" profile="unconfined" name="docker-default" pid=1441 comm="apparmor_parser"
+[    9.850411] Initializing XFRM netlink socket
+[    9.865259] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[    9.887297] systemd-fstab-generator[1656]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   13.139469] systemd-fstab-generator[1865]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   13.415728] Adding 3145724k swap on /swapfile.  Priority:-1 extents:7 across:27754492k SS
+[   39.320422] systemd-fstab-generator[3737]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[   41.585549] audit: type=1400 audit(1798905008.054:192): apparmor="STATUS" operation="profile_load" profile="unconfined" name="swtpm" pid=3877 comm="apparmor_parser"
+[   42.416048] audit: type=1400 audit(1798905008.884:193): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=3917 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[   42.416059] audit: type=1400 audit(1798905008.884:194): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=3917 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[   42.512218] audit: type=1400 audit(1798905008.980:195): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=3922 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[   42.512234] audit: type=1400 audit(1798905008.980:196): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=3922 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[   49.121458] hv_balloon: Max. dynamic memory size: 16384 MB
+[  363.414400] audit: type=1400 audit(1798905329.888:197): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=4649 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  363.414424] audit: type=1400 audit(1798905329.888:198): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=4649 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  363.414537] audit: type=1400 audit(1798905329.888:199): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=4649 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  363.414540] audit: type=1400 audit(1798905329.888:200): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=4649 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  372.098033] systemd-fstab-generator[5527]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  372.318341] systemd-fstab-generator[5597]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  372.685424] systemd-fstab-generator[5727]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  372.920084] systemd-fstab-generator[5798]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  373.154815] systemd-fstab-generator[5893]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  392.479054] audit: type=1400 audit(1798905358.953:201): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=8074 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.479064] audit: type=1400 audit(1798905358.953:202): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=8074 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.479150] audit: type=1400 audit(1798905358.953:203): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=8074 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.479153] audit: type=1400 audit(1798905358.953:204): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=8074 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.479235] audit: type=1400 audit(1798905358.953:205): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=8074 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.479238] audit: type=1400 audit(1798905358.953:206): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=8074 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.575349] audit: type=1400 audit(1798905359.049:207): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=8079 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.575360] audit: type=1400 audit(1798905359.049:208): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=8079 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.575452] audit: type=1400 audit(1798905359.049:209): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=8079 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  392.575456] audit: type=1400 audit(1798905359.049:210): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=8079 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[  393.636468] virtax_host: loading out-of-tree module taints kernel.
+[  393.636479] virtax_host: module verification failed: signature and/or required key missing - tainting kernel
+[  396.644623] systemd-fstab-generator[8487]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  396.917049] systemd-fstab-generator[8576]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  397.177983] systemd-fstab-generator[8654]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  397.413869] systemd-fstab-generator[8719]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  513.788744] systemd-fstab-generator[9517]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  514.063456] systemd-fstab-generator[9614]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  514.309607] systemd-fstab-generator[9689]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  514.552503] systemd-fstab-generator[9766]: 'ephemeral0' is not a device path, ignoring x-systemd.device-timeout= option.
+[  522.737061] kvm: kvm [9308]: vcpu0, guest rIP: 0xffffffff88208fb3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  591.024638] kvm: kvm [10066]: vcpu0, guest rIP: 0xffffffff8887f734 Unhandled WRMSR(0xc0010007) = 0xffff
+[  599.314740] kvm: kvm [10238]: vcpu0, guest rIP: 0xffffffff9d408fb3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  792.311554] kvm: kvm [10810]: vcpu0, guest rIP: 0xffffffffa4408fb3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  868.689501] kvm_amd: kvm [10859]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[  868.689629] kvm_amd: kvm [10859]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[  945.982157] kvm_amd: kvm [11281]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[  945.983478] kvm_amd: kvm [11281]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[  968.407103] kvm_amd: kvm [11517]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[  968.407239] kvm_amd: kvm [11517]: vcpu1, guest rIP: 0xfffff807d2c4493e Unhandled WRMSR(0x1d9) = 0x0
+[  978.835248] kvm_amd: kvm [11792]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[  978.835360] kvm_amd: kvm [11792]: vcpu1, guest rIP: 0xfffff807d2c4493e Unhandled WRMSR(0x1d9) = 0x0
+[  992.520347] kvm_amd: kvm [11859]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[  992.524786] kvm_amd: kvm [11859]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1022.839481] kvm_amd: kvm [11994]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1022.839614] kvm_amd: kvm [11994]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1039.663356] kvm_amd: kvm [12114]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1039.663502] kvm_amd: kvm [12114]: vcpu1, guest rIP: 0xfffff807d2c4493e Unhandled WRMSR(0x1d9) = 0x0
+[ 1049.518113] kvm_amd: kvm [12378]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1049.518221] kvm_amd: kvm [12378]: vcpu1, guest rIP: 0xfffff807d2c4493e Unhandled WRMSR(0x1d9) = 0x0
+[ 1113.332781] kauditd_printk_skb: 2 callbacks suppressed
+[ 1113.332787] audit: type=1400 audit(1798906079.816:213): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=13446 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 1113.332793] audit: type=1400 audit(1798906079.816:214): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=13446 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 1113.437277] audit: type=1400 audit(1798906079.921:215): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/nsswitch.conf" pid=13451 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 1113.437287] audit: type=1400 audit(1798906079.921:216): apparmor="DENIED" operation="open" class="file" profile="who" name="/etc/passwd" pid=13451 comm="who" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+[ 1118.248921] audit: type=1400 audit(1798906084.732:217): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=13495 comm="fusermount3" capability=1  capname="dac_override"
+[ 1118.248931] audit: type=1400 audit(1798906084.732:218): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=13495 comm="fusermount3" capability=7  capname="setuid"
+[ 1198.316636] audit: type=1400 audit(1798906164.801:219): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=13647 comm="fusermount3" capability=1  capname="dac_override"
+[ 1198.316647] audit: type=1400 audit(1798906164.801:220): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=13647 comm="fusermount3" capability=7  capname="setuid"
+[ 1205.910590] kvm_amd: kvm [12503]: vcpu0, guest rIP: 0xfffff807d2be6d62 Unhandled WRMSR(0x1d9) = 0x0
+[ 1205.910684] kvm_amd: kvm [12503]: vcpu1, guest rIP: 0xfffff807d32e2b4a Unhandled WRMSR(0x1d9) = 0x0
+[ 1211.648435] kvm_amd: kvm [13818]: vcpu0, guest rIP: 0x7ff9b15ecac7 Unhandled WRMSR(0x1d9) = 0x0
+[ 1211.648579] kvm_amd: kvm [13818]: vcpu1, guest rIP: 0x7ff9aead3fcd Unhandled WRMSR(0x1d9) = 0x0
+[ 1242.523304] kvm: kvm [13989]: vcpu0, guest rIP: 0xffffffff92608fb3 Unhandled WRMSR(0xc0010007) = 0xffff
+[ 1244.609695] kvm_amd: kvm [14227]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1244.609853] kvm_amd: kvm [14227]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1244.705516] kvm_amd: kvm [10712]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1244.705784] kvm_amd: kvm [10712]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1244.792244] kvm_amd: kvm [14435]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1244.792745] kvm_amd: kvm [14435]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1272.499919] kvm_amd: kvm [14489]: vcpu0, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1272.500167] kvm_amd: kvm [14489]: vcpu1, guest rIP: 0xfffff807d2e6df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1293.733140] kvm: kvm [14766]: vcpu0, guest rIP: 0xffffffffb2a7f734 Unhandled WRMSR(0xc0010007) = 0xffff
+[ 1354.738507] kvm_amd: kvm [15092]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1354.738612] kvm_amd: kvm [15092]: vcpu1, guest rIP: 0x7ffbe9dbc5b6 Unhandled WRMSR(0x1d9) = 0x0
+[ 1405.616044] kvm_amd: kvm [15260]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1405.616154] kvm_amd: kvm [15260]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1468.238311] kvm_amd: kvm [15464]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1468.238470] kvm_amd: kvm [15464]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1495.975301] kvm_amd: kvm [15681]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1495.975410] kvm_amd: kvm [15681]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1527.543217] kvm_amd: kvm [15928]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1527.543397] kvm_amd: kvm [15928]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1574.924918] kvm_amd: kvm [16136]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1574.925145] kvm_amd: kvm [16136]: vcpu1, guest rIP: 0x7ffbe9c55bd8 Unhandled WRMSR(0x1d9) = 0x0
+[ 1637.358258] kvm_amd: kvm [16387]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1637.358552] kvm_amd: kvm [16387]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1665.381151] kvm_amd: kvm [16639]: vcpu0, guest rIP: 0xfffff8028b07bc77 Unhandled WRMSR(0x1d9) = 0x0
+[ 1665.381481] kvm_amd: kvm [16639]: vcpu1, guest rIP: 0x7ffbe9b376c8 Unhandled WRMSR(0x1d9) = 0x0
+[ 1697.808964] kvm_amd: kvm [16954]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1697.809248] kvm_amd: kvm [16954]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1744.718648] kvm_amd: kvm [17142]: vcpu0, guest rIP: 0xfffff8028b06dd97 Unhandled WRMSR(0x1d9) = 0x0
+[ 1744.718883] kvm_amd: kvm [17142]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1807.282942] kvm_amd: kvm [17354]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1807.283233] kvm_amd: kvm [17354]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1834.797738] kvm_amd: kvm [17606]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1834.798066] kvm_amd: kvm [17606]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1867.330940] kvm_amd: kvm [17865]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1867.331183] kvm_amd: kvm [17865]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1915.171863] kvm_amd: kvm [18131]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1915.172285] kvm_amd: kvm [18131]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 1977.500410] kvm_amd: kvm [18418]: vcpu0, guest rIP: 0xfffff8028acc68b3 Unhandled WRMSR(0x1d9) = 0x0
+[ 1977.500738] kvm_amd: kvm [18418]: vcpu1, guest rIP: 0x7ffbe9e5355b Unhandled WRMSR(0x1d9) = 0x0
+[ 2005.377885] kvm_amd: kvm [18649]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 2005.378205] kvm_amd: kvm [18649]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 2037.732671] kvm_amd: kvm [18884]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 2037.732892] kvm_amd: kvm [18884]: vcpu1, guest rIP: 0x7ffbe9b2e72b Unhandled WRMSR(0x1d9) = 0x0
+[ 2084.400337] kvm_amd: kvm [19130]: vcpu0, guest rIP: 0x7ffbe9b619d8 Unhandled WRMSR(0x1d9) = 0x0
+[ 2084.400577] kvm_amd: kvm [19130]: vcpu1, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 2147.497653] kvm_amd: kvm [19379]: vcpu0, guest rIP: 0x7ffbf9d7bbba Unhandled WRMSR(0x1d9) = 0x0
+[ 2147.497957] kvm_amd: kvm [19379]: vcpu1, guest rIP: 0x7ffbe9b6377b Unhandled WRMSR(0x1d9) = 0x0
+[ 2176.986917] kvm_amd: kvm [19677]: vcpu0, guest rIP: 0xfffff8028b06df1f Unhandled WRMSR(0x1d9) = 0x0
+[ 2176.987163] kvm_amd: kvm [19677]: vcpu1, guest rIP: 0xfffff8021c8529f1 Unhandled WRMSR(0x1d9) = 0x0
