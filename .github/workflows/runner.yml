@@ -25,8 +25,8 @@ jobs:
           case "$ONLY" in
             tpm) runs='["win11-1", "win11-amd-1"]' ;; copies) runs='["win11-copies-1", "win11-copies-2"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
             many) runs='["many-1"]' ;; move) runs='["two-1", "two-2"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
-            long) runs="[$(for i in $(seq 16); do printf '"hunt-%s",' "$i"; done | sed 's/,$//')]" ;;
-            *) runs='["win11-1", "win11-amd-1", "win11-amd-2", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "checks-amd-3", "job-1", "job-2", "job-3", "many-1", "hunt-1", "hunt-2", "hunt-3"]' ;;
+            long) runs="[$(for i in $(seq 40); do printf '"hunt-%s",' "$i"; done | sed 's/,$//')]" ;;
+            *) runs='["win11-1", "win11-amd-1", "win11-amd-2", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "checks-amd-3", "job-1", "job-2", "job-3", "many-1"]' ;;
           esac; echo "runs=${RUNS:-$runs}" >> "$GITHUB_OUTPUT"; echo "only=$ONLY" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - { uses: actions/setup-node@v4, with: { node-version: 22 } }
@@ -57,14 +57,14 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. A name without amd takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(needs.build.outputs.runs) }}" } }
+    strategy: { fail-fast: false, max-parallel: "${{ needs.build.outputs.only == 'long' && 14 || 20 }}", matrix: { run: "${{ fromJSON(needs.build.outputs.runs) }}" } }
     runs-on: ubuntu-26.04
-    timeout-minutes: 150
+    timeout-minutes: ${{ needs.build.outputs.only == 'long' && 220 || 150 }}
     env:
       ONLY: ${{ needs.build.outputs.only }}
       WINDOWS: ${{ startsWith(matrix.run, 'win11') && '11' || '2025' }}
       LONGEST: ${{ startsWith(matrix.run, 'win11') && '3600' || '1500' }}
-      MINUTES: ${{ needs.build.outputs.only == 'long' && '115' || '50' }}
+      MINUTES: ${{ needs.build.outputs.only == 'long' && '150' || '50' }}
       ARM: ${{ needs.build.outputs.only == 'all' && matrix.run || format('{0}-{1}', needs.build.outputs.only, matrix.run) }} # its log's name: a short run does not write over the full one's
       LOGS: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
     steps:
