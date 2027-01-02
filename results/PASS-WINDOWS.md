@@ -595,7 +595,7 @@ Two tries were stopped after minutes, to give their computers to other runs: in 
 | EPYC 9V74 | 28 and 28 | 1.003 | 0 of 336 | 1 of 336 |
 | EPYC 9V74 | 27 and 27 | 1.002 | 0 of 324 | 3 of 324 |
 
-**S2 passed**, with a middle of 1.002 where the mark allows 1.05. These are the first four computers, each to its end. More of the same run were still going when I wrote this. None of 1,356 was silent with the watch, and 8 of 1,344 were without it. With the run before, **none of 3,636 was silent with it**, where about 21 would have been.
+**S2 passed**, with a middle of 1.002 where the mark allows 1.05. These are the first four computers, each to its end. I ended three more after an hour, to give their computers to other runs: 0 of 180 silent with the watch there, and 2 of 180 without, which is not counted here. None of 1,356 was silent with the watch, and 8 of 1,344 were without it. With the run before, **none of 3,636 was silent with it**, where about 21 would have been.
 
 So Sashcord now brings the watch along, for workers with AMD processors (`scripts/install-watch.sh`), and goes on checking every wake as before.
 
