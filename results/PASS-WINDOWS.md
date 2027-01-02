@@ -448,6 +448,10 @@ If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops th
 - **E2 and E3 passed** on three AMD computers, two EPYC 7763 and a 9V45: `Get-Tpm` says present and ready, `Confirm-SecureBootUEFI` says true, and a key made by the Microsoft Platform Crypto Provider signs. **E4 passed** on the three: after a sleep the same key signs.
 - **E5 passed on one and FAILED on one.** On the first the copy was silent once, was put back, and then its key signed, and so did the first one's. On the second all three tries said nothing. That is far oftener than the 1 in 130 of Windows Server.
 
+### Windows Server with the TPM and Secure Boot: E7 passed
+
+With Mbed TLS in the firmware **E7 passed: every check, W and D, with the TPM and Secure Boot on**, 25 of 25 on an EPYC 9V45 and on an EPYC 9V74 (run 53318691235: [checks-1.txt](runs/53318691235/checks-1.txt), [checks-amd-1.txt](runs/53318691235/checks-amd-1.txt)), and before that on a 9V74 and a 7763 (run 53305148157). The full run on main has passed them since on an Intel Xeon too.
+
 ## A running Windows, moved between two servers (written before its first run)
 
 virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.
@@ -683,6 +687,13 @@ virtax released 0.1.31 on 2 January. Its code now keeps the shadow-stack pointer
 - **N1** On virtax 0.1.31 as released, on two computers, the same Windows Server 2025 is started as in W0 and given 120 seconds. Whether it answers is written down here and in the README, either way.
 
 ## What a review by AI found (2 January 2027)
+
+The reviewers were AI, and so are these scores. They are out of ten, and say nothing about what the judges will think.
+
+| | What it does with virtax | How hard the problem is | How well it is built |
+|---|---|---|---|
+| First round | 8.5 | 8 | 7 |
+| Second round, three new reviewers | 8.5 | 8 | 7.5 |
 
 Three AI reviewers, one for each of the hackathon's points, read the repository without knowing it. I checked each fault at its source before I mended it. Among them:
 
