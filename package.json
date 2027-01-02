@@ -37,10 +37,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Non19614/sashcord.git"
+    "url": "git+https://github.com/Non19614/virtax-windows.git"
   },
-  "homepage": "https://github.com/Non19614/sashcord#readme",
-  "bugs": "https://github.com/Non19614/sashcord/issues",
+  "homepage": "https://github.com/Non19614/virtax-windows#readme",
+  "bugs": "https://github.com/Non19614/virtax-windows/issues",
   "author": "Emmanuel Olagbemisoye",
   "exports": {
     ".": {

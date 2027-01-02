@@ -8,6 +8,21 @@ $ sashcord run ready --put installer.ps1 'C:\installer.ps1' -- powershell -File 
 
 That starts a Windows Server 2025 that is already running, puts a file in it, runs a command, brings back the output and the exit code, and removes the machine.
 
+**Python's own 13,465 tests in Windows took 10 min 23 s on new Windows machines, and 5 min 14 s on three copies of one prepared Windows, the preparing counted** ([the job](#a-real-job-pythons-own-tests)). On virtax as released, Windows does not start at all. **On six AMD computers, 1,593 wakes and 531 copies lost no Windows** ([G5](results/PASS-WINDOWS.md)).
+
+**For judges, four steps:**
+
+1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/virtax-windows/actions/runs/53224393381): on three AMD computers, W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D10 passed. Its results, without signing in: `git fetch https://github.com/Non19614/virtax-windows refs/logs/checks-1 && git show FETCH_HEAD:result.txt` (also `checks-2`, `checks-3`).
+2. **Read the two changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch) and [2-shadow-stack.patch](virtax/2-shadow-stack.patch), and [why each was needed](#how-it-works).
+3. **Read what failed on the way:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
+4. **Run it yourself:** fork this repository and start the workflow "Windows on virtax" (no secret, no server), or [one command](#run-it) on a Linux server with KVM.
+
+| Judged on | Where it is met |
+|---|---|
+| What it does with virtax | Two changes to virtax's hypervisor, and Sashcord on virtax's points, hibernation, host services and tunnels: [How it works](#how-it-works) |
+| How hard the problem is | Two faults that nothing reported, found from a hypervisor comparison and from Windows' own stop code: [Why Windows did not start](#why-windows-did-not-start), [Why it crashed after a sleep](#why-it-crashed-after-a-sleep) |
+| How well it is built | Pass marks written before each run, failures kept, a test added to virtax's own suite, counted runs: [What I measured](#what-i-measured), [Every wake is checked](#every-wake-is-checked) |
+
 **Look here first:**
 
 - **What it does with virtax:** it uses points, hibernation, host services, tunnels and machines that start their own system, and it changes the hypervisor in two places.
@@ -105,7 +120,7 @@ These are some of the lines from the run above, in the format Prometheus reads. 
 On a Linux server that does nothing else, with KVM, Linux 6.17 or later (Ubuntu 26.04 has it), 12 GiB of memory and 90 GB free:
 
 ```bash
-git clone https://github.com/Non19614/sashcord && cd sashcord
+git clone https://github.com/Non19614/virtax-windows && cd virtax-windows
 ./setup.sh --check   # only looks whether the server will do
 ./setup.sh
 ```
@@ -131,7 +146,7 @@ sashcord sleep test-1 && sashcord wake test-1     # away, and back where it was
 It has to be virtax 0.1.30 on x86-64, and you need Node 22.
 
 ```bash
-git clone https://github.com/Non19614/sashcord && cd sashcord && npm ci && npm run build && npm link
+git clone https://github.com/Non19614/virtax-windows && cd virtax-windows && npm ci && npm run build && npm link
 
 # 1. The change to virtax. Build it, then run install-vmm.sh on each worker while nothing runs there.
 bash scripts/build-vmm.sh vmm
@@ -165,7 +180,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## Questions
 
-**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes, so I report both faults to them. Once they are mended there, Sashcord needs only its host service.
+**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is open in virtax as [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. The Hyper-V fault is not reported to virtax yet. Once both are mended there, Sashcord needs only its host service.
 
 **Why not use SSH or WinRM?** Both need a port open in Windows, a password, and a network that lets you in. They also do not put the name and the clock right after a copy or a sleep. Sashcord opens no port, and works in a Windows that may reach nothing outside.
 
