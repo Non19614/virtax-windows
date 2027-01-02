@@ -98,9 +98,22 @@ index 0afaa2d..23836b3 100644
      }
  
 diff --git a/worker/vmm/src/vm/arch/x86_64/acpi.rs b/worker/vmm/src/vm/arch/x86_64/acpi.rs
-index 9a9078a..3a32917 100644
+index 9a9078a..7fad229 100644
 --- a/worker/vmm/src/vm/arch/x86_64/acpi.rs
 +++ b/worker/vmm/src/vm/arch/x86_64/acpi.rs
+@@ -1,8 +1,8 @@
+ use acpi_tables::aml::{
+-    self, AddressSpace, AddressSpaceCacheable, And, BufferData, EISAName, Field, FieldAccessType,
+-    FieldEntry, FieldLockRule, FieldUpdateRule, IO, If, Interrupt, Local, Memory32Fixed, Method,
+-    MethodCall, Name, Notify, OpRegion, OpRegionSpace, Package, Path, ResourceTemplate, Return,
+-    Store, ZERO,
++    self, AddressSpace, AddressSpaceCacheable, And, Arg, BufferData, EISAName, Equal, Field,
++    FieldAccessType, FieldEntry, FieldLockRule, FieldUpdateRule, IO, If, Interrupt, Local,
++    Memory32Fixed, Method, MethodCall, Name, Notify, OpRegion, OpRegionSpace, Package, Path,
++    ResourceTemplate, Return, Store, ZERO,
+ };
+ use acpi_tables::fadt::{FADTBuilder, Flags};
+ use acpi_tables::gas::{AccessSize, AddressSpace as Space, GAS};
 @@ -209,7 +209,7 @@ fn bytes(table: &dyn Aml) -> Vec<u8> {
      sink
  }
@@ -122,10 +135,10 @@ index 9a9078a..3a32917 100644
 +        Name::new("_STA".into(), &0x0fu8),
 +        Name::new("_CRS".into(), &tpm_resources),
 +    ];
-+    let tpm_device = aml::Device::new(
-+        "_SB_.TPM_".into(),
-+        tpm_names.iter().map(|name| name as &dyn Aml).collect(),
-+    );
++    let tpm_asked = tpm_asked();
++    let mut tpm_children: Vec<&dyn Aml> = tpm_names.iter().map(|name| name as &dyn Aml).collect();
++    tpm_children.push(&tpm_asked);
++    let tpm_device = aml::Device::new("_SB_.TPM_".into(), tpm_children);
 +
      let sleep = Package::new(vec![&SLEEP_TYPE_OFF, &0u8, &0u8, &0u8]);
      let off = Name::new("_S5_".into(), &sleep);
@@ -140,10 +153,68 @@ index 9a9078a..3a32917 100644
      let mut table = Sdt::new(*b"DSDT", 36, 6, OEM, TABLE, REVISION);
      table.append_slice(&body);
      table.as_slice().to_vec()
-@@ -452,6 +468,19 @@ fn revise(table: &mut [u8], revision: u8) {
+@@ -452,6 +468,77 @@ fn revise(table: &mut [u8], revision: u8) {
      table[CHECKSUM_AT] = 0u8.wrapping_sub(sum);
  }
  
++/// What a guest may have its firmware do with the TPM at the next start (TCG PC
++/// Client Physical Presence Interface 1.3, and the reset attack mitigation).
++/// This firmware does none of it, and says so. Windows asks the version first,
++/// and its `Get-Tpm` fails where nothing answers.
++fn tpm_asked() -> Raw {
++    const PRESENCE: &str = "3dddfaa6-361b-4eb4-a424-8d10089d1653";
++    const MITIGATION: &str = "376054ed-cc13-4675-901c-4756d7f2d45d";
++    let (whose, which) = (Arg(0), Arg(2));
++    let answers = |interface: &str, answers: Vec<(u8, Raw)>| {
++        let mut body = Vec::new();
++        for (number, answer) in &answers {
++            If::new(&Equal::new(&which, number), vec![&Return::new(answer)])
++                .to_aml_bytes(&mut body);
++        }
++        let mut out = Vec::new();
++        If::new(
++            &Equal::new(&whose, &aml::Uuid::new(interface)),
++            vec![&Raw(body)],
++        )
++        .to_aml_bytes(&mut out);
++        Raw(out)
++    };
++    let raw = |value: &dyn Aml| Raw(bytes(value));
++    let version: aml::AmlStr = "1.3";
++    let presence = answers(
++        PRESENCE,
++        vec![
++            (0, raw(&BufferData::new(vec![0xff, 0x01]))), // functions 0 to 8
++            (1, raw(&version)),
++            (2, raw(&1u8)),                              // a request: not supported
++            (3, raw(&Package::new(vec![&ZERO, &ZERO]))), // none waits
++            (4, raw(&2u8)),                              // it would take a restart
++            (5, raw(&Package::new(vec![&ZERO, &ZERO, &ZERO]))), // none was done
++            (6, raw(&3u8)),                              // no language to choose
++            (7, raw(&1u8)),                              // a request: not implemented
++            (8, raw(&ZERO)),                             // is one allowed? not implemented
++        ],
++    );
++    let mitigation = answers(
++        MITIGATION,
++        vec![
++            (0, raw(&BufferData::new(vec![0x03]))),
++            (1, raw(&ZERO)), // the firmware is told by its own variable
++        ],
++    );
++    let empty = BufferData::new(vec![0]);
++    let nothing = Return::new(&empty);
++    let mut out = Vec::new();
++    Method::new(
++        "_DSM".into(),
++        4,
++        true,
++        vec![&presence, &mitigation, &nothing],
++    )
++    .to_aml_bytes(&mut out);
++    Raw(out)
++}
++
 +/// Where a TPM's registers are, and that it is asked through them alone
 +/// (TCG ACPI Specification, the TPM2 table).
 +fn tpm2() -> Vec<u8> {
@@ -160,7 +231,7 @@ index 9a9078a..3a32917 100644
  fn mcfg() -> Vec<u8> {
      let mut table = MCFG::new(OEM, TABLE, REVISION);
      table.add_ecam(layout::ECAM, 0, 0, 0);
-@@ -476,7 +505,7 @@ pub fn write(
+@@ -476,7 +563,7 @@ pub fn write(
          at = (here + table.len() as u64).next_multiple_of(16);
          Ok(here)
      };
@@ -169,7 +240,7 @@ index 9a9078a..3a32917 100644
      let fadt = place(fadt(dsdt, timer))?;
      let madt = place(madt(cpus, room))?;
      let mcfg = place(mcfg())?;
-@@ -484,6 +513,10 @@ pub fn write(
+@@ -484,6 +571,10 @@ pub fn write(
      for entry in [fadt, madt, mcfg] {
          xsdt.add_entry(entry);
      }
@@ -180,7 +251,7 @@ index 9a9078a..3a32917 100644
      let xsdt = place(bytes(&xsdt))?;
      memory.write_slice(&bytes(&Rsdp::new(OEM, xsdt)), GuestAddress(layout::ACPI))?;
      Ok(())
-@@ -510,9 +543,21 @@ mod tests {
+@@ -510,9 +601,23 @@ mod tests {
          assert_eq!(with.len(), without.len());
      }
  
@@ -192,7 +263,9 @@ index 9a9078a..3a32917 100644
 +        assert_eq!(table[48..52], 7u32.to_le_bytes());
 +        let sum = table.iter().fold(0u8, |sum, byte| sum.wrapping_add(*byte));
 +        assert_eq!(sum, 0);
-+        assert!(has(&dsdt(1 << 30, Room::none(2), true), b"MSFT0101"));
++        let with = dsdt(1 << 30, Room::none(2), true);
++        assert!(has(&with, b"MSFT0101"));
++        assert!(has(&with, b"_DSM") && has(&with, b"1.3\0"));
 +        assert!(!has(&dsdt(1 << 30, Room::none(2), false), b"MSFT0101"));
 +    }
 +
@@ -203,7 +276,7 @@ index 9a9078a..3a32917 100644
          for name in [
              &b"PCST"[..],
              b"PCIU",
-@@ -535,7 +580,7 @@ mod tests {
+@@ -535,7 +640,7 @@ mod tests {
  
      #[test]
      fn every_processor_up_to_the_most_has_a_device_and_answers_the_scan() {

@@ -436,6 +436,11 @@ If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops th
 - Windows Server 2025 started with the TPM and Secure Boot, in 22.7 and 25.1 seconds on two AMD computers (W3). Then **D1 FAILED, and E7 with it**: seconds after its first answer it stopped with 0x1E, at a read of a physical address in the firmware's own memory.
 - **Why.** After it has started, Windows gives the firmware's services new addresses, and goes on using them. It also renews Secure Boot's keys while it runs, and the firmware's driver checks who signed the change. The read was in `get_and_lock`, which is OpenSSL's: the driver is built with OpenSSL 3, which keeps pointers of its own from before. EDK II has the same functions on Mbed TLS, which keeps none, and the driver is now built with that.
 
+### The third try (run 53293302924)
+
+- **E2 passed.** Windows 11 Enterprise, build 26300, started on virtax and answered after 72 seconds, on an AMD EPYC 7763. It also slept, woke, and was copied.
+- **E3 to E6 FAILED**, each at `Get-Tpm`, which ended with "an internal error". Windows' own `tpmtool` said of the same TPM that it is there, initialized, ready for storage and for attestation, and that its version of the Physical Presence Interface is empty. That is a table through which a system asks its firmware to do something with the TPM at the next start, and `Get-Tpm` asks it first. The machine had none. It now has one, which says that this firmware does none of it.
+
 ## A running Windows, moved between two servers (written before its first run)
 
 virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.
