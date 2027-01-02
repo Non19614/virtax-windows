@@ -6,7 +6,7 @@ mkdir -p ~/.ssh && chmod 700 ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -
 cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys; chmod go-w ~
 
 part "T0 a second server, and storage both reach"
-sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" "linux-modules-extra-$kernel" qemu-system-x86 cloud-image-utils qemu-utils >/dev/null 2>&1; sudo systemctl start ssh
+sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server qemu-system-x86 cloud-image-utils qemu-utils >/dev/null; for p in headers modules-extra; do sudo apt-get install -y -qq "linux-$p-$kernel" >/dev/null 2>&1; done; sudo systemctl start ssh
 sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up
 sudo sysctl -qw net.ipv4.ip_forward=1; sudo iptables -t nat -A POSTROUTING -s 192.168.77.0/24 ! -d 192.168.77.0/24 -j MASQUERADE; sudo iptables -I FORWARD -i two -j ACCEPT; sudo iptables -I FORWARD -o two -j ACCEPT; sudo iptables -I INPUT -i two -j ACCEPT
 truncate -s 60G /mnt/image/pool; loop=$(sudo losetup -f --show --direct-io=on /mnt/image/pool 2>/dev/null || sudo losetup -f --show /mnt/image/pool); nguid=5a5bc0fd000040008000000000000001
@@ -25,7 +25,7 @@ echo "instance-id: second" > /tmp/meta-data; cloud-localds --network-config=/tmp
 sudo qemu-system-x86_64 -name second -machine q35,accel=kvm -cpu host -smp 4 -m 7G -drive if=virtio,file=/mnt/image/second.img,cache=unsafe,discard=unmap -drive if=virtio,format=raw,file=/tmp/seed.iso \
   -netdev tap,id=n,ifname=two0,script=no,downscript=no -device virtio-net-pci,netdev=n,mac=52:54:00:77:00:02 -display none -serial "file:$OUT/second.txt" -daemonize
 for i in $(seq 90); do ssh-keyscan -H $there 2>/dev/null > /tmp/keys; [ -s /tmp/keys ] && break; sleep 2; done; { cat /tmp/keys; ssh-keyscan -H $here 2>/dev/null; } >> ~/.ssh/known_hosts
-on 'cloud-init status --wait >/dev/null; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; sudo apt-get update -qq; sudo apt-get install -y -qq linux-headers-$(uname -r) linux-modules-extra-$(uname -r) >/dev/null 2>&1; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
+on 'cloud-init status --wait >/dev/null; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; sudo apt-get update -qq; for p in headers modules-extra; do sudo apt-get install -y -qq linux-$p-$(uname -r) >/dev/null 2>&1; done; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
 grep -q '/dev/kvm' "$OUT/there.txt" || { tail -40 "$OUT/second.txt"; exit; }
 
 part "T1 one cluster of two servers"
