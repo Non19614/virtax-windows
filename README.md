@@ -20,7 +20,7 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 | Judged on | Where it is met |
 |---|---|
 | What it does with virtax | Two changes to virtax's hypervisor, and Sashcord on virtax's points, hibernation, host services and tunnels: [How it works](#how-it-works) |
-| How hard the problem is | Two faults that nothing reported, found from a hypervisor comparison and from Windows' own stop code: [Why Windows did not start](#why-windows-did-not-start), [Why it crashed after a sleep](#why-it-crashed-after-a-sleep) |
+| How hard the problem is | Two faults that nothing reported, **both since confirmed by virtax's team** ([#3274](https://github.com/boxd-sh/virtax/issues/3274), [#3356](https://github.com/boxd-sh/virtax/issues/3356)), found from a hypervisor comparison and from Windows' own stop code: [Why Windows did not start](#why-windows-did-not-start), [Why it crashed after a sleep](#why-it-crashed-after-a-sleep) |
 | How well it is built | Pass marks written before each run, failures kept, a test added to virtax's own suite, counted runs: [What I measured](#what-i-measured-and-where-to-check-it), [Every wake is checked](#every-wake-is-checked) |
 
 ## What I measured, and where to check it
@@ -79,6 +79,8 @@ virtax shows a machine KVM's own CPUID leaves, and none of Hyper-V's. Windows st
 To be sure, I started the same image in Cloud Hypervisor, whose devices are much like virtax's. With `kvm_hyperv=on` it starts, and with `off` it stops the same way.
 
 [virtax/1-windows-starts.patch](virtax/1-windows-starts.patch) shows machines that start through firmware Hyper-V's leaves, and moves KVM's own beside them, where Linux still finds them. It uses only what KVM already lists as a machine's state, so they need no more to be captured and started again. I tried Hyper-V's timers too. Windows starts as well without them, so they are left out.
+
+**virtax's team confirmed this fault** when I reported it ([#3356](https://github.com/boxd-sh/virtax/issues/3356)), and says that what it is building "is close to what you found enough": Hyper-V's leaves for these machines, with KVM's own moved up, and no Hyper-V timers.
 
 ### Why it crashed after a sleep
 
@@ -198,7 +200,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## Questions
 
-**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is open in virtax as [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. virtax's team confirmed it there and is writing its own fix, which was not in 0.1.30. The other fault, that Windows does not start without Hyper-V's leaves, I am reporting to them myself. Once both are mended there, Sashcord needs only its host service.
+**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is open in virtax as [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. virtax's team confirmed it there and is writing its own fix, which was not in 0.1.30. The other, that Windows does not start without Hyper-V's leaves, I reported as [issue #3356](https://github.com/boxd-sh/virtax/issues/3356) on 2 January 2027. They confirmed it within the hour, and are building a change close to mine for a later release. Once both are mended there, Windows Server needs only Sashcord's host service.
 
 **Why not use SSH or WinRM?** Both need a port open in Windows, a password, and a network that lets you in. They also do not put the name and the clock right after a copy or a sleep. Sashcord opens no port, and works in a Windows that may reach nothing outside.
 
