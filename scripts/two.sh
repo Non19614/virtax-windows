@@ -71,7 +71,9 @@ scp -q "$HERE/vmm/virtax-vmm" $firmware "$HERE/scripts/install-vmm.sh" "$user@$t
 part "T2 a small Linux machine, there and back"
 disk=$(vx disk from-image docker.io/library/busybox:1.37 --name small | id dsk); timeout 300 vx disk wait "$disk"
 vx node drain worker-0; m=$(vx machine create "$disk" --name client --net "eth0=$net" -- sleep 100000 | tee /dev/stderr | id mch); timeout 120 vx machine wait "$m" running; vx node undrain worker-0; a=$(where "$m")
-vx machine move "$m" --to worker-0 --wait 2>&1 | tail -3 || true; sleep 5; b=$(where "$m"); echo "$a, then $b"; [ "$a" = worker-1 ] && [ "$b" = worker-0 ]; say $? "T2 a small machine moved from $a to $b while it ran"; client=$m
+vx machine move "$m" --to worker-0 --wait 2>&1 | tail -3 || true; sleep 5; b=$(where "$m"); echo "$a, then $b"; [ "$a" = worker-1 ] && [ "$b" = worker-0 ]; ok=$?
+on 'sudo journalctl -u "virtax-*" --no-pager -n 3000; sudo dmesg | tail -60; free -m; df -h /' > "$OUT/second.log" 2>&1; vx machine get "$m"; grep -iE "WARN|ERROR" "$OUT/second.log" | tail -25 | cut -c1-500
+say $ok "T2 a small machine moved from $a to $b while it ran"; client=$m; [ $ok = 0 ] || exit
 
 part "T3 Windows on the second server"
 sashcord load /mnt/image/windows.raw windows; rm -f /mnt/image/windows.raw
