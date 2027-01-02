@@ -403,3 +403,7 @@ Every check, W0 to W7 and D1 to D10, passed to its end on three AMD computers: o
 D11 to D14 and every older check **passed** on both computers that ran them, an Intel Xeon 6975P-C and a Xeon 8573C. 200 MB came out in 1.6 and 4.4 s and went in in 1.3 and 2.1 s, the same, and 50 connections of 50 were right. Both were Intel, by chance: AMD is still to try. So there are checks now that take nothing but AMD, and one more mark, written before their run:
 
 - **D15** The same page served inside a copy says the copy's name, while the first says its own. The time to the first byte is written down.
+
+### What it gave (run 53270345166)
+
+**D15 and every other check, W and D, passed** on two AMD EPYC 9V45 and an Intel Xeon 6975P-C, whose results are kept in [runs/53270345166](runs/53270345166). The first byte of an answer over a new connection came after 0.08 s on Intel, and 0.22 and 0.31 s on AMD, the middle of 21 tries each. One job, `hunt-3`, failed before it began: its download of Windows broke off.
