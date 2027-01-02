@@ -146,6 +146,7 @@ if same; then done_ "was there"; else
   running=$(vx machine list | grep -c running || true); [ "$running" = 0 ] || stop "machines run on this server, and a new virtax-vmm would end them." "Stop them, then run ./setup.sh again."
   quiet install-vmm bash "$here/scripts/install-vmm.sh" "$vmm" "$folder/vmm/CLOUDHV.fd"; done_ "built, tested on this server's KVM, and in place"
 fi
+[ -d /sys/module/cr8_watch ] || quiet watch bash "$here/scripts/install-watch.sh"
 
 next "$called, installed with nobody at the keyboard"
 if [ -f "$folder/windows/ready" ]; then done_ "was there"; else
