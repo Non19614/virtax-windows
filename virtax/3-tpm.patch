@@ -879,3 +879,42 @@ index 033d308..19986ef 100644
              }),
              devices,
              assets: String::new(),
+diff --git a/worker/vmm/src/vm/vcpu.rs b/worker/vmm/src/vm/vcpu.rs
+index a1de366..c341208 100644
+--- a/worker/vmm/src/vm/vcpu.rs
++++ b/worker/vmm/src/vm/vcpu.rs
+@@ -608,9 +608,9 @@ fn step(id: usize, vcpu: &mut VcpuFd, buses: &Buses) -> Step {
+             ));
+         }
+         Ok(VcpuExit::InternalError) => {
++            let why = internal_error(vcpu);
+             return Step::Ended(Ending::Crash(
+-                super::Fault::Refused("to go on running a processor of the machine")
+-                    .said("KVM internal error"),
++                super::Fault::Refused("to go on running a processor of the machine").said(&why),
+             ));
+         }
+         Ok(VcpuExit::Hypercall(call)) => {
+@@ -637,6 +637,22 @@ fn step(id: usize, vcpu: &mut VcpuFd, buses: &Buses) -> Step {
+     Step::Went
+ }
+ 
++/// What KVM says of an error of its own: its kind (1: an instruction it cannot
++/// emulate), and its words of data, where such an instruction's length and
++/// bytes are in the second and third.
++fn internal_error(vcpu: &mut VcpuFd) -> String {
++    // SAFETY: KVM left for KVM_EXIT_INTERNAL_ERROR, and wrote this part of the
++    // union for it.
++    let said = unsafe { vcpu.get_kvm_run().__bindgen_anon_1.internal };
++    let data: Vec<String> = said
++        .data
++        .iter()
++        .take(said.ndata as usize)
++        .map(|word| format!("{word:#018x}"))
++        .collect();
++    format!("KVM internal error {}: {}", said.suberror, data.join(" "))
++}
++
+ /// Finishes every access the processor had begun, running nothing more of
+ /// the machine: KVM completes an access only at the next KVM_RUN, and
+ /// completing one may begin its next part with no instruction run (the

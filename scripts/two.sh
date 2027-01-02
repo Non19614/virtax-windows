@@ -6,7 +6,7 @@ mkdir -p ~/.ssh && chmod 700 ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -
 cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys; chmod go-w ~
 
 part "T0 a second server, and storage both reach"
-sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" "linux-modules-extra-$kernel" qemu-system-x86 cloud-image-utils >/dev/null 2>&1; sudo systemctl start ssh
+sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" "linux-modules-extra-$kernel" qemu-system-x86 cloud-image-utils qemu-utils >/dev/null 2>&1; sudo systemctl start ssh
 sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up
 sudo sysctl -qw net.ipv4.ip_forward=1; sudo iptables -t nat -A POSTROUTING -s 192.168.77.0/24 ! -d 192.168.77.0/24 -j MASQUERADE; sudo iptables -I FORWARD -i two -j ACCEPT; sudo iptables -I FORWARD -o two -j ACCEPT; sudo iptables -I INPUT -i two -j ACCEPT
 truncate -s 60G /mnt/image/pool; loop=$(sudo losetup -f --show --direct-io=on /mnt/image/pool 2>/dev/null || sudo losetup -f --show /mnt/image/pool); nguid=5a5bc0fd000040008000000000000001
