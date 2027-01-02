@@ -1,0 +1,2 @@
+C1 passed: the image is 8930680465 bytes, compressed in 62 s, under 9 GB
+KVM was made to look 13605 times
