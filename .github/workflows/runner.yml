@@ -4,7 +4,7 @@
 name: Windows on virtax
 on:
   workflow_dispatch:
-    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, server, tunnel, wake, many, move, job] } }
+    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, server, tunnel, wake, beside, many, move, job] } }
   workflow_call: { inputs: { runs: { type: string } } }
   push: { branches: [main], paths: [firmware/**, scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] }
 # A newer run of the same thing on the same branch ends the older one. Two different things may run beside each other.
@@ -24,7 +24,7 @@ jobs:
         run: |
           case "$ONLY" in
             tpm) runs='["win11-1", "win11-amd-1"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
-            many) runs='["many-1"]' ;; move) runs='["two-1"]' ;; job) runs='["job-1"]' ;;
+            many) runs='["many-1"]' ;; move) runs='["two-1", "two-box-1"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
             *) runs='["win11-1", "win11-amd-1", "win11-amd-2", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "checks-amd-3", "job-1", "job-2", "job-3", "many-1", "hunt-1", "hunt-2", "hunt-3"]' ;;
           esac; echo "runs=${RUNS:-$runs}" >> "$GITHUB_OUTPUT"; echo "only=$ONLY" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
@@ -96,7 +96,7 @@ jobs:
         with: { path: /mnt/kept, key: "${{ steps.kept.outputs.cache-primary-key }}" }
       - run: sudo rm -rf /mnt/kept/*; bash scripts/runner.sh
         if: steps.computer.outputs.wanted
-        env: { STAGE: rest, POOL: "${{ startsWith(matrix.run, 'win11') && '80GiB' || '50GiB' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'two') && 'two' || startsWith(matrix.run, 'many') && 'many' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}" }
+        env: { STAGE: rest, POOL: "${{ startsWith(matrix.run, 'win11') && '80GiB' || '50GiB' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'two') && 'two' || startsWith(matrix.run, 'beside') && 'beside' || startsWith(matrix.run, 'many') && 'many' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}" }
       - name: Keep the log at refs/logs/${{ matrix.run }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "$ARM"

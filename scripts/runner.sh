@@ -40,7 +40,7 @@ if [ "${STAGE:-}" = image ]; then trap - EXIT; exit "$bad"; fi
 fi
 
 rm -f /mnt/image/*.iso; df -h / | tail -1
-[ "${THEN:-}" = two ] && { . "$HERE/scripts/two.sh"; exit; }
+case "${THEN:-}" in two | beside) . "$HERE/scripts/$THEN.sh"; exit ;; esac # these two set up their own
 part "R2 virtax"
 card=$(ip route get 1.1.1.1 | grep -oP 'dev \K\S+'); at=$(ip route get 1.1.1.1 | grep -oP 'src \K\S+')
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" >/dev/null 2>&1 || echo "could not install the kernel's headers"

@@ -22,4 +22,16 @@ right=0; for n in $(seq "$good"); do [ "$(in_windows "pc-$n" hostname)" = "PC-$n
 free -m; sashcord list; echo "$right of $good"
 echo "$good Windows of 2 GB each on $(nproc) processors and $(free -m | awk '/^Mem/ {print $2}') MB, in $whole_ms ms, with $memory MB of memory used" | tee "$OUT/compare.txt"
 [ "$good" = "${MOST:-10}" ] && [ "$right" = "$good" ]; say $? "M2 $(cat "$OUT/compare.txt"); $right of them still answer under their own name, with the program of the first"
+if short; then
+  # Linux can look for pages that are the same in different processes, and keep one (KSM). Does it make room for more Windows here?
+  most() { # as many as answer, and the memory they use, with KSM as it is set
+    local n good=0 right=0 from; for n in $(seq 15); do sashcord remove "pc-$n"; done >/dev/null 2>&1; sleep 10; from=$(used)
+    for n in $(seq 15); do [ "$(free -m | awk '/^Mem/ {print $7}')" -gt 700 ] || break; timeout 200 node "$HERE/dist/sdk/cli.js" start ready "pc-$n" > /tmp/said 2>&1; [ "$(in_windows "pc-$n" hostname)" = "PC-$n" ] || break; good=$n; done
+    sleep 60; for n in $(seq "$good"); do [ "$(in_windows "pc-$n" hostname)" = "PC-$n" ] && right=$((right + 1)); done
+    echo "KSM $1: $good started, $right answer together, $(($(used) - from)) MB used, $(cat /sys/kernel/mm/ksm/pages_sharing) pages shared by KSM" | tee -a "$OUT/compare.txt"
+  }
+  part "K1 the most there is room for, with KSM off and on"
+  echo 0 | sudo tee /sys/kernel/mm/ksm/run >/dev/null; most off; echo 1000 | sudo tee /sys/kernel/mm/ksm/pages_to_scan >/dev/null; echo 1 | sudo tee /sys/kernel/mm/ksm/run >/dev/null; most on
+  [ "$(grep -c '^KSM' "$OUT/compare.txt")" = 2 ]; say $? "K1 counted: $(grep '^KSM' "$OUT/compare.txt" | tr '\n' ';')"
+fi
 whole=yes

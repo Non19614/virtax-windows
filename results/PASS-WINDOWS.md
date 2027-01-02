@@ -498,3 +498,22 @@ A run of everything took 17 to 41 minutes on each computer, after a build of 6 t
 - **C6** A second start of the same run on the same branch ends the first, and one of another kind does not.
 
 If C1 or C2 fails, the image is not kept, and only Microsoft's two files are.
+
+## The silent wake, beside Cloud Hypervisor (written before its first run)
+
+What stopped Windows from starting was found by running the same image in Cloud Hypervisor. The same question again: does the silent wake need virtax at all?
+
+First, the order in which a processor is put back. Cloud Hypervisor gives its reasons: the special registers before the local APIC, the APIC before the MSRs because of the TSC deadline, the events last. virtax's `restore_processor` keeps every one of these (registers, special registers, APIC, the TSC first and its deadline last among the MSRs, then events). So there is nothing in the order to change.
+
+- **V1** `scripts/beside.sh`: Cloud Hypervisor 55.0 saves and restores the same Windows on AMD, at least **600** times over all computers. What is counted is how often nothing is heard from Windows within 20 seconds. At virtax's rate, 1 in 130, about 5 would be. **None** would say that the fault is in what virtax does. **Two or more** would say that it is below both, in KVM or in the Hyper-V under these computers. One says neither.
+
+## Memory, and KSM (written before its first run)
+
+- **K1** On one free computer, the most copies of one template that answer together, up to 15, and the memory they use, with Linux's KSM off and then on. This is a count and has no mark to pass. What I expect: no change, for KSM looks only at memory a program offers to it, and virtax's machines get theirs from virtax's own kernel module, where the copies of one point share its pages already.
+
+## A move between two servers, again (written before its first run)
+
+T3 FAILED where the second server was a virtual machine, and Windows three levels deep. Two things are tried now:
+
+- The same again, with its mark as it was (300 s), and then a wait of 15 minutes more, only to tell slow from stopped.
+- The second server as a container with a system of its own, on the kernel of the first. Windows there is no deeper than on the first. T0 to T4 are as they were. virtax does not say that two workers may share a kernel. If they cannot, that is FAILED and this way ends.

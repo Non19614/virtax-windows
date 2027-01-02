@@ -7,13 +7,26 @@ cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized
 
 part "T0 a second server, and storage both reach"
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server qemu-system-x86 cloud-image-utils qemu-utils >/dev/null; for p in headers modules-extra; do sudo apt-get install -y -qq "linux-$p-$kernel" >/dev/null 2>&1; done; sudo systemctl start ssh
-sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip addr add $control/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up
+if [[ ${ARM:-} == *box* ]]; then # the second server is a container with a system of its own, on this computer's kernel: Windows there is no deeper than on the first
+  sudo docker network create --subnet 192.168.77.0/24 --gateway $here -o com.docker.network.bridge.name=two two >/dev/null; sudo ip addr add $control/24 dev two
+else sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip addr add $control/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up; fi
 sudo sysctl -qw net.ipv4.ip_forward=1; sudo iptables -t nat -A POSTROUTING -s 192.168.77.0/24 ! -d 192.168.77.0/24 -j MASQUERADE; sudo iptables -I FORWARD -i two -j ACCEPT; sudo iptables -I FORWARD -o two -j ACCEPT; sudo iptables -I INPUT -i two -j ACCEPT
 truncate -s 256G /mnt/image/pool; loop=$(sudo losetup -f --show --direct-io=on /mnt/image/pool 2>/dev/null || sudo losetup -f --show /mnt/image/pool); nguid=5a5bc0fd000040008000000000000001
 sudo modprobe nvmet; sudo modprobe nvmet-tcp; sudo modprobe nvme-tcp; mountpoint -q /sys/kernel/config || sudo mount -t configfs none /sys/kernel/config
 sudo bash -ec 'c=/sys/kernel/config/nvmet; s=nqn.2027-01.sashcord:pool; mkdir -p $c/subsystems/$s/namespaces/1 $c/ports/1; echo 1 > $c/subsystems/$s/attr_allow_any_host; echo -n '"$loop"' > $c/subsystems/$s/namespaces/1/device_path
   echo '"$nguid"' > $c/subsystems/$s/namespaces/1/device_nguid; echo 1 > $c/subsystems/$s/namespaces/1/enable; echo tcp > $c/ports/1/addr_trtype; echo ipv4 > $c/ports/1/addr_adrfam; echo '"$here"' > $c/ports/1/addr_traddr; echo 4420 > $c/ports/1/addr_trsvcid; ln -s $c/subsystems/$s $c/ports/1/subsystems/$s'
 ss -Hltn | grep 4420; ok=$?
+if [[ ${ARM:-} == *box* ]]; then
+  mkdir -p /tmp/second /mnt/image/second; cp ~/.ssh/id_ed25519.pub /tmp/second/key
+  cat > /tmp/second/Dockerfile <<C
+FROM ubuntu:26.04
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq systemd systemd-sysv dbus openssh-server sudo kmod iproute2 iptables nftables curl ca-certificates procps dkms linux-headers-$kernel nvme-cli udev >/dev/null
+RUN useradd -m -u $(id -u) -s /bin/bash $user && echo "$user ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/it && systemctl enable ssh && systemctl mask getty.target console-getty.service systemd-udevd.service systemd-udevd-control.socket systemd-udevd-kernel.socket systemd-resolved.service
+COPY --chown=$user key /home/$user/.ssh/authorized_keys
+CMD ["/sbin/init"]
+C
+  sudo docker build -q -t second /tmp/second && sudo docker run -d --name second --hostname second --privileged --cgroupns=private --tmpfs /run --tmpfs /tmp -v /dev:/dev -v /lib/modules:/lib/modules -v /mnt/image/second:/var/lib/virtax --network two --ip $there second
+else
 curl -fsSL --retry 3 -o /mnt/image/second.img https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img; qemu-img resize -q /mnt/image/second.img 90G # virtax keeps 20 GiB of a worker free
 cat > /tmp/user-data <<C
 #cloud-config
@@ -24,8 +37,9 @@ printf 'version: 2\nethernets: { a: { match: { macaddress: "52:54:00:77:00:02" }
 echo "instance-id: second" > /tmp/meta-data; cloud-localds --network-config=/tmp/network /tmp/seed.iso /tmp/user-data /tmp/meta-data
 sudo qemu-system-x86_64 -name second -machine q35,accel=kvm -cpu host -smp 4 -m 7G -drive if=virtio,file=/mnt/image/second.img,cache=unsafe,discard=unmap -drive if=virtio,format=raw,file=/tmp/seed.iso \
   -netdev tap,id=n,ifname=two0,script=no,downscript=no -device virtio-net-pci,netdev=n,mac=52:54:00:77:00:02 -display none -serial "file:$OUT/second.txt" -daemonize
+fi
 for i in $(seq 90); do ssh-keyscan -H $there 2>/dev/null > /tmp/keys; [ -s /tmp/keys ] && break; sleep 2; done; { cat /tmp/keys; ssh-keyscan -H $here 2>/dev/null; ssh-keyscan -H $control 2>/dev/null; } >> ~/.ssh/known_hosts
-on 'cloud-init status --wait >/dev/null; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; sudo apt-get update -qq; for p in headers modules-extra; do sudo apt-get install -y -qq linux-$p-$(uname -r) >/dev/null 2>&1; done; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
+on 'cloud-init status --wait >/dev/null 2>&1; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; sudo apt-get update -qq; for p in headers modules-extra; do sudo apt-get install -y -qq linux-$p-$(uname -r) >/dev/null 2>&1; done; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
 grep -q '/dev/kvm' "$OUT/there.txt" || { tail -40 "$OUT/second.txt"; exit; }
 
 part "T1 one cluster of two servers"
@@ -78,8 +92,10 @@ say $ok "T2 a small machine moved from $a to $b while it ran"; client=$m; [ $ok 
 part "T3 Windows on the second server"
 sashcord load /mnt/image/windows.raw windows; rm -f /mnt/image/windows.raw
 vx node drain worker-0; began=$(date +%s%N); sashcord create windows pc --memory 3 --network "$net"; ok=$?; took=$(since "$began"); vx node undrain worker-0
+# On a server that is itself a virtual machine it may only be slow. So it is waited for a while longer, which tells slow from stopped. The mark stays at 300 s.
+if [ $ok != 0 ]; then m=$(vx machine list | grep -w pc | id mch); script -qfc "timeout 30 vx machine console $m" "$OUT/pc-console.txt" </dev/null >/dev/null 2>&1; for i in $(seq 15); do on 'top -b -n 1 | grep -m1 virtax-vmm'; sashcord exec pc -- hostname </dev/null && { echo "slow, not stopped: it answered after $(since "$began") ms" | tee "$OUT/compare.txt"; break; }; sleep 60; done; fi
 m=$(vx machine list | grep -w pc | id mch); a=$(where "$m"); [ $ok = 0 ] && [ "$a" = worker-1 ]; ok=$?; say $ok "T3 Windows started on $a, three levels deep, and answered ($took ms)"
-if [ $ok != 0 ]; then timeout 20 vx machine console "$m" </dev/null | tail -c 2000 | tr -d '\000\033'; on 'tail -40 $(sudo sh -c "ls -t /run/virtax/*/vmm*.log /var/log/virtax/* 2>/dev/null" | head -2)'; exit; fi
+if [ $ok != 0 ]; then timeout 20 vx machine console "$m" </dev/null | tail -c 2000 | tr -d '\000\033'; on 'tail -n 40 $(sudo sh -c "ls -t /run/virtax/*/vmm*.log /var/log/virtax/* 2>/dev/null" | head -2)'; exit; fi
 
 part "T4 moved while it runs"
 pid=$(program pc); sashcord put "$HERE/windows/count.ps1" pc 'C:\count.ps1'; in_windows pc netsh advfirewall firewall add rule name=count dir=in action=allow protocol=TCP localport=7000
