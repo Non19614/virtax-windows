@@ -14,7 +14,7 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 
 **For judges, four steps:**
 
-1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53270345166): W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D15, on Intel and on AMD. Its results are kept in [results/runs](results/runs/53270345166).
+1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53270345166): W0 (virtax as released: no answer in 120 s) and the checks W1 to W7 and D1 to D15 (W4 and W5 became D3 and D4), on Intel and on AMD. Its results are kept in [results/runs](results/runs/53270345166).
 2. **Read the three changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch), [2-shadow-stack.patch](virtax/2-shadow-stack.patch) and [3-tpm.patch](virtax/3-tpm.patch), and [why each was needed](#how-it-works).
 3. **Read what failed on the way:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
 4. **Run it yourself:** fork this repository and start the workflow "Windows on virtax" (no secret, no server), or [one command](#run-it) on a Linux server with KVM.
@@ -27,22 +27,25 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 
 ## What I measured, and where to check it
 
-Every row is from a real run on free GitHub computers. The times are from one run, of 2 January 2027: an Intel Xeon 6975P-C and two AMD EPYC 9V45, whose whole results are in [results/runs/53270345166](results/runs/53270345166).
+Every row is from a real run on free GitHub computers. The rows with a W or a D are from one run, of 2 January 2027, and each other row names its own. That run was on an Intel Xeon 6975P-C and two AMD EPYC 9V45, whose whole results are in [results/runs/53270345166](results/runs/53270345166).
 
 | Claim | Measured | How to check |
 |---|---|---|
 | virtax as released does not start Windows | no answer in 120 s | W0 in [checks-2.txt](results/runs/53270345166/checks-2.txt) |
 | With my changes, one command starts it | Intel 15.0 s, AMD 21.3 and 22.2 s | W3 |
-| A copy of a running Windows answers under its own name | Intel 2.9 s, AMD 4.8 and 5.5 s | D3 |
+| A copy of a running Windows answers under its own name. Keeping the template takes 8.5 to 11.1 s first, once | Intel 2.9 s, AMD 4.8 and 5.5 s | D3 |
 | Three copies at once | Intel 5.2 s, AMD 13.9 and 36.4 s | D7 |
 | One command in a Windows made for it and removed after it | Intel 14.4 s, AMD 11.7 and 20.0 s | D8 |
 | Awake after a minute's sleep, its clock right to 0.03 s | Intel 0.7 s, AMD 0.9 and 1.0 s | D4 |
 | 200 MB into Windows, and out | 1.3 to 1.4 s, and 1.0 to 1.2 s, the same bytes | D2 |
 | The same through a tunnel, out and in | 1.5 to 2.1 s, and 1.4 to 1.5 s, the same bytes. 50 connections at once, 50 right answers | D12 |
 | Windows' own screen, with its firewall shut | opened, and what was typed there was done | D13 |
+| Windows 11, ten copies one after another, each with its name, its TPM ready and the key in it | 10 of 10 at the first try, after 20 to 40 s | E10 in [win11-copies-1.txt](results/runs/53318693973/win11-copies-1.txt) |
+| Running Windows at once, of 2 GB each, on 4 processors and 16 GB | 15 of 15 on a newer computer, in 10 GB. 10 of 10 on each of five | [K1](results/runs/53310283847/many-1.txt), [M2](results/runs/53291013233) |
 | The second change ends the crashes on AMD | 25 of 99 sleeps crashed without it, 0 of 137 with it | [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
-| No Windows is lost, over a long run on AMD | 1,593 wakes and 531 copies: 10 silent, all put back, 0 lost | G5 in [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
-| Python's own 13,465 tests, on prepared copies | 5 min 14 s, against 10 min 23 s on new machines | J1 to J3 in [PASS-SASHCORD.md](results/PASS-SASHCORD.md) |
+| With the watch, no wake or copy falls silent on AMD | 0 of 3,636 with it, 8 of 1,344 without, and 1.002 times as long | S1 and S2 in [runs/53302383622](results/runs/53302383622) |
+| Without the watch, none is lost either | 1,593 wakes and 531 copies: 10 silent, all put back, 0 lost | G5 in [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
+| Python's own 13,465 tests, on prepared copies | 5 min 14 s, against 10 min 23 s on new machines, on 1 January. 5 min 28 s against 10 min 51 s on 2 January | J1 to J3 in [PASS-SASHCORD.md](results/PASS-SASHCORD.md), and [job-2.txt](results/runs/53270345166/job-2.txt) |
 
 To run it all again, fork this repository and start the workflow "Windows on virtax". It installs Windows, installs virtax, tries the hypervisor as released, changes it, and tries everything here. It needs no secret and no server.
 

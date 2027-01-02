@@ -1,0 +1,33 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 88G free,  AMD EPYC 7763 64-Core Processor
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows 11 was installed by itself, and is ready (991 s)
+PASS    R2 virtax is installed, with its kernel module (133 s)
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+PASS    W2 the image is on a disk of virtax's (545 s)
+PASS    E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 started on virtax and answered Sashcord (70620 ms)
+PASS    E3 Windows says its TPM is there and ready and that Secure Boot is on, and a key that stays in the TPM signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    E4 after a sleep the same key signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True (awake after 1459 ms, its clock right to 9 ms (it was 44213 ms wrong))
+PASS    E5 a copy, ready after 80561 ms and called PC-2, has the key in a TPM of its own, and so has the first
+PASS    E10 10 of 10 copies answered at their first try under their own name, each with a TPM that is ready and the key in it, after 20148 20551 23236 27969 28779 32847 33264 36194 40356 40445 ms
+# ten copies: milliseconds, times put back, name
+40356 0 TEN-1
+27969 0 TEN-2
+36194 0 TEN-3
+40445 0 TEN-4
+32847 0 TEN-5
+33264 0 TEN-6
+28779 0 TEN-7
+23236 0 TEN-8
+20551 0 TEN-9
+20148 0 TEN-10
+7 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
+1000 s  W1 Windows 11 was installed by itself, and is ready (991 s)
+1274 s  R2 virtax is installed, with its kernel module (133 s)
+1276 s  E1 Windows 11 installed itself on a computer with a TPM and 
+1822 s  W2 the image is on a disk of virtax's (545 s)
+1929 s  E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 s
+1962 s  E3 Windows says its TPM is there and ready and that Secure B
+2058 s  E4 after a sleep the same key signs: present=True ready=True
+2509 s  E5 a copy, ready after 80561 ms and called PC-2, has the key
+3419 s  E10 10 of 10 copies answered at their first try under their 

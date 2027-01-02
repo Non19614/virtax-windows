@@ -26,7 +26,7 @@ jobs:
             tpm) runs='["win11-1", "win11-amd-1"]' ;; copies) runs='["win11-copies-1", "win11-copies-2"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
             many) runs='["many-1"]' ;; move) runs='["two-1", "two-2"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
             long) runs="[$(for i in $(seq 40); do printf '"hunt-%s",' "$i"; done | sed 's/,$//')]" ;;
-            *) runs='["win11-1", "win11-amd-1", "win11-amd-2", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "checks-amd-3", "job-1", "job-2", "job-3", "many-1"]' ;;
+            *) runs='["win11-1", "win11-amd-1", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "job-1", "job-2", "many-1"]' ;;
           esac; echo "runs=${RUNS:-$runs}" >> "$GITHUB_OUTPUT"; echo "only=$ONLY" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - { uses: actions/setup-node@v4, with: { node-version: 22 } }
