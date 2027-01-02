@@ -336,10 +336,10 @@ index d1a2d78..0bb897b 100644
  }
 diff --git a/worker/vmm/src/vm/arch/x86_64/tpm.rs b/worker/vmm/src/vm/arch/x86_64/tpm.rs
 new file mode 100644
-index 0000000..41b88fb
+index 0000000..3463b8e
 --- /dev/null
 +++ b/worker/vmm/src/vm/arch/x86_64/tpm.rs
-@@ -0,0 +1,535 @@
+@@ -0,0 +1,553 @@
 +//! A TPM 2.0, for a machine that starts through firmware: libtpms' in this
 +//! process, behind the registers of a Command Response Buffer (TCG PC Client
 +//! Platform TPM Profile for TPM 2.0, 6.5.3). Windows 11 asks for one.
@@ -388,6 +388,8 @@ index 0000000..41b88fb
 +
 +/// What a command starts and an answer begins with: a tag, a size, a code.
 +const HEADER: usize = 10;
++/// What a TPM says before TPM2_Startup (TPM_RC_INITIALIZE).
++const NOT_STARTED: u32 = 0x100;
 +const STIR_RANDOM: u32 = 0x146;
 +const NO_SESSIONS: u16 = 0x8001;
 +const TPM_2: c_int = 1;
@@ -594,8 +596,15 @@ index 0000000..41b88fb
 +    command.extend(STIR_RANDOM.to_be_bytes());
 +    command.extend((fresh.len() as u16).to_be_bytes());
 +    command.extend(fresh);
++    let answer = process(runs, &mut command)?;
++    let code = answer
++        .get(6..HEADER)
++        .map(|code| u32::from_be_bytes([code[0], code[1], code[2], code[3]]));
 +    // One whose firmware has not started it refuses, and has drawn nothing.
-+    process(runs, &mut command)?;
++    anyhow::ensure!(
++        matches!(code, Some(0 | NOT_STARTED)),
++        "a TPM did not take fresh randomness: {code:x?}"
++    );
 +    Ok(())
 +}
 +
@@ -659,10 +668,8 @@ index 0000000..41b88fb
 +            self.buffer[4],
 +            self.buffer[5],
 +        ]) as usize;
-+        let command = self
-+            .buffer
-+            .get_mut(..size.max(HEADER))
-+            .context("a command longer than the buffer")?;
++        // One that says it is longer than the buffer is the TPM's to refuse.
++        let command = &mut self.buffer[..size.clamp(HEADER, BUFFER_SIZE)];
 +        let answer = process(&lock(&RUNS), command)?;
 +        self.buffer
 +            .get_mut(..answer.len())
@@ -842,6 +849,17 @@ index 0000000..41b88fb
 +            drawn.push(ask(&mut copy, RANDOM));
 +        }
 +        assert_ne!(drawn[0], drawn[1], "two copies draw the same numbers");
++    }
++
++    #[test]
++    fn a_command_that_lies_about_its_length_is_refused_and_the_next_one_works() {
++        let _alone = lock(&ALONE);
++        let mut tpm = new();
++        ask(&mut tpm, STARTUP);
++        // It says it is 4 GB long. 0x142 is TPM_RC_COMMAND_SIZE.
++        let said = ask(&mut tpm, "8001ffffffff0000017b0020");
++        assert_eq!(said[6..HEADER], [0, 0, 1, 0x42]);
++        assert_eq!(ask(&mut tpm, RANDOM).len(), HEADER + 2 + 32);
 +    }
 +
 +    #[test]

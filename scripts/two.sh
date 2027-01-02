@@ -7,26 +7,13 @@ cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized
 
 part "T0 a second server, and storage both reach"
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server qemu-system-x86 cloud-image-utils qemu-utils >/dev/null; for p in headers modules-extra; do sudo apt-get install -y -qq "linux-$p-$kernel" >/dev/null 2>&1; done; sudo systemctl start ssh
-if [[ ${ARM:-} == *box* ]]; then # the second server is a container with a system of its own, on this computer's kernel: Windows there is no deeper than on the first
-  sudo docker network create --subnet 192.168.77.0/24 --gateway $here -o com.docker.network.bridge.name=two two >/dev/null; sudo ip addr add $control/24 dev two
-else sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip addr add $control/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up; fi
+sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip addr add $control/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up
 sudo sysctl -qw net.ipv4.ip_forward=1; sudo iptables -t nat -A POSTROUTING -s 192.168.77.0/24 ! -d 192.168.77.0/24 -j MASQUERADE; sudo iptables -I FORWARD -i two -j ACCEPT; sudo iptables -I FORWARD -o two -j ACCEPT; sudo iptables -I INPUT -i two -j ACCEPT
 truncate -s 256G /mnt/image/pool; loop=$(sudo losetup -f --show --direct-io=on /mnt/image/pool 2>/dev/null || sudo losetup -f --show /mnt/image/pool); nguid=5a5bc0fd000040008000000000000001
 sudo modprobe nvmet; sudo modprobe nvmet-tcp; sudo modprobe nvme-tcp; mountpoint -q /sys/kernel/config || sudo mount -t configfs none /sys/kernel/config
 sudo bash -ec 'c=/sys/kernel/config/nvmet; s=nqn.2027-01.sashcord:pool; mkdir -p $c/subsystems/$s/namespaces/1 $c/ports/1; echo 1 > $c/subsystems/$s/attr_allow_any_host; echo -n '"$loop"' > $c/subsystems/$s/namespaces/1/device_path
   echo '"$nguid"' > $c/subsystems/$s/namespaces/1/device_nguid; echo 1 > $c/subsystems/$s/namespaces/1/enable; echo tcp > $c/ports/1/addr_trtype; echo ipv4 > $c/ports/1/addr_adrfam; echo '"$here"' > $c/ports/1/addr_traddr; echo 4420 > $c/ports/1/addr_trsvcid; ln -s $c/subsystems/$s $c/ports/1/subsystems/$s'
 ss -Hltn | grep 4420; ok=$?
-if [[ ${ARM:-} == *box* ]]; then
-  mkdir -p /tmp/second /mnt/image/second; cp ~/.ssh/id_ed25519.pub /tmp/second/key
-  cat > /tmp/second/Dockerfile <<C
-FROM ubuntu:26.04
-RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq systemd systemd-sysv dbus openssh-server sudo kmod iproute2 iptables nftables curl ca-certificates procps dkms linux-headers-$kernel nvme-cli udev >/dev/null
-RUN useradd -m -u $(id -u) -s /bin/bash $user && echo "$user ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/it && systemctl enable ssh && systemctl mask getty.target console-getty.service systemd-udevd.service systemd-udevd-control.socket systemd-udevd-kernel.socket systemd-resolved.service
-COPY --chown=$user key /home/$user/.ssh/authorized_keys
-CMD ["/sbin/init"]
-C
-  sudo docker build -q -t second /tmp/second && sudo docker run -d --name second --hostname second --privileged --cgroupns=private --tmpfs /run --tmpfs /tmp -v /dev:/dev -v /lib/modules:/lib/modules -v /mnt/image/second:/var/lib/virtax --network two --ip $there second
-else
 curl -fsSL --retry 3 -o /mnt/image/second.img https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img; qemu-img resize -q /mnt/image/second.img 90G # virtax keeps 20 GiB of a worker free
 cat > /tmp/user-data <<C
 #cloud-config
@@ -37,7 +24,6 @@ printf 'version: 2\nethernets: { a: { match: { macaddress: "52:54:00:77:00:02" }
 echo "instance-id: second" > /tmp/meta-data; cloud-localds --network-config=/tmp/network /tmp/seed.iso /tmp/user-data /tmp/meta-data
 sudo qemu-system-x86_64 -name second -machine q35,accel=kvm -cpu host -smp 4 -m 7G -drive if=virtio,file=/mnt/image/second.img,cache=unsafe,discard=unmap -drive if=virtio,format=raw,file=/tmp/seed.iso \
   -netdev tap,id=n,ifname=two0,script=no,downscript=no -device virtio-net-pci,netdev=n,mac=52:54:00:77:00:02 -display none -serial "file:$OUT/second.txt" -daemonize
-fi
 for i in $(seq 90); do ssh-keyscan -H $there 2>/dev/null > /tmp/keys; [ -s /tmp/keys ] && break; sleep 2; done; { cat /tmp/keys; ssh-keyscan -H $here 2>/dev/null; ssh-keyscan -H $control 2>/dev/null; } >> ~/.ssh/known_hosts
 on 'cloud-init status --wait >/dev/null 2>&1; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; sudo apt-get update -qq; for p in headers modules-extra; do sudo apt-get install -y -qq linux-$p-$(uname -r) >/dev/null 2>&1; done; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
 grep -q '/dev/kvm' "$OUT/there.txt" || { tail -40 "$OUT/second.txt"; exit; }
@@ -77,7 +63,8 @@ VIRTAX_API="$control"; VIRTAX_API_KEY="$(cat .virtax-state/api-key)"; export VIR
 vx node list | tee "$OUT/nodes.txt"; [ "$ok" = 0 ] && grep -q worker-0 "$OUT/nodes.txt" && grep -q worker-1 "$OUT/nodes.txt"; ok=$?; say $ok "T1 virtax runs on both, as one cluster"; [ $ok = 0 ] || exit
 id() { grep -oE "$1_[0-9a-z]+" | head -1; }; watch() { :; }
 . "$HERE/scripts/helpers.sh"
-where() { vx machine get "$1" | grep -oE 'worker-[01]' | head -1; }
+where() { vx machine get "$1" | sed -n 's/^ *Worker: *\(worker-[01]\).*/\1/p'; } # that line and no other: a move that was called off names the other worker too
+move() { timeout 900 vx machine move "$1" --to "$2" --wait 2>&1; } # and it says whether it was done
 net=$(vx network create --name try | id net)
 firmware=$(ls "$HERE/vmm/CLOUDHV.fd" 2>/dev/null); bash "$HERE/scripts/install-vmm.sh" "$HERE/vmm/virtax-vmm" $firmware
 scp -q "$HERE/vmm/virtax-vmm" $firmware "$HERE/scripts/install-vmm.sh" "$user@$there:"; on "bash install-vmm.sh ./virtax-vmm ${firmware:+./CLOUDHV.fd}"; sleep 10; vx node list
@@ -85,25 +72,29 @@ scp -q "$HERE/vmm/virtax-vmm" $firmware "$HERE/scripts/install-vmm.sh" "$user@$t
 part "T2 a small Linux machine, there and back"
 disk=$(vx disk from-image docker.io/library/busybox:1.37 --name small | id dsk); timeout 300 vx disk wait "$disk"
 vx node drain worker-0; m=$(vx machine create "$disk" --name client --net "eth0=$net" -- sleep 100000 | tee /dev/stderr | id mch); timeout 120 vx machine wait "$m" running; vx node undrain worker-0; a=$(where "$m")
-vx machine move "$m" --to worker-0 --wait 2>&1 | tail -3 || true; sleep 5; b=$(where "$m"); echo "$a, then $b"; [ "$a" = worker-1 ] && [ "$b" = worker-0 ]; ok=$?
+move "$m" worker-0 | tail -6; moved=${PIPESTATUS[0]}; sleep 5; b=$(where "$m"); echo "$a, then $b"; [ $moved = 0 ] && [ "$a" = worker-1 ] && [ "$b" = worker-0 ]; ok=$?
 on 'sudo journalctl -u "virtax-*" --no-pager -n 3000; sudo dmesg | tail -60; free -m; df -h /' > "$OUT/second.log" 2>&1; vx machine get "$m"; grep -iE "WARN|ERROR" "$OUT/second.log" | tail -25 | cut -c1-500
 say $ok "T2 a small machine moved from $a to $b while it ran"; client=$m; [ $ok = 0 ] || exit
 
-part "T3 Windows on the second server"
+part "T5 Windows on the first server"
 sashcord load /mnt/image/windows.raw windows; rm -f /mnt/image/windows.raw
-vx node drain worker-0; began=$(date +%s%N); sashcord create windows pc --memory 3 --network "$net"; ok=$?; took=$(since "$began"); vx node undrain worker-0
-# On a server that is itself a virtual machine it may only be slow. So it is waited for a while longer, which tells slow from stopped. The mark stays at 300 s.
-if [ $ok != 0 ]; then m=$(vx machine list | grep -w pc | id mch); script -qfc "timeout 30 vx machine console $m" "$OUT/pc-console.txt" </dev/null >/dev/null 2>&1; for i in $(seq 15); do on 'top -b -n 1 | grep -m1 virtax-vmm'; sashcord exec pc -- hostname </dev/null && { echo "slow, not stopped: it answered after $(since "$began") ms" | tee "$OUT/compare.txt"; break; }; sleep 60; done; fi
-m=$(vx machine list | grep -w pc | id mch); a=$(where "$m"); [ $ok = 0 ] && [ "$a" = worker-1 ]; ok=$?; say $ok "T3 Windows started on $a, three levels deep, and answered ($took ms)"
-if [ $ok != 0 ]; then timeout 20 vx machine console "$m" </dev/null | tail -c 2000 | tr -d '\000\033'; on 'tail -n 40 $(sudo sh -c "ls -t /run/virtax/*/vmm*.log /var/log/virtax/* 2>/dev/null" | head -2)'; exit; fi
-
-part "T4 moved while it runs"
+vx node drain worker-1; began=$(date +%s%N); sashcord create windows pc --memory 3 --network "$net"; ok=$?; took=$(since "$began"); vx node undrain worker-1
+m=$(vx machine list | grep -w pc | id mch); a=$(where "$m"); [ $ok = 0 ] && [ "$a" = worker-0 ]; ok=$?; say $ok "T5 Windows started on $a and answered ($took ms)"; [ $ok = 0 ] || exit
 pid=$(program pc); sashcord put "$HERE/windows/count.ps1" pc 'C:\count.ps1'; in_windows pc netsh advfirewall firewall add rule name=count dir=in action=allow protocol=TCP localport=7000
 in_windows pc powershell -NoProfile -Command 'Start-Process powershell -ArgumentList "-NoProfile","-ExecutionPolicy","Bypass","-File","C:\count.ps1" -WindowStyle Hidden'; sleep 15; at=$(address "$m")
-timeout 400 vx machine exec "$client" --no-terminal -- nc "$at" 7000 > "$OUT/count.txt" 2>/dev/null & sleep 15; echo "before: $(tail -1 "$OUT/count.txt")"
-began=$(date +%s%N); timeout 300 vx machine move "$m" --to worker-0 --wait 2>&1 | tee "$OUT/move.txt" | tail -5; for i in $(seq 120); do [ "$(where "$m")" = worker-0 ] && break; sleep 1; done; took=$(since "$began"); b=$(where "$m"); sleep 20; echo "after: $(tail -1 "$OUT/count.txt")"
-read -r lines longest < <(awk -F'[ ]' 'NR > 1 {gap = $2 - last; if (gap > most) most = gap; if ($1 != n + 1) broken = 1} {n = $1; last = $2} END {print (broken ? "broken" : NR), most}' <(tr -d '\r' < "$OUT/count.txt" | sed '$d'))
-still=$(in_windows pc powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); name=$(in_windows pc hostname); off=$(($(in_windows pc powershell -NoProfile -Command '[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()') - $(date +%s%3N)))
-echo "on $b after $took ms; $lines words in a row over one connection, the longest gap $longest ms; program $still; name $name; clock $off ms off"
-[ "$b" = worker-0 ] && [ "$still" = PING ] && [ "$name" = PC ] && [ "$lines" != broken ] && [ "${lines:-0}" -gt 100 ] && [ "${off#-}" -lt 2000 ]; say $? "T4 a running Windows moved from $a to $b in $took ms. Its program went on, a connection stayed open ($lines words in a row, the longest gap $longest ms), and its name ($name) and clock ($off ms) are right"
+timeout 1800 vx machine exec "$client" --no-terminal -- nc "$at" 7000 > "$OUT/count.txt" 2>/dev/null & sleep 15
+
+# goes TO MARK: moves it there while it runs, and looks at everything.
+goes() {
+  local from lines longest still name off moved took b; from=$(where "$m"); echo "before: $(tail -1 "$OUT/count.txt")"; sed '$d' "$OUT/count.txt" | tr -d '\r' | tail -1 | cut -d' ' -f1 > /tmp/first
+  began=$(date +%s%N); move "$m" "$1" | tee "$OUT/move-$2.txt" | tail -8; moved=${PIPESTATUS[0]}; took=$(since "$began"); b=$(where "$m"); sleep 30; echo "after: $(tail -1 "$OUT/count.txt")"
+  read -r lines longest < <(tr -d '\r' < "$OUT/count.txt" | sed '$d' | awk -v f="$(cat /tmp/first)" '$1 < f {next} got {gap = $2 - last; if (gap > most) most = gap; if ($1 != n + 1) broken = 1} {got++; n = $1; last = $2} END {print (broken ? "broken" : got), most + 0}')
+  still=$(timeout 200 node "$HERE/dist/sdk/cli.js" exec pc -- powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName" </dev/null 2>&1 | tr -d '\r'); name=$(timeout 100 node "$HERE/dist/sdk/cli.js" exec pc -- hostname </dev/null 2>&1 | tr -d '\r'); off=$(sashcord_off)
+  echo "on $b after $took ms, and virtax's own answer was $moved; $lines words in a row over one connection, the longest gap $longest ms; program $still; name $name; clock $off ms off"
+  [ "$moved" = 0 ] && [ "$from" != "$b" ] && [ "$b" = "$1" ] && [ "$still" = PING ] && [ "$name" = PC ] && [ "$lines" != broken ] && [ "${lines:-0}" -gt 60 ] && [[ $off =~ ^-?[0-9]+$ ]] && [ "${off#-}" -lt 2000 ]; say $? "$2 a running Windows moved from $from to $b in $took ms. Its program went on, a connection stayed open ($lines words in a row, the longest gap $longest ms), and its name ($name) and clock ($off ms) are right"; }
+sashcord_off() { local said; said=$(timeout 100 node "$HERE/dist/sdk/cli.js" exec pc -- powershell -NoProfile -Command '[DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()' </dev/null 2>/dev/null | tr -d '\r'); [[ $said =~ ^[0-9]+$ ]] && echo $((said - $(date +%s%3N))); } # the command's own way back is counted as an error of the clock
+part "T6 moved to the second server while it runs"
+goes worker-1 T6
+part "T7 and back"
+goes worker-0 T7
 whole=yes

@@ -529,3 +529,19 @@ In run 53305148157 copies of Windows 11 answered after 88 and 172 seconds, with 
 Three computers of run 53305148157 stood still for 20 minutes at E6, where a command restarts Windows. The fault was Sashcord's own: the program that ran the command was gone with the Windows before, so nobody ever said how it ended, and whoever had asked waited for ever. Any installer that restarts Windows would have done this. Now Windows' next word, with another start time, ends such calls with an error that says so. There is a test for it, which failed before the change.
 
 - **D16** A command that restarts Windows ends, within 5 minutes, with the error "Windows started again before this ended", and the next command works.
+
+### What it gave (runs 53310281092 and 53314724182), and a PASS that was false
+
+With the second server as a container the log says **PASS for T2 and T4, and both are false. They FAILED.** virtax called both moves off: "the other worker did not hold round 0: Invalid argument". My check took the first worker it found named in what virtax says of a machine, and after a move that was called off that is the one it did not reach. Nothing had moved. Two workers on one kernel share virtax's kernel module, which then holds the same memory twice, and refuses. So this way ends here.
+
+Where the second server was a virtual machine, virtax itself said that the small machine was on the other worker, so T2 stands there.
+
+The check now reads the line that says where a machine is, and virtax's own answer to the move.
+
+## A move between two servers, the other way round (written before its first run)
+
+Windows did not start on a second server that is itself a virtual machine. Starting is the hard part of Windows' life there, and a move does not need it. So:
+
+- **T5** Windows starts on the first server and answers.
+- **T6** That running Windows moves to the second one. virtax says it is done, and that the machine is there. Its program goes on, a connection that was open from another machine stays open with no word lost, its name is right, and its clock is within 2 seconds.
+- **T7** And back, with the same marks.
