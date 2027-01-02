@@ -180,7 +180,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## Questions
 
-**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is open in virtax as [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. The Hyper-V fault is not reported to virtax yet. Once both are mended there, Sashcord needs only its host service.
+**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is open in virtax as [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. virtax's team confirmed it there and is writing its own fix, which was not in 0.1.30. The Hyper-V fault is not reported to virtax yet. Once both are mended there, Sashcord needs only its host service.
 
 **Why not use SSH or WinRM?** Both need a port open in Windows, a password, and a network that lets you in. They also do not put the name and the clock right after a copy or a sleep. Sashcord opens no port, and works in a Windows that may reach nothing outside.
 
