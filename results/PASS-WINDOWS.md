@@ -403,3 +403,19 @@ Every check, W0 to W7 and D1 to D10, passed to its end on three AMD computers: o
 D11 to D14 and every older check **passed** on both computers that ran them, an Intel Xeon 6975P-C and a Xeon 8573C. 200 MB came out in 1.6 and 4.4 s and went in in 1.3 and 2.1 s, the same, and 50 connections of 50 were right. Both were Intel, by chance: AMD is still to try. So there are checks now that take nothing but AMD, and one more mark, written before their run:
 
 - **D15** The same page served inside a copy says the copy's name, while the first says its own. The time to the first byte is written down.
+
+## Windows 11, with a TPM and Secure Boot (written before its first run)
+
+virtax's own comparison with VMware names "Windows 11 guests with a virtual TPM" as a reason to take vSphere. virtax has no TPM, and its firmware has Secure Boot and the TPM's part turned off. The third change to its hypervisor gives each machine that starts through firmware a TPM 2.0 (`virtax/3-tpm.patch`), and `scripts/build-firmware.sh` builds the same firmware with both on.
+
+What the TPM holds is in the machine's saved state, and so is the place its random numbers come from. Two copies of one machine would draw the same numbers and make the same keys. Without the stirring at each restore, the test of the patch shows just that.
+
+- **E1** Windows 11 installs with nobody at the keyboard, on a computer with a TPM and Secure Boot, and **none of its setup's checks is turned off**.
+- **E2** That image starts on virtax, and answers Sashcord.
+- **E3** `Get-Tpm` says present and ready, `Confirm-SecureBootUEFI` says true, and a key made by the Microsoft Platform Crypto Provider, which never leaves the TPM, signs.
+- **E4** After a sleep the same key signs.
+- **E5** In a copy the same key signs, in a TPM of the copy's own, and in the first it still does.
+- **E6** After Windows restarts itself the same key signs.
+- **E7** Windows Server 2025 and Debian pass every check they passed before, W and D, with the new hypervisor and firmware.
+
+If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops there.

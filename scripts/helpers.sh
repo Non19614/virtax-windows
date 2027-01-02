@@ -4,7 +4,7 @@ address() { vx machine get "$1" | grep -oE '\b10\.[0-9]+\.[0-9]+\.[0-9]+\b' | he
 since() { echo $((($(date +%s%N) - $1) / 1000000)); }
 use() { # a build of virtax's hypervisor, for every machine started from now on
   for i in $(vx machine list | awk '/running/ {print $1}'); do vx machine stop "$i" --force; vx machine wait "$i" stopped; done
-  bash "$HERE/scripts/install-vmm.sh" "$1"
+  if [ "$1" = "$HERE/vmm/virtax-vmm" ]; then bash "$HERE/scripts/install-vmm.sh" "$1" "$HERE/vmm/CLOUDHV.fd"; else bash "$HERE/scripts/install-vmm.sh" "$1"; fi # the firmware with a TPM belongs to the hypervisor with one
   for i in $(seq 30); do vx node list 2>/dev/null | grep -q worker-0 && break; sleep 2; done; vx node list
 }
 only() { # a build: whether every hypervisor that runs is this one

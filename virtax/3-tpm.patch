@@ -1,0 +1,881 @@
+diff --git a/worker/vmm/build.rs b/worker/vmm/build.rs
+index 1a07170..914b3b0 100644
+--- a/worker/vmm/build.rs
++++ b/worker/vmm/build.rs
+@@ -1,6 +1,20 @@
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+     println!("cargo::rerun-if-changed=proto");
+     println!("cargo::rerun-if-changed=../../machine/proto");
++    println!("cargo::rerun-if-env-changed=VIRTAX_LIBTPMS");
++    // An efi machine's TPM is libtpms', which takes its ciphers from OpenSSL.
++    // VIRTAX_LIBTPMS names a folder with both as archives, to be built in.
++    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86_64") {
++        let kind = match std::env::var("VIRTAX_LIBTPMS") {
++            Ok(folder) => {
++                println!("cargo::rustc-link-search=native={folder}");
++                "static"
++            }
++            Err(_) => "dylib",
++        };
++        println!("cargo::rustc-link-lib={kind}=tpms");
++        println!("cargo::rustc-link-lib={kind}=crypto");
++    }
+     let files = protox::compile(
+         ["virtax/vmm/vmm.proto", "virtax/vmm/saved.proto"],
+         ["proto", "../../machine/proto"],
+diff --git a/worker/vmm/proto/virtax/vmm/saved.proto b/worker/vmm/proto/virtax/vmm/saved.proto
+index cc86dd6..c378b47 100644
+--- a/worker/vmm/proto/virtax/vmm/saved.proto
++++ b/worker/vmm/proto/virtax/vmm/saved.proto
+@@ -133,6 +133,18 @@ message Legacy {
+   // taken (x86-64's ACPI timer, an efi machine's); it counts on from there.
+   // 0 in a state of a build before, which counted again from nothing.
+   uint32 timer = 5;
++  // What an efi machine's TPM holds (x86-64). Unset where nothing in the
++  // machine has used it, and in a state of a build before, which had none.
++  Tpm tpm = 6;
++}
++
++// A TPM 2.0: what it stores for good, what it holds while it is on, in
++// libtpms' own form, and the registers and buffer a machine asks it through.
++message Tpm {
++  bytes permanent = 1;
++  bytes volatile = 2;
++  bytes registers = 3;
++  bytes buffer = 4;
+ }
+ 
+ enum Kind {
+diff --git a/worker/vmm/src/vm/arch/aarch64/clock.rs b/worker/vmm/src/vm/arch/aarch64/clock.rs
+index 2b5edfd..c75415e 100644
+--- a/worker/vmm/src/vm/arch/aarch64/clock.rs
++++ b/worker/vmm/src/vm/arch/aarch64/clock.rs
+@@ -30,6 +30,22 @@ impl Timer {
+     pub fn set_count(&mut self, _count: u32) {}
+ }
+ 
++/// A TPM, which only an x86-64 machine that starts through firmware has.
++#[derive(Default)]
++pub struct Tpm {
++    _none: (),
++}
++
++impl Tpm {
++    pub fn save(&self) -> anyhow::Result<Option<crate::proto::saved::Tpm>> {
++        Ok(None)
++    }
++
++    pub fn restore(&mut self, _state: Option<&crate::proto::saved::Tpm>) -> anyhow::Result<()> {
++        Ok(())
++    }
++}
++
+ fn now() -> i64 {
+     SystemTime::now()
+         .duration_since(UNIX_EPOCH)
+diff --git a/worker/vmm/src/vm/arch/aarch64/mod.rs b/worker/vmm/src/vm/arch/aarch64/mod.rs
+index 0afaa2d..23836b3 100644
+--- a/worker/vmm/src/vm/arch/aarch64/mod.rs
++++ b/worker/vmm/src/vm/arch/aarch64/mod.rs
+@@ -313,7 +313,7 @@ mod machine {
+         }
+     }
+ 
+-    pub use super::clock::{Clock, Timer};
++    pub use super::clock::{Clock, Timer, Tpm};
+ 
+     /// Tells a machine carried on: its generation changed, and, when it was
+     /// started by kernel and its guest module is there to take it (`module`),
+@@ -448,8 +448,10 @@ mod machine {
+ 
+     pub fn firmware_devices(
+         _ports: &mut Bus,
++        _memory: &mut Bus,
+         _how: &Boot,
+         _timer: &std::sync::Arc<std::sync::Mutex<super::clock::Timer>>,
++        _tpm: &std::sync::Arc<std::sync::Mutex<super::clock::Tpm>>,
+     ) {
+     }
+ 
+diff --git a/worker/vmm/src/vm/arch/x86_64/acpi.rs b/worker/vmm/src/vm/arch/x86_64/acpi.rs
+index 9a9078a..3a32917 100644
+--- a/worker/vmm/src/vm/arch/x86_64/acpi.rs
++++ b/worker/vmm/src/vm/arch/x86_64/acpi.rs
+@@ -209,7 +209,7 @@ fn bytes(table: &dyn Aml) -> Vec<u8> {
+     sink
+ }
+ 
+-fn dsdt(size: u64, room: Room) -> Vec<u8> {
++fn dsdt(size: u64, room: Room, tpm: bool) -> Vec<u8> {
+     let mmio64 = layout::mmio64(size, room.memory);
+     let buses = AddressSpace::new_bus_number(0u16, 0u16);
+     let low = AddressSpace::new_memory(
+@@ -367,6 +367,19 @@ fn dsdt(size: u64, room: Room) -> Vec<u8> {
+         button_names.iter().map(|name| name as &dyn Aml).collect(),
+     );
+ 
++    let tpm_registers = Memory32Fixed::new(true, layout::TPM as u32, super::tpm::SIZE as u32);
++    let tpm_resources = ResourceTemplate::new(vec![&tpm_registers]);
++    let tpm_hid: aml::AmlStr = "MSFT0101";
++    let tpm_names = [
++        Name::new("_HID".into(), &tpm_hid),
++        Name::new("_STA".into(), &0x0fu8),
++        Name::new("_CRS".into(), &tpm_resources),
++    ];
++    let tpm_device = aml::Device::new(
++        "_SB_.TPM_".into(),
++        tpm_names.iter().map(|name| name as &dyn Aml).collect(),
++    );
++
+     let sleep = Package::new(vec![&SLEEP_TYPE_OFF, &0u8, &0u8, &0u8]);
+     let off = Name::new("_S5_".into(), &sleep);
+     let mut body = Vec::new();
+@@ -382,6 +395,9 @@ fn dsdt(size: u64, room: Room) -> Vec<u8> {
+     ] {
+         item.to_aml_bytes(&mut body);
+     }
++    if tpm {
++        tpm_device.to_aml_bytes(&mut body);
++    }
+     let mut table = Sdt::new(*b"DSDT", 36, 6, OEM, TABLE, REVISION);
+     table.append_slice(&body);
+     table.as_slice().to_vec()
+@@ -452,6 +468,19 @@ fn revise(table: &mut [u8], revision: u8) {
+     table[CHECKSUM_AT] = 0u8.wrapping_sub(sum);
+ }
+ 
++/// Where a TPM's registers are, and that it is asked through them alone
++/// (TCG ACPI Specification, the TPM2 table).
++fn tpm2() -> Vec<u8> {
++    const THROUGH_REGISTERS: u32 = 7;
++    let mut table = Sdt::new(*b"TPM2", 36, 4, OEM, TABLE, REVISION);
++    let registers = layout::TPM + super::tpm::REQUEST as u64;
++    table.append_slice(&[0; 4]); // a client's, and no more to say
++    table.append_slice(&registers.to_le_bytes());
++    table.append_slice(&THROUGH_REGISTERS.to_le_bytes());
++    table.append_slice(&[0; 12 + 4 + 8]); // no parameters, and no log here
++    table.as_slice().to_vec()
++}
++
+ fn mcfg() -> Vec<u8> {
+     let mut table = MCFG::new(OEM, TABLE, REVISION);
+     table.add_ecam(layout::ECAM, 0, 0, 0);
+@@ -476,7 +505,7 @@ pub fn write(
+         at = (here + table.len() as u64).next_multiple_of(16);
+         Ok(here)
+     };
+-    let dsdt = place(dsdt(size, room))?;
++    let dsdt = place(dsdt(size, room, timer.is_some()))?;
+     let fadt = place(fadt(dsdt, timer))?;
+     let madt = place(madt(cpus, room))?;
+     let mcfg = place(mcfg())?;
+@@ -484,6 +513,10 @@ pub fn write(
+     for entry in [fadt, madt, mcfg] {
+         xsdt.add_entry(entry);
+     }
++    // A machine that starts through firmware has both the timer and a TPM.
++    if timer.is_some() {
++        xsdt.add_entry(place(tpm2())?);
++    }
+     let xsdt = place(bytes(&xsdt))?;
+     memory.write_slice(&bytes(&Rsdp::new(OEM, xsdt)), GuestAddress(layout::ACPI))?;
+     Ok(())
+@@ -510,9 +543,21 @@ mod tests {
+         assert_eq!(with.len(), without.len());
+     }
+ 
++    #[test]
++    fn a_tpm_is_told_of_at_its_registers() {
++        let table = tpm2();
++        assert_eq!(table.len(), 76);
++        assert_eq!(table[40..48], (0xfed4_0040u64).to_le_bytes());
++        assert_eq!(table[48..52], 7u32.to_le_bytes());
++        let sum = table.iter().fold(0u8, |sum, byte| sum.wrapping_add(*byte));
++        assert_eq!(sum, 0);
++        assert!(has(&dsdt(1 << 30, Room::none(2), true), b"MSFT0101"));
++        assert!(!has(&dsdt(1 << 30, Room::none(2), false), b"MSFT0101"));
++    }
++
+     #[test]
+     fn every_slot_can_be_plugged_and_ejected() {
+-        let table = dsdt(1 << 30, Room::none(2));
++        let table = dsdt(1 << 30, Room::none(2), true);
+         for name in [
+             &b"PCST"[..],
+             b"PCIU",
+@@ -535,7 +580,7 @@ mod tests {
+ 
+     #[test]
+     fn every_processor_up_to_the_most_has_a_device_and_answers_the_scan() {
+-        let table = dsdt(1 << 30, Room::none(4));
++        let table = dsdt(1 << 30, Room::none(4), false);
+         for name in [
+             &b"CPUS"[..],
+             b"ACPI0010",
+diff --git a/worker/vmm/src/vm/arch/x86_64/layout.rs b/worker/vmm/src/vm/arch/x86_64/layout.rs
+index 703c12f..a92343f 100644
+--- a/worker/vmm/src/vm/arch/x86_64/layout.rs
++++ b/worker/vmm/src/vm/arch/x86_64/layout.rs
+@@ -9,6 +9,7 @@ pub const HOTPLUG_SIZE: u64 = crate::vm::hotplug::SIZE;
+ pub const PROCESSORS: u64 = HOTPLUG + 0x1000;
+ pub const PROCESSORS_SIZE: u64 = crate::vm::processors::SIZE;
+ pub const IOAPIC: u64 = 0xfec0_0000;
++pub const TPM: u64 = 0xfed4_0000;
+ pub const LAPIC: u64 = 0xfee0_0000;
+ pub const MMIO64_SIZE: u64 = 64 << 30;
+ pub const GDT: u64 = 0x500;
+diff --git a/worker/vmm/src/vm/arch/x86_64/mod.rs b/worker/vmm/src/vm/arch/x86_64/mod.rs
+index d1a2d78..0bb897b 100644
+--- a/worker/vmm/src/vm/arch/x86_64/mod.rs
++++ b/worker/vmm/src/vm/arch/x86_64/mod.rs
+@@ -7,6 +7,7 @@ mod legacy;
+ mod shown;
+ mod smbios;
+ mod state;
++mod tpm;
+ 
+ use std::sync::{Arc, Mutex};
+ 
+@@ -27,6 +28,7 @@ pub use state::{
+     restore_processor, run_on, save_chips, save_processor, save_processor_as, shown_here,
+     shown_saved, still, vmx_capabilities, vmx_taken,
+ };
++pub use tpm::Tpm;
+ 
+ pub const ARCHITECTURE: crate::proto::saved::Architecture =
+     crate::proto::saved::Architecture::X8664;
+@@ -333,8 +335,15 @@ pub enum Entry {
+     Later,
+ }
+ 
+-pub fn firmware_devices(ports: &mut Bus, how: &Boot, timer: &Arc<Mutex<Timer>>) {
++pub fn firmware_devices(
++    ports: &mut Bus,
++    memory: &mut Bus,
++    how: &Boot,
++    timer: &Arc<Mutex<Timer>>,
++    tpm: &Arc<Mutex<Tpm>>,
++) {
+     if let Boot::Firmware { .. } = how {
++        memory.insert(layout::TPM, tpm::SIZE, tpm.clone());
+         ports.insert(u64::from(layout::ACPI_TIMER), 4, timer.clone());
+     }
+ }
+diff --git a/worker/vmm/src/vm/arch/x86_64/tpm.rs b/worker/vmm/src/vm/arch/x86_64/tpm.rs
+new file mode 100644
+index 0000000..41b88fb
+--- /dev/null
++++ b/worker/vmm/src/vm/arch/x86_64/tpm.rs
+@@ -0,0 +1,535 @@
++//! A TPM 2.0, for a machine that starts through firmware: libtpms' in this
++//! process, behind the registers of a Command Response Buffer (TCG PC Client
++//! Platform TPM Profile for TPM 2.0, 6.5.3). Windows 11 asks for one.
++//!
++//! What it holds is a part of the machine's state, and goes where that goes:
++//! into a point, a hibernation, a copy and a move. libtpms keeps one TPM for
++//! a process, as a vmm holds one machine.
++
++use std::collections::BTreeMap;
++use std::ffi::{CStr, c_char, c_int, c_uchar, c_uint};
++use std::sync::{Mutex, MutexGuard};
++
++use anyhow::Context;
++
++use crate::proto::saved;
++use crate::vm::bus::{Device, lock};
++
++const BUFFER: usize = 0x80;
++pub const SIZE: u64 = 0x1000;
++const BUFFER_SIZE: usize = SIZE as usize - BUFFER;
++
++const LOCALITY_STATE: usize = 0x00;
++const LOCALITY_CONTROL: usize = 0x08;
++const LOCALITY_STATUS: usize = 0x0c;
++const INTERFACE: usize = 0x30;
++pub const REQUEST: usize = 0x40;
++const STATUS: usize = 0x44;
++const CANCEL: usize = 0x48;
++const START: usize = 0x4c;
++const COMMAND_SIZE: usize = 0x58;
++const COMMAND_LOW: usize = 0x5c;
++const ANSWER_SIZE: usize = 0x64;
++const ANSWER_AT: usize = 0x68;
++
++// The TPM was not used to measure a launch, a locality is taken, and what
++// the register says holds.
++const NOT_ESTABLISHED: u32 = 1;
++const ASSIGNED: u32 = 1 << 1;
++const VALID: u32 = 1 << 7;
++const IDLE: u32 = 1 << 1;
++const FAILED: u32 = 1;
++
++/// A CRB of version 1, with one locality and transfers of up to 64 bytes,
++/// and a maker and device that name no product there is.
++const KIND: u64 = 1 | 1 << 4 | 3 << 11 | 1 << 14 | 1 << 17 | 0x1014 << 32 | 0x0001 << 48;
++
++/// What a command starts and an answer begins with: a tag, a size, a code.
++const HEADER: usize = 10;
++const STIR_RANDOM: u32 = 0x146;
++const NO_SESSIONS: u16 = 0x8001;
++const TPM_2: c_int = 1;
++const PERMANENT: c_int = 1;
++const VOLATILE: c_int = 2;
++const NOTHING_STORED: u32 = 0x800;
++const NOT_HERE: u32 = 9;
++
++#[repr(C)]
++struct Callbacks {
++    size: c_int,
++    start: extern "C" fn() -> u32,
++    load: extern "C" fn(*mut *mut c_uchar, *mut u32, u32, *const c_char) -> u32,
++    store: extern "C" fn(*const c_uchar, u32, u32, *const c_char) -> u32,
++    remove: extern "C" fn(u32, *const c_char, c_uchar) -> u32,
++    io: extern "C" fn() -> u32,
++    locality: extern "C" fn(*mut u32, u32) -> u32,
++    presence: extern "C" fn(*mut c_uchar, u32) -> u32,
++}
++
++unsafe extern "C" {
++    fn TPMLIB_ChooseTPMVersion(version: c_int) -> u32;
++    fn TPMLIB_RegisterCallbacks(callbacks: *mut Callbacks) -> u32;
++    fn TPMLIB_MainInit() -> u32;
++    fn TPMLIB_Terminate();
++    fn TPMLIB_Process(
++        answer: *mut *mut c_uchar,
++        size: *mut u32,
++        room: *mut u32,
++        command: *mut c_uchar,
++        length: u32,
++    ) -> u32;
++    fn TPMLIB_SetState(kind: c_int, state: *const c_uchar, length: u32) -> u32;
++    fn TPMLIB_GetState(kind: c_int, state: *mut *mut c_uchar, length: *mut u32) -> u32;
++    fn TPMLIB_SetBufferSize(wanted: u32, least: *mut c_uint, most: *mut c_uint) -> u32;
++}
++
++/// What libtpms has stored: kept here, and never on the host's disk.
++static STORED: Mutex<BTreeMap<String, Vec<u8>>> = Mutex::new(BTreeMap::new());
++/// Whether libtpms runs. Held for each call: it keeps its TPM in statics.
++static RUNS: Mutex<bool> = Mutex::new(false);
++
++extern "C" fn fine() -> u32 {
++    0
++}
++
++fn named(name: *const c_char) -> String {
++    // SAFETY: libtpms names what it stores by a string of its own, ended by
++    // a zero.
++    unsafe { CStr::from_ptr(name) }
++        .to_string_lossy()
++        .into_owned()
++}
++
++extern "C" fn load(data: *mut *mut c_uchar, length: *mut u32, _: u32, name: *const c_char) -> u32 {
++    let stored = lock(&STORED);
++    let Some(bytes) = stored.get(&named(name)) else {
++        return NOTHING_STORED;
++    };
++    let Ok(size) = u32::try_from(bytes.len()) else {
++        return NOT_HERE;
++    };
++    // SAFETY: libtpms frees what it is given with free, and gives two
++    // pointers to write to. What is copied is as long as what is allocated.
++    unsafe {
++        let copy = libc::malloc(bytes.len().max(1)).cast::<c_uchar>();
++        if copy.is_null() {
++            return NOT_HERE;
++        }
++        std::ptr::copy_nonoverlapping(bytes.as_ptr(), copy, bytes.len());
++        *data = copy;
++        *length = size;
++    }
++    0
++}
++
++extern "C" fn store(data: *const c_uchar, length: u32, _: u32, name: *const c_char) -> u32 {
++    // SAFETY: libtpms gives `length` bytes at `data`, its own until this
++    // returns.
++    let bytes = unsafe { std::slice::from_raw_parts(data, length as usize) }.to_vec();
++    lock(&STORED).insert(named(name), bytes);
++    0
++}
++
++extern "C" fn remove(_: u32, name: *const c_char, must: c_uchar) -> u32 {
++    let was = lock(&STORED).remove(&named(name)).is_some();
++    if was || must == 0 { 0 } else { NOT_HERE }
++}
++
++extern "C" fn locality(locality: *mut u32, _: u32) -> u32 {
++    // SAFETY: libtpms gives a place of its own to write to.
++    unsafe { *locality = 0 };
++    0
++}
++
++extern "C" fn presence(present: *mut c_uchar, _: u32) -> u32 {
++    // SAFETY: as above.
++    unsafe { *present = 0 };
++    0
++}
++
++fn went(what: &str, code: u32) -> anyhow::Result<()> {
++    anyhow::ensure!(code == 0, "the TPM does not {what}: {code:#x}");
++    Ok(())
++}
++
++/// Powers the TPM on: from `state`, or with what it has stored, or, if it has
++/// stored nothing, as a new one.
++fn power_on(runs: &mut MutexGuard<'_, bool>, state: Option<&saved::Tpm>) -> anyhow::Result<()> {
++    let mut callbacks = Callbacks {
++        size: std::mem::size_of::<Callbacks>() as c_int,
++        start: fine,
++        load,
++        store,
++        remove,
++        io: fine,
++        locality,
++        presence,
++    };
++    let size = |bytes: &[u8]| u32::try_from(bytes.len()).context("a TPM's state is too long");
++    // SAFETY: `runs` is held, so nothing else is in libtpms. It copies the
++    // callbacks, and the states before it returns.
++    unsafe {
++        if **runs {
++            TPMLIB_Terminate();
++            **runs = false;
++        }
++        went("know version 2", TPMLIB_ChooseTPMVersion(TPM_2))?;
++        went(
++            "take its callbacks",
++            TPMLIB_RegisterCallbacks(&mut callbacks),
++        )?;
++        TPMLIB_SetBufferSize(
++            BUFFER_SIZE as u32,
++            std::ptr::null_mut(),
++            std::ptr::null_mut(),
++        );
++        if let Some(state) = state {
++            lock(&STORED).clear();
++            for (kind, bytes) in [(PERMANENT, &state.permanent), (VOLATILE, &state.volatile)] {
++                let code = TPMLIB_SetState(kind, bytes.as_ptr(), size(bytes)?);
++                went("take its state", code)?;
++            }
++        }
++        went("start", TPMLIB_MainInit())?;
++    }
++    **runs = true;
++    Ok(())
++}
++
++/// Has the running TPM do `command`, and gives its answer.
++fn process(_runs: &MutexGuard<'_, bool>, command: &mut [u8]) -> anyhow::Result<Vec<u8>> {
++    let (mut answer, mut size, mut room) = (std::ptr::null_mut(), 0, 0);
++    let length = u32::try_from(command.len())?;
++    // SAFETY: the lock is held. libtpms allocates the answer, which is freed
++    // here once it is copied.
++    unsafe {
++        let code = TPMLIB_Process(
++            &mut answer,
++            &mut size,
++            &mut room,
++            command.as_mut_ptr(),
++            length,
++        );
++        let said = if answer.is_null() {
++            Vec::new()
++        } else {
++            std::slice::from_raw_parts(answer, size as usize).to_vec()
++        };
++        libc::free(answer.cast());
++        went("answer", code)?;
++        Ok(said)
++    }
++}
++
++fn state(_runs: &MutexGuard<'_, bool>, kind: c_int) -> anyhow::Result<Vec<u8>> {
++    let (mut bytes, mut length) = (std::ptr::null_mut(), 0);
++    // SAFETY: as for an answer.
++    unsafe {
++        went(
++            "tell its state",
++            TPMLIB_GetState(kind, &mut bytes, &mut length),
++        )?;
++        let copy = if bytes.is_null() {
++            Vec::new()
++        } else {
++            std::slice::from_raw_parts(bytes, length as usize).to_vec()
++        };
++        libc::free(bytes.cast());
++        Ok(copy)
++    }
++}
++
++/// Where a TPM's next random numbers come from is in its state. So two
++/// machines put back from one state would draw the same ones, and make the
++/// same keys. Each is given some of the host's own first.
++fn stir(runs: &MutexGuard<'_, bool>) -> anyhow::Result<()> {
++    let mut fresh = [0u8; 64];
++    std::io::Read::read_exact(&mut std::fs::File::open("/dev/urandom")?, &mut fresh)?;
++    let size = HEADER + 2 + fresh.len();
++    let mut command = Vec::with_capacity(size);
++    command.extend(NO_SESSIONS.to_be_bytes());
++    command.extend((size as u32).to_be_bytes());
++    command.extend(STIR_RANDOM.to_be_bytes());
++    command.extend((fresh.len() as u16).to_be_bytes());
++    command.extend(fresh);
++    // One whose firmware has not started it refuses, and has drawn nothing.
++    process(runs, &mut command)?;
++    Ok(())
++}
++
++pub struct Tpm {
++    /// Powered on by its first use: a machine that is only made ready for a
++    /// state, or never looks, waits for none.
++    on: bool,
++    registers: [u8; BUFFER],
++    buffer: Vec<u8>,
++}
++
++impl Default for Tpm {
++    fn default() -> Self {
++        let mut tpm = Self {
++            on: false,
++            registers: [0; BUFFER],
++            buffer: vec![0; BUFFER_SIZE],
++        };
++        tpm.set(LOCALITY_STATE, NOT_ESTABLISHED | VALID);
++        tpm.set(STATUS, IDLE);
++        tpm.registers[INTERFACE..INTERFACE + 8].copy_from_slice(&KIND.to_le_bytes());
++        let at = super::layout::TPM + BUFFER as u64;
++        tpm.set(COMMAND_SIZE, BUFFER_SIZE as u32);
++        tpm.set(COMMAND_LOW, at as u32);
++        tpm.set(ANSWER_SIZE, BUFFER_SIZE as u32);
++        tpm.registers[ANSWER_AT..ANSWER_AT + 8].copy_from_slice(&at.to_le_bytes());
++        tpm
++    }
++}
++
++impl Tpm {
++    fn get(&self, at: usize) -> u32 {
++        let mut bytes = [0; 4];
++        bytes.copy_from_slice(&self.registers[at..at + 4]);
++        u32::from_le_bytes(bytes)
++    }
++
++    fn set(&mut self, at: usize, value: u32) {
++        self.registers[at..at + 4].copy_from_slice(&value.to_le_bytes());
++    }
++
++    fn change(&mut self, at: usize, clear: u32, set: u32) {
++        self.set(at, self.get(at) & !clear | set);
++    }
++
++    fn ready(&mut self) -> anyhow::Result<()> {
++        if !self.on {
++            let began = std::time::Instant::now();
++            power_on(&mut lock(&RUNS), None)?;
++            self.on = true;
++            tracing::info!(took_us = began.elapsed().as_micros(), "the TPM is on");
++        }
++        Ok(())
++    }
++
++    fn run(&mut self) -> anyhow::Result<()> {
++        self.ready()?;
++        let size = u32::from_be_bytes([
++            self.buffer[2],
++            self.buffer[3],
++            self.buffer[4],
++            self.buffer[5],
++        ]) as usize;
++        let command = self
++            .buffer
++            .get_mut(..size.max(HEADER))
++            .context("a command longer than the buffer")?;
++        let answer = process(&lock(&RUNS), command)?;
++        self.buffer
++            .get_mut(..answer.len())
++            .context("an answer longer than the buffer")?
++            .copy_from_slice(&answer);
++        Ok(())
++    }
++
++    /// What it holds, for the state of the machine, whose processors stand
++    /// still. None of one that nothing has used.
++    pub fn save(&self) -> anyhow::Result<Option<saved::Tpm>> {
++        if !self.on {
++            return Ok(None);
++        }
++        let runs = lock(&RUNS);
++        Ok(Some(saved::Tpm {
++            permanent: state(&runs, PERMANENT)?,
++            volatile: state(&runs, VOLATILE)?,
++            registers: self.registers.to_vec(),
++            buffer: self.buffer.clone(),
++        }))
++    }
++
++    /// Goes on from `state`, or, where a state says nothing of a TPM, as one
++    /// that nothing has used.
++    pub fn restore(&mut self, state: Option<&saved::Tpm>) -> anyhow::Result<()> {
++        let Some(state) = state else {
++            *self = Self::default();
++            return Ok(());
++        };
++        anyhow::ensure!(
++            state.registers.len() == BUFFER && state.buffer.len() == BUFFER_SIZE,
++            "the state of a TPM of another size"
++        );
++        let mut runs = lock(&RUNS);
++        power_on(&mut runs, Some(state))?;
++        stir(&runs)?;
++        self.on = true;
++        self.registers.copy_from_slice(&state.registers);
++        self.buffer.copy_from_slice(&state.buffer);
++        Ok(())
++    }
++}
++
++impl Device for Tpm {
++    fn read(&mut self, offset: u64, data: &mut [u8]) {
++        let from = usize::try_from(offset).unwrap_or(usize::MAX);
++        for (index, byte) in data.iter_mut().enumerate() {
++            let at = from.saturating_add(index);
++            *byte = match at.checked_sub(BUFFER) {
++                None => self.registers[at],
++                Some(at) => self.buffer.get(at).copied().unwrap_or(0xff),
++            };
++        }
++    }
++
++    fn write(&mut self, offset: u64, data: &[u8]) {
++        let from = usize::try_from(offset).unwrap_or(usize::MAX);
++        if let Some(at) = from.checked_sub(BUFFER) {
++            // A command is not changed while it runs, and it runs here.
++            if let Some(room) = self.buffer.get_mut(at..at.saturating_add(data.len())) {
++                room.copy_from_slice(data);
++            }
++            return;
++        }
++        let value = crate::vm::bus::read_le(data) as u32;
++        match from {
++            LOCALITY_CONTROL if value & 2 != 0 => {
++                self.change(LOCALITY_STATE, ASSIGNED, 0);
++                self.change(LOCALITY_STATUS, 1, 0);
++            }
++            LOCALITY_CONTROL if value & 1 != 0 => {
++                self.change(LOCALITY_STATE, 0, ASSIGNED);
++                self.change(LOCALITY_STATUS, 2, 1);
++            }
++            REQUEST if value & 1 != 0 => self.change(STATUS, IDLE, 0),
++            REQUEST if value & 2 != 0 => self.change(STATUS, 0, IDLE),
++            // A command is over before its processor goes on, so none is
++            // ever there to cancel, and START reads 0 again.
++            CANCEL => {}
++            START if value & 1 != 0 && self.get(LOCALITY_STATE) & ASSIGNED != 0 => {
++                if let Err(error) = self.run() {
++                    tracing::error!(error = format!("{error:#}"), "the TPM failed");
++                    self.change(STATUS, 0, FAILED);
++                }
++            }
++            _ => {}
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// One test at a time: a process has one TPM.
++    static ALONE: Mutex<()> = Mutex::new(());
++
++    fn write(tpm: &mut Tpm, at: usize, value: u32) {
++        tpm.write(at as u64, &value.to_le_bytes());
++    }
++
++    /// As a guest's driver does it: byte by byte in and out, by the registers.
++    fn ask(tpm: &mut Tpm, command: &str) -> Vec<u8> {
++        let bytes: Vec<u8> = (0..command.len())
++            .step_by(2)
++            .map(|at| u8::from_str_radix(&command[at..at + 2], 16).expect("hex"))
++            .collect();
++        write(tpm, LOCALITY_CONTROL, 1);
++        assert_eq!(tpm.get(LOCALITY_STATUS), 1);
++        write(tpm, REQUEST, 1);
++        assert_eq!(tpm.get(STATUS), 0);
++        for (at, byte) in bytes.iter().enumerate() {
++            tpm.write((BUFFER + at) as u64, &[*byte]);
++        }
++        write(tpm, START, 1);
++        let mut started = [0xff; 4];
++        tpm.read(START as u64, &mut started);
++        assert_eq!(started, [0; 4], "it is over");
++        assert_eq!(tpm.get(STATUS) & FAILED, 0);
++        let mut head = [0; HEADER];
++        tpm.read(BUFFER as u64, &mut head);
++        let size = u32::from_be_bytes([head[2], head[3], head[4], head[5]]) as usize;
++        let mut answer = vec![0; size];
++        tpm.read(BUFFER as u64, &mut answer);
++        write(tpm, REQUEST, 2);
++        write(tpm, LOCALITY_CONTROL, 2);
++        answer
++    }
++
++    const STARTUP: &str = "80010000000c000001440000";
++    const RANDOM: &str = "80010000000c0000017b0020";
++    // PCR 16 of SHA-256, a way to change it (TPM2_PCR_Event, with an empty
++    // password), and TPM2_ReadClock.
++    const READ_16: &str = "8001000000140000017e00000001000b03000001";
++
++    const EVENT_16: &str = "80020000001f0000013c000000100000000940000009000000000000026869";
++    const CLOCK: &str = "80010000000a00000181";
++
++    fn new() -> Tpm {
++        lock(&STORED).clear();
++        Tpm::default()
++    }
++
++    #[test]
++    fn a_new_one_starts_and_answers() {
++        let _alone = lock(&ALONE);
++        let mut tpm = new();
++        assert!(tpm.save().expect("nothing used it").is_none());
++        let mut kind = [0; 8];
++        tpm.read(INTERFACE as u64, &mut kind);
++        assert_eq!(u64::from_le_bytes(kind) & 0xf, 1, "a CRB");
++        assert_eq!(ask(&mut tpm, STARTUP)[6..], [0, 0, 0, 0]);
++        let random = ask(&mut tpm, RANDOM);
++        assert_eq!(random.len(), HEADER + 2 + 32);
++        assert_ne!(ask(&mut tpm, RANDOM), random);
++    }
++
++    #[test]
++    fn what_it_holds_is_put_back_and_two_copies_draw_apart() {
++        let _alone = lock(&ALONE);
++        let mut first = new();
++        ask(&mut first, STARTUP);
++        let fresh = ask(&mut first, READ_16);
++        assert_eq!(ask(&mut first, EVENT_16)[6..HEADER], [0; 4]);
++        let measured = ask(&mut first, READ_16);
++        assert_ne!(measured, fresh, "it was changed");
++        let state = first.save().expect("its state").expect("it was used");
++        ask(&mut first, EVENT_16);
++        assert_ne!(ask(&mut first, READ_16), measured, "the first goes on");
++
++        let mut drawn = Vec::new();
++        for _ in 0..2 {
++            let mut copy = Tpm::default();
++            copy.restore(Some(&state)).expect("the state is taken");
++            assert_eq!(ask(&mut copy, READ_16), measured, "as it was saved");
++            drawn.push(ask(&mut copy, RANDOM));
++        }
++        assert_ne!(drawn[0], drawn[1], "two copies draw the same numbers");
++    }
++
++    #[test]
++    fn a_restart_keeps_what_it_has_stored() {
++        let _alone = lock(&ALONE);
++        let resets = |tpm: &mut Tpm| {
++            let said = ask(tpm, CLOCK);
++            u32::from_be_bytes(said[HEADER + 16..HEADER + 20].try_into().expect("4 bytes"))
++        };
++        let mut tpm = new();
++        ask(&mut tpm, STARTUP);
++        let before = resets(&mut tpm);
++        // The machine is made anew over the same process.
++        let mut tpm = Tpm::default();
++        ask(&mut tpm, STARTUP);
++        assert_eq!(resets(&mut tpm), before + 1);
++    }
++
++    #[test]
++    fn a_state_of_before_has_none_and_a_wrong_one_is_refused() {
++        let _alone = lock(&ALONE);
++        let mut tpm = new();
++        tpm.restore(None).expect("a state of a build before");
++        assert!(tpm.save().expect("nothing used it").is_none());
++        let wrong = saved::Tpm {
++            permanent: vec![1; 40],
++            volatile: vec![2; 40],
++            registers: vec![0; BUFFER],
++            buffer: vec![0; BUFFER_SIZE],
++        };
++        assert!(tpm.restore(Some(&wrong)).is_err());
++    }
++}
+diff --git a/worker/vmm/src/vm/mod.rs b/worker/vmm/src/vm/mod.rs
+index 033d308..19986ef 100644
+--- a/worker/vmm/src/vm/mod.rs
++++ b/worker/vmm/src/vm/mod.rs
+@@ -145,6 +145,7 @@ pub struct Vm {
+     serial: Arc<Mutex<serial::Port>>,
+     clock: Arc<Mutex<arch::Clock>>,
+     timer: Arc<Mutex<arch::Timer>>,
++    tpm: Arc<Mutex<arch::Tpm>>,
+     buses: Arc<Buses>,
+     _routes: Arc<Routes>,
+     vm: Arc<VmFd>,
+@@ -1047,6 +1048,7 @@ struct Built {
+     presence: Arc<Presence>,
+     clock: Arc<Mutex<arch::Clock>>,
+     timer: Arc<Mutex<arch::Timer>>,
++    tpm: Arc<Mutex<arch::Tpm>>,
+     gate: Arc<Gate>,
+     buses: Arc<Buses>,
+     endings: UnboundedSender<Ending>,
+@@ -1341,6 +1343,7 @@ impl Built {
+         let presence = Arc::new(Presence::new(gate.clone(), hotplug.clone(), telling));
+         let clock = Arc::new(Mutex::new(arch::Clock::default()));
+         let timer = Arc::new(Mutex::new(arch::Timer::default()));
++        let tpm = Arc::new(Mutex::new(arch::Tpm::default()));
+         let mut ports = Bus::default();
+         let mut mmio = Bus::default();
+         arch::devices(
+@@ -1354,7 +1357,7 @@ impl Built {
+             &irqchip,
+             &vm,
+         );
+-        arch::firmware_devices(&mut ports, &fittings.boot, &timer);
++        arch::firmware_devices(&mut ports, &mut mmio, &fittings.boot, &timer, &tpm);
+         mmio.insert(
+             arch::HOTPLUG,
+             hotplug::SIZE,
+@@ -1407,6 +1410,7 @@ impl Built {
+             presence,
+             clock,
+             timer,
++            tpm,
+             gate,
+             buses,
+             endings,
+@@ -1449,6 +1453,7 @@ impl Built {
+         lock(&self.clock).set_index(u8::try_from(legacy.clock_index)?);
+         lock(&self.clock).set_setting(legacy.clock_setting);
+         lock(&self.timer).set_count(legacy.timer);
++        lock(&self.tpm).restore(legacy.tpm.as_ref())?;
+         if !arch::CHIPS_BEFORE_DEVICES {
+             arch::restore_chips(&self.vm, &self.irqchip, chips)?;
+         }
+@@ -1522,6 +1527,7 @@ impl Built {
+             presence,
+             clock,
+             timer,
++            tpm,
+             gate,
+             buses,
+             endings,
+@@ -1680,6 +1686,7 @@ impl Built {
+             serial,
+             clock,
+             timer,
++            tpm,
+             buses,
+             _routes: routes,
+             vm,
+@@ -2254,6 +2261,7 @@ impl Vm {
+                 pci_address,
+                 clock_setting,
+                 timer: lock(&self.timer).count(),
++                tpm: lock(&self.tpm).save()?,
+             }),
+             devices,
+             assets: String::new(),

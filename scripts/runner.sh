@@ -22,7 +22,7 @@ test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.
 if [ -n "${WINDOWS:-}" ]; then
   part "W1 a Windows image"
   began=$(date +%s); OUT="$OUT" bash "$HERE/scripts/build-image.sh" "$WINDOWS" /mnt/image 2>&1 | tee "$OUT/build.log"; ok=${PIPESTATUS[0]}
-  say "$ok" "W1 Windows Server $WINDOWS was installed by itself, and is ready ($(($(date +%s) - began)) s)"
+  say "$ok" "W1 Windows $([ "$WINDOWS" = 11 ] || echo "Server ")$WINDOWS was installed by itself, and is ready ($(($(date +%s) - began)) s)"
   [ "$ok" = 0 ] || exit
 fi
 

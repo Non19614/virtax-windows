@@ -1,11 +1,11 @@
 # Windows on virtax. The pass marks are in results/, written before each first run.
 name: Windows on virtax
-on: { workflow_dispatch: , push: { paths: [scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] } }
+on: { workflow_dispatch: , push: { paths: [firmware/**, scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] } }
 permissions: { contents: write, packages: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     outputs: { image: "${{ steps.image.outputs.image }}" }
     steps:
       - uses: actions/checkout@v4
@@ -25,12 +25,14 @@ jobs:
           kept="ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/sashcord-host:0.1.0"; [ "${{ github.ref_name }}" != main ] || { docker tag "$image" "$kept" && docker push -q "$kept"; } # a branch has not passed yet
       - run: bash scripts/build-vmm.sh vmm 2>&1 | tee vmm-build.log; exit "${PIPESTATUS[0]}"
         shell: bash
+      - run: bash scripts/build-firmware.sh vmm
+        shell: bash
       - { uses: actions/upload-artifact@v4, with: { name: built, path: "vmm*" } }
   windows:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: [checks-1, checks-2, checks-amd-1, checks-amd-2, checks-amd-3, job-1, job-2, job-3, hunt-1, hunt-2, hunt-3] } }
+    strategy: { fail-fast: false, matrix: { run: [win11-1, win11-2, win11-3, win11-amd-1, win11-amd-2, win11-amd-3, win11-amd-4, checks-1, checks-amd-1, checks-amd-2, checks-amd-3] } }
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     steps:
@@ -49,7 +51,7 @@ jobs:
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
         if: steps.computer.outputs.wanted
-        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
+        env: { WINDOWS: "${{ startsWith(matrix.run, 'win11') && '11' || '2025' }}", POOL: "${{ startsWith(matrix.run, 'win11') && '80GiB' || '50GiB' }}", LONGEST: "${{ startsWith(matrix.run, 'win11') && '3600' || '1500' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
       - name: Keep the log at refs/logs/${{ matrix.run }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "${{ matrix.run }}"

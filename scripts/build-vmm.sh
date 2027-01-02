@@ -14,5 +14,12 @@ cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/
 git apply "$here/virtax/2-shadow-stack.patch"; git diff --stat
 cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | tail -4
 sudo chmod a+rw /dev/kvm; cargo test --locked -p virtax-vmm --lib x86_64 -- --ignored --nocapture 2>&1 | grep -E "^test |result|shadow|panicked"
-cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"
+
+# 3. A TPM: libtpms', built in with OpenSSL's ciphers, so that a worker needs neither.
+sudo apt-get install -y -qq autoconf automake libtool pkg-config gawk libssl-dev >/dev/null; mkdir "$work/tpms"; cd "$work"
+git clone -q --depth 1 --branch v0.10.1 https://github.com/stefanberger/libtpms; cd libtpms; [ "$(git rev-parse HEAD)" = 56c9f8b0b816391135f5a3112cb2feac4298caac ]
+(./autogen.sh --with-openssl --with-tpm2 --without-tpm1 --disable-shared --enable-static --with-pic CFLAGS=-O2 && make -j"$(nproc)") > "$to/libtpms.log" 2>&1 || { tail -30 "$to/libtpms.log"; exit 1; }
+cp src/.libs/libtpms.a "$(gcc -print-file-name=libcrypto.a)" "$work/tpms/"; export VIRTAX_LIBTPMS="$work/tpms"; cd "$work/virtax"
+git apply "$here/virtax/3-tpm.patch"; cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | grep -E "tpm|test result|FAILED|panicked"
+cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"; ldd "$to/virtax-vmm"
 sha256sum "$to"/*

@@ -28,5 +28,12 @@ Say ((sc.exe failure Sashcord reset= 60 actions= restart/1000/restart/1000/resta
 Set-Service w32time -StartupType Disabled
 # A screen, for who wants one: through `sashcord tunnel`. Windows' firewall stays shut to the network.
 Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' fDenyTSConnections 0
+if ((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').InstallationType -eq 'Client') {
+    # Windows 11 puts itself to sleep when nobody is at it, and updates and starts again when it likes.
+    powercfg /change standby-timeout-ac 0; powercfg /change monitor-timeout-ac 0
+    New-Item -Force 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' | Out-Null
+    Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' NoAutoUpdate 1 -Type DWord
+    Say "asked of it: $((Get-Tpm).TpmReady) for a ready TPM, $(Confirm-SecureBootUEFI) for Secure Boot, and $((Get-ItemProperty 'HKLM:\SYSTEM\Setup\LabConfig' -ErrorAction SilentlyContinue | Measure-Object).Count) checks turned off"
+}
 Say "READY $((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').ProductName)"
 $port.Close(); Stop-Computer -Force
