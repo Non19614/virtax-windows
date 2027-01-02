@@ -41,7 +41,7 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
    2. In your fork, open **Actions** and press "I understand my workflows, go ahead and enable them".
    3. Choose **For judges, one press** on the left, press **Run workflow**, and press it again in the box that opens.
 
-   On two free computers it installs Windows Server 2025 and Windows 11, shows that virtax as released does not start Windows, changes virtax, and runs the checks. I had this done from another account's fork on 2 January. Every check passed: Windows Server's in **42 minutes**, and Windows 11's in **107**, of which that computer took 76 to install it (on others it took 12 to 21). What it gave: [results/runs/fork-of-2-january](results/runs/fork-of-2-january). Or use [one command](#run-it) on a Linux server with KVM.
+   On two free computers it installs Windows Server 2025 and Windows 11, shows that virtax as released does not start Windows, changes virtax, and runs the checks. I did this from a fork in my other account on 2 January. Every check passed: Windows Server's in **42 minutes**, and Windows 11's in **107**, of which that computer took 76 to install it (on others it took 12 to 21). What it gave: [results/runs/fork-of-2-january](results/runs/fork-of-2-january). Or use [one command](#run-it) on a Linux server with KVM.
 
 | Judged on | Where it is met |
 |---|---|
