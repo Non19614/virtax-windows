@@ -1,0 +1,3 @@
+mch_f2d8bf4a213358d9b528 is paused
+mch_f2d8bf4a213358d9b528 said nothing
+awake after 18647 ms in mch_b381d68ceec42e718440, at try 2, its clock right to 6 ms

@@ -1,0 +1,2 @@
+  sleep 5: awake after 15870 ms, in mch_a8935802c7ca85203449, at try 2, its clock right to 6 ms (it was 29297 ms wrong)
+0 of 20 sleeps lost it (0 started again, 0 said nothing); the slowest wake took 16007 ms
