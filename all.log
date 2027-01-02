@@ -1,0 +1,396 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 7763 64-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  2 00:52 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  2 00:52 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  62 s, 1448 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  94 s, 2354 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  125 s, 3474 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  157 s, 4628 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  188 s, 4788 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  220 s, 4623 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  251 s, 4982 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,A8FFAE13-4E9F-4324-AD12-0E04EA2D7357,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  282 s, 5146 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,A8FFAE13-4E9F-4324-AD12-0E04EA2D7357,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  314 s, 4317 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,A8FFAE13-4E9F-4324-AD12-0E04EA2D7357,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,A8FFAE13-4E9F-4324-AD12-0E04EA2D7357,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,A8FFAE13-4E9F-4324-AD12-0E04EA2D7357,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,A8FFAE13-4E9F-4324-AD12-0E04EA2D7357,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,A8FFAE13-4E9F-4324-AD12-0E04EA2D7357,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+READY Windows Server 2025 Standard Evaluation
+4436524 -rw-r--r-- 1 runner runner 25769803776 Jan  2 00:58 windows.raw
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (463 s)
+/dev/root       145G   39G  106G  27% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.102)
+  ok: ingress-0 (runner@10.1.0.102)
+  ok: worker-0 (runner@10.1.0.102)
+  warning: runner@10.1.0.102: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.102:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.102 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.102...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.30_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.30_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 11.8 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 23.4 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.102...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.30 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.102:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (133 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+== R3 a small machine
+│ Waiting for the disk dsk_bba48e162866911f99bd…
+The disk dsk_bba48e162866911f99bd is ready.
+          ID: mch_c99270b2a1f92f3b9e8c
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_bba48e162866911f99bd
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+│ Waiting for the machine mch_c99270b2a1f92f3b9e8c to be running…
+          ID: mch_c99270b2a1f92f3b9e8c
+        Name: small
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_bba48e162866911f99bd
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.2  out: everything
+     Command: sleep 3600
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+small
+PASS    R3 a small machine ran a command: small
+
+== R4 a whole operating system, started through firmware
+│ Waiting for the disk dsk_ba7b62102302aae15fb5…
+The disk dsk_ba7b62102302aae15fb5 is ready.
+          ID: mch_9ee873bbe9c18bf072eb
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_ba7b62102302aae15fb5
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.3  out: everything
+
+│ Waiting for the machine mch_9ee873bbe9c18bf072eb to be running…
+          ID: mch_9ee873bbe9c18bf072eb
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_ba7b62102302aae15fb5
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.3  out: everything
+
+PASS    R4 Debian started by itself and asked for a login (13 s)
+;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.serv…e ext4 Metadata Check Snapshots...
+         Starting [0;1;39msystemd-logind.se…ice[0m - User Login Management...
+         Starting [0;1;39msystemd-user-sess…vice[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sess…ervice[0m - Permit User Sessions.
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0…rvice[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.serv…ine ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrade…0m - Unattended Upgrades Shutdown.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+         Starting [0;1;39msystemd-update-ut… Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-ut… - Record Runlevel Change in UTMP.
+
+Debian GNU/Linux 12 localhost ttyS0
+
+localhost login:           ID: mch_9ee873bbe9c18bf072eb
+        Name: whole
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 2 GiB of at most 2 GiB
+     Devices: boot  block  dsk_ba7b62102302aae15fb5
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.3  out: everything
+
+
+== W2 the image
+539 parts of the image hold something (30921 ms)
+written (184982 ms)
+the same on both sides: ee45577e40be846e0d123aaa96fed10cecfb66b276df841e68c708e8e9eedc34 (218331 ms)
+dsk_f54549b3feb7000dc41f  windows
+PASS    W2 the image is on a disk of virtax's
+
+== as released
+
+$ vx machine create $DISK --kind efi --name as-released --cpus 2 --memory 3G --net eth0=$net
+          [1mID[0m: [35mmch_965ca2686e504ccdd5d3[0m
+        [1mName[0m: as-released
+        [1mKind[0m: efi
+[1mArchitecture[0m: x86-64
+       [1mPhase[0m: stopped → running
+      [1mWorker[0m: worker-0
+  [1mProcessors[0m: 2 of at most 2
+      [1mMemory[0m: 3 GiB of at most 3 GiB
+     [1mDevices[0m: boot  block  dsk_f63db5fb1d0a29d8a3de
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.4  out: everything
+
+│ Waiting for the machine mch_965ca2686e504ccdd5d3 to be running…
+          ID: mch_965ca2686e504ccdd5d3
+        Name: as-released
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_f63db5fb1d0a29d8a3de
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.4  out: everything
+
+^[[34mM-bM-^TM-^B^[[0m Connected to the console of the machine; press Ctrl-] to leave^M
+^[[2J^[[001;001H^[[=3h^[[2J^[[001;001HBdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)^M
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)^M
+^[[1m^[[37m^[[40m^[[001;001H^[[2J^[[001;001H
+Script done on 2027-01-02 01:05:51+00:00 [COMMAND_EXIT_CODE="124"]
+
+$ sleep 120; sashcord exec as-released -- hostname
+sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord
+
+$ vx machine list
+[1mID[0m                        [1mNAME[0m           [1mKIND[0m  [1mPHASE[0m    [1mCPUS[0m  [1mMEMORY[0m  [1mWORKER[0m
+[35mmch_c99270b2a1f92f3b9e8c[0m  small          oci   stopped  1     1 GiB
+[35mmch_9ee873bbe9c18bf072eb[0m  whole          efi   stopped  2     2 GiB
+[35mmch_965ca2686e504ccdd5d3[0m  as-released    efi   running  2     3 GiB   worker-0
+[35mmch_07c66baf4716cf48d8fe[0m  sashcord-door  oci   running  1     1 GiB   worker-0
+
+== changed
+Stopping machine mch_965ca2686e504ccdd5d3
+│ Waiting for the machine mch_965ca2686e504ccdd5d3 to be stopped…
+          ID: mch_965ca2686e504ccdd5d3
+        Name: as-released
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_f63db5fb1d0a29d8a3de
+              eth0  net  net_06224c075042fe89b8c9  10.64.0.4  out: everything
+
+Stopping machine mch_07c66baf4716cf48d8fe
+│ Waiting for the machine mch_07c66baf4716cf48d8fe to be stopped…
+          ID: mch_07c66baf4716cf48d8fe
+        Name: sashcord-door
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_85d4ba871510ddb3fdcb
+              eth0  net  net_4a5fb803e6f4cf1ace9b  10.64.0.5  out: nothing
+     Command: nc -lk -p 7411 -e nc 10.64.255.200 80
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+every machine started here from now on runs on 2f2b452c630da86d610abeb7a89c319074452e7e339f704a807026323efccd17. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+$ time sashcord create windows build-1 --memory 3 --network $net
+mch_939a18593568a43fe9bb  build-1 answers after 17118 ms
+
+real	0m17.288s
+user	0m0.870s
+sys	0m0.116s
+PASS    one command started Windows
+
+$ sashcord exec build-1 -- powershell -NoProfile "(Get-CimInstance Win32_OperatingSystem).Caption; hostname; whoami"
+Microsoft Windows Server 2025 Standard Evaluation
+BUILD-1
+nt authority\system
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      2732 Services                   0      4,444 K
+
+$ sashcord template build-1 ready
+pnt_72920ab2ec5bc7c30497  ready is kept after 4911 ms
+
+$ time sashcord start ready test-1 test-2 test-3
+mch_9cdcb599b32b175718ed  test-2 answers under its own name after 23059 ms
+mch_01b3c731701a2dc8c1a7  test-3 answers under its own name after 24443 ms
+mch_b9c31037f3439d456cb0  test-1 answers under its own name after 24813 ms
+
+real	0m24.999s
+user	0m2.449s
+sys	0m0.326s
+
+$ for i in 1 2 3; do sashcord exec test-$i -- powershell -NoProfile "hostname; (Get-Process ping).Id"; done
+TEST-1
+2732
+TEST-2
+2732
+TEST-3
+2732
+
+$ sashcord sleep build-1; sleep 60; time sashcord wake build-1
+asleep after 862 ms
+awake after 1335 ms, its clock right to 35 ms (it was 61455 ms wrong)
+
+real	0m1.497s
+user	0m0.256s
+sys	0m0.056s
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      2732 Services                   0      4,428 K
+
+$ sashcord sleep build-1; node scripts/silence.mjs wake build-1
+asleep after 383 ms
+mch_939a18593568a43fe9bb is paused
+mch_939a18593568a43fe9bb said nothing
+awake after 17210 ms in mch_777645d61c484524024b, at try 2, its clock right to 7 ms
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      2732 Services                   0      4,428 K
+
+$ sashcord sleep build-1; AGAIN=1 node scripts/silence.mjs wake build-1
+asleep after 531 ms
+mch_777645d61c484524024b was started again from its disk
+mch_777645d61c484524024b answers, and is up for only 16 s
+awake after 26073 ms in mch_9bb8d06caf0dba6659d5, at try 2, its clock right to 7 ms
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      2732 Services                   0      4,428 K
+
+$ time sashcord run ready -- hostname
+RUN-MYDQ7GSY-UP
+(a Windows of its own ran this and is gone, 12106 ms in all)
+
+real	0m12.349s
+user	0m0.712s
+sys	0m0.094s
+
+$ sashcord metrics | grep -v "^#"
+sashcord_windows 2
+sashcord_clock_off_seconds{machine="mch_9bb8d06caf0dba6659d5",computer="BUILD-1"} -0.007
+sashcord_clock_off_seconds{machine="mch_d6571fc914249702dbc7",computer="RUN-MYDQ7GSY-UP"} -0.123
+sashcord_clock_corrections_total 7
+sashcord_put_back_total{what="copy",result="answered"} 4
+sashcord_put_back_total{what="wake",result="answered"} 3
+sashcord_put_back_total{what="wake",result="silent"} 2
+sashcord_recovered_total{what="wake"} 2
+sashcord_calls_total{kind="exec"} 10
+sashcord_calls_now 0
+PASS    the film's commands were written down
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (463 s)
+PASS    R2 virtax is installed, with its kernel module (133 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (13 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    one command started Windows
+PASS    the film's commands were written down

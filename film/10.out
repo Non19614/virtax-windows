@@ -1,0 +1,9 @@
+Script started on 2027-01-02 01:09:32+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/virtax-windows/virtax-windows'; sashcord sleep build-1; sleep 60; time sashcord wake build-1" <not executed on terminal>]
+asleep after 862 ms
+awake after 1335 ms, its clock right to 35 ms (it was 61455 ms wrong)
+
+real	0m1.497s
+user	0m0.256s
+sys	0m0.056s
+
+Script done on 2027-01-02 01:10:34+00:00 [COMMAND_EXIT_CODE="0"]

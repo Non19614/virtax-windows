@@ -1,0 +1,1 @@
+sashcord metrics | grep -v "^#"

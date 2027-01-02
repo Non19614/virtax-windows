@@ -1,0 +1,10 @@
+Script started on 2027-01-02 01:08:30+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/virtax-windows/virtax-windows'; time sashcord start ready test-1 test-2 test-3" <not executed on terminal>]
+mch_9cdcb599b32b175718ed  test-2 answers under its own name after 23059 ms
+mch_01b3c731701a2dc8c1a7  test-3 answers under its own name after 24443 ms
+mch_b9c31037f3439d456cb0  test-1 answers under its own name after 24813 ms
+
+real	0m24.999s
+user	0m2.449s
+sys	0m0.326s
+
+Script done on 2027-01-02 01:08:55+00:00 [COMMAND_EXIT_CODE="0"]
