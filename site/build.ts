@@ -57,7 +57,7 @@ const file = (path: string, name: string): string => `<a href="${REPO}/blob/main
 const HERO = `<section class="hero"><p class="label">WINDOWS ON VIRTAX</p><h1>Running Windows, copied in seconds.</h1>
 <p class="lead">As released, virtax does not start Windows. Sashcord changes that, and lets your code start it, copy it, put it to sleep and reach inside.</p>
 <div class="actions"><a class="button full" href="replay.html">Watch a real run</a><a class="button" href="${REPO}#run-it">Run it yourself</a></div>
-<div class="scene">${scene}<span class="fact hot" style="left:-10%;top:26%">A copy answers after <b>2.9 to 5.5 s</b></span><span class="fact" style="right:-6%;top:3%">Wakes without a fault <b>7,306 of 7,308</b></span><span class="fact" style="left:3%;bottom:9%">Running at once <b>10 of 10</b></span><span class="fact" style="right:0;bottom:13%">Its clock is right to <b>0.03 s</b></span></div></section>
+<div class="scene">${scene}<span class="fact hot" style="left:-10%;top:26%">A copy answers after <b>3.0 to 7.9 s</b></span><span class="fact" style="right:-6%;top:3%">Wakes without a fault <b>7,306 of 7,308</b></span><span class="fact" style="left:3%;bottom:9%">Ten running at once <b>on 5 of 6 computers</b></span><span class="fact" style="right:0;bottom:13%">Its clock is right to <b>0.06 s</b></span></div></section>
 <section class="proof"><p>virtax's own team confirmed both faults: that Windows <a href="https://github.com/boxd-sh/virtax/issues/3356">does not start</a>, and that it <a href="https://github.com/boxd-sh/virtax/issues/3274">crashes after a sleep</a>.</p><a href="measured.html">Every number, and where to check it</a></section>`;
 write(
   "index.html",
@@ -65,7 +65,7 @@ write(
   "Windows machines on virtax that your code can start, copy, put to sleep and reach into.",
   `HERO
 <section class="part"><h2>What your code can do with a Windows</h2><p>One command each, or one call from TypeScript. The times were measured on free GitHub computers.</p></section>
-<div class="pair">${cell(asleep, "Put it to sleep, and wake it", "After a minute away it is back in <b>0.7 to 1.0 s</b>. Its programs go on where they were, and its clock is put right.", "sashcord sleep build-1\nsashcord wake build-1")}${cell(once, "Use one once", "A Windows of its own runs your command, gives back the output and is removed: <b>11.7 to 20.0 s</b> in all.", "sashcord run ready -- hostname")}</div>
+<div class="pair">${cell(asleep, "Put it to sleep, and wake it", "After a minute away it is back in <b>0.6 to 1.4 s</b>. Its programs go on where they were, and its clock is put right.", "sashcord sleep build-1\nsashcord wake build-1")}${cell(once, "Use one once", "A Windows of its own runs your command, gives back the output and is removed: <b>11.4 to 21.8 s</b> in all.", "sashcord run ready -- hostname")}</div>
 <div class="pair">${cell(through, "Reach a program inside", "A website, a database or Windows' own screen opens at a port of your computer, while Windows' firewall stays shut.", "sashcord tunnel build-1 8080 13389:3389")}${cell(checked, "Know that it woke", "On AMD a wake could fall silent. With Sashcord's watch it went wrong <b>2 times in 7,308</b>. Sashcord notices, and starts a silent one again from the same save.", "sashcord metrics")}</div>
 <section class="part"><h2>What had to be mended first</h2><p>virtax's team has since confirmed the first two.</p></section>
 <div class="pair"><div class="cell"><h3>Windows did not start</h3><p>virtax did not show a machine the signs of Hyper-V that Windows looks for. Without them its kernel ends in a loop of a few instructions. My change shows them, and keeps KVM's own beside them for Linux.</p><p>${file("virtax/1-windows-starts.patch", "Read the change")}, or ${file("README.md#why-windows-did-not-start", "how I found it")}</p></div>
@@ -86,9 +86,8 @@ const inline = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, name: string, to: string) => `<a href="${to.startsWith("http") ? to : to.startsWith("#") ? `${REPO}${to}` : `${REPO}/blob/main/${to}`}">${name}</a>`);
 const rows = own.split("\n").filter((line) => line.startsWith("| ") && !line.startsWith("| Claim")).map((line) => line.slice(2, -2).split(" | ").map(inline));
 if (rows.length < 12 || rows.some((row) => row.length !== 3)) throw new Error("the README's table has changed");
-const checks = `<a href="${REPO}/tree/main/results/runs/53270345166">runs/53270345166</a>`;
+const checks = `<a href="${REPO}/tree/main/results/runs/53332639531">runs/53332639531</a>`;
 const shown = rows.map(([claim, measured, where]) => [claim, measured, /^[WD]\d+$/.test(where) ? `${where} in ${checks}` : where]);
-shown.push(["Ten running Windows at once on a computer with 16 GB", "10 of 10 answered, on each of four computers", `M2 in <a href="${REPO}/tree/${at53}/results/runs/53291013233">runs/53291013233</a>`]);
 const marks = `${REPO}/blob/${at53}/results/PASS-WINDOWS.md`;
 write(
   "measured.html",
@@ -97,8 +96,8 @@ write(
   `<section class="top"><h1>Every number, and where to check it</h1><p>Each row is from a real run on free GitHub computers, and links to what that run wrote. Each pass mark was written down before its run.</p></section>
 <div class="table"><table><thead><tr><th scope="col">What</th><th scope="col">Measured</th><th scope="col">Check it</th></tr></thead><tbody>${shown.map((row) => `<tr>${row.map((text) => `<td>${text}</td>`).join("")}</tr>`).join("\n")}</tbody></table></div>
 <section class="part"><h2>What failed</h2><p>I kept the failures beside the passes, in <a href="${marks}">the same file</a>.</p></section>
-<section class="fails"><ul><li><b>Moving a running Windows between two servers</b><span>Windows did not answer on the second server within 300 seconds, on two computers of two. A small Linux machine did move while it ran.</span></li>
-<li><b>Fifteen Windows at once</b><span>All 15 answered on one computer. On two older ones, 6 of 15 and 12 of 13 did. So I claim ten.</span></li>
+<section class="fails"><ul><li><b>Moving a running Windows between two servers</b><span>On the second server, itself a virtual machine, nothing more was heard from Windows on five computers of six. Moved back, it went on with its program and nothing lost. I do not know why yet.</span></li>
+<li><b>Many Windows at once</b><span>Ten of ten answered on five computers of six. On the sixth, which was slow at everything, all ten started and 4 still answered at the end. Fifteen answered on two computers, and not on two older ones.</span></li>
 <li><b>A long run with no Windows lost</b><span>One was lost in 3,672 wakes and copies. It froze after it had woken, and was saved frozen. The run was meant to go on to 10,000, and I ended it there.</span></li>
 <li><b>The first mending of silent wakes</b><span>It watched for a whole minute, and everything took 1.9 times as long. Watching for 250 ms costs nothing I can measure.</span></li></ul></section>`,
 );

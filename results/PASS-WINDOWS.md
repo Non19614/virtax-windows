@@ -486,6 +486,8 @@ A third computer passed T1 and T2 and had not reached T3 when this was written. 
 
 **M2 passed** on all four computers that ran it (run 53291013233, results in [runs/53291013233](runs/53291013233)). On two Intel Xeon 6975P-C in 56 and 59 seconds, on an AMD EPYC 9V74 in 113, and on an EPYC 7763 in 370. They used 5.7 to 8.0 GB of memory.
 
+**M2 FAILED in the full run on main** (run 53332639531, [many-1.txt](runs/53332639531/many-1.txt)), on an EPYC 9V74. All ten started and answered, one after another, in 287 seconds. Asked again at the end, **4 of 10 did**, with 5.5 GB of memory still free. That computer was slow: Windows took 34 minutes to install on it, and 6 to 9 on the four that ran the checks. Ten Windows share its 4 processors, and I think six were too slow to answer in time. I did not check whether they would have answered later. So ten hold on five computers of six, and not on every one.
+
 ## Shorter runs (written before the first of them)
 
 A run of everything took 17 to 41 minutes on each computer, after a build of 6 to 10. These marks are for the runs while something is being built. The full run on main still installs its own Windows in every job, and stays the proof.
@@ -502,6 +504,7 @@ If C1 or C2 fails, the image is not kept, and only Microsoft's two files are.
 ### What it gave
 
 - **C1 passed.** Windows Server 2025 is 4.18 GB, compressed in 17 to 22 s, and Windows 11 is **8.90 GB**, in 59 s. Both together are more than a free repository keeps, so one of them may have to be installed again.
+- **C1 FAILED for Windows 11 later the same day** (run 53332639531): that image came to **9.48 GB**. It had installed itself anew, and is not the same size each time. As the mark says, it was not kept. Runs on Windows 11 may have to install it.
 - **C2 passed for Windows 11**: installing took 713 and 810 s, and taking it from the cache 65 s. For Windows Server 13 to 28 s, where installing took 345 to 756.
 - **C3 passed.** The build job took 13 min 5 s, and 1 min 32 s with the hypervisor in the cache.
 - **C6** is how runs 69 to 73 were ended and started.
@@ -589,6 +592,16 @@ Run 53330414507, on two Intel Xeon 6975P-C ([runs/53330414507](runs/53330414507)
 
 The next run is on AMD computers only, where T2, T5 and T7 passed before. Nothing else changes, and the marks are the same.
 
+Run 53333900746 found one such computer, an EPYC 7763, and **T1 FAILED** there: the connection to the second server was lost while virtax was being installed on it ([runs/53333900746](runs/53333900746)).
+
+Run 53336480013, on two EPYC 7763 ([runs/53336480013](runs/53336480013)), where Linux on the second server now says that its clock is the processor's own:
+
+- **T5 passed on both**, after 44 and 40 seconds.
+- **T6 FAILED on both.** virtax moved the running Windows in 4.7 and 3.7 seconds, and on the second server nothing more was heard from it in more than six minutes. So **the guess about the clock is wrong**.
+- **T7 passed on both.** Moved back, it went on: the same program, the same connection with no word lost after 411 and 386 seconds of silence, its name, and its clock within 0.2 seconds.
+
+It is not the processors' features either: virtax looks at those before a move, and allowed this one. What is left is the second server itself, a virtual machine in a virtual machine, where Windows runs a third level down. I did not find out whether it stands still there or is only very slow. Two servers side by side would tell, and I do not have them. So this stops here, and **Sashcord does not claim that a running Windows can be moved.**
+
 ### What it gave (run 53311554986), and a wrong guess
 
 On an AMD EPYC 9V45, E5 passed after 187 seconds and two tries given up. Then a copy that was given 200 seconds answered after **32.6 seconds**, at its first try, and three copies that look for drivers only at home after 21.4, 29.6 and 28.7. So **E9's mark is met there, and its guess is wrong**: looking at home changed little. What Windows wrote down says where the time goes. Its new network card was there at once and was taken up 23 seconds later. In between it was busy with itself, as Windows 11 is in its first minutes: a survey of its programs, pictures and properties of its devices. The earlier the copy is taken, the longer it takes. So those tries were slow and not silent, and Sashcord gave up too soon.
@@ -649,6 +662,8 @@ Both had the watch in place. So S1 and S2 stand as they were measured, and what 
 Sashcord now asks a Windows whether it still answers before it puts it to sleep, and leaves one that does not as it is, with an error. That finds a frozen one sooner. It does not bring it back, and nothing here shows that it prevents a loss.
 
 - **D17** (written before its run on Windows) A Windows that is held still on purpose is asked to sleep. Sashcord refuses within 30 seconds and says why, and the machine is not hibernated. Once it runs again it answers, with the program that ran in it, and then it sleeps and wakes as before.
+
+**D17 passed** on all four computers of run 53332639531 ([runs/53332639531](runs/53332639531)): refused after 15.1 to 15.2 seconds and left paused. Let go, it slept and woke, and its program was still there. This is a Windows that I held still. None that froze by itself has come to it yet.
 
 ## What a review by AI found (2 January 2027)
 

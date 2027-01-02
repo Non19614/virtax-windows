@@ -1,0 +1,60 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 85G free,  AMD EPYC 7763 64-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 84 (53330414507), came back from the cache (12 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+PASS    T1 virtax runs on both, as one cluster
+PASS    T2 a small machine moved from worker-1 to worker-0 while it ran
+PASS    T5 Windows, made on worker-1, finished its start on worker-0 and answered (43595 ms)
+FAILED  T6 a running Windows moved from worker-0 to worker-1 in 4654 ms. Its program went on, a connection stayed open (21 words in a row, the longest gap 298 ms), and its name (sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord) and clock ( ms) are right
+PASS    T7 a running Windows moved from worker-1 to worker-0 in 8407 ms. Its program went on, a connection stayed open (145 words in a row, the longest gap 411227 ms), and its name (PC) and clock (160 ms) are right
+
+7.0.0-48-generic
+crw-rw---- 1 root kvm 10, 232 Jan  2 18:10 /dev/kvm
+model name	: AMD EPYC 7763 64-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:            6927         563        6151           4         451        6364
+its clock is tsc
+nvme
+
+== T5 Windows made on the second server, and moved to the first as it starts
+Worker worker-1 is draining.
+556 parts of the image hold something (33165 ms)
+written (207934 ms)
+the same on both sides: 9aea8925022cfbe157b8c6a89937f876afcd3930409257c515bc2a58f7599317 (241532 ms)
+dsk_84ac3a030d9375669787  windows
+Worker worker-1 serves again.
+Worker worker-0 is draining.
+│ Waiting for the machine mch_0e54c88797d9a0996e4c to be running…
+
+Worker worker-0 serves again.
+│ Moving machine mch_0e54c88797d9a0996e4c
+The machine mch_0e54c88797d9a0996e4c is on worker-0.
+mch_0e54c88797d9a0996e4c  pc answers after 43388 ms
+PASS    T5 Windows, made on worker-1, finished its start on worker-0 and answered (43595 ms)
+Ok.
+
+
+== T6 moved to the second server while it runs
+before: 73 14772
+│ Moving machine mch_0e54c88797d9a0996e4c
+The machine mch_0e54c88797d9a0996e4c is on worker-1.
+after: 93 19213
+on worker-1 after 4654 ms, and virtax's own answer was 0; 21 words in a row over one connection, the longest gap 298 ms; program sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord; name sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord; clock  ms off
+FAILED  T6 a running Windows moved from worker-0 to worker-1 in 4654 ms. Its program went on, a connection stayed open (21 words in a row, the longest gap 298 ms), and its name (sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord) and clock ( ms) are right
+
+== T7 and back
+before: 93 19213
+│ Moving machine mch_0e54c88797d9a0996e4c
+The machine mch_0e54c88797d9a0996e4c is on worker-0.
+after: 236 460313
+on worker-0 after 8407 ms, and virtax's own answer was 0; 145 words in a row over one connection, the longest gap 411227 ms; program PING; name PC; clock 160 ms off
+PASS    T7 a running Windows moved from worker-1 to worker-0 in 8407 ms. Its program went on, a connection stayed open (145 words in a row, the longest gap 411227 ms), and its name (PC) and clock (160 ms) are right
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 84 (53330414507), came back from the cache (12 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+PASS    T1 virtax runs on both, as one cluster
+PASS    T2 a small machine moved from worker-1 to worker-0 while it ran
+PASS    T5 Windows, made on worker-1, finished its start on worker-0 and answered (43595 ms)
+FAILED  T6 a running Windows moved from worker-0 to worker-1 in 4654 ms. Its program went on, a connection stayed open (21 words in a row, the longest gap 298 ms), and its name (sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord) and clock ( ms) are right
+PASS    T7 a running Windows moved from worker-1 to worker-0 in 8407 ms. Its program went on, a connection stayed open (145 words in a row, the longest gap 411227 ms), and its name (PC) and clock (160 ms) are right

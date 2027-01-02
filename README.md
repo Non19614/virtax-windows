@@ -33,7 +33,7 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 ## For judges
 
-1. **See it fail as released, and pass with the changes:** [a full run](https://github.com/Non19614/sashcord/actions/runs/53270345166), on Intel and on AMD. What it gave is kept in [results/runs](results/runs/53270345166).
+1. **See it fail as released, and pass with the changes:** [a full run](https://github.com/Non19614/sashcord/actions/runs/53332639531), on Intel and on AMD. What it gave is kept in [results/runs](results/runs/53332639531). One of its nine jobs is red: ten Windows at once did not hold on one computer ([below](#what-i-measured-and-where-to-check-it)).
 2. **Read the three changes to virtax:** [Windows starts](virtax/1-windows-starts.patch), [shadow stacks](virtax/2-shadow-stack.patch) and [a TPM](virtax/3-tpm.patch), and [why each was needed](#how-it-works).
 3. **Read what failed:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
 4. **Run it yourself:** [fork this repository](https://github.com/Non19614/sashcord/fork), open Actions in your fork and allow workflows there, choose "For judges, one press", and press "Run workflow". It needs no secret and no server. On two free computers it installs Windows Server 2025 and Windows 11, shows that virtax as released does not start Windows, changes virtax, and runs the checks. Or use [one command](#run-it) on a Linux server with KVM.
@@ -46,21 +46,22 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 ## What I measured, and where to check it
 
-Every row is from a real run on free GitHub computers. The rows with a W or a D are from one run, of 2 January 2027, and each other row names its own. That run was on an Intel Xeon 6975P-C and two AMD EPYC 9V45, whose whole results are in [results/runs/53270345166](results/runs/53270345166).
+Every row is from a real run on free GitHub computers. The rows with a W or a D are from one run, of 2 January 2027, and each other row names its own. That run was on an Intel Xeon 6975P-C, an AMD EPYC 9V45 and two EPYC 7763, whose whole results are in [results/runs/53332639531](results/runs/53332639531).
 
 | Claim | Measured | How to check |
 |---|---|---|
-| virtax as released does not start Windows | no answer in 120 s | W0 in [checks-2.txt](results/runs/53270345166/checks-2.txt) |
-| With my changes, one command starts it | Intel 15.0 s, AMD 21.3 and 22.2 s | W3 |
-| A copy of a running Windows answers under its own name. Keeping the template takes 8.5 to 11.1 s first, once | Intel 2.9 s, AMD 4.8 and 5.5 s | D3 |
-| Three copies at once | Intel 5.2 s, AMD 13.9 and 36.4 s | D7 |
-| One command in a Windows made for it and removed after it | Intel 14.4 s, AMD 11.7 and 20.0 s | D8 |
-| Awake after a minute's sleep, its clock right to 0.03 s | Intel 0.7 s, AMD 0.9 and 1.0 s | D4 |
-| 200 MB into Windows, and out | 1.3 to 1.4 s, and 1.0 to 1.2 s, the same bytes | D2 |
-| The same through a tunnel, out and in | 1.5 to 2.1 s, and 1.4 to 1.5 s, the same bytes. 50 connections at once, 50 right answers | D12 |
+| virtax as released does not start Windows | no answer in 120 s | W0 in [checks-1.txt](results/runs/53332639531/checks-1.txt) |
+| With my changes, one command starts it | Intel 13.6 s, AMD 18.8 to 21.6 s | W3 |
+| A copy of a running Windows answers under its own name. Keeping the template takes 0.6 to 2.7 s first, once | Intel 3.0 s, AMD 5.2 to 7.9 s | D3 |
+| Three copies at once | Intel 4.4 s, AMD 11.4 to 20.9 s | D7 |
+| One command in a Windows made for it and removed after it | Intel 11.4 s, AMD 17.7 to 21.8 s | D8 |
+| Awake after a minute's sleep, its clock right to 0.06 s | Intel 1.1 s, AMD 0.6 to 1.4 s | D4 |
+| 200 MB into Windows, and out | 1.5 to 2.7 s, and 1.0 to 2.1 s, the same bytes | D2 |
+| The same through a tunnel, out and in | 1.4 to 3.6 s, and 1.2 to 6.4 s, the same bytes. 50 connections at once, 50 right answers | D12 |
 | Windows' own screen, with its firewall shut | opened, and what was typed there was done | D13 |
+| A Windows that I held still on purpose is not put to sleep | refused after 15 s on each of four computers. Let go, it went on with its program | D17 |
 | Windows 11, ten copies one after another, each with its name, its TPM ready and the key in it | 10 of 10 at the first try on each of two computers, after 20 to 41 s | E10 in [runs/53318693973](results/runs/53318693973) |
-| Running Windows at once, of 2 GB each, on 4 processors and 16 GB | 15 of 15 on a newer computer, in 10 GB. 10 of 10 on each of five | [K1](results/runs/53310283847/many-1.txt), [M2](results/runs/53291013233) |
+| Running Windows at once, of 2 GB each, on 4 processors and 16 GB | 15 of 15 on a newer computer, in 10 GB. 10 of 10 on five of six. **On the sixth all ten started, and 4 still answered at the end** | [K1](results/runs/53310283847/many-1.txt), [M2](results/runs/53291013233), [M2, which FAILED](results/runs/53332639531/many-1.txt) |
 | The second change ends the crashes at a shadow stack (stop 0x50) on AMD | 25 of 99 sleeps crashed without it, 0 of 137 with it | [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
 | The watch makes silent wakes and copies rare on AMD. It does not end them | With it 2 faults in 7,308, without it 18 in 3,468. On and off in turn, on the same computers: 0 of 1,356 against 8 of 1,344, and 1.002 times as long | [S2](results/runs/53302383622), [S1](results/runs/53289971089), [L1, which FAILED](results/runs/53322398638), [G5](results/runs/53205977668) |
 | Without the watch, none is lost either | 1,593 wakes and 531 copies: 10 silent, all put back, 0 lost | G5 in [runs/53205977668](results/runs/53205977668) |
@@ -219,13 +220,13 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
-- **On AMD a wake or copy can still fall silent, or start again: 2 in 7,308 with the watch.** One was put back from the same save, as Sashcord does, and has a new id and a new address. **The other was lost.** It had woken and answered, froze in the seconds after, and was put to sleep frozen, so what was saved of it was silent at every try. Since then Sashcord is meant to refuse to put a Windows to sleep that has stopped answering. That has a test without Windows, and **was not yet tried on a real one**. It would tell you sooner, and not bring that Windows back. My mark for that run was that none is lost, and it [FAILED](results/PASS-WINDOWS.md#the-long-run-written-before-its-run). My computers were themselves virtual machines on Hyper-V, and I have not tried an AMD server of its own.
+- **On AMD a wake or copy can still fall silent, or start again: 2 in 7,308 with the watch.** One was put back from the same save, as Sashcord does, and has a new id and a new address. **The other was lost.** It had woken and answered, froze in the seconds after, and was put to sleep frozen, so what was saved of it was silent at every try. Since then Sashcord refuses to put a Windows to sleep that has stopped answering. I tried that on four computers with a Windows that **I held still on purpose**, and it refused after 15 seconds (D17). It has not yet met one that froze by itself. So it can tell you sooner, **it does not bring a frozen Windows back, and I have not shown that it prevents a loss**. My mark for that run was that none is lost, and it [FAILED](results/PASS-WINDOWS.md#the-long-run-written-before-its-run). My computers were themselves virtual machines on Hyper-V, and I have not tried an AMD server of its own.
 - **Only a wake or a copy through Sashcord is checked.** One by `vx machine wake`, or by virtax itself when a connection comes for a sleeping machine, is not.
 - **The TPM lives as long as its machine does.** What it holds is in memory and in virtax's saved states, and not on a disk. A machine that is stopped and started has a new, empty TPM, as if the chip had been changed: keys in it are gone, and BitLocker would ask for its recovery key. A copy has the keys its first one had, and no maker's certificate says the TPM is genuine, so it cannot prove itself to a service that asks.
 - **Secure Boot here stops what starts before Windows, and not Windows' own kernel.** The firmware keeps its keys in the machine's memory, without the processor mode that would guard them, and has them anew at each start.
 - **A saved state with a TPM needs the changed hypervisor.** One as released takes it, and leaves the TPM out without a word. virtax has a version number in its states for this. Raising it needs a change to its worker too, which I left.
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
-- **I tried Windows Server 2025 Core and Windows 11 Enterprise, both as evaluation versions, and nothing else.** One worker, nested inside a cloud machine. Moving a running Windows to another worker has [not passed its marks](results/PASS-WINDOWS.md#a-move-between-two-servers-the-other-way-round-written-before-its-first-run). virtax did move it, to a second server that is itself a virtual machine. On one computer it said nothing more there. On another its program, its name and an open connection went on, and its clock was 2.6 seconds off where the mark allowed 2.
+- **I tried Windows Server 2025 Core and Windows 11 Enterprise, both as evaluation versions, and nothing else.** One worker, nested inside a cloud machine. Moving a running Windows to another worker has [not passed its marks](results/PASS-WINDOWS.md#a-move-between-two-servers-the-other-way-round-written-before-its-first-run). My second server was itself a virtual machine, on the first one, since I have no two servers side by side. virtax moved a running Windows there in 2 to 5 seconds, and then nothing was heard from it, on five computers of six (on the sixth it went on, and its clock was 2.6 seconds off, where the mark allowed 2). Moved back, it went on each time I tried, on four computers: the same program, the right name and clock, and nothing lost on a connection that was open all along.
 - **Commands run as SYSTEM.** There is no choice of user yet.
 - **A name changed while Windows runs is not whole.** What asks for the computer's name gets the new one. A program that read it before keeps the old one, and Windows takes it fully at its next start.
 - **Copies share what Windows made at its first start**, such as its machine SID. Do not join copies to one domain.
