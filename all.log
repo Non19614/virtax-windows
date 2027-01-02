@@ -1,0 +1,177 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 87G free,  AMD EPYC 9V45 96-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  2 16:23 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  2 16:23 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  62 s, 2519 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  95 s, 4401 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  126 s, 4809 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  158 s, 5700 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,FFA68D5C-7D02-439C-8F8C-1AE9FF4D3DBA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  189 s, 6217 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,FFA68D5C-7D02-439C-8F8C-1AE9FF4D3DBA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,FFA68D5C-7D02-439C-8F8C-1AE9FF4D3DBA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,FFA68D5C-7D02-439C-8F8C-1AE9FF4D3DBA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,FFA68D5C-7D02-439C-8F8C-1AE9FF4D3DBA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,FFA68D5C-7D02-439C-8F8C-1AE9FF4D3DBA,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+READY Windows Server 2025 Standard Evaluation
+5522980 -rw-r--r-- 1 runner runner 25769803776 Jan  2 16:27 windows.raw
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (331 s)
+C1 passed: the image is 4722132841 bytes, compressed in 26 s, under 9 GB
+/dev/root       145G   40G  105G  28% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.1.30)
+  ok: ingress-0 (runner@10.1.1.30)
+  ok: worker-0 (runner@10.1.1.30)
+  warning: runner@10.1.1.30: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.1.30:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.1.30 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.1.30...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.30_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.30_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 6.5 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 10.4 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 16.2 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 21.5 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.1.30...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.30 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.1.30:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (201 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+== C1 KVM looks at the first moments of a wake
+Signing module /var/lib/dkms/sashcord-cr8-watch/1/build/cr8_watch.ko
+Installing /lib/modules/7.0.0-1024-azure/updates/dkms/cr8_watch.ko.zst
+Running depmod... done.
+KVM looks at the first 250 ms
+PASS    C1 the module is in place
+
+== W2 the image, onto a disk of virtax's
+546 parts of the image hold something (30267 ms)
+written (171215 ms)
+the same on both sides: 6b0026eb669b8448a277282a88cab282176b202a123b1123a5b62bb658d93251 (205113 ms)
+dsk_1a721a3160f06db34414  windows
+PASS    W2 the image is on a disk of virtax's
+every machine started here from now on runs on c8ec7b019291eac15bcf827e47a58168db38b3749cecc145b98655bbf8423b11. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+c8ec7b019291eac15bcf827e47a58168db38b3749cecc145b98655bbf8423b11 is wanted, and these run:
+      2 c8ec7b019291eac15bcf827e47a58168db38b3749cecc145b98655bbf8423b11
+PASS    H0 every hypervisor is ours
+
+== H1 sleeps and copies
+mch_08b4393ea62780fe5ee8  first answers after 26578 ms
+pnt_7516c441c9028f416bdf  ready is kept after 9897 ms
+Stopping machine mch_08b4393ea62780fe5ee8
+16:37:20 round 1: 9 wakes and 3 copies: 0 said nothing and were put back, 0 lost, 0 without their program
+16:38:58 round 2: 18 wakes and 6 copies: 0 said nothing and were put back, 0 lost, 0 without their program
+  wake 3: 3 said nothing, and was put back
+    mch_15e95b160c5dfc59eea6 said nothing, or had started again: another is put back from the same save
+    mch_cb9fea1058ee3374259d said nothing, or had started again: another is put back from the same save
+    mch_8fe745d165a56b5d90ac said nothing, or had started again: another is put back from the same save
+    sashcord: Windows said nothing in "k3-2", 3 times. What was saved is still there: pnt_db8f376d8ac6b7e4da76
+  wake 3: k3-2 LOST, it does not answer: sashcord: Windows said nothing in "k3-2", 3 times. What was saved is still there: pnt_db8f376d8ac6b7e4da76
+16:42:40 round 3: 27 wakes and 9 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:44:19 round 4: 36 wakes and 12 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:45:59 round 5: 45 wakes and 15 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:47:37 round 6: 54 wakes and 18 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:49:15 round 7: 63 wakes and 21 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:50:57 round 8: 72 wakes and 24 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:52:37 round 9: 81 wakes and 27 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:54:18 round 10: 90 wakes and 30 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:56:01 round 11: 99 wakes and 33 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:57:45 round 12: 108 wakes and 36 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+16:59:30 round 13: 117 wakes and 39 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:01:16 round 14: 126 wakes and 42 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:03:05 round 15: 135 wakes and 45 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:04:51 round 16: 144 wakes and 48 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:06:38 round 17: 153 wakes and 51 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:08:23 round 18: 162 wakes and 54 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:10:13 round 19: 171 wakes and 57 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:11:58 round 20: 180 wakes and 60 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:13:44 round 21: 189 wakes and 63 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:15:25 round 22: 198 wakes and 66 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:17:11 round 23: 207 wakes and 69 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:18:54 round 24: 216 wakes and 72 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:20:39 round 25: 225 wakes and 75 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:22:21 round 26: 234 wakes and 78 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:24:05 round 27: 243 wakes and 81 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:25:45 round 28: 252 wakes and 84 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:27:27 round 29: 261 wakes and 87 copies: 3 said nothing and were put back, 1 lost, 0 without their program
+17:29:11 round 30: 270 wakes and 90 copies: 3 said nothing and were put back, 1 lost, 0 without their program
