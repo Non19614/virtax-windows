@@ -1,0 +1,5 @@
+each in a new Windows, Python installed every time: 589.3 s, 13465 tests, failed files: none (parts: 173 s, 193.4 s, 110 s)
+prepared once: 44.9 s
+from the template, one after another: 493.6 s, 13465 tests, failed files: none (parts: 174.5 s, 194.1 s, 117 s)
+from the template, 3 at once: 219.5 s, 13465 tests, failed files: none (parts: 193.7 s, 212 s, 136.8 s)
+the same results each way

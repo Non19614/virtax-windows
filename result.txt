@@ -1,0 +1,10 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1021-aws
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (827 s)
+PASS    R2 virtax is installed, with its kernel module (181 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (12 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    J1 Python's installer is the one python.org names
+PASS    J1 the same tests gave the same results in new Windows machines, in copies one after another, and in copies at once
+PASS    J2 prepared once and run at once it was faster, the preparing counted: 44.9 s and 219.5 s against 589.3 s
+PASS    J3 the host service counts the Windows that answer, a wake that said nothing, and that it was put back
