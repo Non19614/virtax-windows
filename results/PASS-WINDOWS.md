@@ -424,6 +424,11 @@ What the TPM holds is in the machine's saved state, and so is the place its rand
 
 If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops there.
 
+### The first try (runs 53272949578 and 53283186437, 2 January 2027)
+
+- **E1 passed**, on an AMD EPYC 7763: Windows 11 Enterprise installed itself in 1,006 seconds. At its first start it says that its TPM is ready and Secure Boot is on, and that no check was turned off. The tries before it stopped at a page that asks for the country, which now has its answer.
+- **E2 FAILED.** Windows 11 fell over 14 seconds after its start on virtax. KVM gave up on it, at a fetch of an instruction from 0xc0000000, which is no memory. **E7 FAILED** with it: Windows Server 2025 fell over at the same place, on three AMD computers, and had not without the third change.
+
 ## A running Windows, moved between two servers (written before its first run)
 
 virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.

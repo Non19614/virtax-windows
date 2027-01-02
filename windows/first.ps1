@@ -17,6 +17,9 @@ Say ((bcdedit /ems '{current}' on) -join ' '); Say ((bcdedit /emssettings EMSPOR
 Say ((bcdedit /set '{current}' bootstatuspolicy ignoreallfailures) -join ' ')
 Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\TimeZoneInformation' RealTimeIsUniversal 1 -Type DWord
 powercfg /h off
+# With a TPM and Secure Boot, Windows starts Microsoft's own hypervisor under itself, to guard its memory. In a virtax machine that one
+# falls over as it starts (results/PASS-WINDOWS.md, E2), so Windows is told not to.
+Say ((bcdedit /set '{current}' hypervisorlaunchtype off) -join ' ')
 # Sashcord, built here by the compiler Windows brings, and started with Windows.
 New-Item -ItemType Directory -Force C:\Sashcord | Out-Null; Copy-Item "$cd\Sashcord.cs" C:\Sashcord\
 $net = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
