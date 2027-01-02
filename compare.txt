@@ -1,0 +1,1 @@
+10 Windows of 2 GB each on 4 processors and 15700 MB, in 56212 ms, with 7829 MB of memory used
