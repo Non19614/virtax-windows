@@ -514,6 +514,8 @@ First, the order in which a processor is put back. Cloud Hypervisor gives its re
 
 - **V1** `scripts/beside.sh`: Cloud Hypervisor 55.0 saves and restores the same Windows on AMD, at least **600** times over all computers. What is counted is how often nothing is heard from Windows within 20 seconds. At virtax's rate, 1 in 130, about 5 would be. **None** would say that the fault is in what virtax does. **Two or more** would say that it is below both, in KVM or in the Hyper-V under these computers. One says neither.
 
+**What it gave** (run 53313909311, results in [runs/53313909311](runs/53313909311)): on one AMD computer Cloud Hypervisor restored the same Windows **1,053 times, and once nothing was heard from it**. That Windows did not speak later either, and the next try from the same save did. By the mark, one says neither. So it is run again, with the same script and the same mark, counted from nothing.
+
 ## Memory, and KSM (written before its first run)
 
 - **K1** On one free computer, the most copies of one template that answer together, up to 15, and the memory they use, with Linux's KSM off and then on. This is a count and has no mark to pass. What I expect: no change, for KSM looks only at memory a program offers to it, and virtax's machines get theirs from virtax's own kernel module, where the copies of one point share its pages already.

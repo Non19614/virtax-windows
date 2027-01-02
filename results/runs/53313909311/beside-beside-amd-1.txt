@@ -1,10 +1,7 @@
 Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 86G free,  AMD EPYC 9V45 96-Core Processor
 cloud-hypervisor v55.0
-
 PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
 PASS    W1 Windows Server 2025, which installed itself in run 62 (53309990003), came back from the cache (28 s)
 PASS    V0 cloud-hypervisor v55.0 starts the same Windows, and its Sashcord calls (14426 ms)
-630 wakes: 1 silent, 0 of them called again later
-50 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
-80 s  W1 Windows Server 2025, which installed itself in run 62 (53
-105 s  V0 cloud-hypervisor v55.0 starts the same Windows, and its S
+PASS    V1 counted: 1053 wakes: 1 silent, 0 of them called again later
+1053 wakes: 1 silent, 0 of them called again later
