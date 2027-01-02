@@ -416,3 +416,9 @@ Each arm is tried on the AMD computers GitHub gives of nine, with `scripts/hunt.
 If an arm does not meet both, it FAILED, and Sashcord stays as it is.
 
 Two tries were stopped after minutes, to give their computers to other runs: in 516 wakes and copies with the watch, none was silent. From here only the arm of 250 ms is run, for longer on each computer. Its marks are the same.
+
+### What it gave (run 53289971089, results in [runs/53289971089](runs/53289971089))
+
+- **S1 passed.** 2280 wakes and copies on four AMD computers (two EPYC 9V74, one 7763, one 9V45), **none silent**, none lost and none without its program. At 1 in 130 about 17 would have been.
+- **S2 cannot be told from this.** Two computers of the same model, both with the watch, differed by a fifth between themselves. So it has to be seen on one computer. The next run has the watch on in every other round, and off in between:
+- **S2** (written before that run) On each computer the middle round with the watch is set against the middle round without it. Over all computers, the middle of those ratios is at most **1.05**.

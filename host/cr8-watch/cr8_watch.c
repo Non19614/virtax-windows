@@ -26,8 +26,14 @@ static unsigned int ms = 1000;
 module_param(ms, uint, 0644);
 MODULE_PARM_DESC(ms, "For how many milliseconds after a processor's thread began; 0 is for good");
 
+static bool off;
+module_param(off, bool, 0644);
+MODULE_PARM_DESC(off, "Look at none, to compare");
+
 static int look(struct kprobe *probe, struct pt_regs *regs)
 {
+	if (off)
+		return 0;
 	/* KVM calls it on the processor's own thread, which is as old as the run. */
 	if (ms && ktime_get_boottime_ns() - current->start_boottime > (u64)ms * NSEC_PER_MSEC)
 		return 0;
