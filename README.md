@@ -32,7 +32,7 @@ Every row is from a real run on free GitHub computers. The times are from one ru
 | virtax as released does not start Windows | no answer in 120 s | W0 in [checks-2.txt](results/runs/53270345166/checks-2.txt) |
 | With my changes, one command starts it | Intel 15.0 s, AMD 21.3 and 22.2 s | W3 |
 | A copy of a running Windows answers under its own name | Intel 2.9 s, AMD 4.8 and 5.5 s | D3 |
-| Three copies at once | Intel 5.2 s, AMD 13.9 and 36.4 s (one of those was silent, and was put back) | D7 |
+| Three copies at once | Intel 5.2 s, AMD 13.9 and 36.4 s | D7 |
 | One command in a Windows made for it and removed after it | Intel 14.4 s, AMD 11.7 and 20.0 s | D8 |
 | Awake after a minute's sleep, its clock right to 0.03 s | Intel 0.7 s, AMD 0.9 and 1.0 s | D4 |
 | 200 MB into Windows, and out | 1.3 to 1.4 s, and 1.0 to 1.2 s, the same bytes | D2 |
