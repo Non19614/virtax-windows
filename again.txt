@@ -1,0 +1,35 @@
+This server will do: Ubuntu 26.04.1 LTS, Linux 7.0.0-1024-azure, 4 processors, 16 GiB of memory, 77 GB free.
+
+[1/7] what the rest needs
+      there (3 s)
+
+[2/7] Sashcord itself
+      the command sashcord is in ~/.local/bin (4 s)
+
+[3/7] virtax, with Sashcord's host service
+      was there (0 s)
+
+[4/7] the changes to virtax that let Windows start, and give it a TPM
+      was there (0 s)
+
+[5/7] Windows Server 2025, installed with nobody at the keyboard
+      was there (0 s)
+
+[6/7] the image, onto a disk of virtax's
+      was there (0 s)
+
+[7/7] a Windows, to see that it works
+      mch_a6ed626b8451fde3e2a5  hello-1798910349 answers after 24954 ms
+      it says: Microsoft Windows Server 2025 Standard Evaluation on HELLO-179891034
+      asleep after 4904 ms
+      awake after 1817 ms, its clock right to 3 ms (it was 500 ms wrong)
+      it started, ran a command, slept, woke and is removed (41 s)
+
+Ready after 0 min 48 s. In a new terminal:
+
+  . /home/runner/sashcord-server/env.sh
+  sashcord create windows build-1
+  sashcord exec build-1 -- hostname
+  sashcord template build-1 ready
+  sashcord start ready test-1 test-2
+  sashcord help

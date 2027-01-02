@@ -1,0 +1,67 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Note: switching to '97eeb7b0901da9f7b5d98a2e6a5e8694978298e9'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+edk2 97eeb7b0901da9f7b5d98a2e6a5e8694978298e9
+Skipping submodule 'TcgTpmPkg/Library/TpmLib/TPM/external/wolfssl'
+INFO: reading raw edk2 varstore from /usr/share/OVMF/OVMF_VARS_4M.fd
+INFO: var store range: 0x64 -> 0x40000
+INFO: create variable PK
+INFO: clear PK sigdb
+INFO: add PK cert file /home/runner/work/sashcord/sashcord/firmware/platform-key.pem
+INFO: create variable KEK
+INFO: clear KEK sigdb
+INFO: add KEK cert file /home/runner/work/sashcord/sashcord/firmware/platform-key.pem
+INFO: add KEK cert resource microsoft.com/ms-kek-2011
+INFO: add KEK cert resource microsoft.com/ms-kek-2023
+INFO: add dummy dbx entry
+INFO: create variable dbx
+INFO: create variable db
+INFO: add db cert resource microsoft.com/windows-2011
+INFO: add db cert resource microsoft.com/windows-2023
+INFO: add db cert resource microsoft.com/ms-uefi-2011
+INFO: add db cert resource microsoft.com/ms-uefi-2023
+INFO: add db cert resource microsoft.com/ms-uefi-rom-2023
+INFO: create variable SecureBootEnable
+INFO: set variable SecureBootEnable: True
+INFO: create variable CustomMode
+INFO: set variable CustomMode: False
+INFO: writing raw edk2 varstore to /home/runner/sashcord-server/vmm/vars.fd
+ OvmfPkg/CloudHv/CloudHvDefines.fdf.inc | 4 ++--
+ OvmfPkg/CloudHv/CloudHvX64.dsc         | 3 ++-
+ OvmfPkg/CloudHv/CloudHvX64.fdf         | 5 ++++-
+ 3 files changed, 8 insertions(+), 4 deletions(-)
+CrtWrapper.c: 1 asked, 1 freed
+CryptPkcs7VerifyCommon.c: 3 asked, 4 freed
+CryptX509.c: 2 asked, 3 freed
+CryptRsaBasic.c: 1 asked, 1 freed
+CryptHmac.c: 1 asked, 1 freed
+TimerWrapper.c: 1 asked, 0 freed
+tail: Broken pipe
+57b9c911f2f8de75c03518d38c19877a04aecd54125ab2894e4cf4a82682a01b  /home/runner/sashcord-server/vmm/CLOUDHV.fd

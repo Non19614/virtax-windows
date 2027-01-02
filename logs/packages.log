@@ -1,0 +1,6 @@
+E: Unable to locate package linux-modules-extra-7.0.0-1024-azure
+E: Couldn't find any package by glob 'linux-modules-extra-7.0.0-1024-azure'
+E: Couldn't find any package by regex 'linux-modules-extra-7.0.0-1024-azure'
+this kernel has no extra modules
+v22.24.0
+cargo 1.101.0 (6b5fa4792 2026-12-16)

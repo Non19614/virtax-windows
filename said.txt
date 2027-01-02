@@ -1,0 +1,85 @@
+This server will do: Ubuntu 26.04.1 LTS, Linux 7.0.0-1024-azure, 4 processors, 16 GiB of memory, 117 GB free.
+
+[1/7] what the rest needs
+      there (18 s)
+
+[2/7] Sashcord itself
+      the command sashcord is in ~/.local/bin (4 s)
+
+[3/7] virtax, with Sashcord's host service
+      still at it: virtax-install: adding worker node 'worker-0' on runner@10.1.0.134...
+      still at it: virtax-install: adding worker node 'worker-0' on runner@10.1.0.134...
+      still at it:   worker 'worker-0' writes its put-away file once before it is ready
+      still at it:   worker 'worker-0' writes its put-away file once before it is ready: 11.8 of 24 GiB
+      still at it: Installing vx 0.1.30 (linux-x86_64)...
+      virtax 0.1.30 runs here (152 s)
+
+[4/7] the changes to virtax that let Windows start, and give it a TPM
+      still at it:    Compiling regex-automata v0.4.19
+      still at it:    Compiling serde_derive v1.0.229
+      still at it:    Compiling clap_lex v1.1.2
+      still at it:    Compiling vm-superio v0.8.2
+      still at it:    Compiling vm-superio v0.8.2
+      still at it:    Compiling vm-superio v0.8.2
+      still at it:  4 files changed, 194 insertions(+), 2 deletions(-)
+      still at it:  4 files changed, 194 insertions(+), 2 deletions(-)
+      still at it:  4 files changed, 194 insertions(+), 2 deletions(-)
+      still at it:  4 files changed, 194 insertions(+), 2 deletions(-)
+      still at it: 
+      still at it: -rw-r--r-- 1 runner runner  1105336 Jan  2 17:00 libtpms.a
+      still at it:    Compiling virtax-vmm v0.0.0 (/home/runner/sashcord-server/build/tmp.gOJY4pVQoj/virtax/worker/vmm)
+      still at it:    Compiling virtax-vmm v0.0.0 (/home/runner/sashcord-server/build/tmp.gOJY4pVQoj/virtax/worker/vmm)
+      still at it:    Compiling virtax-vmm v0.0.0 (/home/runner/sashcord-server/build/tmp.gOJY4pVQoj/virtax/worker/vmm)
+      still at it: edk2 97eeb7b0901da9f7b5d98a2e6a5e8694978298e9
+      still at it: edk2 97eeb7b0901da9f7b5d98a2e6a5e8694978298e9
+      still at it: INFO: writing raw edk2 varstore to /home/runner/sashcord-server/vmm/vars.fd
+      still at it: TimerWrapper.c: 1 asked, 0 freed
+      still at it: TimerWrapper.c: 1 asked, 0 freed
+      still at it: TimerWrapper.c: 1 asked, 0 freed
+      still at it: TimerWrapper.c: 1 asked, 0 freed
+      built, tested on this server's KVM, and in place (715 s)
+
+[5/7] Windows Server 2025, installed with nobody at the keyboard
+      still at it: getting Windows 2025 from Microsoft, and the drivers
+      still at it: getting Windows 2025 from Microsoft, and the drivers
+      still at it: installing
+      still at it: installing
+      still at it:   62 s, 1159 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2
+      still at it:   94 s, 1987 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2
+      still at it:   125 s, 2925 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x
+      still at it:   157 s, 4097 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x
+      still at it:   157 s, 4097 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x
+      still at it:   188 s, 4681 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x
+      still at it:   219 s, 4865 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x
+      still at it:   251 s, 5479 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1452533B-592D-498B-BE
+      still at it:   282 s, 5292 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1452533B-592D-498B-BE
+      still at it:   314 s, 5693 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,1452533B-592D-498B-BE
+      still at it:   345 s, 4851 MB written, Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added succ
+      installed. The administrator's password is in /home/runner/sashcord-server/windows/administrator.txt (459 s)
+
+[6/7] the image, onto a disk of virtax's
+      still at it: 
+      still at it: 516 parts of the image hold something (33021 ms)
+      still at it: 516 parts of the image hold something (33021 ms)
+      still at it: 516 parts of the image hold something (33021 ms)
+      still at it: 516 parts of the image hold something (33021 ms)
+      still at it: 516 parts of the image hold something (33021 ms)
+      still at it: written (207404 ms)
+      still at it: written (207404 ms)
+      there, and the same on both sides (247 s)
+
+[7/7] a Windows, to see that it works
+      mch_3ee2144af3530c2adb80  hello-1798910304 answers after 23087 ms
+      it says: Microsoft Windows Server 2025 Standard Evaluation on HELLO-179891030
+      asleep after 5025 ms
+      awake after 1416 ms, its clock right to 4 ms (it was 5551 ms wrong)
+      it started, ran a command, slept, woke and is removed (37 s)
+
+Ready after 27 min 19 s. In a new terminal:
+
+  . /home/runner/sashcord-server/env.sh
+  sashcord create windows build-1
+  sashcord exec build-1 -- hostname
+  sashcord template build-1 ready
+  sashcord start ready test-1 test-2
+  sashcord help

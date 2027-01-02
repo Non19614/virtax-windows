@@ -1,0 +1,6 @@
+
+added 37 packages in 2s
+
+> sashcord@0.2.0 build
+> tsc -p tsconfig.build.json
+
