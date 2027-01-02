@@ -1,10 +1,10 @@
 # For judges: fork this repository, open Actions, choose this workflow and press "Run workflow". It needs no secret and no server.
-# On one free computer it installs virtax and Windows, shows that virtax as released does not start it, changes virtax, and runs every
-# check in the README. The results are on the run's own page, under the job's name. It takes about an hour.
+# On two free computers it installs virtax and Windows (Server 2025 on one, 11 on the other), shows that virtax as released does not start it, changes virtax, and runs the
+# checks. The results are on the run's own page, under each job's name.
 name: For judges, one press
 on: { workflow_dispatch: }
 permissions: { contents: write, packages: write }
 jobs:
   sashcord:
     uses: ./.github/workflows/runner.yml
-    with: { runs: '["checks-1"]' }
+    with: { runs: '["checks-1", "win11-1"]' }
