@@ -88,6 +88,16 @@ Windows said why itself: stop code 0x50, at address -8, by an access to a shadow
 
 **I ran into this crash with Sashcord and fixed it in [d227acb](https://github.com/Non19614/sashcord/commit/d227acb), on 31 December 2026 at 21:57 UTC.** [Issue #3274](https://github.com/boxd-sh/virtax/issues/3274), opened by somebody else at 22:21 UTC the same day, points to this fix, and virtax's team confirmed the fault there.
 
+### Windows 11: a TPM and Secure Boot
+
+Windows 11 asks for both, and virtax has neither. Its own comparison with VMware names ["Windows 11 guests with a virtual TPM"](https://virtax.dev/blog/virtax-vs-vmware/) as a reason to take vSphere.
+
+- **The TPM is inside the hypervisor** ([virtax/3-tpm.patch](virtax/3-tpm.patch)), and not a program beside each machine. So what it holds is simply a part of the machine's saved state, and goes into a sleep, a point, a copy and a move with no more work.
+- **Copies must not share their luck.** Where a TPM's random numbers come from is in its state too. Two copies of one machine drew the same numbers, and would have made the same keys. Now the host stirs its own into each at every restore. Take that line out, and the patch's own test fails.
+- **The firmware** is the one virtax takes, at the same commit, with the TPM's part and Secure Boot turned on ([scripts/build-firmware.sh](scripts/build-firmware.sh)). It has Microsoft's keys, and they are there before the first thing is measured into the TPM.
+
+It took four tries. The firmware took its keys for its code, and ran off the end of memory. Then Windows crashed seconds after it had started: it renews Secure Boot's keys while it runs, and the firmware checked them with OpenSSL 3, which still held addresses from before Windows had moved it. Then `Get-Tpm` failed for want of one more table. All of it is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md).
+
 ### How your code reaches into Windows
 
 ```

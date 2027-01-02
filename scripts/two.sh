@@ -9,12 +9,12 @@ part "T0 a second server, and storage both reach"
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server qemu-system-x86 cloud-image-utils qemu-utils >/dev/null; for p in headers modules-extra; do sudo apt-get install -y -qq "linux-$p-$kernel" >/dev/null 2>&1; done; sudo systemctl start ssh
 sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip addr add $control/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up
 sudo sysctl -qw net.ipv4.ip_forward=1; sudo iptables -t nat -A POSTROUTING -s 192.168.77.0/24 ! -d 192.168.77.0/24 -j MASQUERADE; sudo iptables -I FORWARD -i two -j ACCEPT; sudo iptables -I FORWARD -o two -j ACCEPT; sudo iptables -I INPUT -i two -j ACCEPT
-truncate -s 60G /mnt/image/pool; loop=$(sudo losetup -f --show --direct-io=on /mnt/image/pool 2>/dev/null || sudo losetup -f --show /mnt/image/pool); nguid=5a5bc0fd000040008000000000000001
+truncate -s 256G /mnt/image/pool; loop=$(sudo losetup -f --show --direct-io=on /mnt/image/pool 2>/dev/null || sudo losetup -f --show /mnt/image/pool); nguid=5a5bc0fd000040008000000000000001
 sudo modprobe nvmet; sudo modprobe nvmet-tcp; sudo modprobe nvme-tcp; mountpoint -q /sys/kernel/config || sudo mount -t configfs none /sys/kernel/config
 sudo bash -ec 'c=/sys/kernel/config/nvmet; s=nqn.2027-01.sashcord:pool; mkdir -p $c/subsystems/$s/namespaces/1 $c/ports/1; echo 1 > $c/subsystems/$s/attr_allow_any_host; echo -n '"$loop"' > $c/subsystems/$s/namespaces/1/device_path
   echo '"$nguid"' > $c/subsystems/$s/namespaces/1/device_nguid; echo 1 > $c/subsystems/$s/namespaces/1/enable; echo tcp > $c/ports/1/addr_trtype; echo ipv4 > $c/ports/1/addr_adrfam; echo '"$here"' > $c/ports/1/addr_traddr; echo 4420 > $c/ports/1/addr_trsvcid; ln -s $c/subsystems/$s $c/ports/1/subsystems/$s'
 ss -Hltn | grep 4420; ok=$?
-curl -fsSL --retry 3 -o /mnt/image/second.img https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img; qemu-img resize -q /mnt/image/second.img 30G
+curl -fsSL --retry 3 -o /mnt/image/second.img https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img; qemu-img resize -q /mnt/image/second.img 90G # virtax keeps 20 GiB of a worker free
 cat > /tmp/user-data <<C
 #cloud-config
 hostname: second
