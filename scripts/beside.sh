@@ -9,9 +9,9 @@ sudo ip tuntap add ch0 mode tap user "$USER"; sudo ip addr add 10.64.0.1/16 dev 
 sudo dnsmasq --interface=ch0 --bind-interfaces --except-interface=lo --port=0 --dhcp-range=10.64.0.50,10.64.0.60,255.255.0.0,12h --pid-file=/tmp/dnsmasq.pid
 sudo node -e 'const fs=require("fs");require("http").createServer((q,s)=>{fs.appendFileSync("/tmp/calls",Date.now()+"\n");q.resume();q.on("end",()=>s.writeHead(503).end())}).listen(80,"10.64.255.200")' & sleep 1; sudo touch /tmp/calls; sudo chmod a+rw /tmp/calls
 calls() { awk -v t="$1" '$1 > t' /tmp/calls | wc -l; } # since a time
-heard() { local end=$(($(date +%s) + $2)); while [ "$(date +%s)" -lt "$end" ]; do [ "$(calls "$1")" -ge 3 ] && return 0; sleep 0.2; done; return 1; } # three calls after that time, within so many seconds
+heard() { local end=$(($(date +%s) + $2)); while [ "$(date +%s)" -lt "$end" ]; do [ "$(calls "$1")" -ge 3 ] && return 0; kill -0 $vmm 2>/dev/null || return 1; sleep 0.2; done; return 1; } # three calls after that time, within so many seconds
 api=/tmp/ch.sock; to=/dev/shm/saved; remote() { ./ch-remote-static --api-socket $api "$@"; }
-began=$(date +%s%3N); ./cloud-hypervisor-static --api-socket $api --kernel firmware.fd --disk path=windows.raw --cpus boot=2,kvm_hyperv=on --memory size=2G --net tap=ch0,mac=52:54:00:64:00:02 --serial "file=$OUT/console.txt" --console off > "$OUT/ch.log" 2>&1 & vmm=$!
+began=$(date +%s%3N); ./cloud-hypervisor-static --api-socket $api --kernel firmware.fd --disk path=windows.raw,image_type=raw --cpus boot=2,kvm_hyperv=on --memory size=2G --net tap=ch0,mac=52:54:00:64:00:02 --serial "file=$OUT/console.txt" --console off > "$OUT/ch.log" 2>&1 & vmm=$!
 heard "$began" 300; ok=$?; say $ok "V0 $(./cloud-hypervisor-static --version) starts the same Windows, and its Sashcord calls ($(($(date +%s%3N) - began)) ms)"; [ $ok = 0 ] || { tail -20 "$OUT/ch.log"; exit; }; sleep 30
 
 part "V1 asleep and awake, over and over"
