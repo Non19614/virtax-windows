@@ -1,0 +1,77 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  INTEL(R) XEON(R) PLATINUM 8573C
+/sys/module/kvm_intel/parameters/nested:Y
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows 11 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  2 10:29 ./virtio.iso
+-rw-r--r-- 1 runner runner 8225329152 Jan  2 10:29 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38  ./windows.iso
+installing
+  62 s, 1011 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  94 s, 1662 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  126 s, 2978 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  159 s, 3599 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  190 s, 4676 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  221 s, 5507 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  253 s, 6944 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  286 s, 8360 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  317 s, 9157 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  348 s, 9854 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  380 s, 9949 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  413 s, 10032 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  444 s, 10043 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  475 s, 10154 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  507 s, 10586 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  540 s, 10115 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  571 s, 10208 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  602 s, 10219 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  635 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  666 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  698 s, 10208 MB written, [2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  729 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  762 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  793 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  825 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  856 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  889 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  920 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  951 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  983 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1015 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1047 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1078 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1110 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1142 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1174 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1205 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1238 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1269 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1300 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1332 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1364 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1396 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1427 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1459 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1491 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1523 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1554 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1585 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  1618 s, 10208 MB written, [2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001H
+  1650 s, 10208 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,439B1678-EB72-4DB5-A074-12602EA09DDC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
