@@ -443,6 +443,11 @@ If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops th
 - **E3 to E6 FAILED**, each at `Get-Tpm`, which ended with "an internal error". Windows' own `tpmtool` said of the same TPM that it is there, initialized, ready for storage and for attestation, and that its version of the Physical Presence Interface is empty. That is a table through which a system asks its firmware to do something with the TPM at the next start, and `Get-Tpm` asks it first. The machine had none. It now has one, which says that this firmware does none of it.
 - **E7 FAILED** again, on one AMD computer in the fourth run (53299397887): the same stop, 0x1E, at a read of 0xBF7359E0, later than before. It was in `InternalAllocatePool`. EDK II's Mbed TLS for drivers that outlive the start has a pool of memory for that time, and does not use it in Mbed TLS itself and in five of its own files: they ask the firmware's allocator, which is gone by then. `firmware/runtime-memory.py` has them all use the pool.
 
+### The fourth try (run 53299397887), stopped for the change above
+
+- **E2 and E3 passed** on three AMD computers, two EPYC 7763 and a 9V45: `Get-Tpm` says present and ready, `Confirm-SecureBootUEFI` says true, and a key made by the Microsoft Platform Crypto Provider signs. **E4 passed** on the three: after a sleep the same key signs.
+- **E5 passed on one and FAILED on one.** On the first the copy was silent once, was put back, and then its key signed, and so did the first one's. On the second all three tries said nothing. That is far oftener than the 1 in 130 of Windows Server.
+
 ## A running Windows, moved between two servers (written before its first run)
 
 virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.
