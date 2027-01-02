@@ -1,0 +1,21 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (381 s)
+PASS    R2 virtax is installed, with its kernel module (212 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (12 s)
+PASS    W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address (224 s)
+PASS    W0 on the hypervisor as released, Windows does not start (no answer in 120221 ms)
+PASS    W3 one command started Windows on virtax with the change, and it answered Sashcord (21234 ms)
+PASS    D1 a command runs in Windows, which has its machine's name: nt authority\system on BUILD-1, Microsoft Windows Server 2025 Standard Evaluation
+PASS    D2 a file of 200 MB went into Windows in 1549 ms and came out in 1168 ms, the same
+PASS    D3 a copy of the running Windows has a name of its own and the first one's running program (kept in 11026 ms, copy ready after 6375 ms)
+PASS    D4 Windows slept, and woke with its program and the right time: awake after 1098 ms, its clock right to 13 ms (it was 61418 ms wrong)
+PASS    D9 a wake that was made to say nothing was put back with its program: awake after 16683 ms in mch_fad54e1d27a711c9c2c7, at try 2, its clock right to 7 ms
+PASS    D9 so was a copy: ready after 30951 ms in mch_9f4ac1794d4c246cdc54, at try 2
+PASS    D10 a wake after which Windows had started again was put back with its program: awake after 14980 ms in mch_e1432da733ca2687cbb9, at try 2, its clock right to 6 ms
+PASS    D5 Sashcord works in a Windows that can reach nothing else
+PASS    D6 another machine may not ask Sashcord for anything
+PASS    D7 three Windows machines from one template, each with its own name, after 18913 ms
+PASS    D8 one command ran in a Windows of its own, which is gone (17449 ms in all)
+PASS    W6 Debian still starts with the change
+PASS    W7 a program in Windows lived through twenty sleeps: 0 of 20 sleeps lost it (0 started again, 0 said nothing); the slowest wake took 1676 ms

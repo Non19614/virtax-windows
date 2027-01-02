@@ -1,0 +1,3 @@
+mch_fad54e1d27a711c9c2c7 was started again from its disk
+mch_fad54e1d27a711c9c2c7 answers, and is up for only 10 s
+awake after 14980 ms in mch_e1432da733ca2687cbb9, at try 2, its clock right to 6 ms
