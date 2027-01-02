@@ -1,0 +1,34 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 84G free,  AMD EPYC 9V45 96-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 76 (53321515235), came back from the cache (28 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+PASS    T1 virtax runs on both, as one cluster
+PASS    T2 a small machine moved from worker-1 to worker-0 while it ran
+PASS    T5 Windows, made on worker-1, finished its start on worker-0 and answered (34523 ms)
+FAILED  T6 a running Windows moved from worker-0 to worker-1 in 1869 ms. Its program went on, a connection stayed open (9 words in a row, the longest gap 283 ms), and its name (sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord) and clock ( ms) are right
+PASS    T7 a running Windows moved from worker-1 to worker-0 in 6093 ms. Its program went on, a connection stayed open (147 words in a row, the longest gap 355483 ms), and its name (PC) and clock (-53 ms) are right
+== T6 moved to the second server while it runs
+before: 74 14837
+│ Moving machine mch_8526fea6f1d502849f2a
+The machine mch_8526fea6f1d502849f2a is on worker-1.
+after: 82 16561
+on worker-1 after 1869 ms, and virtax's own answer was 0; 9 words in a row over one connection, the longest gap 283 ms; program sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord; name sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord; clock  ms off
+FAILED  T6 a running Windows moved from worker-0 to worker-1 in 1869 ms. Its program went on, a connection stayed open (9 words in a row, the longest gap 283 ms), and its name (sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord) and clock ( ms) are right
+
+== T7 and back
+before: 82 16561
+│ Moving machine mch_8526fea6f1d502849f2a
+The machine mch_8526fea6f1d502849f2a is on worker-0.
+after: 227 401637
+on worker-0 after 6093 ms, and virtax's own answer was 0; 147 words in a row over one connection, the longest gap 355483 ms; program PING; name PC; clock -53 ms off
+PASS    T7 a running Windows moved from worker-1 to worker-0 in 6093 ms. Its program went on, a connection stayed open (147 words in a row, the longest gap 355483 ms), and its name (PC) and clock (-53 ms) are right
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 76 (53321515235), came back from the cache (28 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+PASS    T1 virtax runs on both, as one cluster
+PASS    T2 a small machine moved from worker-1 to worker-0 while it ran
+PASS    T5 Windows, made on worker-1, finished its start on worker-0 and answered (34523 ms)
+FAILED  T6 a running Windows moved from worker-0 to worker-1 in 1869 ms. Its program went on, a connection stayed open (9 words in a row, the longest gap 283 ms), and its name (sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord) and clock ( ms) are right
+PASS    T7 a running Windows moved from worker-1 to worker-0 in 6093 ms. Its program went on, a connection stayed open (147 words in a row, the longest gap 355483 ms), and its name (PC) and clock (-53 ms) are right
+the long pause: after 82 16561, then 83 372044

@@ -22,10 +22,10 @@ users: [{ name: $user, sudo: "ALL=(ALL) NOPASSWD:ALL", shell: /bin/bash, ssh_aut
 C
 printf 'version: 2\nethernets: { a: { match: { macaddress: "52:54:00:77:00:02" }, set-name: eth0, addresses: [%s/24], routes: [{ to: default, via: %s }], nameservers: { addresses: [1.1.1.1] } } }\n' $there $here > /tmp/network
 echo "instance-id: second" > /tmp/meta-data; cloud-localds --network-config=/tmp/network /tmp/seed.iso /tmp/user-data /tmp/meta-data
-sudo qemu-system-x86_64 -name second -machine q35,accel=kvm -cpu host -smp 4 -m 7G -drive if=virtio,file=/mnt/image/second.img,cache=unsafe,discard=unmap -drive if=virtio,format=raw,file=/tmp/seed.iso \
+sudo qemu-system-x86_64 -name second -machine q35,accel=kvm -cpu host,migratable=off,+invtsc -smp 4 -m 7G -drive if=virtio,file=/mnt/image/second.img,cache=unsafe,discard=unmap -drive if=virtio,format=raw,file=/tmp/seed.iso \
   -netdev tap,id=n,ifname=two0,script=no,downscript=no -device virtio-net-pci,netdev=n,mac=52:54:00:77:00:02 -display none -serial "file:$OUT/second.txt" -daemonize
 for i in $(seq 90); do ssh-keyscan -H $there 2>/dev/null > /tmp/keys; [ -s /tmp/keys ] && break; sleep 2; done; { cat /tmp/keys; ssh-keyscan -H $here 2>/dev/null; ssh-keyscan -H $control 2>/dev/null; } >> ~/.ssh/known_hosts
-on 'cloud-init status --wait >/dev/null 2>&1; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; sudo apt-get update -qq; for p in headers modules-extra; do sudo apt-get install -y -qq linux-$p-$(uname -r) >/dev/null 2>&1; done; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
+on 'cloud-init status --wait >/dev/null 2>&1; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; echo "its clock is $(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)"; sudo apt-get update -qq; for p in headers modules-extra; do sudo apt-get install -y -qq linux-$p-$(uname -r) >/dev/null 2>&1; done; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
 grep -q '/dev/kvm' "$OUT/there.txt" || { tail -40 "$OUT/second.txt"; exit; }
 
 part "T1 one cluster of two servers"
