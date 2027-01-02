@@ -7,7 +7,12 @@ PASS    R3 a small machine ran a command: small
 PASS    R4 Debian started by itself and asked for a login (12 s)
 PASS    W2 the image is on a disk of virtax's
 PASS    H0 every hypervisor is ours
-423 wakes and 141 copies: 1 said nothing and were put back, 0 lost, 0 without their program
+PASS    H1 486 wakes and 162 copies: 3 said nothing and were put back, 0 lost, 0 without their program
+PASS    C1 KVM was made to look 2159502 times
+486 wakes and 162 copies: 3 said nothing and were put back, 0 lost, 0 without their program
+watch on: 324 wakes and copies, 0 silent, the middle round of 27 took 114089 ms
+watch off: 324 wakes and copies, 3 silent, the middle round of 27 took 113864 ms
+G3 virtax saw a hypervisor inside a machine 0 times
 # each round: watch, milliseconds, silent, wakes and copies
 on 109372 0 12
 off 110234 0 12
@@ -56,3 +61,10 @@ off 112113 0 12
 on 114159 0 12
 off 117787 0 12
 on 115198 0 12
+off 115617 0 12
+on 117543 0 12
+off 153595 2 12
+on 113994 0 12
+off 116032 0 12
+on 114543 0 12
+off 120668 0 12
