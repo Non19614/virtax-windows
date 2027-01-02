@@ -2,7 +2,7 @@
 
 **Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can start, copy while they run, put to sleep and reach into.** As released, virtax does not start Windows. I found out why and changed that, mended a second fault that crashed it after a sleep, gave it the TPM and Secure Boot that Windows 11 asks for, and built the tool to use it with.
 
-**[Watch a real run](https://non19614.github.io/sashcord/replay.html)** in your browser, or open [the site](https://non19614.github.io/sashcord/).
+**[Watch the demo](https://youtu.be/9oQ-w1TC488)** (2 min 40 s), [step through a real run](https://non19614.github.io/sashcord/replay.html) in your browser, or open [the site](https://non19614.github.io/sashcord/).
 
 ## What your code can do
 

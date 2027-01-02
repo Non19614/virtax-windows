@@ -56,7 +56,7 @@ const file = (path: string, name: string): string => `<a href="${REPO}/blob/main
 
 const HERO = `<section class="hero"><p class="label">WINDOWS ON VIRTAX</p><h1>Running Windows, copied in seconds.</h1>
 <p class="lead">As released, virtax does not start Windows. Sashcord changes that, and lets your code start it, copy it, put it to sleep and reach inside.</p>
-<div class="actions"><a class="button full" href="replay.html">Watch a real run</a><a class="button" href="${REPO}#run-it">Run it yourself</a></div>
+<div class="actions"><a class="button full" href="https://youtu.be/9oQ-w1TC488">Watch the demo</a><a class="button" href="replay.html">Step through a real run</a></div>
 <div class="scene">${scene}<span class="fact hot" style="left:-10%;top:26%">A copy answers after <b>3.0 to 7.9 s</b></span><span class="fact" style="right:-6%;top:3%">Wakes without a fault <b>7,306 of 7,308</b></span><span class="fact" style="left:3%;bottom:9%">Ten running at once <b>on 6 of 7 computers</b></span><span class="fact" style="right:0;bottom:13%">Its clock is right to <b>0.06 s</b></span></div></section>
 <section class="proof"><p>virtax's own team confirmed both faults: that Windows <a href="https://github.com/boxd-sh/virtax/issues/3356">does not start</a>, and that it <a href="https://github.com/boxd-sh/virtax/issues/3274">crashes after a sleep</a>.</p><a href="measured.html">Every number, and where to check it</a></section>`;
 write(
