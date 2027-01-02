@@ -383,3 +383,7 @@ It can be seen without knowing the cause. Windows says when it started. One that
 - **D10 passed** on all three computers, one with Intel and two with AMD: back with its program after 15 to 19 seconds. So did every other check, W and D.
 - **G5 passed.** 1,593 wakes and 531 copies on six AMD computers: 10 put back, **none lost and none without its program**.
 - The two AMD `checks` were cut off by their time limit after all of that, in F3, which takes the second change away to compare. Without it every try from the same save fails, so putting back does not help there, and the script waited long each time. F3 now ends at the first loss.
+
+### The last round (2 January 2027, run 53224393381)
+
+Every check, W0 to W7 and D1 to D10, passed to its end on three AMD computers: one EPYC 7763 and two EPYC 9V74. In F3, without the second change, Windows was lost at the first sleep on all three, and putting it back from that save did not help. So both changes are still needed on 0.1.30.

@@ -1,6 +1,6 @@
 {
   "name": "sashcord",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Windows machines on virtax that your code can use: run commands, move files, copy a running one, put it to sleep.",
   "license": "Apache-2.0",
   "type": "module",
