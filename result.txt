@@ -1,0 +1,8 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1021-aws
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (1906 s)
+PASS    R2 virtax is installed, with its kernel module (162 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (12 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is ours
+PASS    M2 10 Windows of 2 GB each on 4 processors and 15700 MB, in 59029 ms, with 7996 MB of memory used; 10 of them still answer under their own name, with the program of the first
