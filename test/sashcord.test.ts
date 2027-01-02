@@ -210,26 +210,17 @@ test("when either side leaves, the other is told", async () => {
   program.close();
 }, 15_000);
 
-test("a command that Windows restarted under ends with an error", async () => {
-  // The program that ran it is gone with the Windows before, so nobody else will ever say how it ended.
-  const cut = sashcord.exec(machine, ["sleep", "30"]);
-  cut.catch(() => {});
-  await Bun.sleep(1000);
-  await fetch(`http://127.0.0.1:${port}/me?computer=X&booted=2030-01-01T00:00:00Z&clock=${Date.now()}`);
-  expect(await Promise.race([cut.then(() => "it ended", (error: Error) => error.message), Bun.sleep(3000).then(() => "it still waits")])).toContain("started again");
-}, 10_000);
-
 test("a command as long as a whole script arrives whole", async () => {
   const long = "x".repeat(100_000);
   expect((await sashcord.exec(machine, ["sh", "-c", 'echo "${#1}"', "sh", long])).output).toBe("100000\n");
 });
 
-test("a command ends when Sashcord in Windows starts again, when its machine is stopped, and when nobody says that its time was up", async () => {
+test("a command ends when Windows or Sashcord in it starts again, when its machine is stopped, and when nobody says that its time was up", async () => {
   // A Windows that takes a command and never says how it ended.
   who["127.0.0.5"] = { id: "mch_5", name: "mute", kind: "efi" };
   const mute = "mch_5" as EfiMachine["id"];
   const say = (path: string): Promise<void> => new Promise((done, failed) => request({ host: "127.0.0.1", port, localAddress: "127.0.0.5", path }, (answer) => answer.resume().on("end", done)).on("error", failed).end());
-  const me = (run: string): Promise<void> => say(`/me?computer=MUTE&booted=2030-01-01T00:00:00Z&run=${run}&clock=${Date.now()}`);
+  const me = (run: string, year = 2030): Promise<void> => say(`/me?computer=MUTE&booted=${year}-01-01T00:00:00Z&run=${run}&clock=${Date.now()}`);
   const taken = async (options = {}): Promise<Promise<string>[]> => {
     await me("one");
     const how = sashcord.exec(mute, ["sleep", "60"], options).then(() => "it ended", (error: Error) => error.message);
@@ -239,6 +230,10 @@ test("a command ends when Sashcord in Windows starts again, when its machine is 
   const [first] = await taken();
   await me("two");
   expect(await first!).toContain("Sashcord in Windows started again");
+
+  const [restarted] = await taken();
+  await me("three", 2031);
+  expect(await restarted!).toBe("Windows started again before this ended");
 
   const [second] = await taken();
   who["127.0.0.1"] = { ...windows, phase: "stopped" } as Caller;
