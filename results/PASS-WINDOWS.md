@@ -424,6 +424,13 @@ What the TPM holds is in the machine's saved state, and so is the place its rand
 
 If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops there.
 
+### The first try (runs 53272949578 and 53283186437, 2 January 2027)
+
+- **E1 passed**, on an AMD EPYC 7763: Windows 11 Enterprise installed itself in 1,006 seconds. At its first start it says that its TPM is ready and Secure Boot is on, and that no check was turned off. The tries before it stopped at a page that asks for the country, which now has its answer.
+- **E2 FAILED.** Windows 11 fell over 14 seconds after its start on virtax. KVM gave up on it, at a fetch of an instruction from 0xc0000000, which is no memory. **E7 FAILED** with it: Windows Server 2025 fell over at the same place, on three AMD computers, and had not without the third change.
+
+**Why** (run 53285736413). My first idea was that Windows starts Microsoft's own hypervisor under itself once it has a TPM and Secure Boot. That was wrong. On three AMD computers, Windows Server started on virtax's own firmware, and on none of four built by `build-firmware.sh`: with both parts, with one of them, and with neither. The processor's registers were the same each time. The fault came before Windows: the firmware's first part looks for the next one by walking down from itself, and takes the first volume it meets. I had put the variables in between. They are now below both.
+
 ## A running Windows, moved between two servers (written before its first run)
 
 virtax's second server here is a virtual machine on the same free computer, and the storage both need is served by Linux itself (`scripts/two.sh`). So on that server Windows is three levels deep.
@@ -438,3 +445,15 @@ If Windows does not run on the second server, T3 FAILED, with what happened, and
 ## Many on one computer (written before its first run)
 
 - **M1** From one template, at least **6** running Windows of 2 GB each answer under their own name at once on one free computer with 4 processors and 16 GB, each with the program of the first. The most that do, the time and the memory used are written down.
+
+### What it gave (run 53285787648, results in [runs/53285787648](runs/53285787648))
+
+| | started, one after another | answered together at the end | time | memory used |
+|---|---|---|---|---|
+| AMD EPYC 9V45 | 15, when virtax had no more room to give | **15 of 15** | 246 s | 8.1 GB |
+| AMD EPYC 7763 | 15 | 6 of 15 | 860 s | 12.6 GB |
+| AMD EPYC 7763 | 13 | 12 of 13 | 843 s | 12.4 GB |
+
+**M1 passed on one computer and FAILED on two.** The check asks that every one that was started still answers, and there it did not. 13 to 15 are too many for 4 of those processors. So the next mark has a number of its own:
+
+- **M2** (written before its run) **Ten** running Windows of 2 GB each, 20 GB in all, on one free computer with 16 GB: all ten answer under their own name at the end, each with the program of the first, on **every** computer that runs it.
