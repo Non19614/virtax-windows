@@ -22,11 +22,12 @@ test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.
 if [ -n "${WINDOWS:-}" ]; then
   part "W1 a Windows image"
   began=$(date +%s); OUT="$OUT" bash "$HERE/scripts/build-image.sh" "$WINDOWS" /mnt/image 2>&1 | tee "$OUT/build.log"; ok=${PIPESTATUS[0]}
-  say "$ok" "W1 Windows Server $WINDOWS was installed by itself, and is ready ($(($(date +%s) - began)) s)"
+  say "$ok" "W1 Windows $([ "$WINDOWS" = 11 ] || echo "Server ")$WINDOWS was installed by itself, and is ready ($(($(date +%s) - began)) s)"
   [ "$ok" = 0 ] || exit
 fi
 
 rm -f /mnt/image/*.iso; df -h / | tail -1
+[ "${THEN:-}" = two ] && { . "$HERE/scripts/two.sh"; exit; }
 part "R2 virtax"
 card=$(ip route get 1.1.1.1 | grep -oP 'dev \K\S+'); at=$(ip route get 1.1.1.1 | grep -oP 'src \K\S+')
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server "linux-headers-$kernel" >/dev/null 2>&1 || echo "could not install the kernel's headers"
