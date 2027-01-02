@@ -1,0 +1,1 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1021-aws, 4 processors, 15 GiB, 111G free,  Intel(R) Xeon(R) 6975P-C

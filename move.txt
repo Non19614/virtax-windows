@@ -1,0 +1,5 @@
+│ Moving machine mch_e79664cd65f29360290d
+error: the operation was called off
+  machine: mch_e79664cd65f29360290d
+  doing: move
+  why: round 0 of the machine's memory did not reach worker-0: the other worker did not hold round 0: Invalid argument (os error 22)

@@ -1,0 +1,6 @@
+7.0.0-1021-aws
+crw-rw---- 1 root render 10, 232 Jan  2 15:10 /dev/kvm
+model name	: Intel(R) Xeon(R) 6975P-C
+               total        used        free      shared  buff/cache   available
+Mem:           15700        1439        4584          48       10060       14260
+nvme
