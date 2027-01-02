@@ -4,7 +4,7 @@
 name: Windows on virtax
 on:
   workflow_dispatch:
-    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, copies, server, tunnel, wake, beside, many, move, job, long] } }
+    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, copies, server, tunnel, wake, beside, many, move, job, long, film] } }
   workflow_call: { inputs: { runs: { type: string } } }
   push: { branches: [main], paths: [firmware/**, scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] }
 # A newer run of the same thing on the same branch ends the older one. Two different things may run beside each other.
@@ -25,6 +25,7 @@ jobs:
           case "$ONLY" in
             tpm) runs='["win11-1", "win11-amd-1"]' ;; copies) runs='["win11-copies-1", "win11-copies-2"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
             many) runs='["many-1"]' ;; move) runs='["two-1", "two-2"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
+            film) runs='["film-1", "film11-1"]' ;;
             long) runs="[$(for i in $(seq 40); do printf '"hunt-%s",' "$i"; done | sed 's/,$//')]" ;;
             *) runs='["win11-1", "win11-amd-1", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "job-1", "job-2", "many-1"]' ;;
           esac; echo "runs=${RUNS:-$runs}" >> "$GITHUB_OUTPUT"; echo "only=$ONLY" >> "$GITHUB_OUTPUT"
@@ -62,8 +63,8 @@ jobs:
     timeout-minutes: ${{ needs.build.outputs.only == 'long' && 220 || 150 }}
     env:
       ONLY: ${{ needs.build.outputs.only }}
-      WINDOWS: ${{ startsWith(matrix.run, 'win11') && '11' || '2025' }}
-      LONGEST: ${{ startsWith(matrix.run, 'win11') && '3600' || '1500' }}
+      WINDOWS: ${{ contains(matrix.run, '11') && !startsWith(matrix.run, 'hunt') && '11' || '2025' }}
+      LONGEST: ${{ startsWith(matrix.run, 'win11') && '3600' || startsWith(matrix.run, 'film11') && '3600' || '1500' }}
       MINUTES: ${{ needs.build.outputs.only == 'long' && '150' || '50' }}
       ARM: ${{ needs.build.outputs.only == 'all' && matrix.run || format('{0}-{1}', needs.build.outputs.only, matrix.run) }} # its log's name: a short run does not write over the full one's
       LOGS: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
@@ -96,7 +97,7 @@ jobs:
         with: { path: /mnt/kept, key: "${{ steps.kept.outputs.cache-primary-key }}" }
       - run: sudo rm -rf /mnt/kept/*; bash scripts/runner.sh
         if: steps.computer.outputs.wanted
-        env: { STAGE: rest, POOL: "${{ startsWith(matrix.run, 'win11') && '80GiB' || '50GiB' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'two') && 'two' || startsWith(matrix.run, 'beside') && 'beside' || startsWith(matrix.run, 'many') && 'many' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}" }
+        env: { STAGE: rest, POOL: "${{ (startsWith(matrix.run, 'win11') || startsWith(matrix.run, 'film11')) && '80GiB' || '50GiB' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'two') && 'two' || startsWith(matrix.run, 'beside') && 'beside' || startsWith(matrix.run, 'many') && 'many' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}" }
       - name: Keep the log at refs/logs/${{ env.ARM }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "$ARM"
