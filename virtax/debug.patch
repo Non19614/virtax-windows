@@ -1,0 +1,51 @@
+diff --git a/worker/vmm/src/vm/mod.rs b/worker/vmm/src/vm/mod.rs
+index 19986ef..cd76d8b 100644
+--- a/worker/vmm/src/vm/mod.rs
++++ b/worker/vmm/src/vm/mod.rs
+@@ -1343,6 +1343,7 @@ impl Built {
+         let presence = Arc::new(Presence::new(gate.clone(), hotplug.clone(), telling));
+         let clock = Arc::new(Mutex::new(arch::Clock::default()));
+         let timer = Arc::new(Mutex::new(arch::Timer::default()));
++        let _ = vcpu::GUEST.set(guest.clone());
+         let tpm = Arc::new(Mutex::new(arch::Tpm::default()));
+         let mut ports = Bus::default();
+         let mut mmio = Bus::default();
+diff --git a/worker/vmm/src/vm/vcpu.rs b/worker/vmm/src/vm/vcpu.rs
+index c341208..4cc4257 100644
+--- a/worker/vmm/src/vm/vcpu.rs
++++ b/worker/vmm/src/vm/vcpu.rs
+@@ -650,8 +650,33 @@ fn internal_error(vcpu: &mut VcpuFd) -> String {
+         .take(said.ndata as usize)
+         .map(|word| format!("{word:#018x}"))
+         .collect();
+-    format!("KVM internal error {}: {}", said.suberror, data.join(" "))
++    let mut text = format!("KVM internal error {}: {}", said.suberror, data.join(" "));
++    if let (Ok(regs), Ok(sregs)) = (vcpu.get_regs(), vcpu.get_sregs()) {
++        text += &format!(" REGS {regs:x?} CR0 {:x} CR3 {:x} CR4 {:x} EFER {:x} CS {:x?} IDT {:x?}", sregs.cr0, sregs.cr3, sregs.cr4, sregs.efer, sregs.cs, sregs.idt);
++        if let Some(memory) = GUEST.get() {
++            use vm_memory::Bytes;
++            let at = |gva: u64| vcpu.translate_gva(gva).ok().filter(|t| t.valid != 0).map(|t| t.physical_address);
++            let dump = |gva: u64, n: usize| -> String {
++                let mut bytes = vec![0u8; n];
++                match at(gva) {
++                    Some(gpa) if memory.read_slice(&mut bytes, vm_memory::GuestAddress(gpa)).is_ok() => format!("{gva:x}={gpa:x}:{}", bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()),
++                    _ => format!("{gva:x}=none"),
++                }
++            };
++            for i in 0..96u64 {
++                let slot = regs.rsp.wrapping_add(i * 8);
++                let mut word = [0u8; 8];
++                let Some(gpa) = at(slot) else { break };
++                if memory.read_slice(&mut word, vm_memory::GuestAddress(gpa)).is_err() { break }
++                let word = u64::from_le_bytes(word);
++                text += &format!("\nSTACK +{:x} {word:x}", i * 8);
++                if at(word).is_some() && word > 0x10000 { text += &format!(" CODE {}", dump(word.wrapping_sub(16), 48)); }
++            }
++        }
++    }
++    text
+ }
++pub static GUEST: std::sync::OnceLock<vm_memory::GuestMemoryMmap> = std::sync::OnceLock::new();
+ 
+ /// Finishes every access the processor had begun, running nothing more of
+ /// the machine: KVM completes an access only at the next KVM_RUN, and

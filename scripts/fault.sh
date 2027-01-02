@@ -1,7 +1,12 @@
-# Why does KVM give up on Windows with the third change? Its last moments, from a start that is recorded.
+# Which firmware does Windows fall over on, and where?
 . "$HERE/scripts/helpers.sh"
-sashcord load /mnt/image/windows.raw windows; use "$HERE/vmm/virtax-vmm"; T=/sys/kernel/tracing
-sudo sh -c "echo 0 > $T/tracing_on; echo > $T/trace; echo 65536 > $T/buffer_size_kb; for e in kvm_exit kvm_mmio kvm_emulate_insn kvm_page_fault kvm_inj_exception; do echo 1 > $T/events/kvm/\$e/enable; done; echo 1 > $T/tracing_on"
-sashcord create windows pc --memory 3 --network "$net"; ok=$?; sudo sh -c "echo 0 > $T/tracing_on; cat $T/trace" > /mnt/image/trace.txt
-grep -E "kvm_mmio|kvm_emulate_insn|kvm_inj_exc" /mnt/image/trace.txt | tail -400 > "$OUT/insn.txt"; tail -60 /mnt/image/trace.txt > "$OUT/last.txt"; grep -c . /mnt/image/trace.txt
-sudo journalctl -u 'virtax-*' --no-pager | grep -iE "internal error|the TPM" | cut -c1-900 | tee "$OUT/why.txt"; tail -25 "$OUT/insn.txt"; say $ok "it started"; whole=yes
+sashcord load /mnt/image/windows.raw windows
+tryone() { # name, hypervisor, firmware
+  for i in $(vx machine list | awk '/running/ {print $1}'); do vx machine stop "$i" --force; done; sleep 5
+  bash "$HERE/scripts/install-vmm.sh" "$2" ${3:+"$3"}; for i in $(seq 30); do vx node list 2>/dev/null | grep -q worker-0 && break; sleep 2; done
+  since=$(date +%T); timeout 90 node "$HERE/dist/sdk/cli.js" create windows "$1" --memory 3 --network "$net"; say $? "$1"; sleep 2
+  sudo journalctl -u 'virtax-*' --no-pager --since "$since" -o cat | grep -aE "internal error|STACK" -A100 | grep -aE "internal error|STACK" | cut -c1-3000 > "$OUT/why-$1.txt"; wc -l "$OUT/why-$1.txt"; }
+tryone stock "$HERE/vmm/virtax-vmm-debug"
+for f in none tpm sb; do tryone "$f" "$HERE/vmm/virtax-vmm-debug" "$HERE/vmm/CLOUDHV-$f.fd"; done
+tryone both "$HERE/vmm/virtax-vmm-debug" "$HERE/vmm/CLOUDHV.fd"
+cp "$HERE/vmm/vmm-efi.tgz" "$OUT/"; sudo cp $(sudo ls -t $(sudo find /run/virtax /var/log/virtax /var/lib/virtax -name "vmm*.log" 2>/dev/null) | head -3) "$OUT/" 2>/dev/null; sudo chmod a+r "$OUT"/*; whole=yes

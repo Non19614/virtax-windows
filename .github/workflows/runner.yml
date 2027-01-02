@@ -32,7 +32,7 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: '${{ fromJSON(inputs.runs || ''["win11-1", "win11-2", "win11-3", "win11-amd-1", "win11-amd-2", "win11-amd-3", "win11-amd-4", "checks-1", "checks-amd-1", "checks-amd-2", "checks-amd-3"]'') }}' } }
+    strategy: { fail-fast: false, matrix: { run: '${{ fromJSON(inputs.runs || ''["fault-1", "fault-2", "fault-3", "fault-4", "fault-5"]'') }}' } }
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     steps:

@@ -23,3 +23,7 @@ set +eu; . edksetup.sh >/dev/null; set -eu; make -s -C BaseTools -j"$(nproc)" >/
 OvmfPkg/build.sh -p OvmfPkg/CloudHv/CloudHvX64.dsc -a X64 -b "${BUILD:-RELEASE}" -n "$(nproc)" -D SECURE_BOOT_ENABLE=TRUE -D TPM2_ENABLE=TRUE -D TPM1_ENABLE=FALSE -D NETWORK_ENABLE=FALSE > "$to/firmware-build.log" 2>&1 || { tail -40 "$to/firmware-build.log"; exit 1; }
 cp "$(ls Build/CloudHvX64/*/FV/CLOUDHV.fd | head -1)" "$to/CLOUDHV.fd"
 cmp "$to/vars.fd" <(tail -c +$((0x348000 + 1)) "$to/CLOUDHV.fd" | head -c $((0x84000))); sha256sum "$to/CLOUDHV.fd"
+(cd Build/CloudHvX64/RELEASE_*/X64 && tar czf "$to/vmm-efi.tgz" $(find . -maxdepth 1 -name '*.efi'))
+for v in "tpm FALSE TRUE" "sb TRUE FALSE" "none FALSE FALSE"; do set -- $v
+  OvmfPkg/build.sh -p OvmfPkg/CloudHv/CloudHvX64.dsc -a X64 -b RELEASE -n "$(nproc)" -D SECURE_BOOT_ENABLE=$2 -D TPM2_ENABLE=$3 -D TPM1_ENABLE=FALSE -D NETWORK_ENABLE=FALSE > "$to/firmware-$1.log" 2>&1 || { tail -40 "$to/firmware-$1.log"; exit 1; }
+  cp Build/CloudHvX64/RELEASE_*/FV/CLOUDHV.fd "$to/CLOUDHV-$1.fd"; mkdir -p "$to/map"; done

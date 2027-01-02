@@ -22,4 +22,5 @@ git clone -q --depth 1 --branch v0.10.1 https://github.com/stefanberger/libtpms;
 cp src/.libs/libtpms.a "$(gcc -print-file-name=libcrypto.a)" "$work/tpms/"; export VIRTAX_LIBTPMS="$work/tpms"; cd "$work/virtax"
 git apply "$here/virtax/3-tpm.patch"; cargo test --locked -p virtax-vmm --lib x86_64 2>&1 | grep -E "tpm|test result|FAILED|panicked"
 cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/"; ldd "$to/virtax-vmm"
+git apply "$here/virtax/debug.patch"; cargo build --release --locked -p virtax-vmm; cp target/release/virtax-vmm "$to/virtax-vmm-debug"
 sha256sum "$to"/*
