@@ -1,0 +1,8 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (1986 s)
+PASS    R2 virtax is installed, with its kernel module (142 s)
+PASS    C1 the module is in place
+PASS    W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address (244 s)
+PASS    W3 one command started Windows on virtax with the change, and it answered Sashcord (23515 ms)
+PASS    D1 a command runs in Windows, which has its machine's name: nt authority\system on BUILD-1, Microsoft Windows Server 2025 Standard Evaluation
+PASS    D17 a Windows held still was refused its sleep after 15248 ms and left paused. It went on, slept and woke, and its program is still PING

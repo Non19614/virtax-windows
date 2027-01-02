@@ -1,0 +1,8 @@
+6 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
+1993 s  W1 Windows Server 2025 was installed by itself, and is ready
+2190 s  R2 virtax is installed, with its kernel module (142 s)
+2198 s  C1 the module is in place
+2443 s  W2 the whole image is on a disk of virtax's, byte for byte, 
+2498 s  W3 one command started Windows on virtax with the change, an
+2507 s  D1 a command runs in Windows, which has its machine's name: 
+2553 s  D17 a Windows held still was refused its sleep after 15248 m
