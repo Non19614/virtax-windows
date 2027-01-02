@@ -10,6 +10,7 @@ at() { echo "$(($(date +%s) - $(cat /tmp/began 2>/dev/null || date +%s))) s  $1"
 say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; at "${2:0:60}"; [ -z "${ARM:-}" ] || bash "$HERE/scripts/keep.sh" "$OUT" "$ARM" >/dev/null 2>&1 || true; }
 finish() {
   # A script that fell over on its way has passed nothing it did not reach.
+  [ ! -d /sys/module/cr8_watch ] || echo "KVM was made to look $(cat /sys/module/cr8_watch/parameters/asked) times" | tee -a "$OUT/compare.txt"
   [ -z "${WINDOWS:-}" ] || [ -n "${whole:-}${stopped:-}" ] || say 1 "the run did not reach its end"
   sudo journalctl -u 'virtax-*' --no-pager -n 6000 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
 trap finish EXIT
@@ -118,4 +119,5 @@ tail -c 1500 "$OUT/console.txt" | tr -d '\033'; vx machine get "$m"
 vx machine stop "$m" --force >/dev/null 2>&1
 fi
 
+if [ -n "${WINDOWS:-}" ] && grep -q AuthenticAMD /proc/cpuinfo; then part "C1 KVM looks at the first moments of a wake"; bash "$HERE/scripts/install-watch.sh" 2>&1 | tail -4; grep -q '^cr8_watch ' /proc/modules; say $? "C1 the module is in place"; fi
 [ -n "${WINDOWS:-}" ] && . "$HERE/scripts/${THEN:-windows}.sh"
