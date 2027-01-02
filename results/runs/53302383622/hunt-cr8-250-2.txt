@@ -1,0 +1,67 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 7763 64-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    C1 the module is loaded
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (417 s)
+PASS    R2 virtax is installed, with its kernel module (140 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (14 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is ours
+PASS    H1 459 wakes and 153 copies: 0 said nothing and were put back, 0 lost, 0 without their program
+PASS    C1 KVM was made to look 1720518 times
+459 wakes and 153 copies: 0 said nothing and were put back, 0 lost, 0 without their program
+watch on: 312 wakes and copies, 0 silent, the middle round of 26 took 121749 ms
+watch off: 300 wakes and copies, 0 silent, the middle round of 25 took 122481 ms
+G3 virtax saw a hypervisor inside a machine 0 times
+# each round: watch, milliseconds, silent, wakes and copies
+on 118732 0 12
+off 122481 0 12
+on 123872 0 12
+off 124432 0 12
+on 125733 0 12
+off 125266 0 12
+on 123227 0 12
+off 126074 0 12
+on 121749 0 12
+off 121157 0 12
+on 122231 0 12
+off 122490 0 12
+on 123459 0 12
+off 120875 0 12
+on 122549 0 12
+off 118731 0 12
+on 120709 0 12
+off 119980 0 12
+on 117892 0 12
+off 120890 0 12
+on 122261 0 12
+off 121068 0 12
+on 120931 0 12
+off 123096 0 12
+on 124631 0 12
+off 119249 0 12
+on 120140 0 12
+off 124709 0 12
+on 119513 0 12
+off 123562 0 12
+on 120929 0 12
+off 123888 0 12
+on 119869 0 12
+off 123150 0 12
+on 123515 0 12
+off 121966 0 12
+on 124276 0 12
+off 122180 0 12
+on 124832 0 12
+off 121789 0 12
+on 120960 0 12
+off 122956 0 12
+on 119913 0 12
+off 124574 0 12
+on 120944 0 12
+off 123581 0 12
+on 120664 0 12
+off 121757 0 12
+on 123075 0 12
+off 119902 0 12
+on 124875 0 12

@@ -499,6 +499,13 @@ A run of everything took 17 to 41 minutes on each computer, after a build of 6 t
 
 If C1 or C2 fails, the image is not kept, and only Microsoft's two files are.
 
+### What it gave
+
+- **C1 passed.** Windows Server 2025 is 4.18 GB, compressed in 17 to 22 s, and Windows 11 is **8.90 GB**, in 59 s. Both together are more than a free repository keeps, so one of them may have to be installed again.
+- **C2 passed for Windows 11**: installing took 713 and 810 s, and taking it from the cache 65 s. For Windows Server 13 to 28 s, where installing took 345 to 756.
+- **C3 passed.** The build job took 13 min 5 s, and 1 min 32 s with the hypervisor in the cache.
+- **C6** is how runs 69 to 73 were ended and started.
+
 ## The silent wake, beside Cloud Hypervisor (written before its first run)
 
 What stopped Windows from starting was found by running the same image in Cloud Hypervisor. The same question again: does the silent wake need virtax at all?
@@ -510,6 +517,8 @@ First, the order in which a processor is put back. Cloud Hypervisor gives its re
 ## Memory, and KSM (written before its first run)
 
 - **K1** On one free computer, the most copies of one template that answer together, up to 15, and the memory they use, with Linux's KSM off and then on. This is a count and has no mark to pass. What I expect: no change, for KSM looks only at memory a program offers to it, and virtax's machines get theirs from virtax's own kernel module, where the copies of one point share its pages already.
+
+**What it gave** (run 53310283847, results in [runs/53310283847](runs/53310283847)), on an Intel Xeon 6973P-C: with KSM off 15 of 15 answered together, in 10,179 MB. With KSM on 15 of 15, in 10,022 MB, and Linux said that it shared **0** pages. So KSM does nothing here, as expected, and Sashcord leaves it alone. 15 Windows of 2 GB, 30 GB in all, ran in 10 GB because the copies of one point share its pages in virtax's own kernel module.
 
 ## A move between two servers, again (written before its first run)
 
@@ -555,3 +564,50 @@ In run 53313858207 **E5 FAILED** on an AMD EPYC 7763: all three tries, of 30, 60
 Two things change. Sashcord's Windows 11 image no longer does that work (search index, survey, files read ahead, pictures of devices). And a template of Windows 11 says that its copies may take 150 seconds.
 
 - **E10** (written before its run) Ten copies of one Windows 11, one after another, on each computer: **ten answer at their first try**, each under its own name, with its TPM ready and the key in it.
+
+## The silent wake, with a short watch (written before its run)
+
+The module on the branch `tpr` has KVM look at each of Windows' writes to CR8 for the first 60 seconds after it is put back. None was silent with it, and everything took 1.9 times as long (C5 FAILED). The one Windows whose fault was recorded from its first instruction went wrong 77 ms after it. So here the module looks for 250 ms in one arm and for 1,000 ms in the other. To put the value back once, at the restore, would not help: the write that is lost comes after it.
+
+Each arm is tried on the AMD computers GitHub gives of nine, with `scripts/hunt.sh`, beside two without the module. In each arm:
+
+- **S1** At least 1,500 wakes and copies, **none silent**, none lost and none without its program. At the rate without it, 1 in 130, about 11 would be.
+- **S2** The middle round of sleeps and copies takes no more than 5% longer than without the module, on the same model of processor.
+
+If an arm does not meet both, it FAILED, and Sashcord stays as it is.
+
+Two tries were stopped after minutes, to give their computers to other runs: in 516 wakes and copies with the watch, none was silent. From here only the arm of 250 ms is run, for longer on each computer. Its marks are the same.
+
+### What it gave (run 53289971089, results in [runs/53289971089](runs/53289971089))
+
+- **S1 passed.** 2280 wakes and copies on four AMD computers (two EPYC 9V74, one 7763, one 9V45), **none silent**, none lost and none without its program. At 1 in 130 about 17 would have been.
+- **S2 cannot be told from this.** Two computers of the same model, both with the watch, differed by a fifth between themselves. So it has to be seen on one computer. The next run has the watch on in every other round, and off in between:
+- **S2** (written before that run) On each computer the middle round with the watch is set against the middle round without it. Over all computers, the middle of those ratios is at most **1.05**.
+
+### What it gave (run 53302383622, results in [runs/53302383622](runs/53302383622))
+
+| | rounds with and without | the middle round with the watch, against without | silent with | silent without |
+|---|---|---|---|---|
+| EPYC 7763 | 26 and 25 | 0.994 | 0 of 312 | 0 of 300 |
+| EPYC 9V45 | 32 and 32 | 1.002 | 0 of 384 | 4 of 384 |
+| EPYC 9V74 | 28 and 28 | 1.003 | 0 of 336 | 1 of 336 |
+| EPYC 9V74, read before its end | 23 and 22 | 1.010 | 0 of 276 | 1 of 264 |
+
+**S2 passed**, with a middle of 1.003 where the mark allows 1.05. I read it with four computers done or nearly so, and more were waiting. In this run none of 1,308 was silent with the watch, and 6 of 1,284 were without it. With the run before, **none of 3,588 was silent with it**, where about 20 would have been.
+
+So Sashcord now brings the watch along, for workers with AMD processors (`scripts/install-watch.sh`), and goes on checking every wake as before.
+
+What this does not prove: that I know whose fault it is. All of these computers are virtual machines on Hyper-V. The write that is lost may be lost in KVM, or under it.
+
+## The long run (written before its run)
+
+- **L1** At least **10,000** wakes and copies on AMD, over all computers GitHub gives, with everything as `setup.sh` installs it: **none lost, and none without its program**. How many were silent and put back is counted. With the watch I expect none.
+
+## What a review by AI found (2 January 2027)
+
+Three AI reviewers, one for each of the hackathon's points, read the repository without knowing it. I checked each fault at its source before I mended it. Among them:
+
+- A call waited for ever when Sashcord's own program in Windows was ended, or its machine was removed. Each now ends with its reason, and has a test.
+- A command longer than about 12,000 letters failed without a word. An exit code of 256 became 0. `run` left its Windows behind when it was cancelled. `copy` left a template behind.
+- In the changes to virtax: one bit told Windows to flush its own TLB by a call to the hypervisor, which is slower and was not meant. A TPM command that lied about its length turned the TPM off until the next start.
+- This README said too much in places: about moves, about what "every wake" means, and about which run a number came from.

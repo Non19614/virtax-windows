@@ -1,6 +1,6 @@
 # Sashcord
 
-**Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can use. As released, virtax does not start Windows. I found out why and changed that, found and mended a second fault that crashed it after a sleep, and built the tool to use it with.**
+**Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can use. As released, virtax does not start Windows. I found out why and changed that, mended a second fault that crashed it after a sleep, gave it the TPM and Secure Boot that Windows 11 asks for, and built the tool to use it with.**
 
 **[Watch a real run](https://non19614.github.io/sashcord/replay.html)** in your browser, or open [the site](https://non19614.github.io/sashcord/).
 
@@ -15,14 +15,14 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 **For judges, four steps:**
 
 1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53270345166): W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D15, on Intel and on AMD. Its results are kept in [results/runs](results/runs/53270345166).
-2. **Read the two changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch) and [2-shadow-stack.patch](virtax/2-shadow-stack.patch), and [why each was needed](#how-it-works).
+2. **Read the three changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch), [2-shadow-stack.patch](virtax/2-shadow-stack.patch) and [3-tpm.patch](virtax/3-tpm.patch), and [why each was needed](#how-it-works).
 3. **Read what failed on the way:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
 4. **Run it yourself:** fork this repository and start the workflow "Windows on virtax" (no secret, no server), or [one command](#run-it) on a Linux server with KVM.
 
 | Judged on | Where it is met |
 |---|---|
-| What it does with virtax | Two changes to virtax's hypervisor, and Sashcord on virtax's points, hibernation, host services and tunnels: [How it works](#how-it-works) |
-| How hard the problem is | Two faults that nothing reported, **both since confirmed by virtax's team** ([#3274](https://github.com/boxd-sh/virtax/issues/3274), [#3356](https://github.com/boxd-sh/virtax/issues/3356)), found from a hypervisor comparison and from Windows' own stop code: [Why Windows did not start](#why-windows-did-not-start), [Why it crashed after a sleep](#why-it-crashed-after-a-sleep) |
+| What it does with virtax | Two faults of its hypervisor mended and a TPM built into it, and Sashcord on virtax's points, hibernation, host services and tunnels: [How it works](#how-it-works) |
+| How hard the problem is | Two faults that nothing reported, **both since confirmed by virtax's team** ([#3274](https://github.com/boxd-sh/virtax/issues/3274), [#3356](https://github.com/boxd-sh/virtax/issues/3356)), found from a hypervisor comparison and from Windows' own stop code: [Why Windows did not start](#why-windows-did-not-start), [Why it crashed after a sleep](#why-it-crashed-after-a-sleep). And [a TPM whose copies do not share their keys](#windows-11-a-tpm-and-secure-boot), in firmware that had to be mended twice |
 | How well it is built | Pass marks written before each run, failures kept, a test added to virtax's own suite, counted runs: [What I measured](#what-i-measured-and-where-to-check-it), [Every wake is checked](#every-wake-is-checked) |
 
 ## What I measured, and where to check it
@@ -59,7 +59,7 @@ Every pass mark was written before its run, and the failures are still there: [r
 
 **On AMD, Windows crashed in 25 of 99 sleeps without the second change, and in none of 137 with it.** Every crash had the same stop code. Intel computers, which were given no shadow stacks, lost none either way.
 
-**On 0.1.30** both changes are still needed, and every check passes again with them, on AMD and on Intel.
+**On 0.1.30** the first two changes are still needed, and every check passes again with them, on AMD and on Intel.
 
 ### A real job: Python's own tests
 
@@ -94,10 +94,12 @@ Windows said why itself: stop code 0x50, at address -8, by an access to a shadow
 
 ### Windows 11: a TPM and Secure Boot
 
-Windows 11 asks for both, and virtax has neither. Its own comparison with VMware names ["Windows 11 guests with a virtual TPM"](https://virtax.dev/blog/virtax-vs-vmware/) as a reason to take vSphere.
+Windows 11 asks for both, and virtax has neither. **Windows 11 Enterprise now installs itself, with none of its own checks turned off, and runs on virtax**: its TPM is ready, Secure Boot is on, and a key that stays in the TPM still signs after a sleep, in a copy, and after Windows restarts itself (E1 to E6 in [PASS-WINDOWS.md](results/PASS-WINDOWS.md)).
 
-- **The TPM is inside the hypervisor** ([virtax/3-tpm.patch](virtax/3-tpm.patch)), and not a program beside each machine. So what it holds is simply a part of the machine's saved state, and goes into a sleep, a point, a copy and a move with no more work.
-- **Copies must not share their luck.** Where a TPM's random numbers come from is in its state too. Two copies of one machine drew the same numbers, and would have made the same keys. Now the host stirs its own into each at every restore. Take that line out, and the patch's own test fails.
+virtax's own comparison with VMware names ["Windows 11 guests with a virtual TPM"](https://virtax.dev/blog/virtax-vs-vmware/) as a reason to take vSphere.
+
+- **The TPM is inside the hypervisor** ([virtax/3-tpm.patch](virtax/3-tpm.patch)), and not a program beside each machine. So what it holds is simply a part of the machine's saved state, and goes into a sleep, a point and a copy with no more work.
+- **Copies must not share their luck.** Where a TPM's random numbers come from is in its state too. Two copies of one machine drew the same numbers, and would have made the same new keys. Now the host stirs its own into each at every restore. Take that line out, and the patch's own test fails.
 - **The firmware** is the one virtax takes, at the same commit, with the TPM's part and Secure Boot turned on ([scripts/build-firmware.sh](scripts/build-firmware.sh)). It has Microsoft's keys, and they are there before the first thing is measured into the TPM.
 
 It took four tries. The firmware took its keys for its code, and ran off the end of memory. Then Windows crashed seconds after it had started: it renews Secure Boot's keys while it runs, and the firmware checked them with OpenSSL 3, which still held addresses from before Windows had moved it. Then `Get-Tpm` failed for want of one more table. All of it is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md).
@@ -115,11 +117,13 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 - **A tunnel** goes the same way. The service in Windows connects to the program from the inside, and passes on what each side says. So a website, a database or Windows' own screen opens at a port of your computer, while Windows' firewall stays shut.
 - **The door** is a small machine that passes virtax's tunnel on to the host service. Only a machine of that name may ask for anything, and only who holds an API key can make one.
 
-### Every wake is checked
+### Every wake through Sashcord is checked
 
 On AMD, a Windows that is put back from its saved state now and then says nothing, or crashes and starts again without its programs ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows speaks under its own name with the right time. When nothing is heard for 10 seconds before that, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. It does the same when Windows answers but has been up for no longer than since it was put back, because then it started again. A new copy is checked the same way.
 
 On six AMD computers with virtax 0.1.30, **10 of 2,124 wakes and copies went wrong. All 10 were put back, none was lost, and each had the program that ran in it** ([G5](results/PASS-WINDOWS.md)). Two runs before that each found a hole, which I closed: a Windows that said one word and fell silent, and one that had started again and answered as if nothing had happened. When I made one say nothing on purpose, it was back after 12 to 15 seconds, and a copy after 31. One that I started again on purpose was back after 15 to 19.
+
+**The fault behind it has a mending too.** In a recording of a silent one, the clock's interrupt was given to Windows while it was holding interrupts back, 77 ms after it had been put back. On AMD, KVM looks at Windows' writes to the register that holds them back (CR8) only while an interrupt waits, and one such write had not arrived. A small kernel module ([host/cr8-watch](host/cr8-watch)) has KVM look at every one of them, for the first 250 ms of a processor that was put back. **None of 3,588 wakes and copies was silent with it. In the same run, with it off in every other round, 6 of 1,284 were.** It costs nothing I can measure: a round took 1.003 times as long. Looking for a whole minute had ended the silence too, and had made everything take 1.9 times as long, which is why I first left it out. `setup.sh` installs it on AMD servers ([S1 and S2](results/PASS-WINDOWS.md)).
 
 ### Is it healthy?
 
@@ -164,14 +168,15 @@ For the screen, open `127.0.0.1:13389` in any Remote Desktop program, as `Admini
 <details>
 <summary>On a virtax cluster you already have</summary>
 
-It has to be virtax 0.1.30 on x86-64, and you need Node 22.
+It has to be virtax 0.1.30 on x86-64, and you need Node 22 and [Rust](https://rustup.rs).
 
 ```bash
 git clone https://github.com/Non19614/sashcord && cd sashcord && npm ci && npm run build && npm link
 
 # 1. The change to virtax. Build it, then run install-vmm.sh on each worker while nothing runs there.
-bash scripts/build-vmm.sh vmm
-bash scripts/install-vmm.sh vmm/virtax-vmm
+bash scripts/build-vmm.sh vmm && bash scripts/build-firmware.sh vmm
+bash scripts/install-vmm.sh vmm/virtax-vmm vmm/CLOUDHV.fd
+bash scripts/install-watch.sh   # on AMD workers
 
 # 2. The host service. Add this to cluster.toml, then run virtax-install up.
 #    [[cluster.host_services]]
@@ -216,10 +221,13 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
-- **On AMD, a machine that is put back from its saved state now and then says nothing, or starts again**, in about 1 of 130. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that has answered under its name with the right time, and crashes after that, is not caught.
-- **I think I know the cause, and its mending costs too much.** In a recording of one, the clock's interrupt was given to Windows while it was holding interrupts back, and it never got out again. With a module that makes KVM watch for that, none of 1,284 was silent, and everything took twice as long. So I left it out. All of it, with the ideas that were wrong, is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). My computers were themselves virtual machines on Hyper-V. I have not tried an AMD server of its own.
+- **On AMD without the watch, about 1 wake or copy in 200 says nothing, or starts again.** With it I have seen none in 3,588. Should one come, Sashcord puts that machine back from the same save, and it then has a new id and a new address. One that has answered under its name with the right time, and crashes after that, is not caught. My computers were themselves virtual machines on Hyper-V, and I have not tried an AMD server of its own.
+- **Only a wake or a copy through Sashcord is checked.** One by `vx machine wake`, or by virtax itself when a connection comes for a sleeping machine, is not.
+- **The TPM lives as long as its machine does.** What it holds is in memory and in virtax's saved states, and not on a disk. A machine that is stopped and started has a new, empty TPM, as if the chip had been changed: keys in it are gone, and BitLocker would ask for its recovery key. A copy has the keys its first one had, and no maker's certificate says the TPM is genuine, so it cannot prove itself to a service that asks.
+- **Secure Boot here stops what starts before Windows, and not Windows' own kernel.** The firmware keeps its keys in the machine's memory, without the processor mode that would guard them, and has them anew at each start.
+- **A saved state with a TPM needs the changed hypervisor.** One as released takes it, and leaves the TPM out without a word. virtax has a version number in its states for this. Raising it needs a change to its worker too, which I left.
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
-- **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. Moving a running Windows to another worker [FAILED its test](https://github.com/Non19614/sashcord/blob/36be45fa6c4e33c2e523c2658ef953a8e2035e1e/results/PASS-WINDOWS.md#a-running-windows-moved-between-two-servers-written-before-its-first-run): on a second server, itself a virtual machine, Windows did not answer in 300 seconds, on two computers of two. A small Linux machine did move there while it ran.
+- **I tried Windows Server 2025 Core and Windows 11 Enterprise, both as evaluation versions, and nothing else.** One worker, nested inside a cloud machine. Moving a running Windows to another worker [FAILED its test](https://github.com/Non19614/sashcord/blob/36be45fa6c4e33c2e523c2658ef953a8e2035e1e/results/PASS-WINDOWS.md#a-running-windows-moved-between-two-servers-written-before-its-first-run): on a second server, itself a virtual machine, Windows did not answer in 300 seconds, on two computers of two. A small Linux machine did move there while it ran.
 - **Commands run as SYSTEM.** There is no choice of user yet.
 - **A name changed while Windows runs is not whole.** What asks for the computer's name gets the new one. A program that read it before keeps the old one, and Windows takes it fully at its next start.
 - **Copies share what Windows made at its first start**, such as its machine SID. Do not join copies to one domain.
