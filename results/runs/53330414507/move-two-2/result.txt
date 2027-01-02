@@ -1,0 +1,6 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1021-aws
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (447 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+PASS    T1 virtax runs on both, as one cluster
+FAILED  T2 a small machine moved from worker-1 to worker-1 while it ran
+FAILED  the run did not reach its end

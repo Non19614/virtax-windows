@@ -24,7 +24,7 @@ jobs:
         run: |
           case "$ONLY" in
             tpm) runs='["win11-1", "win11-amd-1"]' ;; copies) runs='["win11-copies-1", "win11-copies-2"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
-            many) runs='["many-1"]' ;; move) runs='["two-1", "two-2"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
+            many) runs='["many-1"]' ;; move) runs='["two-1", "two-2", "two-3", "two-4"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
             frozen) runs='["checks-1"]' ;;
             film) runs='["film-1", "film11-1"]' ;;
             long) runs="[$(for i in $(seq 40); do printf '"hunt-%s",' "$i"; done | sed 's/,$//')]" ;;
@@ -75,7 +75,7 @@ jobs:
       - id: computer
         run: |
           date +%s > /tmp/began; grep -m1 'model name' /proc/cpuinfo; grep -oE -m1 'user_shstk' /proc/cpuinfo || true
-          case "$ARM" in *hunt-* | *-amd-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
+          case "$ARM" in *hunt-* | *-amd-* | move-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
           nohup sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup >/dev/null 2>&1 & # room on the disk, while the rest goes on
           sudo mkdir -p /mnt/kept && sudo chown "$(id -u)" /mnt/kept
       - uses: actions/checkout@v4

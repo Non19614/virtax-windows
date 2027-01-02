@@ -1,0 +1,7 @@
+7.0.0-48-generic
+crw-rw---- 1 root kvm 10, 232 Jan  2 17:38 /dev/kvm
+model name	: Intel(R) Xeon(R) 6975P-C
+               total        used        free      shared  buff/cache   available
+Mem:            6927         602        6122           4         441        6325
+its clock is tsc
+nvme

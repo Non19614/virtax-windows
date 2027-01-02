@@ -585,6 +585,10 @@ Run 53327847427, on an EPYC 7763 and an EPYC 9V45 (results in [runs/53327847427]
 
 A Windows that had crashed or locked itself up would not come back. So it was waiting for something the second server did not give it. What I think: time. Linux on that server, a virtual machine, does not trust its processor's clock, because QEMU does not say that it is invariant. KVM then keeps time for its machines another way, and Windows, which had read the clock itself on the first server, waits. So the second server is now told that its clock is invariant, as it is (`-cpu host,migratable=off,+invtsc`). The marks are the same. If T6 fails again, the guess is wrong.
 
+Run 53330414507, on two Intel Xeon 6975P-C ([runs/53330414507](runs/53330414507)): **T2 FAILED on both**, so Windows was never moved and the guess about the clock was not tried. virtax called the move of the small Linux machine off: on these computers the *first* server cannot show a machine "leaf 0x80000001.0 Edx 0x183f3ff", bits that the second one, a virtual machine on it, does show. Those bits repeat others, and only AMD's processors have them. So on these computers the two servers differ in the other direction, and virtax refuses, as it should.
+
+The next run is on AMD computers only, where T2, T5 and T7 passed before. Nothing else changes, and the marks are the same.
+
 ### What it gave (run 53311554986), and a wrong guess
 
 On an AMD EPYC 9V45, E5 passed after 187 seconds and two tries given up. Then a copy that was given 200 seconds answered after **32.6 seconds**, at its first try, and three copies that look for drivers only at home after 21.4, 29.6 and 28.7. So **E9's mark is met there, and its guess is wrong**: looking at home changed little. What Windows wrote down says where the time goes. Its new network card was there at once and was taken up 23 seconds later. In between it was busy with itself, as Windows 11 is in its first minutes: a survey of its programs, pictures and properties of its devices. The earlier the copy is taken, the longer it takes. So those tries were slow and not silent, and Sashcord gave up too soon.
