@@ -2,6 +2,8 @@
 
 **Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can use. As released, virtax does not start Windows. I found out why and changed that, found and mended a second fault that crashed it after a sleep, and built the tool to use it with.**
 
+**[Watch a real run](https://non19614.github.io/sashcord/replay.html)** in your browser, or open [the site](https://non19614.github.io/sashcord/).
+
 ```
 $ sashcord run ready --put installer.ps1 'C:\installer.ps1' -- powershell -File 'C:\installer.ps1'
 ```
@@ -216,6 +218,6 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What is new
 
-All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.30 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant. The look of [its site](site) starts from the free template [GateWell](https://www.framer.com/marketplace/templates/gatewell/) by Creative Dima ([what I took from it](docs/design/system.md)).
+All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.30 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant. The look of [its site](https://non19614.github.io/sashcord/) starts from the free template [GateWell](https://www.framer.com/marketplace/templates/gatewell/) by Creative Dima ([what I took from it](docs/design/system.md)).
 
 Sashcord is under the Apache License 2.0. The patches change virtax's own core, which stays under [virtax's licence](https://github.com/boxd-sh/virtax/blob/main/LICENSE).
