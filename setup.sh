@@ -3,17 +3,21 @@
 # It installs virtax and Sashcord on this server, installs Windows with nobody at the keyboard, and runs a command in it.
 # A step that is done is not done again, so after a failure run it again.
 #   --yes          do not ask first. It says yes to Microsoft's terms for Windows too
+#   --windows 11   Windows 11 Enterprise, with a TPM and Secure Boot, in place of Windows Server 2025
 #   --folder DIR   where it keeps its files (~/sashcord-server)
 #   --check        only look whether this server will do
 set -euo pipefail
-here="$(cd "$(dirname "$0")" && pwd)"; folder="$HOME/sashcord-server"; yes=; only_check=
+here="$(cd "$(dirname "$0")" && pwd)"; folder="$HOME/sashcord-server"; yes=; only_check=; windows=
 release=0.1.30; image="${SASHCORD_IMAGE:-ghcr.io/non19614/sashcord-host:0.1.0}"; releases=https://storage.googleapis.com/virtax-releases
 while [ $# -gt 0 ]; do
   case $1 in
-    --yes) yes=1 ;; --check) only_check=1 ;; --folder) folder="${2:?--folder needs a folder}"; shift ;;
-    -h | --help) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;; *) echo "setup.sh does not know $1: see ./setup.sh --help"; exit 2 ;;
+    --yes) yes=1 ;; --check) only_check=1 ;; --windows) windows="${2:?--windows needs 11 or 2025}"; shift ;; --folder) folder="${2:?--folder needs a folder}"; shift ;;
+    -h | --help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;; *) echo "setup.sh does not know $1: see ./setup.sh --help"; exit 2 ;;
   esac; shift
 done
+# A server that was begun for one Windows goes on with that one.
+windows="${windows:-$(cat "$folder/which" 2>/dev/null || echo 2025)}"; case $windows in 11) called="Windows 11" ;; 2025) called="Windows Server 2025" ;; *) echo "--windows takes 11 or 2025"; exit 2 ;; esac
+[ ! -f "$folder/which" ] || [ "$(cat "$folder/which")" = "$windows" ] || { echo "$folder is for Windows $(cat "$folder/which"). Name another with --folder, on another server."; exit 2; }
 
 began=$(date +%s); step=0; steps=7; doing="looking at this server"
 next() { step=$((step + 1)); doing=$1; printf '\n[%s/%s] %s\n' "$step" "$steps" "$1"; at=$(date +%s); }
@@ -48,17 +52,17 @@ if [ -z "$yes" ] && [ ! -f "$folder/agreed" ]; then
   cat <<T
 
 It is going to:
-  - install virtax $release on this server as a cluster of one, with its kernel module, and a changed virtax-vmm in place of its own
+  - install virtax $release on this server as a cluster of one, with its kernel module, and a changed virtax-vmm and firmware in place of its own
   - let this user reach this server over SSH with a new key, which virtax's installer needs
   - install packages with apt-get, and Rust and Node in $folder
-  - fetch Windows Server 2025 from Microsoft, as the 180-day evaluation version, and install it. Going on means you accept
+  - fetch $called from Microsoft, as its evaluation version, and install it. Going on means you accept
     Microsoft's terms for it: https://www.microsoft.com/evalcenter
 
-Use a server that does nothing else. It takes about half an hour.
+Use a server that does nothing else. It takes half an hour, and Windows 11 about 20 minutes more.
 T
   read -r -p "Go on? [y/N] " answer; [[ $answer =~ ^[Yy] ]] || { echo "Nothing was changed."; trap - EXIT; exit 0; }
 fi
-touch "$folder/agreed"; export PATH="$folder/node/bin:$HOME/.cargo/bin:$HOME/.local/bin:$PATH" DEBIAN_FRONTEND=noninteractive
+touch "$folder/agreed"; echo "$windows" > "$folder/which"; export PATH="$folder/node/bin:$HOME/.cargo/bin:$HOME/.local/bin:$PATH" DEBIAN_FRONTEND=noninteractive
 
 next "what the rest needs"
 packages() {
@@ -120,7 +124,7 @@ name = "ctl-0"
 name = "worker-0"
 [worker.storage.pools.local]
 file = "/var/lib/virtax/pool.img"
-size = "${POOL:-50GiB}"
+size = "${POOL:-$([ "$windows" = 11 ] && echo 80 || echo 50)GiB}"
 [[ingress]]
 name = "ingress-0"
 addresses = ["$address"]
@@ -133,19 +137,19 @@ T
 if [ -f "$folder/installed" ]; then done_ "was there"; else quiet virtax virtax; done_ "virtax $release runs here"; fi
 . "$folder/env.sh"
 
-next "the change to virtax that lets Windows start"
-vmm="$folder/vmm/virtax-vmm"; want=$(cat "$here"/virtax/*.patch "$here/scripts/build-vmm.sh" | sha256sum | cut -d' ' -f1)
-same() { [ -f "$vmm" ] && [ "$(sha256sum "$vmm" | cut -d' ' -f1)" = "$(sha256sum /usr/local/bin/virtax-vmm | cut -d' ' -f1)" ]; }
+next "the changes to virtax that let Windows start, and give it a TPM"
+vmm="$folder/vmm/virtax-vmm"; want=$(cat "$here"/virtax/*.patch "$here/scripts/build-vmm.sh" "$here/scripts/build-firmware.sh" "$here"/firmware/* | sha256sum | cut -d' ' -f1)
+same() { [ -f "$vmm" ] && [ "$(sha256sum "$vmm" | cut -d' ' -f1)" = "$(sha256sum /usr/local/bin/virtax-vmm | cut -d' ' -f1)" ] && cmp -s "$folder/vmm/CLOUDHV.fd" /usr/share/virtax/guest/firmware.fd; }
 if [ "$(cat "$folder/vmm/of" 2>/dev/null)" != "$want" ]; then
-  rm -rf "$folder/build"; mkdir -p "$folder/build"; quiet vmm env TMPDIR="$folder/build" bash "$here/scripts/build-vmm.sh" "$folder/vmm"; rm -rf "$folder/build"; echo "$want" > "$folder/vmm/of"; fi
+  rm -rf "$folder/build"; mkdir -p "$folder/build"; quiet vmm env TMPDIR="$folder/build" bash "$here/scripts/build-vmm.sh" "$folder/vmm"; quiet firmware env TMPDIR="$folder/build" bash "$here/scripts/build-firmware.sh" "$folder/vmm"; rm -rf "$folder/build"; echo "$want" > "$folder/vmm/of"; fi
 if same; then done_ "was there"; else
   running=$(vx machine list | grep -c running || true); [ "$running" = 0 ] || stop "machines run on this server, and a new virtax-vmm would end them." "Stop them, then run ./setup.sh again."
-  quiet install-vmm bash "$here/scripts/install-vmm.sh" "$vmm"; done_ "built, tested on this server's KVM, and in place"
+  quiet install-vmm bash "$here/scripts/install-vmm.sh" "$vmm" "$folder/vmm/CLOUDHV.fd"; done_ "built, tested on this server's KVM, and in place"
 fi
 
-next "Windows Server 2025, installed with nobody at the keyboard"
+next "$called, installed with nobody at the keyboard"
 if [ -f "$folder/windows/ready" ]; then done_ "was there"; else
-  quiet windows env OUT="$folder/logs" bash "$here/scripts/build-image.sh" 2025 "$folder/windows"; touch "$folder/windows/ready"; rm -f "$folder/windows/"*.iso; done_ "installed. The administrator's password is in $folder/windows/administrator.txt"
+  quiet windows env OUT="$folder/logs" LONGEST="$([ "$windows" = 11 ] && echo 3600 || echo 1500)" bash "$here/scripts/build-image.sh" "$windows" "$folder/windows"; touch "$folder/windows/ready"; rm -f "$folder/windows/"*.iso; done_ "installed. The administrator's password is in $folder/windows/administrator.txt"
 fi
 
 next "the image, onto a disk of virtax's"
@@ -157,9 +161,9 @@ fi
 
 next "a Windows, to see that it works"
 try="hello-$(date +%s)"; log="$folder/logs/try.log"
-sashcord create windows "$try" --memory 3 2>&1 | tee "$log" | sed 's/^/      /'
+sashcord create windows "$try" --memory "$([ "$windows" = 11 ] && echo 4 || echo 3)" 2>&1 | tee "$log" | sed 's/^/      /'
 said=$(sashcord exec "$try" -- powershell -NoProfile -Command '(Get-CimInstance Win32_OperatingSystem).Caption + " on " + $env:COMPUTERNAME' < /dev/null | tr -d '\r'); echo "      it says: $said"
-[[ $said == *"Windows Server 2025"* ]] || stop "Windows did not answer as it should: $said"
+[[ $said == *"$called"* ]] || stop "Windows did not answer as it should: $said"
 sashcord sleep "$try" | sed 's/^/      /'; sashcord wake "$try" 2>&1 | sed 's/^/      /'
 [ "$(sashcord exec "$try" -- cmd /c 'echo still here' < /dev/null | tr -d '\r')" = "still here" ] || stop "Windows did not answer after its sleep."
 sashcord remove "$try"; done_ "it started, ran a command, slept, woke and is removed"
