@@ -686,6 +686,12 @@ virtax released 0.1.31 on 2 January. Its code now keeps the shadow-stack pointer
 
 - **N1** On virtax 0.1.31 as released, on two computers, the same Windows Server 2025 is started as in W0 and given 120 seconds. Whether it answers is written down here and in the README, either way.
 
+## Copies that work (written before its run)
+
+The wakes and copies counted above were of a Windows with little to do. In the second full run on main (53344440235) a copy on an EPYC 9V45 froze **while it ran Python's tests**: for two minutes nothing was heard from it, and the call ended and said so. In the full run before, a copy of Windows 11 on an EPYC 7763 stopped answering too. So the rate of an idle Windows may not be the rate of one at work.
+
+- **N2** `scripts/work.sh` on six computers, for 50 minutes each: three copies at once, each with a third of Python's tests, again and again. What is counted is how many copies freeze before their tests end. There is no number to pass: it goes into the README's limits as it comes out, with Intel and AMD apart.
+
 ## What a review by AI found (2 January 2027)
 
 The reviewers were AI, and so are these scores. They are out of ten, and say nothing about what the judges will think.
