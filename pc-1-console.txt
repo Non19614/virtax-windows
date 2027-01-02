@@ -1,0 +1,4 @@
+Script started on 2027-01-02 14:24:26+00:00 [COMMAND="timeout 20 vx machine console mch_24976cd19da7fa34438c" <not executed on terminal>]
+[34m│[0m Connected to the console of the machine; press Ctrl-] to leave
+
+Script done on 2027-01-02 14:24:46+00:00 [COMMAND_EXIT_CODE="124"]
