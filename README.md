@@ -12,7 +12,7 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 
 **For judges, four steps:**
 
-1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/virtax-windows/actions/runs/53224393381): on three AMD computers, W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D10 passed. Its results, without signing in: `git fetch https://github.com/Non19614/virtax-windows refs/logs/checks-1 && git show FETCH_HEAD:result.txt` (also `checks-2`, `checks-3`).
+1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53224393381): on three AMD computers, W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D10 passed. Its results, without signing in: `git fetch https://github.com/Non19614/sashcord refs/logs/checks-1 && git show FETCH_HEAD:result.txt` (also `checks-2`, `checks-3`).
 2. **Read the two changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch) and [2-shadow-stack.patch](virtax/2-shadow-stack.patch), and [why each was needed](#how-it-works).
 3. **Read what failed on the way:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
 4. **Run it yourself:** fork this repository and start the workflow "Windows on virtax" (no secret, no server), or [one command](#run-it) on a Linux server with KVM.
@@ -120,7 +120,7 @@ These are some of the lines from the run above, in the format Prometheus reads. 
 On a Linux server that does nothing else, with KVM, Linux 6.17 or later (Ubuntu 26.04 has it), 12 GiB of memory and 90 GB free:
 
 ```bash
-git clone https://github.com/Non19614/virtax-windows && cd virtax-windows
+git clone https://github.com/Non19614/sashcord && cd sashcord
 ./setup.sh --check   # only looks whether the server will do
 ./setup.sh
 ```
@@ -146,7 +146,7 @@ sashcord sleep test-1 && sashcord wake test-1     # away, and back where it was
 It has to be virtax 0.1.30 on x86-64, and you need Node 22.
 
 ```bash
-git clone https://github.com/Non19614/virtax-windows && cd virtax-windows && npm ci && npm run build && npm link
+git clone https://github.com/Non19614/sashcord && cd sashcord && npm ci && npm run build && npm link
 
 # 1. The change to virtax. Build it, then run install-vmm.sh on each worker while nothing runs there.
 bash scripts/build-vmm.sh vmm
