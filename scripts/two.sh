@@ -1,13 +1,13 @@
 # A running Windows, moved between two virtax servers. runner.sh runs it, with the image built, in place of its own R2 and R3. The second
 # server is a virtual machine on the same computer, so a Windows there is three levels deep. The marks are in results/PASS-WINDOWS.md.
-here=192.168.77.1; there=192.168.77.2; user=$USER; card=$(ip route get 1.1.1.1 | grep -oP 'dev \K\S+')
+here=192.168.77.1; control=192.168.77.3; there=192.168.77.2; user=$USER; card=$(ip route get 1.1.1.1 | grep -oP 'dev \K\S+')
 on() { ssh -o BatchMode=yes -o ConnectTimeout=5 "$user@$there" "$@"; }
 mkdir -p ~/.ssh && chmod 700 ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
 cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys; chmod 600 ~/.ssh/authorized_keys; chmod go-w ~
 
 part "T0 a second server, and storage both reach"
 sudo apt-get update -qq; sudo apt-get install -y -qq openssh-server qemu-system-x86 cloud-image-utils qemu-utils >/dev/null; for p in headers modules-extra; do sudo apt-get install -y -qq "linux-$p-$kernel" >/dev/null 2>&1; done; sudo systemctl start ssh
-sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up
+sudo ip link add two type bridge; sudo ip addr add $here/24 dev two; sudo ip addr add $control/24 dev two; sudo ip link set two up; sudo ip tuntap add two0 mode tap; sudo ip link set two0 master two up
 sudo sysctl -qw net.ipv4.ip_forward=1; sudo iptables -t nat -A POSTROUTING -s 192.168.77.0/24 ! -d 192.168.77.0/24 -j MASQUERADE; sudo iptables -I FORWARD -i two -j ACCEPT; sudo iptables -I FORWARD -o two -j ACCEPT; sudo iptables -I INPUT -i two -j ACCEPT
 truncate -s 60G /mnt/image/pool; loop=$(sudo losetup -f --show --direct-io=on /mnt/image/pool 2>/dev/null || sudo losetup -f --show /mnt/image/pool); nguid=5a5bc0fd000040008000000000000001
 sudo modprobe nvmet; sudo modprobe nvmet-tcp; sudo modprobe nvme-tcp; mountpoint -q /sys/kernel/config || sudo mount -t configfs none /sys/kernel/config
@@ -24,7 +24,7 @@ printf 'version: 2\nethernets: { a: { match: { macaddress: "52:54:00:77:00:02" }
 echo "instance-id: second" > /tmp/meta-data; cloud-localds --network-config=/tmp/network /tmp/seed.iso /tmp/user-data /tmp/meta-data
 sudo qemu-system-x86_64 -name second -machine q35,accel=kvm -cpu host -smp 4 -m 7G -drive if=virtio,file=/mnt/image/second.img,cache=unsafe,discard=unmap -drive if=virtio,format=raw,file=/tmp/seed.iso \
   -netdev tap,id=n,ifname=two0,script=no,downscript=no -device virtio-net-pci,netdev=n,mac=52:54:00:77:00:02 -display none -serial "file:$OUT/second.txt" -daemonize
-for i in $(seq 90); do ssh-keyscan -H $there 2>/dev/null > /tmp/keys; [ -s /tmp/keys ] && break; sleep 2; done; { cat /tmp/keys; ssh-keyscan -H $here 2>/dev/null; } >> ~/.ssh/known_hosts
+for i in $(seq 90); do ssh-keyscan -H $there 2>/dev/null > /tmp/keys; [ -s /tmp/keys ] && break; sleep 2; done; { cat /tmp/keys; ssh-keyscan -H $here 2>/dev/null; ssh-keyscan -H $control 2>/dev/null; } >> ~/.ssh/known_hosts
 on 'cloud-init status --wait >/dev/null; uname -r; ls -l /dev/kvm; grep -m1 "model name" /proc/cpuinfo; free -m | head -2; sudo apt-get update -qq; for p in headers modules-extra; do sudo apt-get install -y -qq linux-$p-$(uname -r) >/dev/null 2>&1; done; sudo modprobe nvme-tcp && echo nvme' | tee "$OUT/there.txt"; grep -q '/dev/kvm' "$OUT/there.txt"; say $((ok + $?)) "T0 a second server runs, with KVM of its own, and storage is served to both"
 grep -q '/dev/kvm' "$OUT/there.txt" || { tail -40 "$OUT/second.txt"; exit; }
 
@@ -37,15 +37,6 @@ url = "https://storage.googleapis.com/virtax-releases"
 version = "0.1.30"
 [cluster]
 name_servers = ["1.1.1.1", "8.8.8.8"]
-[[cluster.ranges]]
-name = "ports"
-use = "ports"
-blocks = ["$here/32"]
-only = [{ from = 30000, to = 32767 }]
-[[cluster.ranges]]
-name = "hosts"
-use = "hosts"
-blocks = ["$here/32"]
 [[cluster.host_services]]
 name = "sashcord"
 at = "10.64.255.200"
@@ -61,19 +52,14 @@ subsystem = "nqn.2027-01.sashcord:pool"
 nguid = "$nguid"
 [[control]]
 name = "ctl-0"
-ssh = "$user@$here"
-at = "$here"
+ssh = "$user@$control"
+at = "$control"
 $(worker worker-0 $here "$card")
 $(worker worker-1 $there eth0)
-[[ingress]]
-name = "ingress-0"
-ssh = "$user@$here"
-at = "$here"
-addresses = ["$here"]
 T
 ./virtax-install up cluster.toml 2>&1 | tee "$OUT/install.log"; ok=${PIPESTATUS[0]}
 curl -fsSL https://storage.googleapis.com/virtax-releases/install-vx.sh | sh >/dev/null; export PATH="$HOME/.local/bin:$PATH"
-VIRTAX_API="$here"; VIRTAX_API_KEY="$(cat .virtax-state/api-key)"; export VIRTAX_API VIRTAX_API_KEY; echo "::add-mask::$VIRTAX_API_KEY"
+VIRTAX_API="$control"; VIRTAX_API_KEY="$(cat .virtax-state/api-key)"; export VIRTAX_API VIRTAX_API_KEY; echo "::add-mask::$VIRTAX_API_KEY"
 vx node list | tee "$OUT/nodes.txt"; [ "$ok" = 0 ] && grep -q worker-0 "$OUT/nodes.txt" && grep -q worker-1 "$OUT/nodes.txt"; ok=$?; say $ok "T1 virtax runs on both, as one cluster"; [ $ok = 0 ] || exit
 id() { grep -oE "$1_[0-9a-z]+" | head -1; }; watch() { :; }
 . "$HERE/scripts/helpers.sh"
