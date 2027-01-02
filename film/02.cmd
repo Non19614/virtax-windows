@@ -1,0 +1,1 @@
+sashcord exec pc-1 -- powershell -NoProfile "(Get-CimInstance Win32_OperatingSystem).Caption; Get-Tpm | Format-List TpmPresent, TpmReady; Write-Host -NoNewline Secure Boot is on:; Confirm-SecureBootUEFI"

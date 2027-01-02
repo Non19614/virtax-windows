@@ -1,0 +1,11 @@
+11 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
+1054 s  W1 Windows 11 was installed by itself, and is ready (1042 s)
+1273 s  R2 virtax is installed, with its kernel module (139 s)
+1280 s  C1 the module is in place
+1829 s  W2 the image is on a disk of virtax's
+1904 s  one command started Windows 11
+1932 s  its TPM was asked
+2014 s  a key was made
+2293 s  a copy answers
+2366 s  the copy was asked
+2368 s  the film's commands were written down
