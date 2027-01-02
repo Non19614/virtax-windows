@@ -445,3 +445,15 @@ If Windows does not run on the second server, T3 FAILED, with what happened, and
 ## Many on one computer (written before its first run)
 
 - **M1** From one template, at least **6** running Windows of 2 GB each answer under their own name at once on one free computer with 4 processors and 16 GB, each with the program of the first. The most that do, the time and the memory used are written down.
+
+### What it gave (run 53285787648, results in [runs/53285787648](runs/53285787648))
+
+| | started, one after another | answered together at the end | time | memory used |
+|---|---|---|---|---|
+| AMD EPYC 9V45 | 15, when virtax had no more room to give | **15 of 15** | 246 s | 8.1 GB |
+| AMD EPYC 7763 | 15 | 6 of 15 | 860 s | 12.6 GB |
+| AMD EPYC 7763 | 13 | 12 of 13 | 843 s | 12.4 GB |
+
+**M1 passed on one computer and FAILED on two.** The check asks that every one that was started still answers, and there it did not. 13 to 15 are too many for 4 of those processors. So the next mark has a number of its own:
+
+- **M2** (written before its run) **Ten** running Windows of 2 GB each, 20 GB in all, on one free computer with 16 GB: all ten answer under their own name at the end, each with the program of the first, on **every** computer that runs it.
