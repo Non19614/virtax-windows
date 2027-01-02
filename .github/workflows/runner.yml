@@ -30,9 +30,9 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: [hunt-cr8-250-1, hunt-cr8-250-2, hunt-cr8-250-3, hunt-cr8-250-4, hunt-cr8-250-5, hunt-cr8-250-6, hunt-cr8-250-7, hunt-cr8-250-8, hunt-cr8-250-9, hunt-cr8-1000-1, hunt-cr8-1000-2, hunt-cr8-1000-3, hunt-cr8-1000-4, hunt-cr8-1000-5, hunt-cr8-1000-6, hunt-cr8-1000-7, hunt-cr8-1000-8, hunt-cr8-1000-9, hunt-plain-1, hunt-plain-2] } }
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { run: [hunt-cr8-250-1, hunt-cr8-250-2, hunt-cr8-250-3, hunt-cr8-250-4, hunt-cr8-250-5, hunt-cr8-250-6, hunt-cr8-250-7, hunt-cr8-250-8, hunt-cr8-250-9, hunt-cr8-250-10, hunt-plain-1, hunt-plain-2] } }
     runs-on: ubuntu-26.04
-    timeout-minutes: 150
+    timeout-minutes: 200
     steps:
       - id: computer
         run: |
@@ -49,7 +49,7 @@ jobs:
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
       - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
         if: steps.computer.outputs.wanted
-        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
+        env: { WINDOWS: "2025", POOL: 50GiB, SASHCORD: "${{ needs.build.outputs.image }}", MINUTES: 105, THEN: "${{ startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
       - name: Keep the log at refs/logs/${{ matrix.run }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "${{ matrix.run }}"

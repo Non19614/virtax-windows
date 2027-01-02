@@ -414,3 +414,5 @@ Each arm is tried on the AMD computers GitHub gives of nine, with `scripts/hunt.
 - **S2** The middle round of sleeps and copies takes no more than 5% longer than without the module, on the same model of processor.
 
 If an arm does not meet both, it FAILED, and Sashcord stays as it is.
+
+Two tries were stopped after minutes, to give their computers to other runs: in 516 wakes and copies with the watch, none was silent. From here only the arm of 250 ms is run, for longer on each computer. Its marks are the same.
