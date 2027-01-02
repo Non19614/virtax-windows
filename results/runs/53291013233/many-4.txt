@@ -1,0 +1,20 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  AMD EPYC 7763 64-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (426 s)
+PASS    R2 virtax is installed, with its kernel module (154 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (13 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    H0 every hypervisor is ours
+PASS    M2 10 Windows of 2 GB each on 4 processors and 15983 MB, in 369547 ms, with 7184 MB of memory used; 10 of them still answer under their own name, with the program of the first
+how many, ms for this one, ms in all, MB of memory used
+1 7748 7767 2261
+2 10906 18694 2537
+3 12890 31611 2950
+4 18321 49963 3335
+5 21952 71945 3780
+6 28765 100749 4312
+7 33646 134430 4853
+8 85318 219780 5728
+9 77352 297167 6509
+10 72322 369526 7183

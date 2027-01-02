@@ -462,3 +462,5 @@ If Windows does not run on the second server, T3 FAILED, with what happened, and
 **M1 passed on one computer and FAILED on two.** The check asks that every one that was started still answers, and there it did not. 13 to 15 are too many for 4 of those processors. So the next mark has a number of its own:
 
 - **M2** (written before its run) **Ten** running Windows of 2 GB each, 20 GB in all, on one free computer with 16 GB: all ten answer under their own name at the end, each with the program of the first, on **every** computer that runs it.
+
+**M2 passed** on all four computers that ran it (run 53291013233, results in [runs/53291013233](runs/53291013233)). On two Intel Xeon 6975P-C in 56 and 59 seconds, on an AMD EPYC 9V74 in 113, and on an EPYC 7763 in 370. They used 5.7 to 8.0 GB of memory.
