@@ -587,6 +587,8 @@ Two things change. Sashcord's Windows 11 image no longer does that work (search 
 
 - **E10** (written before its run) Ten copies of one Windows 11, one after another, on each computer: **ten answer at their first try**, each under its own name, with its TPM ready and the key in it.
 
+**E10 passed** (run 53318693973, results in [runs/53318693973](runs/53318693973)) on both computers: **20 of 20 copies answered at their first try**, after 20 to 41 seconds.
+
 ## The silent wake, with a short watch (written before its run)
 
 The module on the branch `tpr` has KVM look at each of Windows' writes to CR8 for the first 60 seconds after it is put back. None was silent with it, and everything took 1.9 times as long (C5 FAILED). The one Windows whose fault was recorded from its first instruction went wrong 77 ms after it. So here the module looks for 250 ms in one arm and for 1,000 ms in the other. To put the value back once, at the restore, would not help: the write that is lost comes after it.

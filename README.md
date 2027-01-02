@@ -40,7 +40,7 @@ Every row is from a real run on free GitHub computers. The rows with a W or a D 
 | 200 MB into Windows, and out | 1.3 to 1.4 s, and 1.0 to 1.2 s, the same bytes | D2 |
 | The same through a tunnel, out and in | 1.5 to 2.1 s, and 1.4 to 1.5 s, the same bytes. 50 connections at once, 50 right answers | D12 |
 | Windows' own screen, with its firewall shut | opened, and what was typed there was done | D13 |
-| Windows 11, ten copies one after another, each with its name, its TPM ready and the key in it | 10 of 10 at the first try, after 20 to 40 s | E10 in [win11-copies-1.txt](results/runs/53318693973/win11-copies-1.txt) |
+| Windows 11, ten copies one after another, each with its name, its TPM ready and the key in it | 10 of 10 at the first try on each of two computers, after 20 to 41 s | E10 in [runs/53318693973](results/runs/53318693973) |
 | Running Windows at once, of 2 GB each, on 4 processors and 16 GB | 15 of 15 on a newer computer, in 10 GB. 10 of 10 on each of five | [K1](results/runs/53310283847/many-1.txt), [M2](results/runs/53291013233) |
 | The second change ends the crashes on AMD | 25 of 99 sleeps crashed without it, 0 of 137 with it | [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
 | With the watch, no wake or copy falls silent on AMD | 0 of 3,636 with it, 8 of 1,344 without, and 1.002 times as long | S1 and S2 in [runs/53302383622](results/runs/53302383622) |
