@@ -646,6 +646,15 @@ Sashcord now asks a Windows whether it still answers before it puts it to sleep,
 
 - **D17** (written before its run on Windows) A Windows that is held still on purpose is asked to sleep. Sashcord refuses within 30 seconds and says why, and the machine is not hibernated. Once it runs again it answers, with the program that ran in it, and then it sleeps and wakes as before.
 
+## A longer watch (written before its run)
+
+The Windows that L1 lost froze some seconds after its wake, and only the first 250 ms were watched. Watching for a whole minute made everything take 1.9 times as long. So here it is 5 seconds, on the AMD computers GitHub gives, with everything else as it is.
+
+- **W5a** At least **11,000** wakes and copies with the watch of 5 seconds: **none silent, none lost, and none that started again**. With the watch of 250 ms about 3 would be, and none by chance once in 20 times.
+- **W5b** In the first twelve rounds on each computer, every other one has the watch of 250 ms. The middle round with 5 seconds, set against the middle round with 250 ms, over all computers: the middle of those ratios is at most **1.05**.
+
+If either fails, or the 11,000 are not reached, Sashcord keeps its 250 ms and claims nothing more.
+
 ## What a review by AI found (2 January 2027)
 
 Three AI reviewers, one for each of the hackathon's points, read the repository without knowing it. I checked each fault at its source before I mended it. Among them:

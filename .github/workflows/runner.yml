@@ -4,7 +4,7 @@
 name: Windows on virtax
 on:
   workflow_dispatch:
-    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, copies, server, tunnel, wake, beside, many, move, job, long, film, frozen] } }
+    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, copies, server, tunnel, wake, beside, many, move, job, long, film, frozen, watch5] } }
   workflow_call: { inputs: { runs: { type: string } } }
   push: { branches: [main], paths: [firmware/**, scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] }
 # A newer run of the same thing on the same branch ends the older one. Two different things may run beside each other.
@@ -25,6 +25,7 @@ jobs:
           case "$ONLY" in
             tpm) runs='["win11-1", "win11-amd-1"]' ;; copies) runs='["win11-copies-1", "win11-copies-2"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
             many) runs='["many-1"]' ;; move) runs='["two-1", "two-2"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
+            watch5) runs="[$(for i in $(seq 40); do printf '"hunt-%s",' "$i"; done | sed 's/,$//')]" ;;
             frozen) runs='["checks-1"]' ;;
             film) runs='["film-1", "film11-1"]' ;;
             long) runs="[$(for i in $(seq 40); do printf '"hunt-%s",' "$i"; done | sed 's/,$//')]" ;;
@@ -61,14 +62,14 @@ jobs:
     needs: build
     # GitHub gives an Intel or an AMD computer by chance. A name without amd takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, max-parallel: "${{ needs.build.outputs.only == 'long' && 14 || 20 }}", matrix: { run: "${{ fromJSON(needs.build.outputs.runs) }}" } }
+    strategy: { fail-fast: false, max-parallel: "${{ needs.build.outputs.only == 'long' && 14 || needs.build.outputs.only == 'watch5' && 12 || 20 }}", matrix: { run: "${{ fromJSON(needs.build.outputs.runs) }}" } }
     runs-on: ubuntu-26.04
-    timeout-minutes: ${{ needs.build.outputs.only == 'long' && 220 || 150 }}
+    timeout-minutes: ${{ (needs.build.outputs.only == 'long' || needs.build.outputs.only == 'watch5') && 260 || 150 }}
     env:
       ONLY: ${{ needs.build.outputs.only }}
       WINDOWS: ${{ contains(matrix.run, '11') && !startsWith(matrix.run, 'hunt') && '11' || '2025' }}
       LONGEST: ${{ startsWith(matrix.run, 'win11') && '3600' || startsWith(matrix.run, 'film11') && '3600' || '1500' }}
-      MINUTES: ${{ needs.build.outputs.only == 'long' && '150' || '50' }}
+      MINUTES: ${{ needs.build.outputs.only == 'watch5' && '200' || needs.build.outputs.only == 'long' && '150' || '50' }}
       ARM: ${{ needs.build.outputs.only == 'all' && matrix.run || format('{0}-{1}', needs.build.outputs.only, matrix.run) }} # its log's name: a short run does not write over the full one's
       LOGS: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
     steps:

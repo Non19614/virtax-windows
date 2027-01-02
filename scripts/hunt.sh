@@ -22,6 +22,8 @@ until=$(($(date +%s) + ${MINUTES:-50} * 60)); round=0
 while [ "$(date +%s)" -lt "$until" ]; do
   round=$((round + 1)); watch=on; [[ "${ARM:-}" == *cr8* ]] && [ $((round % 2)) = 0 ] && watch=off; # every other round without the watch, only to compare
   echo "$([ $watch = off ] && echo Y || echo N)" | sudo tee /sys/module/cr8_watch/parameters/off >/dev/null; was="$met $wakes $copies"; before=$(date +%s%N); names="k$round-1 k$round-2 k$round-3"
+  # watch5: the longer watch of 5 seconds, set against the one of 250 ms in every other of the first twelve rounds.
+  if [[ "${ARM:-}" == *watch5* ]]; then ms=5000; watch=5000; [ $round -le 12 ] && [ $((round % 2)) = 0 ] && { ms=250; watch=250; }; echo $ms | sudo tee /sys/module/cr8_watch/parameters/ms >/dev/null; fi
   for n in $names; do copies=$((copies + 1)); sashcord start ready "$n" > /tmp/said 2>&1; check "$n" "a copy" /tmp/said || continue
     for i in 1 2 3; do wakes=$((wakes + 1)); sashcord sleep "$n" >/dev/null; sleep $i; sashcord wake "$n" > /tmp/said 2>&1; check "$n" "wake $i" /tmp/said || break; done; done; read -r m w c <<< "$was"; echo "$watch $(since "$before") $((met - m)) $((wakes - w + copies - c))" >> "$OUT/rounds.txt"
   for n in $names; do sashcord remove "$n" >/dev/null 2>&1; done; echo "$(date +%T) round $round: $(told)"
