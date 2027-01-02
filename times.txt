@@ -1,0 +1,4 @@
+8 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
+437 s  W1 Windows Server 2025 was installed by itself, and is ready
+500 s  V0 cloud-hypervisor v55.0 starts the same Windows, and its S
+1153 s  V1 counted: 55 wakes: 3 silent, 0 of them called again later
