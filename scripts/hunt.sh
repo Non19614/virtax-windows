@@ -30,3 +30,4 @@ told | tee "$OUT/compare.txt"; echo "the middle round of $(wc -l < "$OUT/rounds.
 echo "G3 virtax saw a hypervisor inside a machine $( { sudo journalctl --no-pager; sudo find /var/lib/virtax /var/log -type f -size -50M -name '*log*' -exec cat {} + 2>/dev/null; } | grep -ac 'runs a hypervisor of its own') times" | tee -a "$OUT/compare.txt"
 [ $wakes -gt 0 ] && [ $((lost + gone)) = 0 ] && [ "$(vx point list | grep -c asleep)" = 0 ]; say $? "H1 $(told)"
 whole=yes
+# run again after the first was stopped for others
