@@ -199,6 +199,8 @@ sashcord load ~/windows/windows.raw windows
 
 ### From TypeScript
 
+The SDK and the command line tool are [on npm](https://www.npmjs.com/package/sashcord): `npm install sashcord`. The server they talk to still needs [the setup](#run-it).
+
 ```ts
 import { connect } from "virtax";
 import { Sashcord } from "sashcord";
