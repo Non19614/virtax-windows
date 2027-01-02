@@ -1,0 +1,2 @@
+│ Moving machine mch_a38c4897f5f9345587b7
+The machine mch_a38c4897f5f9345587b7 is on worker-1.
