@@ -1,0 +1,1 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  INTEL(R) XEON(R) PLATINUM 8573C
