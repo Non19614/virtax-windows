@@ -1,0 +1,4 @@
+NAME      KIND     ARCHITECTURE  ADDRESS       MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0     control  x86-64        192.168.77.3                                 dba406df9d07b3d9  5-16
+worker-0  worker   x86-64        192.168.77.1  serving     included   alive   dba406df9d07b3d9  5-16
+worker-1  worker   x86-64        192.168.77.2  serving     included   alive   dba406df9d07b3d9  5-16

@@ -459,6 +459,15 @@ virtax's second server here is a virtual machine on the same free computer, and 
 
 If Windows does not run on the second server, T3 FAILED, with what happened, and this stops there.
 
+### What it gave (run 53300649124, results in [runs/53300649124](runs/53300649124))
+
+| | T1, one cluster of two | T2, a small Linux machine moves while it runs | T3, Windows on the second server |
+|---|---|---|---|
+| AMD EPYC 9V74 | passed | passed | **FAILED**, no answer in 300 s |
+| Intel Xeon 6975P-C | passed | passed | **FAILED**, no answer in 300 s |
+
+A third computer passed T1 and T2 and had not reached T3 when this was written. **T3 FAILED, so T4 was never tried and this stops here.** I did not find out whether Windows there was only slow or had stopped. A running Windows that moves between two servers is not something Sashcord can claim.
+
 ## Many on one computer (written before its first run)
 
 - **M1** From one template, at least **6** running Windows of 2 GB each answer under their own name at once on one free computer with 4 processors and 16 GB, each with the program of the first. The most that do, the time and the memory used are written down.

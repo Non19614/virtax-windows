@@ -1,0 +1,6 @@
+7.0.0-48-generic
+crw-rw---- 1 root kvm 10, 232 Jan  2 13:23 /dev/kvm
+model name	: AMD EPYC 9V74 80-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:            6927         614        6109           4         441        6313
+nvme
