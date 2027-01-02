@@ -8,6 +8,21 @@ $ sashcord run ready --put installer.ps1 'C:\installer.ps1' -- powershell -File 
 
 That starts a Windows Server 2025 that is already running, puts a file in it, runs a command, brings back the output and the exit code, and removes the machine.
 
+**Python's own 13,465 tests in Windows took 10 min 23 s on new Windows machines, and 5 min 14 s on three copies of one prepared Windows, the preparing counted** ([the job](#a-real-job-pythons-own-tests)). On virtax as released, Windows does not start at all. **On six AMD computers, 1,593 wakes and 531 copies lost no Windows** ([G5](results/PASS-WINDOWS.md)).
+
+**For judges, four steps:**
+
+1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53224393381): on three AMD computers, W0 (virtax as released: no answer in 120 s) and every check from W1 to W7 and D1 to D10 passed. Its results, without signing in: `git fetch https://github.com/Non19614/sashcord refs/logs/checks-1 && git show FETCH_HEAD:result.txt` (also `checks-2`, `checks-3`).
+2. **Read the two changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch) and [2-shadow-stack.patch](virtax/2-shadow-stack.patch), and [why each was needed](#how-it-works).
+3. **Read what failed on the way:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
+4. **Run it yourself:** fork this repository and start the workflow "Windows on virtax" (no secret, no server), or [one command](#run-it) on a Linux server with KVM.
+
+| Judged on | Where it is met |
+|---|---|
+| What it does with virtax | Two changes to virtax's hypervisor, and Sashcord on virtax's points, hibernation, host services and tunnels: [How it works](#how-it-works) |
+| How hard the problem is | Two faults that nothing reported, found from a hypervisor comparison and from Windows' own stop code: [Why Windows did not start](#why-windows-did-not-start), [Why it crashed after a sleep](#why-it-crashed-after-a-sleep) |
+| How well it is built | Pass marks written before each run, failures kept, a test added to virtax's own suite, counted runs: [What I measured](#what-i-measured), [Every wake is checked](#every-wake-is-checked) |
+
 **Look here first:**
 
 - **What it does with virtax:** it uses points, hibernation, host services, tunnels and machines that start their own system, and it changes the hypervisor in two places.
@@ -17,14 +32,14 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 
 ## The problem
 
-- virtax's home page shows a Windows machine. On 0.1.29, Windows Server 2025 stops as its kernel starts, and stays there. I saw it on Intel and on AMD.
+- virtax's home page shows a Windows machine. Windows Server 2025 stops there as its kernel starts, and stays stopped. I saw it on Intel and on AMD, on 0.1.29 and again on 0.1.30, which came out on 1 January 2027.
 - Once it starts, it can crash after a sleep on AMD processors that have shadow stacks: 25 sleeps of 99 on seven AMD computers, each with the same stop code.
 - A machine that starts its own system runs nothing of virtax's, so `vx machine exec`, `fs` and `tunnel` do not work in it, and nothing tells it that it was copied or was asleep. A copy keeps the first one's name. A Windows that slept for 20 seconds came back 21 seconds behind, and stayed so.
 - Fresh Windows machines are slow elsewhere too: Depot puts GitHub's Windows runners at [2 to 5 minutes to start](https://depot.dev/blog/windows-github-actions-runners), and SuperCI measured [about 1 minute 45 seconds](https://superci.dev/blog/github-actions-windows-runners). Sandboxes built on Firecracker [cannot start Windows at all](https://github.com/kvcache-ai/AgentENV/issues/390).
 
 ## What I measured
 
-On free GitHub runners, 31 December 2026 and 1 January 2027, with virtax inside the runner. Every pass mark was written before its run, and the failures are still there: [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), [results/PASS-SASHCORD.md](results/PASS-SASHCORD.md).
+On free GitHub runners, 31 December 2026 and 1 January 2027, with virtax 0.1.29 inside the runner. Every pass mark was written before its run, and the failures are still there: [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), [results/PASS-SASHCORD.md](results/PASS-SASHCORD.md).
 
 | | Intel Xeon 6975P-C | AMD EPYC 9V74 |
 |---|---|---|
@@ -38,6 +53,8 @@ On free GitHub runners, 31 December 2026 and 1 January 2027, with virtax inside 
 | 200 MB into Windows, and out | 1.3 s, 1.2 s | 1.7 s, 1.3 s |
 
 **On AMD, Windows crashed in 25 of 99 sleeps without the second change, and in none of 137 with it.** Every crash had the same stop code. Intel computers, which were given no shadow stacks, lost none either way.
+
+**On 0.1.30** both changes are still needed, and every check passes again with them, in three runs of three.
 
 ### A real job: Python's own tests
 
@@ -68,6 +85,8 @@ Windows said why itself: stop code 0x50, at address -8, by an access to a shadow
 
 [virtax/2-shadow-stack.patch](virtax/2-shadow-stack.patch) saves it and puts it back. virtax's saved state already had room for such registers, which its arm64 side uses.
 
+**I ran into this crash with Sashcord and fixed it in [d227acb](https://github.com/Non19614/sashcord/commit/d227acb), on 31 December 2026 at 21:57 UTC.** [Issue #3274](https://github.com/boxd-sh/virtax/issues/3274), opened by somebody else at 22:21 UTC the same day, points to this fix, and virtax's team confirmed the fault there.
+
 ### How your code reaches into Windows
 
 ```
@@ -78,13 +97,14 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 - **The host service** ([host/](host)) is one of virtax's own kind, so every machine reaches it at one address, even one that may send nothing to the outside. virtax tells it which machine is calling, so no machine can pass for another.
 - **The service in Windows** ([windows/Sashcord.cs](windows/Sashcord.cs)) opens no port. It asks the host service once a second who it is and what time it is. After a copy or a sleep it puts the name and the clock right. Its commands come the same way.
+- **A tunnel** goes the same way. The service in Windows connects to the program from the inside, and passes on what each side says. So a website, a database or Windows' own screen opens at a port of your computer, while Windows' firewall stays shut.
 - **The door** is a small machine that passes virtax's tunnel on to the host service. Only a machine of that name may ask for anything, and only who holds an API key can make one.
 
 ### Every wake is checked
 
-On AMD, a Windows that is put back from its saved state now and then says nothing ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows answers. When nothing is heard for 10 seconds, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. A new copy is checked the same way.
+On AMD, a Windows that is put back from its saved state now and then says nothing, or crashes and starts again without its programs ([below](#what-it-does-not-do)). The same saved state is good nearly every time. So Sashcord takes a point of the sleeping machine before it wakes it, which copies nothing, and keeps it until Windows speaks under its own name with the right time. When nothing is heard for 10 seconds before that, it starts another machine from that point, with the same name, memory and programs, and removes the silent one. It does the same when Windows answers but has been up for no longer than since it was put back, because then it started again. A new copy is checked the same way.
 
-On six AMD computers, **16 of 2,040 wakes and copies said nothing. All 16 were put back with their program, and none was lost** ([H1](results/PASS-SASHCORD.md)). When I made one say nothing on purpose, it was back after 12 to 15 seconds, and a copy after 31.
+On six AMD computers with virtax 0.1.30, **10 of 2,124 wakes and copies went wrong. All 10 were put back, none was lost, and each had the program that ran in it** ([G5](results/PASS-WINDOWS.md)). Two runs before that each found a hole, which I closed: a Windows that said one word and fell silent, and one that had started again and answered as if nothing had happened. When I made one say nothing on purpose, it was back after 12 to 15 seconds, and a copy after 31. One that I started again on purpose was back after 15 to 19.
 
 ### Is it healthy?
 
@@ -119,14 +139,17 @@ sashcord exec build-1 -- hostname                 # a command in it
 sashcord template build-1 ready                   # keep it as it is now, running
 sashcord start ready test-1 test-2 test-3         # three more, already running
 sashcord sleep test-1 && sashcord wake test-1     # away, and back where it was
+sashcord tunnel build-1 8080 13389:3389           # a website in it, and its screen, on this computer's own ports
 ```
 
 `sashcord help` lists the rest: `put`, `get`, `copy`, `run`, `remove`.
 
+For the screen, open `127.0.0.1:13389` in any Remote Desktop program, as `Administrator`. The password is in `~/sashcord-server/windows/administrator.txt`.
+
 <details>
 <summary>On a virtax cluster you already have</summary>
 
-It has to be virtax 0.1.29 on x86-64, and you need Node 22.
+It has to be virtax 0.1.30 on x86-64, and you need Node 22.
 
 ```bash
 git clone https://github.com/Non19614/sashcord && cd sashcord && npm ci && npm run build && npm link
@@ -158,12 +181,13 @@ import { Sashcord } from "sashcord";
 const sashcord = new Sashcord(await connect());
 const build = await sashcord.find("build-1");
 const template = await sashcord.template(build);
+const website = await sashcord.connect(build, 8080); // a stream, to a program that listens in Windows
 const { code, output } = await sashcord.run(template, ["powershell", "-File", "C:\\test.ps1"], { files: { "C:\\test.ps1": script } });
 ```
 
 ## Questions
 
-**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes, so I report both faults to them. Once they are mended there, Sashcord needs only its host service.
+**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is open in virtax as [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. virtax's team confirmed it there and is writing its own fix, which was not in 0.1.30. The other fault, that Windows does not start without Hyper-V's leaves, I am reporting to them myself. Once both are mended there, Sashcord needs only its host service.
 
 **Why not use SSH or WinRM?** Both need a port open in Windows, a password, and a network that lets you in. They also do not put the name and the clock right after a copy or a sleep. Sashcord opens no port, and works in a Windows that may reach nothing outside.
 
@@ -177,7 +201,8 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
-- **On AMD, a machine that is put back from its saved state now and then says nothing, and I do not know why yet.** It is not the shadow stacks, nor the second processor, nor Hyper-V's shortcuts: I took each away in turn, and it still happened, in about 1 restore of 100. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that answers first and crashes seconds later is not caught. What I tried is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md), under "The silent wake".
+- **On AMD, a machine that is put back from its saved state now and then says nothing, or starts again**, in about 1 of 130. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that has answered under its name with the right time, and crashes after that, is not caught.
+- **I think I know the cause, and its mending costs too much.** In a recording of one, the clock's interrupt was given to Windows while it was holding interrupts back, and it never got out again. With a module that makes KVM watch for that, none of 1,284 was silent, and everything took twice as long. So I left it out. All of it, with the ideas that were wrong, is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). My computers were themselves virtual machines on Hyper-V. I have not tried an AMD server of its own.
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
 - **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. A machine that moves between workers was not tried.
 - **Commands run as SYSTEM.** There is no choice of user yet.
@@ -188,6 +213,6 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What is new
 
-All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.29 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant.
+All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.30 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant.
 
 Sashcord is under the Apache License 2.0. The patches change virtax's own core, which stays under [virtax's licence](https://github.com/boxd-sh/virtax/blob/main/LICENSE).

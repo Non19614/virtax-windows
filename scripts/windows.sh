@@ -55,6 +55,12 @@ sashcord sleep build-1; node "$HERE/scripts/silence.mjs" wake build-1 | tee "$OU
 [ "$still" = PING ] && [ "$now" != "$m" ] && grep -q 'at try 2' "$OUT/silence.txt" && [ "$(vx point list | grep -c asleep)" = 0 ]; say $? "D9 a wake that was made to say nothing was put back with its program: $(tail -1 "$OUT/silence.txt")"; m=$now
 node "$HERE/scripts/silence.mjs" start ready shy | tee "$OUT/silence-copy.txt"; still=$(in_windows shy powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); [ "$still" = PING ] && grep -q 'at try 2' "$OUT/silence-copy.txt"; say $? "D9 so was a copy: $(tail -1 "$OUT/silence-copy.txt")"; sashcord remove shy
 
+part "D10 a Windows that started again"
+sashcord sleep build-1; AGAIN=1 node "$HERE/scripts/silence.mjs" wake build-1 | tee "$OUT/again.txt"; still=$(in_windows build-1 powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); now=$(vx machine list | grep -w build-1 | id mch)
+[ "$still" = PING ] && [ "$now" != "$m" ] && grep -q 'answers, and is up for only' "$OUT/again.txt" && grep -q 'at try 2' "$OUT/again.txt" && [ "$(vx point list | grep -c asleep)" = 0 ]; say $? "D10 a wake after which Windows had started again was put back with its program: $(tail -1 "$OUT/again.txt")"; m=$now
+
+. "$HERE/scripts/tunnel.sh"
+
 part "D5 no way out"
 c=$(vx machine list | grep copy-1 | id mch); vx machine egress "$c" eth0 --none
 in_windows copy-1 powershell -NoProfile -Command '$t = New-Object Net.Sockets.TcpClient; try { if ($t.ConnectAsync("1.1.1.1", 443).Wait(5000)) { "out" } else { "shut in" } } catch { "shut in" }' | tee "$OUT/shut.txt"
@@ -85,7 +91,7 @@ grep -aq 'login:' "$OUT/debian-2-console.txt"; say $? "W6 Debian still starts wi
 part "W7 twenty sleeps"
 sashcord create windows sleeper --memory 3 --network "$net"; naps sleeper 20 | tee "$OUT/naps.txt"; grep -q '^0 of 20' "$OUT/naps.txt"; say $? "W7 a program in Windows lived through twenty sleeps: $(tail -1 "$OUT/naps.txt")"
 
-part "F3 ten sleeps without the second change"
-use "$HERE/vmm/virtax-vmm-first-only"; sashcord create windows sleeper-2 --memory 3 --network "$net"; naps sleeper-2 10 | tee "$OUT/naps-first-only.txt"
+part "F3 without the second change, until a sleep loses it, and ten at most"
+use "$HERE/vmm/virtax-vmm-first-only"; sashcord create windows sleeper-2 --memory 3 --network "$net"; FIRST=1 naps sleeper-2 10 | tee "$OUT/naps-first-only.txt"
 echo "F3 without the second change, on a processor $(grep -qE 'user_shstk' /proc/cpuinfo && echo with || echo without) shadow stacks: $(tail -1 "$OUT/naps-first-only.txt")" | tee "$OUT/compare.txt"
 whole=yes

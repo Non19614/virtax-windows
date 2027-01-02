@@ -5,7 +5,7 @@
  * lets the guest write, and reads the value from the VMCB at the next exit.
  * Where that value does not arrive, an interrupt is given to a guest that
  * held it back. This has KVM look at every write of a processor that began to
- * run less than `seconds` ago, as one put back from a saved state has. Each
+ * run less than `ms` milliseconds ago, as one put back from a saved state has. Each
  * look costs an exit, and a busy Windows writes CR8 all the time, so it is
  * not done for good.
  *
@@ -22,14 +22,14 @@ static unsigned long asked;
 module_param(asked, ulong, 0444);
 MODULE_PARM_DESC(asked, "How often KVM was made to look at the writes");
 
-static unsigned int seconds = 60;
-module_param(seconds, uint, 0644);
-MODULE_PARM_DESC(seconds, "For how long after a processor's thread began; 0 is for good");
+static unsigned int ms = 1000;
+module_param(ms, uint, 0644);
+MODULE_PARM_DESC(ms, "For how many milliseconds after a processor's thread began; 0 is for good");
 
 static int look(struct kprobe *probe, struct pt_regs *regs)
 {
 	/* KVM calls it on the processor's own thread, which is as old as the run. */
-	if (seconds && ktime_get_boottime_ns() - current->start_boottime > seconds * NSEC_PER_SEC)
+	if (ms && ktime_get_boottime_ns() - current->start_boottime > (u64)ms * NSEC_PER_MSEC)
 		return 0;
 	regs->si = 15; /* tpr */
 	regs->dx = 0; /* irr */

@@ -1,7 +1,7 @@
 import { request as ask, type IncomingMessage } from "node:http";
 import { createHash } from "node:crypto";
 import { open } from "node:fs/promises";
-import { Duplex as NodeDuplex, Readable } from "node:stream";
+import { Duplex as NodeDuplex, PassThrough, Readable } from "node:stream";
 import { createGzip } from "node:zlib";
 import { GiB, MiB, type Client, type Described, type Device, type Disk, type DiskId, type Duplex, type EfiMachine, type EfiPoint, type Machine, type MachineId, type Network, type NodeName, type OciMachine, type PointId, type Ref } from "virtax";
 
@@ -29,6 +29,8 @@ export interface Status {
   readonly computer?: string;
   /** When Windows started, by its own clock at the time. */
   readonly booted?: string;
+  /** Milliseconds since Windows started, where its host service says it. */
+  readonly up?: number | null;
   /** Milliseconds since it last spoke. It speaks every second. */
   readonly ago?: number;
   /** By how many milliseconds its clock was ahead of its worker's then. */
@@ -57,12 +59,18 @@ const DOOR_IMAGE = "docker.io/library/busybox:1.37";
 export interface Checked {
   /** Seconds a Windows may say nothing before it is given up for silent: 10 after a wake and 30 in a new machine, unless given. */
   patience?: number;
-  /** Told of each machine that said nothing, before another takes its place. */
+  /** Told of each machine that said nothing or had started again, before another takes its place. */
   onSilent?: (machine: EfiMachine) => void;
 }
 
 /** How often a Windows is put back from one saved state, before Sashcord gives up on it. */
 const TRIES = 3;
+
+/**
+ * A Windows that was put back has been up since before that. One up for no longer than since then crashed and started again. Seconds, for
+ * the way to it, and for a clock that was off when it started; further below 0 than this, its clock was wrong, and nothing is known.
+ */
+const ROUND = 2;
 
 /** Seconds a Windows that goes on speaking may take for its name and its clock. */
 const SETTLED = 300;
@@ -165,6 +173,32 @@ export class Sashcord {
   /** Writes a file in Windows, whole or not at all, and makes the folders it is in. */
   async write(machine: EfiMachine | MachineId, path: string, bytes: string | Uint8Array | AsyncIterable<Uint8Array>, options: { signal?: AbortSignal } = {}): Promise<void> {
     (await this.#ask(machine, "PUT", `file?path=${encodeURIComponent(path)}`, { body: bytes, ...options })).resume();
+  }
+
+  /**
+   * Connects to a program that listens in Windows, at this port of its own address. It is reached from the inside, so Windows' firewall
+   * and its network may be shut. What is written goes to the program, and what it says is read.
+   */
+  async connect(machine: EfiMachine | MachineId, port: number): Promise<NodeDuplex> {
+    const up = new PassThrough();
+    const left = new AbortController();
+    const down = await this.#ask(machine, "POST", `connect?port=${port}`, { body: up, signal: left.signal });
+    const link: NodeDuplex = new NodeDuplex({
+      allowHalfOpen: true,
+      read: () => void down.resume(),
+      write: (chunk: Buffer, _encoding, done) => void (up.write(chunk) ? done() : up.once("drain", done)),
+      final: (done) => void up.end(done),
+      destroy: (error, done) => {
+        left.abort();
+        up.destroy();
+        done(error);
+      },
+    });
+    down.on("data", (chunk: Buffer) => void (link.push(chunk) || down.pause()));
+    down.on("end", () => void link.push(null)).on("error", (error) => void link.destroy(error));
+    link.once("end", () => link.destroy()); // the program has closed it: what would be written now reaches nobody
+    down.pause();
+    return link;
   }
 
   async status(machine: EfiMachine | MachineId): Promise<Status> {
@@ -335,7 +369,8 @@ export class Sashcord {
 
   /**
    * Waits until Windows speaks under the machine's own name, and, for a `clock`, with the right time. Nothing if it falls silent for
-   * `patience` seconds before that: one may say a word after it was put back, and no more. What it said before now does not count.
+   * `patience` seconds before that: one may say a word after it was put back, and no more. Nothing too if it crashed and started again
+   * since: it answers, and its programs are gone. What it said before now does not count.
    */
   async #settles(machine: MachineId, patience: number, clock = false): Promise<Status | undefined> {
     const since = performance.now();
@@ -348,6 +383,7 @@ export class Sashcord {
       const spoke = now - (status.ago ?? Infinity);
       if (status.here && spoke > since) {
         heard = spoke;
+        if (typeof status.up === "number" && Math.abs(status.up) < now - since + ROUND * 1000) return undefined;
         if (status.computer === wanted && (!clock || Math.abs(status.drift ?? Infinity) < 500)) return status;
       } else if (heard === Infinity) heard = now;
       if (now - heard > patience * 1000) return undefined;
@@ -518,7 +554,10 @@ export class Sashcord {
       request.on("response", resolve).on("error", reject);
       const { body } = options;
       if (body === undefined || typeof body === "string" || body instanceof Uint8Array) request.end(body);
-      else Readable.from(body).on("error", (error) => request.destroy(error)).pipe(request);
+      else {
+        request.flushHeaders(); // the first of it may be long in coming
+        Readable.from(body).on("error", (error) => request.destroy(error)).pipe(request);
+      }
     });
     if (response.statusCode === 200) return response;
     let said = "";

@@ -14,8 +14,8 @@ let server: Server;
 let port = 0;
 let machines = new Map<string, Made>();
 let points = new Map<string, unknown>();
-/** What happens when a machine is put back, in turn: whether Windows speaks, or says one word and no more. It speaks once the list is empty. */
-let speaks: (boolean | "one word")[] = [];
+/** What happens when a machine is put back, in turn: whether Windows speaks, or says one word and no more, or has started again. It speaks once the list is empty. */
+let speaks: (boolean | "one word" | "started again")[] = [];
 let asked: string[] = [];
 const voices = new Map<string, Timer>();
 const who = (address: string): Caller | undefined =>
@@ -31,7 +31,8 @@ function run(machine: Made): void {
   if (how === false) return;
   // Its one word is from before its name and its clock were put right.
   const [computer, clock] = how === "one word" ? ["WIN-OLD", (): number => Date.now() - 60_000] : [computerName(machine.name, machine.id), Date.now];
-  const say = (): void => void request({ host: "127.0.0.1", port, localAddress: machine.ip, path: `/me?computer=${computer}&booted=b&clock=${clock()}` }, (answer) => answer.resume()).on("error", () => {}).end();
+  const booted = new Date(Date.now() - (how === "started again" ? 0 : 3_600_000)).toISOString();
+  const say = (): void => void request({ host: "127.0.0.1", port, localAddress: machine.ip, path: `/me?computer=${computer}&booted=${booted}&clock=${clock()}` }, (answer) => answer.resume()).on("error", () => {}).end();
   say();
   if (how === "one word") return;
   voices.set(machine.id, setInterval(say, 100));
@@ -140,6 +141,14 @@ test("a Windows that says one word after its wake and no more is put back too", 
   expect(asked).toEqual([`capture hibernated ${machine.id}`, `wake ${machine.id}`, `create ${woken.machine.id} from pnt_1`, `remove ${machine.id}`, "remove pnt_1"]);
 });
 
+test("a Windows that crashed and started again after its wake is put back too, for its programs are gone", async () => {
+  const machine = asleep("crashed");
+  speaks = ["started again"];
+  const woken = await sashcord.wake(machine, short);
+  expect(woken.tries).toBe(2);
+  expect(asked).toEqual([`capture hibernated ${machine.id}`, `wake ${machine.id}`, `create ${woken.machine.id} from pnt_1`, `remove ${machine.id}`, "remove pnt_1"]);
+});
+
 test("when it never answers, what was saved stays and is named", async () => {
   const machine = asleep("never");
   speaks = [false, false, false];
@@ -167,16 +176,24 @@ test("so is a copy that says one word and no more", async () => {
   expect(asked.map((each) => each.replace(/mch_\d+/, "M"))).toEqual(["create M from pnt_1", "remove M", "create M from pnt_1"]);
 });
 
+test("so is a copy that started again", async () => {
+  const template = await client.machine.capture(asleep("first-of-three"), { name: "ready" });
+  asked = [];
+  speaks = ["started again"];
+  await sashcord.start(template as EfiPoint, "third", { patience: 0.5 });
+  expect(asked.map((each) => each.replace(/mch_\d+/, "M"))).toEqual(["create M from pnt_1", "remove M", "create M from pnt_1"]);
+});
+
 test("what was put back is counted, for a door and the worker and no other machine", async () => {
   const said = await sashcord.metrics("worker-0" as never);
-  // From the tests above: a wake that went well, two put back once, and one given up after three. Two copies put back once.
+  // From the tests above: a wake that went well, three put back once, and one given up after three. Three copies put back once.
   for (const line of [
-    'sashcord_put_back_total{what="wake",result="answered"} 3',
-    'sashcord_put_back_total{what="wake",result="silent"} 5',
-    'sashcord_recovered_total{what="wake"} 2',
-    'sashcord_put_back_total{what="copy",result="answered"} 2',
-    'sashcord_put_back_total{what="copy",result="silent"} 2',
-    'sashcord_recovered_total{what="copy"} 2',
+    'sashcord_put_back_total{what="wake",result="answered"} 4',
+    'sashcord_put_back_total{what="wake",result="silent"} 6',
+    'sashcord_recovered_total{what="wake"} 3',
+    'sashcord_put_back_total{what="copy",result="answered"} 3',
+    'sashcord_put_back_total{what="copy",result="silent"} 3',
+    'sashcord_recovered_total{what="copy"} 3',
   ]) expect(said.split("\n")).toContain(line);
   // Every series has its help and its type, and every line is one a monitor reads.
   for (const line of said.trim().split("\n")) expect(line).toMatch(/^(# (HELP|TYPE) sashcord_\w+ .+|sashcord_\w+(\{\w+="[^"]*"(,\w+="[^"]*")*\})? -?[\d.]+(e-?\d+)?)$/);

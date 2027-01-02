@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { createReadStream, createWriteStream } from "node:fs";
+import { createServer } from "node:net";
 import { basename } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { parseArgs } from "node:util";
@@ -15,6 +16,8 @@ const HELP = `sashcord: Windows machines on virtax
   sashcord exec MACHINE [--timeout S] -- COMMAND run a command in Windows (standard input goes with it when piped)
   sashcord put FILE MACHINE PATH                 copy a file into Windows
   sashcord get MACHINE PATH FILE                 copy a file out of it
+  sashcord tunnel MACHINE [HERE:]PORT...         reach what listens in Windows at a port of this computer's own, until ended:
+                                                 a website, a database, or its screen at 3389
   sashcord copy MACHINE NAME                     copy a running machine, memory and all
   sashcord template MACHINE NAME                 keep a running machine as it is, to start others from
   sashcord start TEMPLATE NAME...                start machines from a template
@@ -38,7 +41,7 @@ function split(rest: readonly string[]): { options: string[]; command: string[] 
   const at = rest.indexOf("--");
   return at < 0 ? { options: [], command: [...rest] } : { options: rest.slice(0, at), command: rest.slice(at + 1) };
 }
-const checked = { onSilent: (machine: EfiMachine): void => console.error(`${machine.id} said nothing: another is put back from the same save`) };
+const checked = { onSilent: (machine: EfiMachine): void => console.error(`${machine.id} said nothing, or had started again: another is put back from the same save`) };
 const written = { onOutput: (bytes: Uint8Array, stream: "output" | "errors"): void => void (stream === "output" ? process.stdout : process.stderr).write(bytes) };
 
 async function template(client: Client, name: string): Promise<EfiPoint> {
@@ -91,6 +94,33 @@ async function main(): Promise<number> {
         const [name = "", path = "", file = ""] = need(3);
         await pipeline(await sashcord.read(await sashcord.find(name), path), createWriteStream(file));
         return 0;
+      }
+      case "tunnel": {
+        const [name = "", ...ports] = need(2);
+        await sashcord.find(name);
+        await Promise.all(ports.map(async (each) => {
+          const [, here, there = ""] = /^(?:(\d+):)?(\d+)$/.exec(each) ?? [];
+          if (Number(there) < 1 || Number(there) > 65_535 || Number(here ?? there) > 65_535) throw new SashcordError(`"${each}" is no port: give PORT, or HERE:PORT`);
+          const server = createServer({ allowHalfOpen: true }, (socket) => {
+            socket.setNoDelay(true).on("error", () => {});
+            // Found anew each time: a Windows that was put back is another machine by the same name.
+            sashcord.find(name).then((machine) => sashcord.connect(machine, Number(there))).then(
+              (link) => {
+                link.on("error", () => socket.destroy());
+                if (socket.destroyed) return void link.destroy();
+                socket.on("close", () => link.destroy());
+                socket.pipe(link).pipe(socket);
+              },
+              (error: Error) => { console.error(`sashcord: ${error.message}`); socket.destroy(); },
+            );
+          });
+          await new Promise<void>((resolve, reject) => server.once("error", reject).listen(Number(here ?? there), "127.0.0.1", resolve));
+          const { port } = server.address() as { port: number };
+          console.log(`127.0.0.1:${port} is port ${there} in ${name}`);
+        }));
+        await new Promise<void>((resolve) => process.once("SIGINT", resolve).once("SIGTERM", resolve));
+        // What is under way ends with it.
+        process.exit(0);
       }
       case "copy": {
         const [name = "", to = ""] = need(2);

@@ -48,11 +48,12 @@ naps() { # machine, how many
     sleep 12 # it fell over 9 seconds after it woke, when it did
     grep -q 'said nothing' /tmp/woke && echo "  sleep $i: $(tail -1 /tmp/woke)"
     if ! in_windows "$1" tasklist /FI "PID eq $pid" | grep -qi ping; then
-      echo "  sleep $i: $(cat /tmp/woke)"
+      echo "  sleep $i: $(cat /tmp/woke)"; [ -n "${FIRST:-}" ] && { echo "lost at sleep $i of at most $2"; return; }
       if answers "$1" 90; then crashed=$((crashed + 1)); echo "  sleep $i: Windows started again"; why "$1"
       else dumb=$((dumb + 1)); echo "  sleep $i: Windows says nothing"; silent "$1" "silent-$1-$i.txt"; fi
       pid=$(program "$1"); in_windows "$1" wevtutil cl System
     fi
   done
+  [ -n "${FIRST:-}" ] && { echo "not lost in $2 sleeps"; return; }
   echo "$((crashed + dumb)) of $2 sleeps lost it ($crashed started again, $dumb said nothing); the slowest wake took $slowest ms"
 }

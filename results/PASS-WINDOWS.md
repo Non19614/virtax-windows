@@ -258,7 +258,7 @@ So the silent wake may be gone. The same sleeps and copies as in the run of the 
 - **G3** virtax never saw Windows run a hypervisor of its own, so its nested state had nothing to do with it.
 - **W0 to W7, D1 to D9** passed in all three `checks`, and **S1, S2** in `One command`.
 - **One wake was lost, and that fault was Sashcord's.** The Windows said one word after it was put back, and nothing after that. Sashcord took the one word for an answer, waited five minutes for the rest and gave up. What was saved was still there, and the caller got an error. Now a Windows counts as back only once it speaks under its own name with the right time, and one that falls silent before that is put back (`#settles` in `sdk/index.ts`, two tests in `test/wake.test.ts`).
-- **G4** (written before the run that tries it) At least 1,500 wakes and copies with that change, and none lost.
+- **G4** (written before the run that tries it) At least 1,500 wakes and copies with that change, and none lost. **Passed** (run 53169177460): 2,340 wakes and 780 copies on ten AMD computers, 24 silent, all put back, none lost. All three `checks` passed again with it.
 
 ## The shortcut (written 1 January 2027, before its first run)
 
@@ -353,3 +353,64 @@ I had also claimed too much above. Over all recordings, the value a guest wrote 
 Every silent Windows was so within seconds of being put back. So now the module looks only for a processor's first 60 seconds. Marks C1 to C4 stay as they are, with one more:
 
 - **C5** The image, the copies and the wakes take no more than a quarter longer than without the module, by the middle of `checks` and `hunt`.
+
+### What it gave (run 53193826167)
+
+| | wakes | copies | silent | the middle round of 12 took |
+|---|---|---|---|---|
+| `hunt-cr8`, 7 AMD computers, with the module | 963 | 321 | **0** | 212 s |
+| `hunt-30`, 9 of its 10 computers, without it | | | 24 of 3,120 in all ten | 111 s |
+
+- **C1 passed.** The module was there to the end on each computer that finished.
+- **C2 is not met as written.** None of 1,284 was silent, and the mark asked for 1,500: the computers were too slow to get there. At the rate without the module there would have been about 10, and none by chance once in 20,000 times.
+- **C3 is not met either:** 93 restores by the time I stopped reading, none silent and none started again. The mark asked for 600.
+- **C4** had no answer from an AMD computer when I stopped reading.
+- **C5 FAILED.** A round took 1.9 times as long, where the mark allowed 1.25.
+
+So the silent wake seems to be this: an interrupt given to a Windows that was holding it back. The mending is not worth its price. It slows every wake by seconds, to spare about 1 in 130 of them the 13 seconds of being put back. **Sashcord does not use it**, and goes on putting silent machines back. The module stays on the branch `tpr`, for whoever wants to follow this into KVM or Hyper-V.
+
+## A Windows that started again (written before its run)
+
+On `main`, `hunt-1` met the other face of this fault: 1 copy of 369 wakes and copies crashed as it was put back (stop code 0xA), started again by itself and answered, with its name and the right time. Sashcord took it for good, and its program was gone. In the recordings above this came as often as silence.
+
+It can be seen without knowing the cause. Windows says when it started. One that has been up for no longer than since it was put back has started again, and is now put back from the save like a silent one.
+
+- **D10** A wake after which Windows is started again from its disk on purpose is put back, with its program.
+- **G5** `hunt`: at least 1,500 wakes and copies, none lost and **none without its program**.
+
+### What it gave (run 53205977668)
+
+- **D10 passed** on all three computers, one with Intel and two with AMD: back with its program after 15 to 19 seconds. So did every other check, W and D.
+- **G5 passed.** 1,593 wakes and 531 copies on six AMD computers: 10 put back, **none lost and none without its program**.
+- The two AMD `checks` were cut off by their time limit after all of that, in F3, which takes the second change away to compare. Without it every try from the same save fails, so putting back does not help there, and the script waited long each time. F3 now ends at the first loss.
+
+### The last round (2 January 2027, run 53224393381)
+
+Every check, W0 to W7 and D1 to D10, passed to its end on three AMD computers: one EPYC 7763 and two EPYC 9V74. In F3, without the second change, Windows was lost at the first sleep on all three, and putting it back from that save did not help. So both changes are still needed on 0.1.30.
+
+## A tunnel (written before its first run)
+
+`sashcord tunnel MACHINE PORT` opens what listens inside Windows at an address of one's own computer. Sashcord reaches it from the inside, so Windows' firewall can stay shut to the network. Until now Sashcord's image opened the port of Remote Desktop to the network, and nothing used it. It no longer does.
+
+- **D11** A page served inside Windows, on Windows' own address only, opens through the tunnel. A port nothing listens on is an error with its reason.
+- **D12** 200 MB through it comes out and goes in with the same SHA-256, and 50 connections at once each get their own right answer.
+- **D13** Windows' own screen opens through it, and a command typed there is done in Windows. From the network the same port is not reached, though it is once Windows' firewall is opened, so the refusal is the firewall's.
+- **D14** After a sleep and a wake the same tunnel, never restarted, opens the same page.
+- Every older check, W and D, passes as before.
+
+### What it gave (run 53264045508)
+
+D11 to D14 and every older check **passed** on both computers that ran them, an Intel Xeon 6975P-C and a Xeon 8573C. 200 MB came out in 1.6 and 4.4 s and went in in 1.3 and 2.1 s, the same, and 50 connections of 50 were right. Both were Intel, by chance: AMD is still to try. So there are checks now that take nothing but AMD, and one more mark, written before their run:
+
+- **D15** The same page served inside a copy says the copy's name, while the first says its own. The time to the first byte is written down.
+
+## The silent wake, with a short watch (written before its run)
+
+The module on the branch `tpr` has KVM look at each of Windows' writes to CR8 for the first 60 seconds after it is put back. None was silent with it, and everything took 1.9 times as long (C5 FAILED). The one Windows whose fault was recorded from its first instruction went wrong 77 ms after it. So here the module looks for 250 ms in one arm and for 1,000 ms in the other. To put the value back once, at the restore, would not help: the write that is lost comes after it.
+
+Each arm is tried on the AMD computers GitHub gives of nine, with `scripts/hunt.sh`, beside two without the module. In each arm:
+
+- **S1** At least 1,500 wakes and copies, **none silent**, none lost and none without its program. At the rate without it, 1 in 130, about 11 would be.
+- **S2** The middle round of sleeps and copies takes no more than 5% longer than without the module, on the same model of processor.
+
+If an arm does not meet both, it FAILED, and Sashcord stays as it is.

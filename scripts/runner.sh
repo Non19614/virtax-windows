@@ -24,7 +24,7 @@ test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.
 if [[ "${ARM:-}" == *cr8* ]] && grep -q AuthenticAMD /proc/cpuinfo; then
   part "C1 KVM looks at every write to CR8"
   sudo apt-get update -qq; sudo apt-get install -y -qq "linux-headers-$kernel" gcc make >/dev/null 2>&1
-  cp -r host/cr8-watch /tmp/cr8-watch && make -s -C "/lib/modules/$kernel/build" M=/tmp/cr8-watch modules && sudo insmod /tmp/cr8-watch/cr8_watch.ko; sudo dmesg | tail -3
+  cp -r host/cr8-watch /tmp/cr8-watch && make -s -C "/lib/modules/$kernel/build" M=/tmp/cr8-watch modules && sudo insmod /tmp/cr8-watch/cr8_watch.ko "ms=$(echo "$ARM" | grep -oP 'cr8-\K[0-9]+')"; cat /sys/module/cr8_watch/parameters/ms; sudo dmesg | tail -3
   lsmod | grep cr8_watch; ok=$?; say $ok "C1 the module is loaded"; [ $ok = 0 ] || exit
 fi
 

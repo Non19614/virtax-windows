@@ -1,14 +1,15 @@
 // The writing of an image onto a disk, with this computer's shell in place of the small machine that does it on virtax.
-import { expect, test } from "bun:test";
+import { afterAll, expect, test } from "bun:test";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { closeSync, mkdtempSync, openSync, readFileSync, statSync, truncateSync, writeFileSync, writeSync } from "node:fs";
+import { closeSync, mkdtempSync, openSync, readFileSync, rmSync, statSync, truncateSync, writeFileSync, writeSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Client } from "virtax";
 import { Sashcord } from "../sdk/index.js";
 
 const folder = mkdtempSync(join(tmpdir(), "sashcord-load-"));
+afterAll(() => rmSync(folder, { recursive: true }));
 const MIB = 1 << 20;
 
 function cluster(spoil = false): { client: Client; disk: string; removed: string[] } {
