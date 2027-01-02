@@ -209,6 +209,15 @@ test("when either side leaves, the other is told", async () => {
   program.close();
 }, 15_000);
 
+test("a command that Windows restarted under ends with an error", async () => {
+  // The program that ran it is gone with the Windows before, so nobody else will ever say how it ended.
+  const cut = sashcord.exec(machine, ["sleep", "30"]);
+  cut.catch(() => {});
+  await Bun.sleep(1000);
+  await fetch(`http://127.0.0.1:${port}/me?computer=X&booted=2030-01-01T00:00:00Z&clock=${Date.now()}`);
+  expect(await Promise.race([cut.then(() => "it ended", (error: Error) => error.message), Bun.sleep(3000).then(() => "it still waits")])).toContain("started again");
+}, 10_000);
+
 test("only a door may ask, and no machine for another", async () => {
   from = "127.0.0.3";
   expect(sashcord.exec(machine, ["echo"])).rejects.toThrow("no door");

@@ -116,13 +116,24 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
     calls.delete(call.id);
   };
 
+  /** Windows started again, and the program that was busy with this call is gone: whoever waits for it is told. */
+  const cutShort = (call: Call): void => {
+    end(call);
+    const error = "Windows started again before this ended";
+    if (call.task.kind === "exec") call.to.end(`${JSON.stringify({ error })}\n`);
+    else if (call.to.headersSent) call.to.destroy();
+    else json(call.to, 422, { error });
+  };
+
   /** What Windows asks. */
   async function agentAsks(caller: Caller, url: URL, request: IncomingMessage, response: ServerResponse): Promise<void> {
     const agent = agentOf(caller.id);
     if (url.pathname === "/me") {
       agent.seen = now();
       agent.computer = url.searchParams.get("computer") ?? "";
-      agent.booted = url.searchParams.get("booted") ?? "";
+      const booted = url.searchParams.get("booted") ?? "";
+      if (agent.booted !== "" && booted !== agent.booted) for (const call of calls.values()) if (call.machine === caller.id && call.taken) cutShort(call);
+      agent.booted = booted;
       agent.drift = Number(url.searchParams.get("clock") ?? now()) - now();
       const corrected = url.searchParams.get("corrected");
       if (corrected !== null) {

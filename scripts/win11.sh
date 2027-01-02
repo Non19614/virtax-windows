@@ -56,7 +56,7 @@ fi
 
 part "E6 after a restart of its own"
 up() { in_windows pc-1 powershell -NoProfile -Command '(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.Ticks'; }
-before=$(up); in_windows pc-1 shutdown /r /t 0; sleep 20; answers pc-1 240; after=$(up); said=$(tpm pc-1 ask); echo "$before, then $after: $said"; [ "$before" != "$after" ] && [ "$said" = "$all" ]; say $? "E6 after Windows restarted itself the same key signs: $said"
+before=$(up); timeout 300 node "$HERE/dist/sdk/cli.js" exec pc-1 -- cmd /c 'shutdown /r /t 0 & ping -n 300 127.0.0.1 > nul' </dev/null 2>&1 | tee "$OUT/restart.txt"; sleep 5; answers pc-1 240; after=$(up); said=$(tpm pc-1 ask); echo "$before, then $after: $said"; [ "$before" != "$after" ] && [ "$said" = "$all" ]; say $? "E6 after Windows restarted itself the same key signs: $said"; grep -q "started again" "$OUT/restart.txt"; say $? "D16 the command that restarted Windows ended, and said why: $(tail -1 "$OUT/restart.txt")"
 
 part "E8 after Windows has changed Secure Boot's keys"
 # The task Windows has for it, which changes the firmware's keys while Windows runs. 0x40 asks for the signer of 2023 in db, and 0x10 for its revocations.

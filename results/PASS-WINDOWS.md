@@ -523,3 +523,9 @@ T3 FAILED where the second server was a virtual machine, and Windows three level
 In run 53305148157 copies of Windows 11 answered after 88 and 172 seconds, with one and two tries given up before. The tries were given up after 30 and 60 seconds, so those Windows may have been slow and not silent. A wake of the same Windows takes 2 seconds. A copy differs in one thing: its network card is another, which Windows takes for a new device. I think that Windows 11 then looks for a driver at Windows Update, though it has one.
 
 - **E9** Told to look for drivers only at home, three copies of three answer within **30 seconds** of the first try, on every computer that runs it. What Windows wrote down of a slow copy is kept, and if it shows another cause, this guess is wrong and is written down as such.
+
+## A command that restarts Windows (written before its run on Windows)
+
+Three computers of run 53305148157 stood still for 20 minutes at E6, where a command restarts Windows. The fault was Sashcord's own: the program that ran the command was gone with the Windows before, so nobody ever said how it ended, and whoever had asked waited for ever. Any installer that restarts Windows would have done this. Now Windows' next word, with another start time, ends such calls with an error that says so. There is a test for it, which failed before the change.
+
+- **D16** A command that restarts Windows ends, within 5 minutes, with the error "Windows started again before this ended", and the next command works.
