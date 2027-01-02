@@ -1,0 +1,31 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 87G free,  AMD EPYC 9V45 96-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (337 s)
+PASS    R2 virtax is installed, with its kernel module (187 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (11 s)
+PASS    C1 the module is in place
+PASS    W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address (176 s)
+PASS    W0 on the hypervisor as released, Windows does not start (no answer in 119804 ms)
+PASS    W3 one command started Windows on virtax with the change, and it answered Sashcord (20384 ms)
+PASS    D1 a command runs in Windows, which has its machine's name: nt authority\system on BUILD-1, Microsoft Windows Server 2025 Standard Evaluation
+PASS    D17 a Windows held still was refused its sleep after 15164 ms and left paused. It went on, slept and woke, and its program is still PING
+PASS    D2 a file of 200 MB went into Windows in 1783 ms and came out in 1158 ms, the same
+PASS    D3 a copy of the running Windows has a name of its own and the first one's running program (kept in 2807 ms, copy ready after 5284 ms)
+PASS    D4 Windows slept, and woke with its program and the right time: awake after 1160 ms, its clock right to 48 ms (it was 60898 ms wrong)
+PASS    D9 a wake that was made to say nothing was put back with its program: awake after 15538 ms in mch_bb55aa7bccf1038d60a9, at try 2, its clock right to 19 ms
+PASS    D9 so was a copy: ready after 31705 ms in mch_ade356c3a4dabf4d5b7e, at try 2
+PASS    D10 a wake after which Windows had started again was put back with its program: awake after 20587 ms in mch_07dbf5f36ae0a3c2ca0d, at try 2, its clock right to 5 ms
+PASS    D11 a page served inside Windows opens at an address of this computer's own: BUILD-1
+PASS    D12 200 MB came out through it in 1701 ms and went in in 1465 ms, the same, and 50 of 50 connections at once were right, after 14546 ms
+PASS    D13 Windows' own screen opened through it, and what was typed there was done: BUILD-1. From the network its port is shut
+PASS    D14 after a sleep the same tunnel opens the same page: BUILD-1
+PASS    D15 the same page in a copy says TWIN, and in the first BUILD-1. The first byte of an answer came after 0.109750 s, the middle of 21
+PASS    D5 Sashcord works in a Windows that can reach nothing else
+PASS    D6 another machine may not ask Sashcord for anything
+PASS    D7 three Windows machines from one template, each with its own name, after 11859 ms
+PASS    D8 one command ran in a Windows of its own, which is gone (16012 ms in all)
+PASS    W6 Debian still starts with the change
+PASS    W7 a program in Windows lived through twenty sleeps: 0 of 20 sleeps lost it (0 started again, 0 said nothing); the slowest wake took 1629 ms
+F3 without the second change, on a processor with shadow stacks: lost at sleep 2 of at most 10
+KVM was made to look 286728 times

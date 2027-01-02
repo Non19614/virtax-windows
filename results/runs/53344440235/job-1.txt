@@ -1,0 +1,13 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 87G free,  AMD EPYC 9V45 96-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (1052 s)
+PASS    R2 virtax is installed, with its kernel module (173 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (11 s)
+PASS    C1 the module is in place
+PASS    W2 the image is on a disk of virtax's
+PASS    J1 Python's installer is the one python.org names
+FAILED  J1 the same tests gave the same results in new Windows machines, in copies one after another, and in copies at once
+FAILED  J2 prepared once and run at once it was faster, the preparing counted: 46.8 s and  s against 561.7 s
+PASS    J3 the host service counts the Windows that answer, a wake that said nothing, and that it was put back
+KVM was made to look 29398 times

@@ -41,7 +41,7 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
    On two free computers it installs Windows Server 2025 and Windows 11, shows that virtax as released does not start Windows, changes virtax, and runs the checks. I did this from a fork in my other account on 2 January: Windows Server's checks took **42 minutes**, and Windows 11's **107**, of which that computer took 76 to install it (on others it took 12 to 21). Or use [one command](#run-it) on a Linux server with KVM.
 2. **Read the three changes to virtax:** [Windows starts](virtax/1-windows-starts.patch), [shadow stacks](virtax/2-shadow-stack.patch) and [a TPM](virtax/3-tpm.patch), and [why each was needed](#how-it-works).
 3. **Read what failed:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
-4. **See everything run at once:** [a full run](https://github.com/Non19614/sashcord/actions/runs/53332639531), on Intel and on AMD. What it gave is kept in [results/runs](results/runs/53332639531). Three of its nine jobs are not green, and [why](results/PASS-WINDOWS.md#the-full-run-on-main-run-53332639531) is written down.
+4. **See everything run at once:** [the last full run](https://github.com/Non19614/sashcord/actions/runs/53344440235), nine computers, each of which installs its own Windows. What it gave is kept in [results/runs](results/runs/53344440235). Eight are green. On the ninth a copy froze while it ran Python's tests, which is [a limit I do not hide](#what-it-does-not-do).
 
 | Judged on | Where it is met |
 |---|---|
@@ -51,32 +51,33 @@ your code ── virtax API ── door ── Sashcord's host service ── Sa
 
 ## What I measured, and where to check it
 
-Every row is from a real run on free GitHub computers. The rows with a W or a D are from one run, of 2 January 2027, and each other row names its own. That run was on an Intel Xeon 6975P-C, an AMD EPYC 9V45 and two EPYC 7763, whose whole results are in [results/runs/53332639531](results/runs/53332639531).
+Every row is from a real run on free GitHub computers. The rows with a W or a D are from the two full runs of 2 January 2027, and each other row names its own. Those were on an Intel Xeon 6975P-C and six AMD computers (EPYC 7763, 9V45 and 9V74), whose whole results are in [runs/53332639531](results/runs/53332639531) and [runs/53344440235](results/runs/53344440235).
 
 | Claim | Measured | How to check |
 |---|---|---|
 | virtax as released does not start Windows | no answer in 120 s | W0 in [checks-1.txt](results/runs/53332639531/checks-1.txt) |
-| With my changes, one command starts it | Intel 13.6 s, AMD 18.8 to 21.6 s | W3 |
-| A copy of a running Windows answers under its own name. Keeping the template takes 0.6 to 2.7 s first, once | Intel 3.0 s, AMD 5.2 to 7.9 s | D3 |
-| Three copies at once | Intel 4.4 s, AMD 11.4 to 20.9 s | D7 |
-| One command in a Windows made for it and removed after it | Intel 11.4 s, AMD 17.7 to 21.8 s | D8 |
-| Awake after a minute's sleep, its clock right to 0.06 s | Intel 1.1 s, AMD 0.6 to 1.4 s | D4 |
-| 200 MB into Windows, and out | 1.5 to 2.7 s, and 1.0 to 2.1 s, the same bytes | D2 |
-| The same through a tunnel, out and in | 1.4 to 3.6 s, and 1.2 to 6.4 s, the same bytes. 50 connections at once, 50 right answers | D12 |
+| With my changes, one command starts it | Intel 13.6 s, AMD 18.8 to 29.8 s | W3 |
+| A copy of a running Windows answers under its own name. Keeping the template takes 0.6 to 3.0 s first, once | Intel 3.0 s, AMD 5.2 to 7.9 s | D3 |
+| Three copies at once | Intel 4.4 s, AMD 11.4 to 21.2 s | D7 |
+| One command in a Windows made for it and removed after it | Intel 11.4 s, AMD 16.0 to 21.8 s | D8 |
+| Awake after a minute's sleep, its clock right to 0.06 s | Intel 1.1 s, AMD 0.6 to 1.5 s | D4 |
+| 200 MB into Windows, and out | 1.5 to 2.9 s, and 1.0 to 2.1 s, the same bytes | D2 |
+| The same through a tunnel, out and in | 1.4 to 5.8 s, and 1.2 to 6.4 s, the same bytes. 50 connections at once, 50 right answers | D12 |
 | Windows' own screen, with its firewall shut | opened, and what was typed there was done | D13 |
-| A Windows that I held still on purpose is not put to sleep | refused after 15 s on each of four computers. Let go, it went on with its program | D17 |
+| A Windows that I held still on purpose is not put to sleep | refused after 15 s on each of seven computers. Let go, it went on with its program | D17 |
+| Twenty sleeps in a row, with a program that has to be there after each | 140 sleeps on seven computers, none lost | W7 |
 | Windows 11, ten copies one after another, each with its name, its TPM ready and the key in it | 10 of 10 at the first try on each of two computers, after 20 to 41 s | E10 in [runs/53318693973](results/runs/53318693973) |
-| Running Windows at once, of 2 GB each, on 4 processors and 16 GB | 15 of 15 on a newer computer, in 10 GB. 10 of 10 on five of six. **On the sixth all ten started, and 4 still answered at the end** | [K1](results/runs/53310283847/many-1.txt), [M2](results/runs/53291013233), [M2, which FAILED](results/runs/53332639531/many-1.txt) |
+| Running Windows at once, of 2 GB each, on 4 processors and 16 GB | 15 of 15 on a newer computer, in 10 GB. 10 of 10 on six of seven. **On the other all ten started, and 4 still answered at the end** | [K1](results/runs/53310283847/many-1.txt), [M2](results/runs/53291013233), [M2, which FAILED](results/runs/53332639531/many-1.txt) |
 | The second change ends the crashes at a shadow stack (stop 0x50) on AMD | 25 of 99 sleeps crashed without it, 0 of 137 with it | [PASS-WINDOWS.md](results/PASS-WINDOWS.md) |
 | The watch makes silent wakes and copies rare on AMD. It does not end them | With it 2 faults in 7,308, without it 18 in 3,468. On and off in turn, on the same computers: 0 of 1,356 against 8 of 1,344, and 1.002 times as long | [S2](results/runs/53302383622), [S1](results/runs/53289971089), [L1, which FAILED](results/runs/53322398638), [G5](results/runs/53205977668) |
 | Without the watch, none is lost either | 1,593 wakes and 531 copies: 10 silent, all put back, 0 lost | G5 in [runs/53205977668](results/runs/53205977668) |
-| Python's own 13,465 tests, on prepared copies | 5 min 14 s, against 10 min 23 s on new machines, on 1 January. 5 min 28 s against 10 min 51 s, and 4 min 48 s against 9 min 50 s, on 2 January | J1 to J3 in [PASS-SASHCORD.md](results/PASS-SASHCORD.md), [job-2.txt](results/runs/53270345166/job-2.txt) and [job-1.txt](results/runs/53332639531/job-1.txt) |
+| Python's own 13,465 tests, on prepared copies | 5 min 14 s, against 10 min 23 s on new machines, on 1 January. 5 min 28 s against 10 min 51 s, 4 min 48 s against 9 min 50 s, and 4 min 24 s against 9 min 49 s, on 2 January. **One run more did not end: a copy froze at its work** | J1 to J3 in [PASS-SASHCORD.md](results/PASS-SASHCORD.md), [job-2.txt](results/runs/53270345166/job-2.txt) [job-1.txt](results/runs/53332639531/job-1.txt) and [job-2.txt](results/runs/53344440235/job-2.txt), and [the one that FAILED](results/runs/53344440235/job-1.txt) |
 
 The workflow "Windows on virtax" runs all of this again.
 
 ## The problem
 
-- virtax's home page shows a Windows machine. Windows Server 2025 stops there as its kernel starts, and stays stopped. I saw it on Intel and on AMD, on 0.1.29 and again on 0.1.30, which came out on 1 January 2027.
+- virtax's home page shows a Windows machine. Windows Server 2025 stops there as its kernel starts, and stays stopped. I saw it on Intel and on AMD, on 0.1.29, on 0.1.30, and on [0.1.31](results/runs/53348927436), which came out on 2 January 2027.
 - Once it starts, it can crash after a sleep on AMD processors that have shadow stacks: 25 sleeps of 99 on seven AMD computers, each with the same stop code.
 - A machine that starts its own system runs nothing of virtax's, so `vx machine exec`, `fs` and `tunnel` do not work in it (Sashcord has its own `exec`, `put`, `get` and `tunnel`), and nothing tells it that it was copied or was asleep. A copy keeps the first one's name. A Windows that slept for 20 seconds came back 21 seconds behind, and stayed so.
 - Fresh Windows machines are slow elsewhere too: Depot puts GitHub's Windows runners at [2 to 5 minutes to start](https://depot.dev/blog/windows-github-actions-runners), and SuperCI measured [about 1 minute 45 seconds](https://superci.dev/blog/github-actions-windows-runners). Sandboxes built on Firecracker [cannot start Windows at all](https://github.com/kvcache-ai/AgentENV/issues/390).
@@ -211,7 +212,7 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## Questions
 
-**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is virtax's [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. virtax's team confirmed it there and its own fix is in the code of **0.1.31**, released on 2 January 2027. Sashcord is built for 0.1.30 and brings its own. The other, that Windows does not start without Hyper-V's leaves, I reported as [issue #3356](https://github.com/boxd-sh/virtax/issues/3356) on 2 January 2027. They confirmed it within the hour, and are building a change close to mine for a later release. Once both are mended there, Windows Server needs only Sashcord's host service.
+**Does it work on virtax as released?** No. Windows does not start there, so each worker needs my changed `virtax-vmm`. virtax's team writes its own changes. The shadow-stack fault is virtax's [issue #3274](https://github.com/boxd-sh/virtax/issues/3274), whose reporter points to this repository's fix and its test. virtax's team confirmed it there and its own fix is in the code of **0.1.31**, released on 2 January 2027. Windows [does not start on 0.1.31 either](results/runs/53348927436): I tried it on two computers. Sashcord is built for 0.1.30 and brings its own. The other, that Windows does not start without Hyper-V's leaves, I reported as [issue #3356](https://github.com/boxd-sh/virtax/issues/3356) on 2 January 2027. They confirmed it within the hour, and are building a change close to mine for a later release. Once both are mended there, Windows Server needs only Sashcord's host service.
 
 **Why not use SSH or WinRM?** Both need a port open in Windows, a password, and a network that lets you in. They also do not put the name and the clock right after a copy or a sleep. Sashcord opens no port, and works in a Windows that may reach nothing outside.
 
@@ -225,7 +226,8 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 
 ## What it does not do
 
-- **On AMD a wake or copy can still fall silent, or start again: 2 in 7,308 with the watch.** One was put back from the same save, as Sashcord does, and has a new id and a new address. **The other was lost.** It had woken and answered, froze in the seconds after, and was put to sleep frozen, so what was saved of it was silent at every try. Since then Sashcord refuses to put a Windows to sleep that has stopped answering. I tried that on four computers with a Windows that **I held still on purpose**, and it refused after 15 seconds (D17). It has not yet met one that froze by itself. So it can tell you sooner, **it does not bring a frozen Windows back, and I have not shown that it prevents a loss**. My mark for that run was that none is lost, and it [FAILED](results/PASS-WINDOWS.md#the-long-run-written-before-its-run). My computers were themselves virtual machines on Hyper-V, which is [where virtax's team thinks the fault may be](https://github.com/boxd-sh/virtax/issues/3398). I have not tried an AMD server of its own.
+- **On AMD a wake or copy can still fall silent, or start again: 2 in 7,308 with the watch.** One was put back from the same save, as Sashcord does, and has a new id and a new address. **The other was lost.** It had woken and answered, froze in the seconds after, and was put to sleep frozen, so what was saved of it was silent at every try. Since then Sashcord refuses to put a Windows to sleep that has stopped answering. I tried that on seven computers with a Windows that **I held still on purpose**, and it refused after 15 seconds (D17). It has not yet met one that froze by itself. So it can tell you sooner, **it does not bring a frozen Windows back, and I have not shown that it prevents a loss**. My mark for that run was that none is lost, and it [FAILED](results/PASS-WINDOWS.md#the-long-run-written-before-its-run). My computers were themselves virtual machines on Hyper-V, which is [where virtax's team thinks the fault may be](https://github.com/boxd-sh/virtax/issues/3398). I have not tried an AMD server of its own.
+- **A copy can freeze while it works.** In the last full run one on an EPYC 9V45 stopped in the middle of Python's tests. My counts of wakes and copies are of a Windows with little to do, so they do not say how often this happens. What was under way ends with an error after two minutes of silence, and another copy can be started from the template. Sashcord does not do that by itself.
 - **Only a wake or a copy through Sashcord is checked.** One by `vx machine wake`, or by virtax itself when a connection comes for a sleeping machine, is not.
 - **A copy of Windows 11 made soon after its first start is slow**: 74 seconds to more than 4 minutes, since Windows is still busy with itself. Ten made later took 20 to 41 seconds. In one run the copy answered and the next command got nothing for 40 minutes. I do not know why, and that check [FAILED](results/PASS-WINDOWS.md#the-full-run-on-main-run-53332639531).
 - **The TPM lives as long as its machine does.** What it holds is in memory and in virtax's saved states, and not on a disk. A machine that is stopped and started has a new, empty TPM, as if the chip had been changed: keys in it are gone, and BitLocker would ask for its recovery key. A copy has the keys its first one had, and no maker's certificate says the TPM is genuine, so it cannot prove itself to a service that asks.

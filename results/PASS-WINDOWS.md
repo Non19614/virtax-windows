@@ -680,11 +680,21 @@ Everything once, on nine computers, each of which installed its own Windows. Res
 
 What E5 showed of Sashcord itself: a command in a Windows that freezes was waited for without end. So now a call ends, and says why, when its machine runs and nothing at all has been heard from its Windows for two minutes. A command that is only quiet goes on, since Windows itself speaks every second. Both have a test. The full run is started again with this change, with every mark as it was.
 
+### The second full run on main (run 53344440235)
+
+Results in [runs/53344440235](runs/53344440235). Everything passed on eight computers of nine:
+
+- Windows Server: every check, on an EPYC 9V74, a 9V45 and a 7763. Windows 11: every check, E5 too, on a 9V45 and a 7763. M2: 10 of 10 on an Intel Xeon 6975P-C. Python's tests on one such: 4 min 24 s against 9 min 49 s.
+- **J1 and J2 FAILED on an EPYC 9V45.** A copy froze while it ran the tests. The new limit of two minutes ended the call and said so.
+- One of the computers wanted for AMD was not one, and had nothing to do.
+
 ## virtax 0.1.31 (written before its run)
 
 virtax released 0.1.31 on 2 January. Its code now keeps the shadow-stack pointer in a saved state, which is the fault of #3274 and of my second change. I read no change in it that shows Windows the leaves of Hyper-V.
 
 - **N1** On virtax 0.1.31 as released, on two computers, the same Windows Server 2025 is started as in W0 and given 120 seconds. Whether it answers is written down here and in the README, either way.
+
+**What it gave** (run 53348927436, results in [runs/53348927436](runs/53348927436)): on virtax 0.1.31 as released, **Windows did not answer within 120 seconds, on both computers**. So 0.1.31 mends the crash after a sleep in its code, and Windows still does not start on it.
 
 ## Copies that work (written before its run)
 

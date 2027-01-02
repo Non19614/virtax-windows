@@ -1,0 +1,8 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 86G free,  AMD EPYC 7763 64-Core Processor
+virtax-install: target release 0.1.31 (the host module built on each worker from virtax-host-dkms_0.1.31_all.deb)
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 84 (53330414507), came back from the cache (12 s)
+PASS    R2 virtax is installed, with its kernel module (157 s)
+PASS    C1 the module is in place
+PASS    W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address (251 s)
+PASS    W0 on the hypervisor as released, Windows does not start (no answer in 120255 ms)
