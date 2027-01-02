@@ -1,0 +1,4 @@
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 3d0e6187f1b52e39  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   3d0e6187f1b52e39  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   3d0e6187f1b52e39  5-16
