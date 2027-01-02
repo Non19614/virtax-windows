@@ -65,13 +65,13 @@ jobs:
       ONLY: ${{ needs.build.outputs.only }}
       WINDOWS: ${{ startsWith(matrix.run, 'win11') && '11' || '2025' }}
       LONGEST: ${{ startsWith(matrix.run, 'win11') && '3600' || '1500' }}
-      ARM: ${{ matrix.run }}
+      ARM: ${{ needs.build.outputs.only == 'all' && matrix.run || format('{0}-{1}', needs.build.outputs.only, matrix.run) }} # its log's name: a short run does not write over the full one's
       LOGS: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
     steps:
       - id: computer
         run: |
           date +%s > /tmp/began; grep -m1 'model name' /proc/cpuinfo; grep -oE -m1 'user_shstk' /proc/cpuinfo || true
-          case "$ARM" in hunt-* | *-amd-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
+          case "$ARM" in *hunt-* | *-amd-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
           nohup sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup >/dev/null 2>&1 & # room on the disk, while the rest goes on
           sudo mkdir -p /mnt/kept && sudo chown "$(id -u)" /mnt/kept
       - uses: actions/checkout@v4
@@ -97,6 +97,6 @@ jobs:
       - run: sudo rm -rf /mnt/kept/*; bash scripts/runner.sh
         if: steps.computer.outputs.wanted
         env: { STAGE: rest, POOL: "${{ startsWith(matrix.run, 'win11') && '80GiB' || '50GiB' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'two') && 'two' || startsWith(matrix.run, 'beside') && 'beside' || startsWith(matrix.run, 'many') && 'many' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}" }
-      - name: Keep the log at refs/logs/${{ matrix.run }}, where anybody can read it
+      - name: Keep the log at refs/logs/${{ env.ARM }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "$ARM"
