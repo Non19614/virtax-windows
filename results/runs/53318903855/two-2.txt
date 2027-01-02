@@ -1,0 +1,13 @@
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 87G free,  AMD EPYC 9V74 80-Core Processor
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (365 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+PASS    T1 virtax runs on both, as one cluster
+PASS    T2 a small machine moved from worker-1 to worker-0 while it ran
+PASS    T5 Windows started on worker-0 and answered (35729 ms)
+FAILED  T6 a running Windows moved from worker-0 to worker-0 in 32 ms. Its program went on, a connection stayed open (148 words in a row, the longest gap 219 ms), and its name (PC) and clock (-343 ms) are right
+│ Moving machine mch_b4c257061051c9a1ea24
+error: the operation was called off
+  machine: mch_b4c257061051c9a1ea24
+  doing: move
+  why: worker-1 can never run the machine: its processors, as its KVM said when the worker started, cannot show the machine all it is shown where it runs; they lack leaf 0x7.0 Ecx 0x80 (bit 7), leaf 0x80000001.0 Ecx 0x400000 (bit 22), leaf 0x80000008.0 Ebx 0x40100000 (bits 20, 30)

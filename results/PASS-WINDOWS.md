@@ -557,6 +557,13 @@ Windows did not start on a second server that is itself a virtual machine. Start
 - **T6** That running Windows moves to the second one. virtax says it is done, and that the machine is there. Its program goes on, a connection that was open from another machine stays open with no word lost, its name is right, and its clock is within 2 seconds.
 - **T7** And back, with the same marks.
 
+**What it gave** (run 53318903855): T5 passed on an EPYC 7763 and an EPYC 9V74. **T6 FAILED on both**, and virtax says why: the second server's processor "cannot show the machine all it is shown where it runs". As a virtual machine, that server lacks three features the first one has. virtax shows a machine the processor of the server it is made on, and refuses a move to one with less.
+
+So Windows has to be made on the lesser one. It does not finish its start there, but it need not (written before its run):
+
+- **T5** Windows is made on the second server, moves to the first while its firmware still runs, finishes its start there, and answers.
+- **T6** and **T7** as before.
+
 ### What it gave (run 53311554986), and a wrong guess
 
 On an AMD EPYC 9V45, E5 passed after 187 seconds and two tries given up. Then a copy that was given 200 seconds answered after **32.6 seconds**, at its first try, and three copies that look for drivers only at home after 21.4, 29.6 and 28.7. So **E9's mark is met there, and its guess is wrong**: looking at home changed little. What Windows wrote down says where the time goes. Its new network card was there at once and was taken up 23 seconds later. In between it was busy with itself, as Windows 11 is in its first minutes: a survey of its programs, pictures and properties of its devices. The earlier the copy is taken, the longer it takes. So those tries were slow and not silent, and Sashcord gave up too soon.
