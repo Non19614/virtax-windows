@@ -1,0 +1,3 @@
+mch_bb55aa7bccf1038d60a9 was started again from its disk
+mch_bb55aa7bccf1038d60a9 answers, and is up for only 12 s
+awake after 20587 ms in mch_07dbf5f36ae0a3c2ca0d, at try 2, its clock right to 5 ms
