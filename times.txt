@@ -1,0 +1,6 @@
+65 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
+104 s  W1 Windows Server 2025, which installed itself in run 76 (53
+344 s  R2 virtax is installed, with its kernel module (225 s)
+351 s  C1 the module is in place
+602 s  W2 the image is on a disk of virtax's
+606 s  H0 every hypervisor is ours
