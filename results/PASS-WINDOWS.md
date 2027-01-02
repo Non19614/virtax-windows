@@ -421,6 +421,7 @@ What the TPM holds is in the machine's saved state, and so is the place its rand
 - **E5** In a copy the same key signs, in a TPM of the copy's own, and in the first it still does.
 - **E6** After Windows restarts itself the same key signs.
 - **E7** Windows Server 2025 and Debian pass every check they passed before, W and D, with the new hypervisor and firmware.
+- **E8** (added after the third try, before its first run) Windows' own task for Secure Boot's keys runs, which changes them in the firmware while Windows runs, and Windows goes on, not started again.
 
 If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops there.
 
@@ -440,6 +441,7 @@ If Windows 11 does not start, E2 FAILED, with what stopped it, and this stops th
 
 - **E2 passed.** Windows 11 Enterprise, build 26300, started on virtax and answered after 72 seconds, on an AMD EPYC 7763. It also slept, woke, and was copied.
 - **E3 to E6 FAILED**, each at `Get-Tpm`, which ended with "an internal error". Windows' own `tpmtool` said of the same TPM that it is there, initialized, ready for storage and for attestation, and that its version of the Physical Presence Interface is empty. That is a table through which a system asks its firmware to do something with the TPM at the next start, and `Get-Tpm` asks it first. The machine had none. It now has one, which says that this firmware does none of it.
+- **E7 FAILED** again, on one AMD computer in the fourth run (53299397887): the same stop, 0x1E, at a read of 0xBF7359E0, later than before. It was in `InternalAllocatePool`. EDK II's Mbed TLS for drivers that outlive the start has a pool of memory for that time, and does not use it in Mbed TLS itself and in five of its own files: they ask the firmware's allocator, which is gone by then. `firmware/runtime-memory.py` has them all use the pool.
 
 ## A running Windows, moved between two servers (written before its first run)
 

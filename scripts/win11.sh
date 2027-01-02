@@ -29,4 +29,9 @@ echo "numbers drawn: $(in_windows pc-1 powershell -NoProfile -Command "$random")
 part "E6 after a restart of its own"
 up() { in_windows pc-1 powershell -NoProfile -Command '(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.Ticks'; }
 before=$(up); in_windows pc-1 shutdown /r /t 0; sleep 20; answers pc-1 240; after=$(up); said=$(tpm pc-1 ask); echo "$before, then $after: $said"; [ "$before" != "$after" ] && [ "$said" = "$all" ]; say $? "E6 after Windows restarted itself the same key signs: $said"
+
+part "E8 after Windows has changed Secure Boot's keys"
+# The task Windows has for it, which changes the firmware's keys while Windows runs. 0x40 asks for the signer of 2023 in db, and 0x10 for its revocations.
+in_windows pc-1 powershell -NoProfile -Command 'Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot AvailableUpdates 0x40 -Type DWord; Start-ScheduledTask -TaskPath "\Microsoft\Windows\PI\" -TaskName "Secure-Boot-Update"; Start-Sleep 60; "left to do: " + (Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot).AvailableUpdates; Get-WinEvent -FilterHashtable @{LogName="System"; ProviderName="Microsoft-Windows-TPM-WMI"} -MaxEvents 12 -ErrorAction SilentlyContinue | ForEach-Object { "$($_.Id) $($_.LevelDisplayName): $($_.Message.Split("`n")[0])" }' | tee "$OUT/keys.txt"
+sleep 30; now=$(up); said=$(tpm pc-1 ask); [ "$now" = "$after" ] && [ "$said" = "$all" ]; say $? "E8 Windows changed the firmware's keys while it ran, and went on running: $(grep "left to do" "$OUT/keys.txt")"
 whole=yes
