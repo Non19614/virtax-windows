@@ -82,6 +82,8 @@ const LATE = 15;
 const SOON = 15_000;
 /** Seconds between two looks at whether the machine a command runs in is still there. */
 const LOOK = 5;
+/** Seconds a running Windows may say nothing at all while something is under way in it, before it is given up. */
+const SILENCE = 120;
 /** What a template is marked with whose copies need longer than 30 seconds: how many. */
 const PATIENCE = "sashcord.patience";
 /** What a network is marked with that was made for one machine, and goes with the last machine on it. */
@@ -134,11 +136,14 @@ function streamOf(tunnel: Duplex): NodeDuplex {
 /** Windows machines on a virtax cluster that has Sashcord's host service. */
 export class Sashcord {
   readonly #client: Client;
+  readonly #silence: number;
   readonly #service: string;
   readonly #doors = new Map<NodeName, Promise<OciMachine>>();
 
-  constructor(client: Client, options: { service?: string } = {}) {
+  /** `silence`: for how many seconds a running Windows may say nothing while a command, a file or a connection is under way in it. */
+  constructor(client: Client, options: { service?: string; silence?: number } = {}) {
     this.#client = client;
+    this.#silence = (options.silence ?? SILENCE) * 1000;
     this.#service = options.service ?? "sashcord";
   }
 
@@ -167,13 +172,19 @@ export class Sashcord {
     }
   }
 
-  /** Why nothing can come from this machine any more, when that is so. */
-  async #gone(machine: EfiMachine | MachineId): Promise<string | undefined> {
+  /** Why nothing can come from this machine any more, when that is so. `heard` is when its Windows was last known to be well. */
+  async #gone(machine: EfiMachine | MachineId, heard: { at: number }): Promise<string | undefined> {
     try {
-      return (await this.#machine(machine)).phase === "stopped" ? "the machine was stopped before this ended" : undefined;
+      const { phase } = await this.#machine(machine);
+      if (phase === "stopped") return "the machine was stopped before this ended";
+      // One that is asleep or held still has nothing to say. One that runs speaks every second, whatever its programs do.
+      if (phase !== "running" || (await this.status(machine)).here) heard.at = Date.now();
+      else if (Date.now() - heard.at > this.#silence) return `Windows has said nothing for ${Math.round((Date.now() - heard.at) / 1000)} seconds, though its machine runs: it may be frozen`;
     } catch (error) {
-      return failed(error, "missing") ? "the machine was removed before this ended" : undefined; // no answer for a moment says nothing
+      if (failed(error, "missing")) return "the machine was removed before this ended";
+      heard.at = Date.now(); // no answer for a moment says nothing
     }
+    return undefined;
   }
 
   /** What a command writes, and how it ended. */
@@ -618,7 +629,9 @@ export class Sashcord {
     // Whoever is gone says nothing. So while this is under way it is looked whether the machine is still there. One that sleeps is, and
     // goes on when it wakes.
     const cut = new AbortController();
-    const look = setInterval(() => void this.#gone(id).then((why) => why !== undefined && cut.abort(new SashcordError(why))), LOOK * 1000);
+    // A question of a moment (no path) has a time of its own, and is what the look asks.
+    const heard = { at: Date.now() };
+    const look = path === "" ? undefined : setInterval(() => void this.#gone(id, heard).then((why) => why !== undefined && cut.abort(new SashcordError(why))), LOOK * 1000);
     const over = (): void => clearInterval(look);
     try {
       const response = await this.#through(on, method, `/machines/${id}${path === "" ? "" : `/${path}`}`, { ...options, signal: options.signal ? AbortSignal.any([options.signal, cut.signal]) : cut.signal });

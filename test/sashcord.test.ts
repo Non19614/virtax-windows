@@ -14,7 +14,7 @@ import { DOOR, service, type Caller } from "../host/service.js";
 import { Sashcord } from "../sdk/index.js";
 
 const folder = mkdtempSync(join(tmpdir(), "sashcord-"));
-const windows = { id: "mch_1", name: "build one", kind: "efi" } as Caller & { name: string };
+const windows = { id: "mch_1", name: "build one", kind: "efi", phase: "running" } as Caller & { name: string };
 const who: Record<string, Caller> = { "127.0.0.1": { ...windows }, "127.0.0.2": { id: "mch_9", name: DOOR, kind: "oci" }, "127.0.0.3": { id: "mch_7", name: "web", kind: "oci" } };
 let server: Server;
 let agent: ChildProcess;
@@ -251,7 +251,20 @@ test("a command ends when Windows or Sashcord in it starts again, when its machi
 
   const [third] = await taken({ timeout: 1 });
   expect(await third!).toContain("did not say that it ended");
-}, 40_000);
+
+  // And when its Windows freezes: the machine runs, and nothing is heard from it.
+  await me("three", 2031);
+  const began = Date.now();
+  const frozen = why(new Sashcord(client, { silence: 7 }).exec(mute, ["sleep", "60"]));
+  await say("/next");
+  expect(await frozen).toContain("Windows has said nothing for");
+  expect(Date.now() - began).toBeGreaterThan(7_000);
+}, 70_000);
+
+test("a command that is quiet for longer than that goes on, for its Windows still speaks", async () => {
+  const said = await new Sashcord(client, { silence: 3 }).exec(machine, ["sh", "-c", "sleep 12; echo done"]);
+  expect(said.output).toBe("done\n");
+}, 30_000);
 
 test("all a command wrote arrives, however slow the one who reads it", async () => {
   let paused = false;

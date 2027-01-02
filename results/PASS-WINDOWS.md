@@ -665,6 +665,17 @@ Sashcord now asks a Windows whether it still answers before it puts it to sleep,
 
 **D17 passed** on all four computers of run 53332639531 ([runs/53332639531](runs/53332639531)): refused after 15.1 to 15.2 seconds and left paused. Let go, it slept and woke, and its program was still there. This is a Windows that I held still. None that froze by itself has come to it yet.
 
+## The full run on main (run 53332639531)
+
+Everything once, on nine computers, each of which installed its own Windows. Results in [runs/53332639531](runs/53332639531).
+
+- Windows Server: **every check passed** on an Intel Xeon 6975P-C, an AMD EPYC 9V45 and two EPYC 7763.
+- Windows 11: every check passed on one computer. On the other, an EPYC 7763, **E5 FAILED**: the copy answered after 74 seconds, and the command after that got no answer for 40 minutes, when I ended the run. I do not know whether that Windows had frozen or only its command.
+- Python's tests: J1 to J3 passed on one computer (4 min 48 s, the preparing counted, against 9 min 50 s). The other was slow at everything and had not ended J1 when I ended the run.
+- Ten Windows at once: M2 FAILED, as written above.
+
+What E5 showed of Sashcord itself: a command in a Windows that freezes was waited for without end. So now a call ends, and says why, when its machine runs and nothing at all has been heard from its Windows for two minutes. A command that is only quiet goes on, since Windows itself speaks every second. Both have a test. The full run is started again with this change, with every mark as it was.
+
 ## What a review by AI found (2 January 2027)
 
 Three AI reviewers, one for each of the hackathon's points, read the repository without knowing it. I checked each fault at its source before I mended it. Among them:
