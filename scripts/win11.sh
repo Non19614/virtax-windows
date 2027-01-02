@@ -21,7 +21,10 @@ part "E4 after a sleep"
 sashcord sleep pc-1; sleep 30; sashcord wake pc-1 | tee "$OUT/wake.txt"; said=$(tpm pc-1 ask); echo "$said"; [ "$said" = "$all" ]; say $? "E4 after a sleep the same key signs: $said ($(cat "$OUT/wake.txt"))"
 
 part "E5 in a copy"
-sashcord template pc-1 ready; began=$(date +%s%N); sashcord start ready pc-2; took=$(since "$began"); said=$(tpm pc-2 ask); first=$(tpm pc-1 ask); name=$(in_windows pc-2 hostname); echo "$name: $said"; echo "the first: $first"
+sashcord template pc-1 ready
+# What each try at a copy says on its console, for one that says nothing to Sashcord.
+(seen=; while [ ! -f /tmp/copied ]; do for i in $(vx machine list | grep -w pc-2 | grep -oE 'mch_[0-9a-f]+'); do [[ $seen == *$i* ]] || { seen+=" $i"; watch "$i" 100 "$OUT/copy-$i.txt" & }; done; sleep 1; done) & looking=$!
+began=$(date +%s%N); sashcord start ready pc-2; touch /tmp/copied; took=$(since "$began"); said=$(tpm pc-2 ask); first=$(tpm pc-1 ask); name=$(in_windows pc-2 hostname); echo "$name: $said"; echo "the first: $first"
 [ "$said" = "$all" ] && [ "$first" = "$all" ] && [ "$name" = PC-2 ]; say $? "E5 a copy, ready after $took ms and called $name, has the key in a TPM of its own, and so has the first"
 random='$r = New-Object byte[] 16; Add-Type -Name T -Namespace N -MemberDefinition "[DllImport(\"bcrypt.dll\")] public static extern int BCryptGenRandom(IntPtr a, byte[] b, int c, int d);"; [void][N.T]::BCryptGenRandom([IntPtr]::Zero, $r, 16, 2); [BitConverter]::ToString($r)'
 echo "numbers drawn: $(in_windows pc-1 powershell -NoProfile -Command "$random") and $(in_windows pc-2 powershell -NoProfile -Command "$random")"; sashcord remove pc-2
