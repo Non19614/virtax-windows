@@ -1,0 +1,6 @@
+  sleep 3: sashcord: Windows said nothing in "sleeper-2", 3 times. What was saved is still there: pnt_2121058f3e0d9f211701
+  sleep 3: mch_bad9fa506861ffc9a988 said nothing, or had started again: another is put back from the same save
+mch_0903554def6b8b0adc2f said nothing, or had started again: another is put back from the same save
+mch_9ce458177c0249ce3ea1 said nothing, or had started again: another is put back from the same save
+sashcord: Windows said nothing in "sleeper-2", 3 times. What was saved is still there: pnt_2121058f3e0d9f211701
+lost at sleep 3 of at most 10

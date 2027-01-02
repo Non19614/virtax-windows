@@ -1,0 +1,5 @@
+127.0.0.1:18080 is port 8080 in build-1
+127.0.0.1:13389 is port 3389 in build-1
+127.0.0.1:18081 is port 8081 in build-1
+sashcord: nothing in Windows answers on port 8080
+sashcord: nothing in Windows answers on port 8081
