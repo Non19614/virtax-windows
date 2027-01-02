@@ -38,6 +38,8 @@ interface Agent {
   /** By how many it was wrong when Sashcord last put it right. */
   corrected?: number;
   booted: string;
+  /** Which run of the program in Windows this is: another each time it starts. */
+  run: string;
   readonly calls: Call[];
   /** Calls whose caller left, until the agent has been told. */
   readonly gone: Set<string>;
@@ -106,7 +108,7 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
 
   const agentOf = (machine: string): Agent => {
     let agent = agents.get(machine);
-    if (agent === undefined) agents.set(machine, (agent = { seen: 0, computer: "", drift: 0, booted: "", calls: [], gone: new Set() }));
+    if (agent === undefined) agents.set(machine, (agent = { seen: 0, computer: "", drift: 0, booted: "", run: "", calls: [], gone: new Set() }));
     return agent;
   };
   const here = (agent: Agent | undefined): agent is Agent => agent !== undefined && now() - agent.seen < SILENT;
@@ -116,10 +118,9 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
     calls.delete(call.id);
   };
 
-  /** Windows started again, and the program that was busy with this call is gone: whoever waits for it is told. */
-  const cutShort = (call: Call): void => {
+  /** The program that was busy with this call is gone: whoever waits for it is told. */
+  const cutShort = (call: Call, error: string): void => {
     end(call);
-    const error = "Windows started again before this ended";
     if (call.task.kind === "exec") call.to.end(`${JSON.stringify({ error })}\n`);
     else if (call.to.headersSent) call.to.destroy();
     else json(call.to, 422, { error });
@@ -132,8 +133,11 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
       agent.seen = now();
       agent.computer = url.searchParams.get("computer") ?? "";
       const booted = url.searchParams.get("booted") ?? "";
-      if (agent.booted !== "" && booted !== agent.booted) for (const call of calls.values()) if (call.machine === caller.id && call.taken) cutShort(call);
+      const run = url.searchParams.get("run") ?? "";
+      const again = agent.booted !== "" && booted !== agent.booted ? "Windows" : run !== agent.run && agent.run !== "" ? "Sashcord in Windows" : undefined;
+      if (again !== undefined) for (const call of calls.values()) if (call.machine === caller.id && call.taken) cutShort(call, `${again} started again before this ended`);
       agent.booted = booted;
+      agent.run = run;
       agent.drift = Number(url.searchParams.get("clock") ?? now()) - now();
       const corrected = url.searchParams.get("corrected");
       if (corrected !== null) {
@@ -239,7 +243,7 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
     agent.wake?.();
   }
 
-  const server = createServer((request, response) => {
+  const server = createServer({ maxHeaderSize: 1 << 20 }, (request, response) => { // a command comes in a header, and may be a whole script
     void (async () => {
       try {
         const address = (request.socket.remoteAddress ?? "").replace(/^::ffff:/, "");

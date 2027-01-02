@@ -177,7 +177,7 @@ bash scripts/install-vmm.sh vmm/virtax-vmm
 #    [[cluster.host_services]]
 #    name = "sashcord"
 #    at = "10.64.255.200"
-#    image = "ghcr.io/non19614/sashcord-host:0.1.0"
+#    image = "ghcr.io/non19614/sashcord-host:0.2.0"
 
 # 3. A Windows image, and onto virtax.
 bash scripts/build-image.sh 2025 ~/windows

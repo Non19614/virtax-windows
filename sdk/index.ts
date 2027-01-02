@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { open } from "node:fs/promises";
 import { Duplex as NodeDuplex, PassThrough, Readable } from "node:stream";
 import { createGzip } from "node:zlib";
-import { GiB, MiB, type Client, type Described, type Device, type Disk, type DiskId, type Duplex, type EfiMachine, type EfiPoint, type Machine, type MachineId, type Network, type NodeName, type OciMachine, type PointId, type Ref } from "virtax";
+import { SashcordError } from "./errors.js";
+import { failed, GiB, MiB, type Client, type Described, type Device, type Disk, type DiskId, type Duplex, type EfiMachine, type EfiPoint, type Machine, type MachineId, type Network, type NodeName, type OciMachine, type PointId, type Ref } from "virtax";
 
 export interface Said {
   readonly code: number;
@@ -47,9 +48,7 @@ export interface Woken extends Status {
   readonly tries: number;
 }
 
-export class SashcordError extends Error {
-  override readonly name = "SashcordError";
-}
+export { SashcordError };
 
 const DOOR = "sashcord-door";
 const DOOR_PORT = 7411;
@@ -74,6 +73,13 @@ const ROUND = 2;
 
 /** Seconds a Windows that goes on speaking may take for its name and its clock. */
 const SETTLED = 300;
+
+/** Seconds a command may take to say how it ended, after its time was up. */
+const LATE = 15;
+/** Seconds between two looks at whether the machine a command runs in is still there. */
+const LOOK = 5;
+/** What a network is marked with that was made for one machine, and goes with the last machine on it. */
+const OWN = "sashcord.network";
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -140,11 +146,35 @@ export class Sashcord {
   /** Runs a command in Windows, as SYSTEM, and answers once it has ended. */
   async exec(machine: EfiMachine | MachineId, command: readonly string[], options: ExecOptions = {}): Promise<Said> {
     const { input, signal, onOutput, ...rest } = options;
-    const response = await this.#ask(machine, "POST", "exec", {
-      headers: { "x-sashcord": Buffer.from(JSON.stringify({ command, ...rest })).toString("base64") },
-      body: input ?? "",
-      ...(signal ? { signal } : {}),
-    });
+    // Windows ends the command when its time is up, and says so. One that is gone says nothing: then it is ended here. A machine that
+    // sleeps is not gone, and its command goes on when it wakes.
+    const cut = new AbortController();
+    const timers = [setInterval(() => void this.#gone(machine).then((why) => why !== undefined && cut.abort(new SashcordError(why))), LOOK * 1000)];
+    if (rest.timeout !== undefined) timers.push(setTimeout(() => cut.abort(new SashcordError("the command took longer than it was given, and Windows did not say that it ended")), (rest.timeout + LATE) * 1000));
+    try {
+      return await this.#said(await this.#ask(machine, "POST", "exec", {
+        headers: { "x-sashcord": Buffer.from(JSON.stringify({ command, ...rest })).toString("base64") },
+        body: input ?? "",
+        signal: signal ? AbortSignal.any([signal, cut.signal]) : cut.signal,
+      }), onOutput);
+    } catch (error) {
+      throw cut.signal.aborted ? cut.signal.reason : error;
+    } finally {
+      for (const timer of timers) clearTimeout(timer);
+    }
+  }
+
+  /** Why nothing can come from this machine any more, when that is so. */
+  async #gone(machine: EfiMachine | MachineId): Promise<string | undefined> {
+    try {
+      return (await this.#machine(machine)).phase === "stopped" ? "the machine was stopped before the command ended" : undefined;
+    } catch (error) {
+      return failed(error, "missing") ? "the machine was removed before the command ended" : undefined; // no answer for a moment says nothing
+    }
+  }
+
+  /** What a command writes, and how it ended. */
+  async #said(response: IncomingMessage, onOutput: ExecOptions["onOutput"]): Promise<Said> {
     const parts = { out: [] as Buffer[], err: [] as Buffer[] };
     let line = "";
     for await (const chunk of response) {
@@ -239,6 +269,7 @@ export class Sashcord {
     // A new disk holds an empty file system. Made small and then grown it is zeros past that, and the image's zeros need not be sent.
     const disk = await client.disk.create({ size: MiB(USED), name }, { wait: true });
     if (whole > MiB(USED)) await client.disk.grow(disk, { size: whole as ReturnType<typeof GiB> });
+    let written = false;
     const writer = await client.machine.create({
       name: `writer of ${name}`,
       cpus: 2,
@@ -292,11 +323,13 @@ export class Sashcord {
       const read = await client.machine.exec(writer, ["sha256sum", device]);
       if (new TextDecoder().decode(read.output).slice(0, 64) !== wanted) throw new SashcordError("what is on the disk is not the image");
       onStep(`the same on both sides: ${wanted}`);
+      written = true;
     } finally {
       await client.machine.stop(writer, { force: true });
       await client.machine.until(writer, "stopped");
       const { left } = await client.machine.remove(writer);
-      for (const each of left) if (each !== disk.id) await client.disk.remove(each);
+      // A disk that is not the whole image would stand in the way of the next try, under the same name.
+      for (const each of left) if (each !== disk.id || !written) await client.disk.remove(each);
     }
     return client.disk.get(disk);
   }
@@ -305,16 +338,28 @@ export class Sashcord {
   async create(image: Ref<Disk>, name: string, options: { cpus?: number; memory?: number; network?: Ref<Network> } = {}): Promise<EfiMachine> {
     const client = this.#client;
     const disk = await client.disk.copy(image, { name: `${name}-boot` });
-    const made = await client.machine.create({
-      name,
-      cpus: options.cpus ?? 2,
-      memory: GiB(options.memory ?? 4),
-      from: await client.image.efi(disk),
-      devices: [client.machine.device.net({ name: "eth0", network: options.network ?? (await client.network.create({ name })) })],
-    });
-    await client.machine.until(made, "running");
-    await this.ready(made.id);
-    return this.#machine(made);
+    let own: Network | undefined;
+    let made: EfiMachine | undefined;
+    try {
+      const network = options.network ?? (own = await client.network.create({ name, labels: { [OWN]: name } }));
+      made = await client.machine.create({
+        name,
+        cpus: options.cpus ?? 2,
+        memory: GiB(options.memory ?? 4),
+        from: await client.image.efi(disk),
+        devices: [client.machine.device.net({ name: "eth0", network })],
+      });
+      await client.machine.until(made, "running");
+      await this.ready(made.id);
+      return await this.#machine(made);
+    } catch (error) {
+      // Windows that runs and did not answer is left, to be looked at. What no machine has is not.
+      if (made === undefined) {
+        await client.disk.remove(disk).catch(() => {});
+        if (own) await client.network.remove(own).catch(() => {});
+      }
+      throw error;
+    }
   }
 
   /**
@@ -329,7 +374,11 @@ export class Sashcord {
   async #putBack(point: EfiPoint, as: Described & { name: string }, what: "wake" | "copy", first: number, patience: number, onSilent?: Checked["onSilent"]): Promise<{ machine: EfiMachine; tries: number }> {
     for (let tries = first; ; tries++, patience *= 2) {
       const made = await this.#carryOn(point, as);
-      if (await this.#settles(made.id, patience, what === "wake")) {
+      const settled = await this.#settles(made.id, patience, what === "wake").catch(async (error: unknown) => {
+        await this.remove(made.id).catch(() => {});
+        throw error;
+      });
+      if (settled) {
         await this.#count(made.id, what, true, tries);
         return { machine: await this.#machine(made), tries };
       }
@@ -362,7 +411,8 @@ export class Sashcord {
       await client.machine.until(made, "running");
       return made;
     } catch (error) {
-      if (made === undefined) for (const disk of copies) await client.disk.remove(disk).catch(() => {});
+      if (made !== undefined) await this.remove(made).catch(() => {});
+      else for (const disk of copies) await client.disk.remove(disk).catch(() => {});
       throw error;
     }
   }
@@ -391,12 +441,19 @@ export class Sashcord {
     }
   }
 
-  /** Ends a Windows machine at once, and removes it with its disks. */
+  /** Ends a Windows machine at once, and removes it with its disks, and with the network that was made for it when no other machine is on it. */
   async remove(machine: EfiMachine | MachineId): Promise<void> {
-    await this.#client.machine.stop(machine, { force: true });
-    await this.#client.machine.until(machine, "stopped");
-    const { left } = await this.#client.machine.remove(machine);
-    for (const disk of left) await this.#client.disk.remove(disk);
+    const client = this.#client;
+    const nets = (await this.#machine(machine)).devices.flatMap((device) => (device.kind === "net" ? [device.network] : []));
+    await client.machine.stop(machine, { force: true });
+    await client.machine.until(machine, "stopped");
+    const { left } = await client.machine.remove(machine);
+    for (const disk of left) await client.disk.remove(disk);
+    for (const net of nets) {
+      try {
+        if ((await client.network.get(net)).labels?.[OWN] !== undefined && (await client.network.members(net)).length === 0) await client.network.remove(net);
+      } catch { /* another machine came to it, or a template still names it */ }
+    }
   }
 
   /** Runs one command in a Windows that is there for it alone: started from a template, and gone after it. */
@@ -414,7 +471,13 @@ export class Sashcord {
   /** Copies a running Windows machine. */
   async copy(machine: EfiMachine, name: string): Promise<EfiMachine> {
     const template = await this.template(machine, `${name}-from-${machine.name ?? machine.id}`);
-    return this.start(template, name);
+    // It was kept for this copy alone. virtax keeps what the copy still reads of it.
+    try { return await this.start(template, name); } finally { await this.#client.point.remove(template).catch(() => {}); }
+  }
+
+  /** Forgets a template. Machines started from it go on. */
+  async forget(template: EfiPoint): Promise<void> {
+    await this.#client.point.remove(template);
   }
 
   /** Puts Windows' memory away, so that it uses no worker. */
@@ -433,7 +496,7 @@ export class Sashcord {
     const saved = await client.machine.capture(machine, { name: `${name}-asleep` }, { wait: true });
     let now = machine;
     let tries = 1;
-    await client.machine.wake(machine, { wait: true });
+    try { await client.machine.wake(machine, { wait: true }); } catch (error) { await client.point.remove(saved).catch(() => {}); throw error; }
     if (!(await this.#settles(machine.id, options.patience ?? 10, true))) {
       await this.#count(machine.id, "wake", false, 1);
       options.onSilent?.(machine);
@@ -541,8 +604,13 @@ export class Sashcord {
     path: string,
     options: { headers?: Record<string, string>; body?: string | Uint8Array | AsyncIterable<Uint8Array>; signal?: AbortSignal } = {},
   ): Promise<IncomingMessage> {
-    const door = await this.#door(worker);
-    const tunnel = streamOf(await this.#client.machine.tunnel(door, DOOR_PORT));
+    let door = await this.#door(worker);
+    // A door that was there may be gone since. Then there is another to be had.
+    const tunnel = streamOf(await this.#client.machine.tunnel(door, DOOR_PORT).catch(async () => {
+      this.#doors.delete(worker);
+      door = await this.#door(worker);
+      return this.#client.machine.tunnel(door, DOOR_PORT);
+    }));
     const response = await new Promise<IncomingMessage>((resolve, reject) => {
       const request = ask({
         method,
@@ -564,7 +632,7 @@ export class Sashcord {
     for await (const chunk of response) said += (chunk as Buffer).toString("utf8");
     let why = said;
     try { why = (JSON.parse(said) as { error: string }).error; } catch { /* not of Sashcord's */ }
-    throw new SashcordError(why);
+    throw new SashcordError(why || `Sashcord's host service answered ${response.statusCode}`);
   }
 }
 

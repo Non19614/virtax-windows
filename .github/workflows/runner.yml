@@ -40,8 +40,6 @@ jobs:
         run: |
           image="ttl.sh/sashcord-${{ github.run_id }}-${{ github.run_attempt }}:1d"
           docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"; echo "image=$image" >> "$GITHUB_OUTPUT"
-          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          kept="ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/sashcord-host:0.1.0"; [ "${{ github.ref_name }}" != main ] || { docker tag "$image" "$kept" && docker push -q "$kept"; } # a branch has not passed yet
       - name: The changed hypervisor, from an earlier run when nothing in it has changed
         id: vmm
         uses: actions/cache@v4
@@ -100,3 +98,12 @@ jobs:
       - name: Keep the log at refs/logs/${{ env.ARM }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
         run: mkdir -p out && bash scripts/keep.sh out "$ARM"
+  # Only what passed every check gets the name that setup.sh asks for.
+  publish:
+    needs: [build, windows]
+    if: github.event_name != 'workflow_call' && !inputs.runs && contains(fromJSON('["all", "server"]'), needs.build.outputs.only) && contains(fromJSON('["refs/heads/main", "refs/heads/windows-11"]'), github.ref)
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          kept="ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/sashcord-host:0.2.0"; docker pull -q "${{ needs.build.outputs.image }}" && docker tag "${{ needs.build.outputs.image }}" "$kept" && docker push "$kept"

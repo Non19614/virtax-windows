@@ -17,6 +17,9 @@ let points = new Map<string, unknown>();
 /** What happens when a machine is put back, in turn: whether Windows speaks, or says one word and no more, or has started again. It speaks once the list is empty. */
 let speaks: (boolean | "one word" | "started again")[] = [];
 let asked: string[] = [];
+/** How the network of every machine is marked, and who is still on it. */
+let own: Record<string, string> = {};
+let members: object[] = [];
 const voices = new Map<string, Timer>();
 const who = (address: string): Caller | undefined =>
   address === "127.0.0.2" ? { id: "mch_door", name: DOOR, kind: "oci" } : ([...machines.values()].find((each) => each.ip === address) as Caller | undefined);
@@ -51,12 +54,17 @@ const at = (machine: string | { id: string }): Made => {
 };
 const client = {
   point: { remove: async (point: { id: string }) => void (asked.push(`remove ${point.id}`), points.delete(point.id)) },
+  network: {
+    get: async (id: string) => ({ id, labels: own }),
+    members: async () => members,
+    remove: async (id: string) => void asked.push(`remove ${id}`),
+  },
   disk: { copy: async () => ({ id: "dsk_copy" }), remove: async () => {} },
   image: { point: async (point: { id: string }) => ({ point: point.id }) },
   machine: {
     device: { net: (net: object) => net, block: (block: object) => block },
     list: async () => [{ id: "mch_door", name: DOOR, kind: "oci" }],
-    get: async (id: string) => ({ ...at(id), on: "worker-0" }),
+    get: async (id: string) => ({ devices: [{ kind: "net", name: "eth0", network: "net_1" }], ...at(id), on: "worker-0" }),
     until: async () => {},
     update: async (machine: { id: string }, described: { name: string }) => Object.assign(at(machine), described),
     capture: async (machine: { id: string }, { name }: { name: string }) => {
@@ -105,6 +113,8 @@ beforeEach(() => {
   for (const id of [...voices.keys()]) quiet(id);
   speaks = [];
   asked = [];
+  own = {};
+  members = [];
   points = new Map();
 });
 const asleep = (name: string): EfiMachine => Object.assign(add(name, { labels: { team: "red" } }), { phase: "hibernated" }) as unknown as EfiMachine;
@@ -201,4 +211,23 @@ test("what was put back is counted, for a door and the worker and no other machi
   expect(await from("127.0.0.3")).toBe(200); // the worker itself: no machine has this address
   const machine = [...machines.values()].find((each) => !gone.has(each.id))!;
   expect(await from(machine.ip)).toBe(410); // a Windows machine gets its own calls here and nothing else
+});
+
+test("a copy leaves no template behind, and a network made for a machine goes with the last one on it", async () => {
+  const made = await sashcord.copy(add("first") as unknown as EfiMachine, "second");
+  expect(points.size).toBe(0);
+  asked = [];
+  await sashcord.remove(made); // on a network somebody else made
+  expect(asked).toEqual([`remove ${made.id}`]);
+  own = { "sashcord.network": "first" };
+  members = [{}];
+  const third = await sashcord.copy(add("one more") as unknown as EfiMachine, "third");
+  asked = [];
+  await sashcord.remove(third); // another is on it still
+  expect(asked).toEqual([`remove ${third.id}`]);
+  members = [];
+  const fourth = await sashcord.copy(add("and one") as unknown as EfiMachine, "fourth");
+  asked = [];
+  await sashcord.remove(fourth);
+  expect(asked).toEqual([`remove ${fourth.id}`, "remove net_1"]);
 });

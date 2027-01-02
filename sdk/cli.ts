@@ -5,6 +5,7 @@ import { basename } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { parseArgs } from "node:util";
 import { connect, type Client, type EfiMachine, type EfiPoint, type NetworkId } from "virtax";
+import { execOptions, exitCode, split } from "./given.js";
 import { Sashcord, SashcordError } from "./index.js";
 
 const HELP = `sashcord: Windows machines on virtax
@@ -21,6 +22,7 @@ const HELP = `sashcord: Windows machines on virtax
   sashcord copy MACHINE NAME                     copy a running machine, memory and all
   sashcord template MACHINE NAME                 keep a running machine as it is, to start others from
   sashcord start TEMPLATE NAME...                start machines from a template
+  sashcord forget TEMPLATE...                    remove a template; machines started from it go on
   sashcord run TEMPLATE [--put FILE PATH]... -- COMMAND
                                                  run a command in a Windows started for it, and removed after it
   sashcord metrics                               how many Windows answer, went silent and were put back, for Prometheus
@@ -36,11 +38,6 @@ const need = (count: number): string[] => {
   return given;
 };
 
-/** Splits what is given before the command from the command. */
-function split(rest: readonly string[]): { options: string[]; command: string[] } {
-  const at = rest.indexOf("--");
-  return at < 0 ? { options: [], command: [...rest] } : { options: rest.slice(0, at), command: rest.slice(at + 1) };
-}
 const checked = { onSilent: (machine: EfiMachine): void => console.error(`${machine.id} said nothing, or had started again: another is put back from the same save`) };
 const written = { onOutput: (bytes: Uint8Array, stream: "output" | "errors"): void => void (stream === "output" ? process.stdout : process.stderr).write(bytes) };
 
@@ -77,13 +74,12 @@ async function main(): Promise<number> {
       case "exec": {
         const [name = "", ...rest] = need(2);
         const { options, command } = split(rest);
-        const timeout = options[0] === "--timeout" ? Number(options[1]) : undefined;
         const { code } = await sashcord.exec(await sashcord.find(name), command, {
-          ...(timeout ? { timeout } : {}),
+          ...execOptions(options),
           ...(process.stdin.isTTY ? {} : { input: process.stdin }),
           ...written,
         });
-        return code & 0xff;
+        return exitCode(code);
       }
       case "put": {
         const [file = "", name = "", path = ""] = need(3);
@@ -166,10 +162,16 @@ async function main(): Promise<number> {
           if (options[at] !== "--put" || options[at + 2] === undefined) throw new SashcordError("run takes --put FILE PATH, and the command after --");
           files[options[at + 2]!] = createReadStream(options[at + 1]!);
         }
-        const { code } = await sashcord.run(await template(client, from), command, { files, ...written });
+        // Ended from outside, as by Ctrl-C or a cancelled job: the command is cut short, and its Windows is still removed.
+        const ended = new AbortController();
+        for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => ended.abort(new SashcordError(`ended by ${signal}, and its Windows is removed`)));
+        const { code } = await sashcord.run(await template(client, from), command, { files, signal: ended.signal, ...written });
         console.error(`(a Windows of its own ran this and is gone, ${took()} in all)`);
-        return code & 0xff;
+        return exitCode(code);
       }
+      case "forget":
+        for (const name of need(1)) await sashcord.forget(await template(client, name));
+        return 0;
       case "remove":
         for (const name of need(1)) await sashcord.remove(await sashcord.find(name));
         return 0;

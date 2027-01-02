@@ -218,6 +218,36 @@ test("a command that Windows restarted under ends with an error", async () => {
   expect(await Promise.race([cut.then(() => "it ended", (error: Error) => error.message), Bun.sleep(3000).then(() => "it still waits")])).toContain("started again");
 }, 10_000);
 
+test("a command as long as a whole script arrives whole", async () => {
+  const long = "x".repeat(100_000);
+  expect((await sashcord.exec(machine, ["sh", "-c", 'echo "${#1}"', "sh", long])).output).toBe("100000\n");
+});
+
+test("a command ends when Sashcord in Windows starts again, when its machine is stopped, and when nobody says that its time was up", async () => {
+  const how = (cut: Promise<unknown>): Promise<string> => cut.then(() => "it ended", (error: Error) => error.message);
+  const me = (run: string): Promise<Response> => fetch(`http://127.0.0.1:${port}/me?computer=X&booted=2030-01-01T00:00:00Z&run=${run}&clock=${Date.now()}`);
+  agent.kill("SIGSTOP"); // it takes calls no more, and says nothing
+  await me("one");
+  const first = how(sashcord.exec(machine, ["sleep", "60"]));
+  await fetch(`http://127.0.0.1:${port}/next`); // one that took the call
+  await me("two");
+  expect(await first).toContain("Sashcord in Windows started again");
+
+  await me("two");
+  const second = how(sashcord.exec(machine, ["sleep", "60"]));
+  await fetch(`http://127.0.0.1:${port}/next`);
+  who["127.0.0.1"] = { ...who["127.0.0.1"]!, phase: "stopped" } as Caller;
+  expect(await second).toContain("was stopped before the command ended");
+  who["127.0.0.1"] = { ...windows };
+
+  await me("two");
+  const third = how(sashcord.exec(machine, ["sleep", "60"], { timeout: 1 }));
+  await fetch(`http://127.0.0.1:${port}/next`);
+  expect(await third).toContain("did not say that it ended");
+  agent.kill("SIGCONT");
+  await sashcord.ready(machine, { timeout: 10 });
+}, 60_000);
+
 test("only a door may ask, and no machine for another", async () => {
   from = "127.0.0.3";
   expect(sashcord.exec(machine, ["echo"])).rejects.toThrow("no door");

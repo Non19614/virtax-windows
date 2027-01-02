@@ -22,6 +22,7 @@ class Sashcord : ServiceBase
     static string log;
     static string machine = "";
     static string booted = "";
+    static readonly string run = Guid.NewGuid().ToString("N");
     static HttpWebRequest waiting;
     static readonly object one = new object();
     static readonly Dictionary<string, Process> running = new Dictionary<string, Process>();
@@ -87,7 +88,7 @@ class Sashcord : ServiceBase
             var again = false;
             try
             {
-                var request = Ask("GET", "/me?computer=" + Uri.EscapeDataString(computer) + "&booted=" + Uri.EscapeDataString(booted) + "&clock=" + Now() + corrected, 2000);
+                var request = Ask("GET", "/me?computer=" + Uri.EscapeDataString(computer) + "&booted=" + Uri.EscapeDataString(booted) + "&run=" + run + "&clock=" + Now() + corrected, 2000);
                 request.ReadWriteTimeout = 2000;
                 var sent = Stopwatch.StartNew();
                 Dictionary<string, object> me;
