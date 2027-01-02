@@ -17,7 +17,7 @@ That starts a Windows Server 2025 that is already running, puts a file in it, ru
 1. **See it fail as released, and pass with the change.** Open [the last full run](https://github.com/Non19614/sashcord/actions/runs/53270345166): W0 (virtax as released: no answer in 120 s) and the checks W1 to W7 and D1 to D15 (W4 and W5 became D3 and D4), on Intel and on AMD. Its results are kept in [results/runs](results/runs/53270345166).
 2. **Read the three changes to virtax:** [1-windows-starts.patch](virtax/1-windows-starts.patch), [2-shadow-stack.patch](virtax/2-shadow-stack.patch) and [3-tpm.patch](virtax/3-tpm.patch), and [why each was needed](#how-it-works).
 3. **Read what failed on the way:** [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). Every pass mark was written before its run, and every FAILED is still there.
-4. **Run it yourself:** fork this repository and start the workflow "Windows on virtax" (no secret, no server), or [one command](#run-it) on a Linux server with KVM.
+4. **Run it yourself:** [fork this repository](https://github.com/Non19614/sashcord/fork), open Actions in your fork and allow workflows there, choose "For judges, one press", and press "Run workflow". It needs no secret and no server, and tries everything on one free computer. Or use [one command](#run-it) on a Linux server with KVM.
 
 | Judged on | Where it is met |
 |---|---|
@@ -150,7 +150,7 @@ git clone https://github.com/Non19614/sashcord && cd sashcord
 ./setup.sh
 ```
 
-It installs virtax and Sashcord, builds the changed hypervisor, installs Windows with nobody at the keyboard, and then starts a Windows, runs a command in it, puts it to sleep and wakes it. It took 24 minutes on a free GitHub computer with 4 processors. It asks before it changes anything. If it stops halfway, run it again: it goes on from there. Windows comes from Microsoft as the 180-day evaluation version, and going on means you accept Microsoft's terms.
+It installs virtax and Sashcord, builds the changed hypervisor, installs Windows with nobody at the keyboard, and then starts a Windows, runs a command in it, puts it to sleep and wakes it. It took 27 minutes on a free GitHub computer with 4 processors. It asks before it changes anything. If it stops halfway, run it again: it goes on from there. Windows comes from Microsoft as the 180-day evaluation version, and going on means you accept Microsoft's terms.
 
 Then:
 
