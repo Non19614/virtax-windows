@@ -79,8 +79,8 @@ id() { grep -oE "$1_[0-9a-z]+" | head -1; }; watch() { :; }
 . "$HERE/scripts/helpers.sh"
 where() { vx machine get "$1" | grep -oE 'worker-[01]' | head -1; }
 net=$(vx network create --name try | id net)
-bash "$HERE/scripts/install-vmm.sh" "$HERE/vmm/virtax-vmm" "$HERE/vmm/CLOUDHV.fd"
-scp -q "$HERE/vmm/virtax-vmm" "$HERE/vmm/CLOUDHV.fd" "$HERE/scripts/install-vmm.sh" "$user@$there:"; on 'bash install-vmm.sh ./virtax-vmm ./CLOUDHV.fd'; sleep 10; vx node list
+firmware=$(ls "$HERE/vmm/CLOUDHV.fd" 2>/dev/null); bash "$HERE/scripts/install-vmm.sh" "$HERE/vmm/virtax-vmm" $firmware
+scp -q "$HERE/vmm/virtax-vmm" $firmware "$HERE/scripts/install-vmm.sh" "$user@$there:"; on "bash install-vmm.sh ./virtax-vmm ${firmware:+./CLOUDHV.fd}"; sleep 10; vx node list
 
 part "T2 a small Linux machine, there and back"
 disk=$(vx disk from-image docker.io/library/busybox:1.37 --name small | id dsk); timeout 300 vx disk wait "$disk"
