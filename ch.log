@@ -1,0 +1,4 @@
+Error: Cloud Hypervisor exited with the following chain of errors:
+  0: Error parsing config
+  1: Error validating configuration
+  2: Image type required for disk
