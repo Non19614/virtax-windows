@@ -1,0 +1,3 @@
+mch_cffba3dbd88e60c26b09 was started again from its disk
+mch_cffba3dbd88e60c26b09 answers, and is up for only 8 s
+awake after 14387 ms in mch_b48086181a5128a1a7f0, at try 2, its clock right to 8 ms
