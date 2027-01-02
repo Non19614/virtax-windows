@@ -642,7 +642,9 @@ What this does not prove: that I know whose fault it is. All of these computers 
 
 Both had the watch in place. So S1 and S2 stand as they were measured, and what I had read into them was too much: the watch makes the fault rare and does not end it. Over all runs, 2 faults in 7,308 with it, and 18 in 3,468 without (10 of 2,124 in G5, 8 of 1,344 in S2).
 
-Sashcord now asks a Windows whether it still answers before it puts it to sleep, and leaves one that does not as it is, with an error. That finds a frozen one sooner. It does not bring it back.
+Sashcord now asks a Windows whether it still answers before it puts it to sleep, and leaves one that does not as it is, with an error. That finds a frozen one sooner. It does not bring it back, and nothing here shows that it prevents a loss.
+
+- **D17** (written before its run on Windows) A Windows that is held still on purpose is asked to sleep. Sashcord refuses within 30 seconds and says why, and the machine is not hibernated. Once it runs again it answers, with the program that ran in it, and then it sleeps and wakes as before.
 
 ## What a review by AI found (2 January 2027)
 

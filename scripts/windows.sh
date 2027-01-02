@@ -28,6 +28,15 @@ in_windows build-1 powershell -NoProfile -Command '"$(whoami) on $(hostname), $(
 sashcord exec build-1 -- cmd /c 'exit 7' </dev/null; code=$?; echo "exit code $code"
 [ "$(in_windows build-1 hostname)" = BUILD-1 ] && [ $code = 7 ] && grep -qi 'nt authority\\system on BUILD-1' "$OUT/command.txt"; say $? "D1 a command runs in Windows, which has its machine's name: $(cat "$OUT/command.txt")"
 
+if ! short || [ "$ONLY" = frozen ]; then
+part "D17 a Windows that has stopped answering is not put to sleep"
+pid=$(program build-1); vx machine pause "$m"; sleep 6; b=$(date +%s%N); sashcord sleep build-1 > "$OUT/frozen.txt" 2>&1; refused=$?; took=$(since "$b"); cat "$OUT/frozen.txt"; phase=$(vx machine get "$m" | sed -n 's/^ *Phase: *//p'); vx machine resume "$m"
+answers build-1 30; sashcord sleep build-1 && sashcord wake build-1; slept=$?; still=$(in_windows build-1 powershell -NoProfile -Command "(Get-Process -Id $pid).ProcessName"); echo "refused: $refused after $took ms; then it was $phase; slept and woke after: $slept; its program: $still"
+[ $refused != 0 ] && grep -q "is not put to sleep" "$OUT/frozen.txt" && [ "$took" -lt 30000 ] && [[ $phase != *hibernated* ]] && [ $slept = 0 ] && [ "$still" = PING ]; say $? "D17 a Windows held still was refused its sleep after $took ms and left $phase. It went on, slept and woke, and its program is still $still"
+m=$(vx machine list | grep -w build-1 | id mch)
+fi
+if [ "${ONLY:-}" = frozen ]; then part "the end"; whole=yes; exit; fi
+
 if [ "${ONLY:-}" = tunnel ]; then . "$HERE/scripts/tunnel.sh"; part "the end"; whole=yes; exit; fi
 
 part "D2 files"
