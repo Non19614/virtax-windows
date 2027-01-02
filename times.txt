@@ -1,0 +1,15 @@
+7 s  R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azur
+986 s  W1 Windows 11 was installed by itself, and is ready (978 s)
+1131 s  R2 virtax is installed, with its kernel module (138 s)
+1136 s  R3 a small machine ran a command: small
+1178 s  R4 Debian started by itself and asked for a login (13 s)
+1184 s  C1 the module is in place
+1185 s  E1 Windows 11 installed itself on a computer with a TPM and 
+1727 s  W2 the image is on a disk of virtax's (541 s)
+1835 s  E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 s
+1868 s  E3 Windows says its TPM is there and ready and that Secure B
+1983 s  E4 after a sleep the same key signs: present=True ready=True
+2404 s  E5 a copy, ready after 71271 ms and called PC-2, has the key
+2596 s  E6 after Windows restarted itself the same key signs: presen
+2598 s  D16 the command that restarted Windows ended, and said why: 
+2702 s  E8 Windows changed the firmware's keys while it ran, and wen
