@@ -1,0 +1,262 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 85G free,  Intel(R) Xeon(R) 6973P-C
+/sys/module/kvm_intel/parameters/nested:Y
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+5207892 -rw-r--r-- 1 runner runner 25769803776 Jan  2 16:22 /mnt/image/windows.raw
+PASS    W1 Windows Server 2025, which installed itself in run 76 (53321515235), came back from the cache (28 s)
+/dev/root       145G   61G   85G  42% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.40)
+  ok: ingress-0 (runner@10.1.0.40)
+  ok: worker-0 (runner@10.1.0.40)
+  warning: worker 'worker-0''s put_away file /var/lib/virtax/put-away, on the same file system as its layers, may still take 24 GiB, which would leave 10.6 GiB of the 20 GiB the worker keeps free: once it is made, its machines' writes wait for room
+  warning: runner@10.1.0.40: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.40:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.40 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.40...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.30_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.30_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_intel has enable_apicv=N and CPU does not advertise posted_intr/vid/vapic_reg/apicv; skipping reload
+  virtax-node[worker]: warning: kvm_intel has enable_ipiv=N and CPU does not advertise ipi_virt; skipping IPIv reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 6 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 12 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 18 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.40...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.30 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.40:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (189 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+== W2 the image
+533 parts of the image hold something (32211 ms)
+written (177446 ms)
+the same on both sides: 7066af557a0511f40acd08d0b4fc33f5daf4bb3a53b2a2f8efe2318135a724f8 (211445 ms)
+dsk_b840a247d50afb7beba0  windows
+PASS    W2 the image is on a disk of virtax's
+
+== as released
+
+$ vx machine create $DISK --kind efi --name as-released --cpus 2 --memory 3G --net eth0=$net
+          [1mID[0m: [35mmch_45845bb60d7537dc30e6[0m
+        [1mName[0m: as-released
+        [1mKind[0m: efi
+[1mArchitecture[0m: x86-64
+       [1mPhase[0m: stopped → running
+      [1mWorker[0m: worker-0
+  [1mProcessors[0m: 2 of at most 2
+      [1mMemory[0m: 3 GiB of at most 3 GiB
+     [1mDevices[0m: boot  block  dsk_9062751e2e3810fd0283
+              eth0  net  net_fcaa56277a2f1770db0f  10.64.0.2  out: everything
+
+│ Waiting for the machine mch_45845bb60d7537dc30e6 to be running…
+          ID: mch_45845bb60d7537dc30e6
+        Name: as-released
+        Kind: efi
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_9062751e2e3810fd0283
+              eth0  net  net_fcaa56277a2f1770db0f  10.64.0.2  out: everything
+
+^[[34mM-bM-^TM-^B^[[0m Connected to the console of the machine; press Ctrl-] to leave^M
+^[[2J^[[001;001H^[[=3h^[[2J^[[001;001HBdsDxe: loading Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)^M
+BdsDxe: starting Boot0002 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)^M
+^[[1m^[[37m^[[40m^[[001;001H^[[2J^[[001;001H
+Script done on 2027-01-02 17:06:53+00:00 [COMMAND_EXIT_CODE="124"]
+
+$ sleep 120; sashcord exec as-released -- hostname
+sashcord: Windows in this machine is not answering: it is starting, asleep, or has no Sashcord
+
+$ vx machine list
+[1mID[0m                        [1mNAME[0m           [1mKIND[0m  [1mPHASE[0m    [1mCPUS[0m  [1mMEMORY[0m  [1mWORKER[0m
+[35mmch_45845bb60d7537dc30e6[0m  as-released    efi   running  2     3 GiB   worker-0
+[35mmch_ec90b32a1bb96207f020[0m  sashcord-door  oci   running  1     1 GiB   worker-0
+
+== changed
+Stopping machine mch_45845bb60d7537dc30e6
+│ Waiting for the machine mch_45845bb60d7537dc30e6 to be stopped…
+          ID: mch_45845bb60d7537dc30e6
+        Name: as-released
+        Kind: efi
+Architecture: x86-64
+       Phase: stopped
+  Processors: 2 of at most 2
+      Memory: 3 GiB of at most 3 GiB
+     Devices: boot  block  dsk_9062751e2e3810fd0283
+              eth0  net  net_fcaa56277a2f1770db0f  10.64.0.2  out: everything
+
+Stopping machine mch_ec90b32a1bb96207f020
+│ Waiting for the machine mch_ec90b32a1bb96207f020 to be stopped…
+          ID: mch_ec90b32a1bb96207f020
+        Name: sashcord-door
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_53864f714a7cc23b2c1b
+              eth0  net  net_0e53815d7a6c82a19f96  10.64.0.3  out: nothing
+     Command: nc -lk -p 7411 -e nc 10.64.255.200 80
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+every machine started here from now on runs on 687957466edaefde585821990d661be9c453c3e002d3e0ae2415dab730135345. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+$ time sashcord create windows build-1 --memory 3 --network $net
+mch_949cdaac73ef3a9181a3  build-1 answers after 23940 ms
+
+real	0m24.080s
+user	0m1.062s
+sys	0m0.089s
+PASS    one command started Windows
+
+$ sashcord exec build-1 -- powershell -NoProfile "(Get-CimInstance Win32_OperatingSystem).Caption; hostname; whoami"
+Microsoft Windows Server 2025 Standard Evaluation
+BUILD-1
+nt authority\system
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      3304 Services                   0      4,440 K
+
+$ sashcord template build-1 ready
+pnt_2da97eae7a6a4d86541b  ready is kept after 9892 ms
+
+$ time sashcord start ready test-1 test-2 test-3
+mch_025f76df3057b0cfbbe3  test-3 answers under its own name after 16047 ms
+mch_5f566d91a6612c22a2ba  test-1 answers under its own name after 17588 ms
+mch_a42e567157557156a119  test-2 answers under its own name after 17833 ms
+
+real	0m17.996s
+user	0m1.558s
+sys	0m0.170s
+
+$ for i in 1 2 3; do sashcord exec test-$i -- powershell -NoProfile "hostname; (Get-Process ping).Id"; done
+TEST-1
+3304
+TEST-2
+3304
+TEST-3
+3304
+
+$ sashcord sleep build-1; sleep 60; time sashcord wake build-1
+asleep after 1299 ms
+awake after 1417 ms, its clock right to 3 ms (it was 61908 ms wrong)
+
+real	0m1.536s
+user	0m0.199s
+sys	0m0.041s
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      3304 Services                   0      4,440 K
+
+$ sashcord sleep build-1; node scripts/silence.mjs wake build-1
+asleep after 647 ms
+mch_949cdaac73ef3a9181a3 is paused
+mch_949cdaac73ef3a9181a3 said nothing
+awake after 16174 ms in mch_29222aebac2eb174d0bd, at try 2, its clock right to 8 ms
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      3304 Services                   0      4,440 K
+
+$ sashcord sleep build-1; AGAIN=1 node scripts/silence.mjs wake build-1
+asleep after 964 ms
+mch_29222aebac2eb174d0bd was started again from its disk
+mch_29222aebac2eb174d0bd answers, and is up for only 20 s
+awake after 33993 ms in mch_77950ec5bc011a8241ff, at try 2, its clock right to 5 ms
+
+$ sashcord exec build-1 -- tasklist /FI "IMAGENAME eq ping.exe"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+PING.EXE                      3304 Services                   0      4,440 K
+
+$ (sashcord tunnel build-1 18080:8080 & sleep 6; curl -s http://127.0.0.1:18080/; echo; kill %1)
+127.0.0.1:18080 is port 8080 in build-1
+BUILD-1
+
+
+$ time sashcord run ready -- hostname
+RUN-MYEOKJD9-S4
+(a Windows of its own ran this and is gone, 8381 ms in all)
+
+real	0m8.507s
+user	0m0.495s
+sys	0m0.053s
+
+$ sashcord metrics | grep -v "^#"
+sashcord_windows 2
+sashcord_clock_off_seconds{machine="mch_77950ec5bc011a8241ff",computer="BUILD-1"} -0.005
+sashcord_clock_off_seconds{machine="mch_dd3c8e22c2770ce15f85",computer="RUN-MYEOKJD9-S4"} -0.024
+sashcord_clock_corrections_total 8
+sashcord_put_back_total{what="copy",result="answered"} 4
+sashcord_put_back_total{what="wake",result="answered"} 3
+sashcord_put_back_total{what="wake",result="silent"} 2
+sashcord_recovered_total{what="wake"} 2
+sashcord_calls_total{kind="connect"} 1
+sashcord_calls_total{kind="exec"} 11
+sashcord_calls_total{kind="write"} 1
+sashcord_calls_now 0
+PASS    the film's commands were written down
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025, which installed itself in run 76 (53321515235), came back from the cache (28 s)
+PASS    R2 virtax is installed, with its kernel module (189 s)
+PASS    W2 the image is on a disk of virtax's
+PASS    one command started Windows
+PASS    the film's commands were written down

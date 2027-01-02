@@ -1,0 +1,6 @@
+Script started on 2027-01-02 17:08:57+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/sashcord/sashcord'; vx machine list" <not executed on terminal>]
+[1mID[0m                        [1mNAME[0m           [1mKIND[0m  [1mPHASE[0m    [1mCPUS[0m  [1mMEMORY[0m  [1mWORKER[0m
+[35mmch_45845bb60d7537dc30e6[0m  as-released    efi   running  2     3 GiB   worker-0
+[35mmch_ec90b32a1bb96207f020[0m  sashcord-door  oci   running  1     1 GiB   worker-0
+
+Script done on 2027-01-02 17:08:57+00:00 [COMMAND_EXIT_CODE="0"]

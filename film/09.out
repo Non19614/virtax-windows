@@ -1,0 +1,9 @@
+Script started on 2027-01-02 17:10:09+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/sashcord/sashcord'; for i in 1 2 3; do sashcord exec test-$i -- powershell -NoProfile "hostname; (Get-Process ping).Id"; done" <not executed on terminal>]
+TEST-1
+3304
+TEST-2
+3304
+TEST-3
+3304
+
+Script done on 2027-01-02 17:10:46+00:00 [COMMAND_EXIT_CODE="0"]

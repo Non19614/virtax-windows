@@ -1,0 +1,10 @@
+Script started on 2027-01-02 17:09:51+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/sashcord/sashcord'; time sashcord start ready test-1 test-2 test-3" <not executed on terminal>]
+mch_025f76df3057b0cfbbe3  test-3 answers under its own name after 16047 ms
+mch_5f566d91a6612c22a2ba  test-1 answers under its own name after 17588 ms
+mch_a42e567157557156a119  test-2 answers under its own name after 17833 ms
+
+real	0m17.996s
+user	0m1.558s
+sys	0m0.170s
+
+Script done on 2027-01-02 17:10:09+00:00 [COMMAND_EXIT_CODE="0"]

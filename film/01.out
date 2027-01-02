@@ -1,0 +1,14 @@
+Script started on 2027-01-02 17:06:23+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/sashcord/sashcord'; vx machine create $DISK --kind efi --name as-released --cpus 2 --memory 3G --net eth0=$net" <not executed on terminal>]
+          [1mID[0m: [35mmch_45845bb60d7537dc30e6[0m
+        [1mName[0m: as-released
+        [1mKind[0m: efi
+[1mArchitecture[0m: x86-64
+       [1mPhase[0m: stopped → running
+      [1mWorker[0m: worker-0
+  [1mProcessors[0m: 2 of at most 2
+      [1mMemory[0m: 3 GiB of at most 3 GiB
+     [1mDevices[0m: boot  block  dsk_9062751e2e3810fd0283
+              eth0  net  net_fcaa56277a2f1770db0f  10.64.0.2  out: everything
+
+
+Script done on 2027-01-02 17:06:23+00:00 [COMMAND_EXIT_CODE="0"]
