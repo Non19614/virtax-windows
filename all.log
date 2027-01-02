@@ -1,0 +1,278 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 87G free,  AMD EPYC 7763 64-Core Processor
+/sys/module/kvm_amd/parameters/nested:1
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows 11 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  2 15:53 ./virtio.iso
+-rw-r--r-- 1 runner runner 8225329152 Jan  2 15:53 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+bc3f24086ebadc94489066b5ad78089e2cf5c3491e90e790bb81a2b199c10e38  ./windows.iso
+installing
+  63 s, 1052 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  95 s, 2036 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  127 s, 3111 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  158 s, 4227 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  190 s, 5198 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  221 s, 6235 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  253 s, 8156 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  284 s, 9143 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  316 s, 9947 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  348 s, 10021 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  380 s, 10125 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  411 s, 9937 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  442 s, 10207 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  474 s, 10213 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  505 s, 10320 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  537 s, 10352 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  568 s, 10464 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  600 s, 10508 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  632 s, 10687 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  664 s, 10827 MB written, [2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001H
+  695 s, 10932 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  727 s, 9847 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  758 s, 9808 MB written, BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  790 s, 9819 MB written, [SC] ChangeServiceConfig2 SUCCESS
+  822 s, 9860 MB written, READY Windows 10 Enterprise Evaluation
+  853 s, 9907 MB written, READY Windows 10 Enterprise Evaluation
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0004 "Windows Boot Manager" from HD(1,GPT,54823D6E-9863-4C3F-9E6A-03B8E03D515E,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+asked of it: True for a ready TPM, True for Secure Boot, and 0 checks turned off
+READY Windows 10 Enterprise Evaluation
+10293664 -rw-r--r-- 1 runner runner 68719476736 Jan  2 16:08 windows.raw
+PASS    W1 Windows 11 was installed by itself, and is ready (1028 s)
+C1 FAILED: the image is 9238356539 bytes, compressed in 72 s, and 9 GB is the most
+/dev/root       145G   44G  101G  31% /
+
+== R2 virtax
+no extra modules for this kernel
+ssh and sudo work
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@10.1.0.157)
+  ok: ingress-0 (runner@10.1.0.157)
+  ok: worker-0 (runner@10.1.0.157)
+  warning: worker 'worker-0''s put_away file /var/lib/virtax/put-away, on the same file system as its layers, may still take 24 GiB, which would leave 0 MiB of the 20 GiB the worker keeps free: once it is made, its machines' writes wait for room
+  warning: runner@10.1.0.157: the host forwards nothing unless a rule lets it (iptables' FORWARD policy is DROP, as Docker or ufw sets it, and FORWARD, or the DOCKER-USER it jumps to, has no rule of the two below's shapes letting 10.64.0.0/10 out and back before anything that may drop them), so machines reach nothing outside; let them, in Docker's chain for the host's own rules: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.1.0.157:7400
+virtax-install: converging control node 'ctl-0' on runner@10.1.0.157 (control.toml missing, console.env missing, server release not installed, control binaries missing, virtax-control.service inactive, virtax-console.service inactive)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made
+  virtax-node[control]: virtax-control.service started
+  virtax-node[control]: virtax-console.service started
+virtax-install: minting operator API key on 'ctl-0'...
+  saved operator API key to ./.virtax-state/api-key
+virtax-install: connected to control plane leader ctl-0
+virtax-install: adding worker node 'worker-0' on runner@10.1.0.157...
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.30_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.30_all.deb: DKMS builds the host module for kernel 7.0.0-1024-azure
+  virtax-node[worker]: the host module DKMS built for kernel 7.0.0-1024-azure is loaded: ABI 2, source 3c837a3399a50fb7d1853b7eacb886941d5397dc1d56c750f46ae073357ed684
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  joined worker 'worker-0' to cluster
+  worker 'worker-0' writes its put-away file once before it is ready
+  worker 'worker-0' writes its put-away file once before it is ready: 11.8 of 24 GiB
+  worker 'worker-0' writes its put-away file once before it is ready: 23.4 of 24 GiB
+  worker 'worker-0' is healthy and ready
+virtax-install: adding ingress node 'ingress-0' on runner@10.1.0.157...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service started
+  joined ingress 'ingress-0' to cluster
+  ingress 'ingress-0' is healthy and ready
+
+Virtax 0.1.30 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.1.0.157:7400
+  web console: http://10.255.255.251:7480
+PASS    R2 virtax is installed, with its kernel module (170 s)
+::add-mask::(the key of a computer that is gone)
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+
+== E1 how it was installed
+asked of it: True for a ready TPM, True for Secure Boot, and 0 checks turned off
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+
+== W2 the image, onto a disk of virtax's
+1224 parts of the image hold something (82285 ms)
+written (453605 ms)
+the same on both sides: b2778554b7b07ba8640eedec31ab72083ca5a5384602998734557532eee28af8 (548603 ms)
+dsk_8ba0511018fdfa869f9a  windows
+PASS    W2 the image is on a disk of virtax's (550 s)
+
+== E2 Windows 11 on virtax, and its TPM
+every machine started here from now on runs on e18f2fd61de0f72ead3277f812478df45aa25c1c90f3baf5927d67291cdd345b. The released one is kept as /usr/local/bin/virtax-vmm.released
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 dba406df9d07b3d9  5-16
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   dba406df9d07b3d9  5-16
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   dba406df9d07b3d9  5-16
+mch_e1ef3a83bcb780015d6e  pc-1 answers after 72505 ms
+e18f2fd61de0f72ead3277f812478df45aa25c1c90f3baf5927d67291cdd345b is wanted, and these run:
+      4 e18f2fd61de0f72ead3277f812478df45aa25c1c90f3baf5927d67291cdd345b
+PASS    E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 started on virtax and answered Sashcord (72737 ms)
+
+
+TpmPresent                : True
+TpmReady                  : True
+TpmEnabled                : True
+TpmActivated              : True
+TpmOwned                  : True
+RestartPending            : False
+ManufacturerId            : 1229081856
+PpiVersion                : 1.3 
+ManufacturerIdTxt         : IBM 
+ManufacturerVersion       : 8228.293.18.0                   
+ManufacturerVersionFull20 : 8228.293.18.0 
+ManagedAuthLevel          : Full
+OwnerAuth                 : oTUOX8UzS7KeVSgbsg27SnnaeOI= 
+OwnerClearDisabled        : False
+AutoProvisioning          : Enabled
+LockedOut                 : False
+LockoutHealTime           : 10 minutes
+LockoutCount              : 0
+LockoutMax                : 31
+SelfTest                  : {}
+
+
+-TPM Present: True
+-TPM Version: 2.0
+-TPM Manufacturer ID: IBM
+-TPM Manufacturer Full Name: IBM
+-TPM Manufacturer Version: 8228.293.18.0
+-PPI Version: 1.3
+-Is Initialized: True
+-Ready For Storage: True
+-Ready For Attestation: True
+-Is Capable For Attestation: True
+-Clear Needed To Recover: False
+-Clear Possible: True
+-TPM Has Vulnerable Firmware: False
+-Bitlocker PCR7 Binding State: Binding Possible
+-Maintenance Task Complete: True
+-TPM Spec Version: 1.83
+-TPM Errata Date: Thursday, January 25, 2024
+-PC Client Version: 1.06
+-Lockout Information: 
+	-Is Locked Out: False
+	-Lockout Counter: 0
+	-Max Auth Fail: 31
+	-Lockout Interval: 600s
+	-Lockout Recovery: 86400s
+
+
+present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    E3 Windows says its TPM is there and ready and that Secure Boot is on, and a key that stays in the TPM signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+
+== E4 after a sleep
+asleep after 13506 ms
+awake after 2251 ms, its clock right to 25 ms (it was 44476 ms wrong)
+present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    E4 after a sleep the same key signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True (awake after 2251 ms, its clock right to 25 ms (it was 44476 ms wrong))
+
+== E5 in a copy
+pnt_5bcaea653ddcdd9e52f7  ready is kept after 4388 ms
+mch_0d50351c0feb9fa12fd0  pc-2 answers under its own name after 108051 ms
+PC-2: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+the first: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    E5 a copy, ready after 108339 ms and called PC-2, has the key in a TPM of its own, and so has the first
+numbers drawn: Add-Type : A positional parameter cannot be found that accepts argument 'bcrypt.dll\)] public static extern int 
+BCryptGenRandom(IntPtr a, byte[] b, int c, int d);'.
+At line:1 char:28
++ ...  byte[] 16; Add-Type -Name T -Namespace N -MemberDefinition "[DllImpo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Add-Type], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.AddTypeCommand
+ 
+Unable to find type [N.T].
+At line:1 char:189
++ ... yptGenRandom(IntPtr a, byte[] b, int c, int d);"; [void][N.T]::BCrypt ...
++                                                             ~~~~~
+    + CategoryInfo          : InvalidOperation: (N.T:TypeName) [], RuntimeException
+    + FullyQualifiedErrorId : TypeNotFound
+ 
+00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00 and Add-Type : A positional parameter cannot be found that accepts argument 'bcrypt.dll\)] public static extern int 
+BCryptGenRandom(IntPtr a, byte[] b, int c, int d);'.
+At line:1 char:28
++ ...  byte[] 16; Add-Type -Name T -Namespace N -MemberDefinition "[DllImpo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Add-Type], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.AddTypeCommand
+ 
+Unable to find type [N.T].
+At line:1 char:189
++ ... yptGenRandom(IntPtr a, byte[] b, int c, int d);"; [void][N.T]::BCrypt ...
++                                                             ~~~~~
+    + CategoryInfo          : InvalidOperation: (N.T:TypeName) [], RuntimeException
+    + FullyQualifiedErrorId : TypeNotFound
+ 
+00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00
+
+== E10 ten copies of Windows 11, one after another
+pnt_abfde9dce89b0a13e5f8  ten is kept after 6438 ms
+38843 0 TEN-1
+28185 0 TEN-2
+36410 0 TEN-3
+37210 0 TEN-4
+37103 0 TEN-5
+23627 0 TEN-6
+26022 0 TEN-7
+24002 0 TEN-8
+29400 0 TEN-9
+28012 0 TEN-10
+PASS    E10 10 of 10 copies answered at their first try under their own name, each with a TPM that is ready and the key in it, after 23627 24002 26022 28012 28185 29400 36410 37103 37210 38843 ms
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows 11 was installed by itself, and is ready (1028 s)
+PASS    R2 virtax is installed, with its kernel module (170 s)
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+PASS    W2 the image is on a disk of virtax's (550 s)
+PASS    E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 started on virtax and answered Sashcord (72737 ms)
+PASS    E3 Windows says its TPM is there and ready and that Secure Boot is on, and a key that stays in the TPM signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    E4 after a sleep the same key signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True (awake after 2251 ms, its clock right to 25 ms (it was 44476 ms wrong))
+PASS    E5 a copy, ready after 108339 ms and called PC-2, has the key in a TPM of its own, and so has the first
+PASS    E10 10 of 10 copies answered at their first try under their own name, each with a TPM that is ready and the key in it, after 23627 24002 26022 28012 28185 29400 36410 37103 37210 38843 ms
