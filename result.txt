@@ -1,0 +1,10 @@
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows 11 was installed by itself, and is ready (889 s)
+PASS    R2 virtax is installed, with its kernel module (155 s)
+PASS    R3 a small machine ran a command: small
+PASS    R4 Debian started by itself and asked for a login (13 s)
+PASS    E1 Windows 11 installed itself on a computer with a TPM and Secure Boot, with none of its checks turned off
+PASS    W2 the image is on a disk of virtax's (531 s)
+PASS    E2 Microsoft Windows 11 Enterprise Evaluation, build 26300 started on virtax and answered Sashcord (69990 ms)
+PASS    E3 Windows says its TPM is there and ready and that Secure Boot is on, and a key that stays in the TPM signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True
+PASS    E4 after a sleep the same key signs: present=True ready=True secureboot=True key=Microsoft Platform Crypto Provider signs=True (awake after 1955 ms, its clock right to 17 ms (it was 44436 ms wrong))
