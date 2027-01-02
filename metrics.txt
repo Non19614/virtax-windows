@@ -1,0 +1,25 @@
+# worker worker-0
+# HELP sashcord_windows Windows machines on this worker that answer now.
+# TYPE sashcord_windows gauge
+sashcord_windows 1
+# HELP sashcord_clock_off_seconds How far each Windows' clock was from its worker's when it last spoke.
+# TYPE sashcord_clock_off_seconds gauge
+sashcord_clock_off_seconds{machine="mch_052303a11ee85bbabf43",computer="HEALTH"} -0.006
+# HELP sashcord_clock_corrections_total Times a Windows' clock was put right, as after a sleep or a copy.
+# TYPE sashcord_clock_corrections_total counter
+sashcord_clock_corrections_total 12
+# HELP sashcord_put_back_total Windows put back from a saved state, by whether it answered.
+# TYPE sashcord_put_back_total counter
+sashcord_put_back_total{what="copy",result="answered"} 1
+sashcord_put_back_total{what="wake",result="answered"} 2
+sashcord_put_back_total{what="wake",result="silent"} 1
+# HELP sashcord_recovered_total Windows that said nothing and answered once put back again.
+# TYPE sashcord_recovered_total counter
+sashcord_recovered_total{what="wake"} 1
+# HELP sashcord_calls_total Commands run, files moved and connections made.
+# TYPE sashcord_calls_total counter
+sashcord_calls_total{kind="exec"} 9
+sashcord_calls_total{kind="write"} 4
+# HELP sashcord_calls_now Commands, files and connections under way.
+# TYPE sashcord_calls_now gauge
+sashcord_calls_now 0

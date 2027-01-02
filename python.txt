@@ -1,0 +1,11 @@
+each in a new Windows, Python installed every time: 561.7 s, 13465 tests, failed files: none (parts: 152.2 s, 175.3 s, 108.3 s)
+prepared once: 46.8 s
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+SashcordError: Windows has said nothing for 120 seconds, though its machine runs: it may be frozen
+    at file:///home/runner/work/sashcord/sashcord/dist/sdk/index.js:608:138
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.24.0
