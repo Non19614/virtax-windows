@@ -1,0 +1,594 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+zig.tar.xz: OK
+Note: switching to 'ffa62d95155b3dc170f036f0379750c07e4de904'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+virtax ffa62d95155b3dc170f036f0379750c07e4de904
+info: syncing channel updates for 1.100-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+info: downloading 7 components
+warn: the missing active toolchain `1.100-x86_64-unknown-linux-gnu` has been auto-installed
+warn: this might cause rustup commands to take longer time to finish than expected
+info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded block-buffer v0.12.1
+  Downloaded either v1.19.0
+  Downloaded base64 v0.23.1
+  Downloaded clap_derive v4.6.9
+  Downloaded icu_collections v2.4.0
+  Downloaded acpi_tables v0.2.1
+  Downloaded jiff-core v1.0.1
+  Downloaded zerofrom v0.1.8
+  Downloaded utf8_iter v1.1.0
+  Downloaded opentelemetry-appender-tracing v0.33.1
+  Downloaded vm-superio v0.8.2
+  Downloaded openssl-probe v0.2.2
+  Downloaded uuid v1.29.3
+  Downloaded zmij v1.0.23
+  Downloaded anstream v1.0.0
+  Downloaded anstyle-query v1.1.5
+  Downloaded cpufeatures v0.3.1
+  Downloaded equivalent v1.0.3
+  Downloaded colorchoice v1.0.5
+  Downloaded futures-core v0.3.34
+  Downloaded want v0.3.2
+  Downloaded form_urlencoded v1.2.3
+  Downloaded httparse v1.10.1
+  Downloaded hybrid-array v0.4.15
+  Downloaded prost-derive v0.14.6
+  Downloaded http-body v1.1.0
+  Downloaded fastrand v2.5.0
+  Downloaded futures-executor v0.3.34
+  Downloaded clap_lex v1.1.2
+  Downloaded fixedbitset v0.5.9
+  Downloaded heck v0.5.0
+  Downloaded futures-sink v0.3.34
+  Downloaded utf8parse v0.2.2
+  Downloaded rand_core v0.9.5
+  Downloaded sha2 v0.11.1
+  Downloaded shlex v2.0.1
+  Downloaded yoke-derive v0.8.4
+  Downloaded pin-project-lite v0.2.18
+  Downloaded rustls-native-certs v0.8.5
+  Downloaded tempfile v3.27.0
+  Downloaded unicase v2.10.0
+  Downloaded writeable v0.6.4
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded zerovec-derive v0.11.7
+  Downloaded anstyle v1.0.14
+  Downloaded fnv v1.0.7
+  Downloaded prettyplease v0.2.37
+  Downloaded pulldown-cmark-to-cmark v22.0.3
+  Downloaded anstyle-parse v1.0.0
+  Downloaded potential_utf v0.1.6
+  Downloaded zeroize v1.9.2
+  Downloaded smallvec v1.16.6
+  Downloaded opentelemetry-http v0.33.1
+  Downloaded miette-derive v7.6.0
+  Downloaded proc-macro2 v1.0.107
+  Downloaded atomic-waker v1.1.2
+  Downloaded base64 v0.22.1
+  Downloaded errno v0.3.15
+  Downloaded futures-macro v0.3.34
+  Downloaded http-body-util v0.1.5
+  Downloaded hyper-timeout v0.5.2
+  Downloaded logos v0.16.1
+  Downloaded tonic-prost v0.14.9
+  Downloaded rustc_version v0.4.1
+  Downloaded serde_urlencoded v0.7.1
+  Downloaded httpdate v1.0.3
+  Downloaded tracing-attributes v0.1.31
+  Downloaded yoke v0.8.4
+  Downloaded anyhow v1.0.105
+  Downloaded futures-channel v0.3.34
+  Downloaded percent-encoding v2.3.2
+  Downloaded serde_spanned v1.1.3
+  Downloaded vmm-sys-util v0.15.0
+  Downloaded subtle v2.6.1
+  Downloaded strsim v0.11.1
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded try-lock v0.2.5
+  Downloaded sync_wrapper v1.0.2
+  Downloaded thiserror v2.0.21
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tracing-opentelemetry v0.34.0
+  Downloaded opentelemetry-otlp v0.33.1
+  Downloaded rand_chacha v0.9.0
+  Downloaded pin-project-internal v1.2.0
+  Downloaded rustls-webpki v0.103.17
+  Downloaded utf_types v1.0.0
+  Downloaded slab v0.4.12
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded prost v0.14.6
+  Downloaded quote v1.0.47
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded idna_adapter v1.2.2
+  Downloaded protox v0.10.0
+  Downloaded protox-parse v0.10.0
+  Downloaded rand v0.9.5
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded semver v1.0.28
+  Downloaded serde v1.0.229
+  Downloaded toml_writer v1.2.0+spec-1.1.0
+  Downloaded zerotrie v0.2.5
+  Downloaded rand_core v0.10.1
+  Downloaded ryu v1.0.23
+  Downloaded socket2 v0.6.5
+  Downloaded synstructure v0.14.0
+  Downloaded opentelemetry v0.33.1
+  Downloaded pin-project v1.2.0
+  Downloaded prost-build v0.14.6
+  Downloaded serde_core v1.0.229
+  Downloaded sharded-slab v0.1.7
+  Downloaded winnow v1.0.5
+  Downloaded prost-types v0.14.6
+  Downloaded rustls-platform-verifier v0.7.1
+  Downloaded tokio-stream v0.1.19
+  Downloaded tinystr v0.8.5
+  Downloaded tracing-core v0.1.36
+  Downloaded tracing-log v0.2.0
+  Downloaded prettyplease v0.3.0
+  Downloaded serde_derive v1.0.229
+  Downloaded vm-memory v0.18.0
+  Downloaded zerovec v0.11.9
+  Downloaded multimap v0.10.1
+  Downloaded serde_json v1.0.157
+  Downloaded zerocopy-derive v0.8.64
+  Downloaded cfg_aliases v0.2.2
+  Downloaded rand v0.10.4
+  Downloaded virtio-bindings v0.2.7
+  Downloaded prost-reflect v0.16.5
+  Downloaded tonic v0.14.9
+  Downloaded virtio-queue v0.18.0
+  Downloaded regex v1.13.2
+  Downloaded reqwest v0.13.5
+  Downloaded opentelemetry-proto v0.33.1
+  Downloaded aho-corasick v1.1.5
+  Downloaded pulldown-cmark v0.13.6
+  Downloaded vhost v0.18.1
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded matchers v0.2.0
+  Downloaded tower-http v0.6.11
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded quick-xml v0.42.0
+  Downloaded syn v3.0.10
+  Downloaded tower-service v0.3.3
+  Downloaded getrandom v0.3.4
+  Downloaded is_terminal_polyfill v1.70.2
+  Downloaded itoa v1.0.19
+  Downloaded logos-derive v0.16.1
+  Downloaded opentelemetry_sdk v0.33.1
+  Downloaded zerocopy v0.8.64
+  Downloaded memoffset v0.9.1
+  Downloaded syn v2.0.119
+  Downloaded tokio-macros v2.7.2
+  Downloaded tower-layer v0.3.3
+  Downloaded regex-syntax v0.8.12
+  Downloaded thread_local v1.1.10
+  Downloaded tonic-prost-build v0.14.9
+  Downloaded jiff-static v1.0.2
+  Downloaded rustls v0.23.46
+  Downloaded crc32c v0.6.9
+  Downloaded untrusted v0.9.0
+  Downloaded autocfg v1.5.1
+  Downloaded axum-core v0.5.6
+  Downloaded foldhash v0.1.5
+  Downloaded futures-task v0.3.34
+  Downloaded lazy_static v1.5.1
+  Downloaded rustix v1.1.6
+  Downloaded crypto-common v0.2.2
+  Downloaded hyper-rustls v0.27.10
+  Downloaded mime v0.3.18
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded toml_datetime v1.1.3+spec-1.1.0
+  Downloaded async-trait v0.1.92
+  Downloaded cfg-if v1.0.5
+  Downloaded bitflags v1.3.2
+  Downloaded getrandom v0.2.17
+  Downloaded digest v0.11.3
+  Downloaded ipnet v2.12.2
+  Downloaded matchit v0.8.4
+  Downloaded clap v4.6.9
+  Downloaded const-oid v0.10.3
+  Downloaded displaydoc v0.2.7
+  Downloaded litemap v0.8.3
+  Downloaded logos-codegen v0.16.1
+  Downloaded once_cell v1.21.4
+  Downloaded toml_parser v1.1.6+spec-1.1.0
+  Downloaded tonic-build v0.14.9
+  Downloaded tonic-types v0.14.9
+  Downloaded unicode-ident v1.0.27
+  Downloaded chacha20 v0.10.2
+  Downloaded regex-automata v0.4.19
+  Downloaded linux-loader v0.14.0
+  Downloaded getrandom v0.4.3
+  Downloaded icu_properties_data v2.4.0
+  Downloaded icu_provider v2.4.0
+  Downloaded tokio-rustls v0.26.6
+  Downloaded toml v1.2.2+spec-1.1.0
+  Downloaded bitflags v2.13.2
+  Downloaded icu_locale_core v2.4.0
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded log v0.4.35
+  Downloaded kvm-ioctls v0.25.1
+  Downloaded bytes v1.12.2
+  Downloaded kvm-bindings v0.14.2
+  Downloaded url v2.5.9
+  Downloaded http v1.5.0
+  Downloaded hyper-util v0.1.21
+  Downloaded idna v1.1.0
+  Downloaded indexmap v2.14.2
+  Downloaded memchr v2.8.3
+  Downloaded miette v7.6.0
+  Downloaded mio v1.2.5
+  Downloaded tower v0.5.3
+  Downloaded typenum v1.20.1
+  Downloaded clap_builder v4.6.7
+  Downloaded futures-util v0.3.34
+  Downloaded hashbrown v0.17.2
+  Downloaded cc v1.11.3
+  Downloaded hyper v1.12.0
+  Downloaded icu_properties v2.4.0
+  Downloaded tokio-util v0.7.20
+  Downloaded hashbrown v0.15.5
+  Downloaded itertools v0.15.0
+  Downloaded h2 v0.4.20
+  Downloaded axum v0.8.9
+  Downloaded petgraph v0.8.3
+  Downloaded ring v0.17.14
+  Downloaded unicode-width v0.1.14
+  Downloaded nix v0.32.0
+  Downloaded tracing v0.1.44
+  Downloaded icu_normalizer v2.4.0
+  Downloaded jiff v1.0.2
+  Downloaded libc v0.2.191
+  Downloaded tokio v1.54.1
+  Downloaded linux-raw-sys v0.12.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.18
+   Compiling bytes v1.12.2
+   Compiling thiserror v2.0.21
+   Compiling anyhow v1.0.105
+   Compiling futures-core v0.3.34
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling once_cell v1.21.4
+   Compiling either v1.19.0
+   Compiling itertools v0.15.0
+   Compiling futures-sink v0.3.34
+   Compiling errno v0.3.15
+   Compiling tracing-core v0.1.36
+   Compiling memchr v2.8.3
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling itoa v1.0.19
+   Compiling smallvec v1.16.6
+   Compiling aho-corasick v1.1.5
+   Compiling serde_core v1.0.229
+   Compiling slab v0.4.12
+   Compiling synstructure v0.14.0
+   Compiling regex-syntax v0.8.12
+   Compiling prost-derive v0.14.6
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling tracing v0.1.44
+   Compiling regex-automata v0.4.19
+   Compiling http v1.5.0
+   Compiling tokio v1.54.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.3
+   Compiling futures-macro v0.3.34
+   Compiling zerofrom-derive v0.1.8
+   Compiling log v0.4.35
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling futures-task v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling futures-util v0.3.34
+   Compiling zerofrom v0.1.8
+   Compiling ring v0.17.14
+   Compiling indexmap v2.14.2
+   Compiling http-body v1.1.0
+   Compiling yoke-derive v0.8.4
+   Compiling tokio-util v0.7.20
+   Compiling stable_deref_trait v1.2.1
+   Compiling yoke v0.8.4
+   Compiling prost v0.14.6
+   Compiling tower-service v0.3.3
+   Compiling fnv v1.0.7
+   Compiling bitflags v2.13.2
+   Compiling zeroize v1.9.2
+   Compiling logos-codegen v0.16.1
+   Compiling rustls-pki-types v1.16.0
+   Compiling prost-types v0.14.6
+   Compiling zerovec-derive v0.11.7
+   Compiling getrandom v0.2.17
+   Compiling pulldown-cmark v0.13.6
+   Compiling httparse v1.10.1
+   Compiling untrusted v0.9.0
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling logos-derive v0.16.1
+   Compiling zerovec v0.11.9
+   Compiling displaydoc v0.2.7
+   Compiling miette-derive v7.6.0
+   Compiling futures-channel v0.3.34
+   Compiling atomic-waker v1.1.2
+   Compiling unicode-width v0.1.14
+   Compiling heck v0.5.0
+   Compiling prettyplease v0.2.37
+   Compiling linux-raw-sys v0.12.1
+   Compiling prettyplease v0.3.0
+   Compiling foldhash v0.1.5
+   Compiling rustls v0.23.46
+   Compiling unicase v2.10.0
+   Compiling try-lock v0.2.5
+   Compiling want v0.3.2
+   Compiling hashbrown v0.15.5
+   Compiling miette v7.6.0
+   Compiling h2 v0.4.20
+   Compiling logos v0.16.1
+   Compiling sync_wrapper v1.0.2
+   Compiling tower-layer v0.3.3
+   Compiling fixedbitset v0.5.9
+   Compiling fastrand v2.5.0
+   Compiling httpdate v1.0.3
+   Compiling subtle v2.6.1
+   Compiling tempfile v3.27.0
+   Compiling petgraph v0.8.3
+   Compiling pulldown-cmark-to-cmark v22.0.3
+   Compiling regex v1.13.2
+   Compiling multimap v0.10.1
+   Compiling ipnet v2.12.2
+   Compiling hyper v1.12.0
+   Compiling rustls-webpki v0.103.17
+   Compiling base64 v0.23.1
+   Compiling hyper-util v0.1.21
+   Compiling prost-build v0.14.6
+   Compiling tonic-build v0.14.9
+   Compiling protox-parse v0.10.0
+   Compiling tower v0.5.3
+   Compiling prost-reflect v0.16.5
+   Compiling tinystr v0.8.5
+   Compiling http-body-util v0.1.5
+   Compiling zerocopy v0.8.64
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling openssl-probe v0.2.2
+   Compiling utf8_iter v1.1.0
+   Compiling rustls-native-certs v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling tonic-prost-build v0.14.9
+   Compiling tokio-rustls v0.26.6
+   Compiling protox v0.10.0
+   Compiling zerotrie v0.2.5
+   Compiling potential_utf v0.1.6
+   Compiling zerocopy-derive v0.8.64
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling mime v0.3.18
+   Compiling serde v1.0.229
+   Compiling axum-core v0.5.6
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling pin-project-internal v1.2.0
+   Compiling serde_derive v1.0.229
+   Compiling matchit v0.8.4
+   Compiling getrandom v0.3.4
+   Compiling axum v0.8.9
+   Compiling pin-project v1.2.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling hyper-timeout v0.5.2
+   Compiling zmij v1.0.23
+   Compiling base64 v0.22.1
+   Compiling opentelemetry v0.33.1
+   Compiling form_urlencoded v1.2.3
+   Compiling serde_json v1.0.157
+   Compiling idna_adapter v1.2.2
+   Compiling rand_core v0.10.1
+   Compiling idna v1.1.0
+   Compiling tonic v0.14.9
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.3.1
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling matchers v0.2.0
+   Compiling rand_chacha v0.9.0
+   Compiling hybrid-array v0.4.15
+   Compiling url v2.5.9
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling ryu v1.0.23
+   Compiling nu-ansi-term v0.50.3
+   Compiling semver v1.0.28
+   Compiling bitflags v1.3.2
+   Compiling autocfg v1.5.1
+   Compiling rustc_version v0.4.1
+   Compiling vmm-sys-util v0.15.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling memoffset v0.9.1
+   Compiling serde_urlencoded v0.7.1
+   Compiling tower-http v0.6.11
+   Compiling rand v0.9.5
+   Compiling tonic-prost v0.14.9
+   Compiling hyper-rustls v0.27.10
+   Compiling futures-executor v0.3.34
+   Compiling cfg_aliases v0.2.2
+   Compiling nix v0.32.0
+   Compiling opentelemetry_sdk v0.33.1
+   Compiling reqwest v0.13.5
+   Compiling crc32c v0.6.9
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling chacha20 v0.10.2
+   Compiling virtax-machine v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/machine)
+   Compiling vm-memory v0.18.0
+   Compiling utf8parse v0.2.2
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling anstyle-parse v1.0.0
+   Compiling opentelemetry-proto v0.33.1
+   Compiling rand v0.10.4
+   Compiling opentelemetry-http v0.33.1
+   Compiling tonic-types v0.14.9
+   Compiling virtax-bucket v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/worker/storage/bucket)
+   Compiling vhost v0.18.1
+   Compiling anstyle-query v1.1.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling jiff-core v1.0.1
+   Compiling colorchoice v1.0.5
+   Compiling winnow v1.0.5
+   Compiling virtax-program v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/program)
+   Compiling virtax-host-module v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/worker/kernel)
+   Compiling anstyle v1.0.14
+   Compiling anstream v1.0.0
+   Compiling jiff v1.0.2
+   Compiling toml_parser v1.1.6+spec-1.1.0
+   Compiling opentelemetry-otlp v0.33.1
+   Compiling uuid v1.29.3
+   Compiling sha2 v0.11.1
+   Compiling virtax-guest-program v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/guest/program)
+   Compiling opentelemetry-appender-tracing v0.33.1
+   Compiling tracing-opentelemetry v0.34.0
+   Compiling virtax-storage v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/worker/storage)
+   Compiling quick-xml v0.42.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling clap_lex v1.1.2
+   Compiling strsim v0.11.1
+   Compiling virtio-bindings v0.2.7
+   Compiling kvm-ioctls v0.25.1
+   Compiling clap_builder v4.6.7
+   Compiling virtio-queue v0.18.0
+   Compiling toml v1.2.2+spec-1.1.0
+   Compiling kvm-bindings v0.14.2
+   Compiling virtax-vmm v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/worker/vmm)
+   Compiling clap_derive v4.6.9
+   Compiling virtax-pool v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/worker/storage/pool)
+   Compiling clap v4.6.9
+   Compiling linux-loader v0.14.0
+   Compiling acpi_tables v0.2.1
+   Compiling vm-superio v0.8.2
+    Finished `release` profile [optimized] target(s) in 2m 14s
+ worker/vmm/proto/virtax/vmm/saved.proto |   2 +
+ worker/vmm/src/vm/arch/x86_64/cpu.rs    | 112 ++++++++++++++++++++++++++++++++
+ worker/vmm/src/vm/arch/x86_64/mod.rs    |   6 +-
+ worker/vmm/src/vm/arch/x86_64/state.rs  |  76 +++++++++++++++++++++-
+ 4 files changed, 194 insertions(+), 2 deletions(-)
+test vm::arch::x86_64::legacy::tests::the_acpi_timer_goes_on_from_what_a_state_says_it_had_counted ... ok
+
+test result: ok. 49 passed; 0 failed; 19 ignored; 0 measured; 349 filtered out; finished in 0.02s
+
+test vm::arch::x86_64::state::tests::every_msr_a_machine_carries_here_is_one_this_host_s_kvm_takes ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_bootstrap_processor_saved_halted_at_the_reset_vector_is_restored_halted ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_nested_state_larger_than_this_vmm_keeps_is_not_taken ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_processor_after_vmxon_is_restored_in_vmx_operation ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_processor_caught_inside_its_own_guest_is_restored_inside_it ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_processor_in_smm_holding_a_hypervisor_is_not_saved ... ok
+the shadow stack is where it was
+test vm::arch::x86_64::state::tests::on_kvm_a_processor_s_shadow_stack_is_where_it_was_after_a_restore ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_processor_the_state_does_not_hold_is_given_processor_0_s_set_and_rate ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_processor_with_svm_on_is_restored_with_it ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_state_holding_an_nmi_as_its_vector_s_exception_restores_and_takes_it ... ok
+test vm::arch::x86_64::state::tests::on_kvm_an_msr_this_host_lacks_is_left_out_at_its_reset_value_and_refuses_at_any_other ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_helper_set_after_a_set_back_keeps_the_machine_s_clock ... ok
+test vm::arch::x86_64::state::tests::on_kvm_every_msr_of_a_new_processor_holds_its_reset_value_or_its_host_s ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_helper_whose_clock_cannot_be_set_leaves_a_set_back_as_without_it ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_machine_with_a_helper_runs_on_with_its_clock_stable ... ok
+test vm::arch::x86_64::state::tests::on_kvm_vmx_capabilities_are_taken_where_they_ask_no_more_than_kvm_gives ... ok
+test vm::arch::x86_64::state::tests::on_kvm_the_refill_s_helper_keeps_the_machine_s_clock_at_a_start_a_restore_and_a_resume ... ok
+test vm::arch::x86_64::tests::on_kvm_a_first_processor_holding_an_nmi_is_sent_no_second ... ok
+test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.47s
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart packagekit.service php8.3-fpm.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+ systemctl restart systemd-logind.service
+ systemctl restart walinuxagent.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ runner @ user manager service: systemd[963]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+warning: refs/tags/v0.10.1 26cc9b5d21e5f8139164f571fdae7ba591bc8ab6 is not a commit!
+Note: switching to '56c9f8b0b816391135f5a3112cb2feac4298caac'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+test vm::arch::x86_64::acpi::tests::a_tpm_is_told_of_at_its_registers ... ok
+test vm::arch::x86_64::tpm::tests::a_new_one_starts_and_answers ... ok
+libtpms/tpm2: NV_HEADER_UnmarshalVerbose: Invalid magic. Expected 0xab364723, got 0x01010101
+test vm::arch::x86_64::tpm::tests::a_restart_keeps_what_it_has_stored ... ok
+test vm::arch::x86_64::tpm::tests::a_state_of_before_has_none_and_a_wrong_one_is_refused ... ok
+test vm::arch::x86_64::tpm::tests::what_it_holds_is_put_back_and_two_copies_draw_apart ... ok
+test result: ok. 54 passed; 0 failed; 19 ignored; 0 measured; 349 filtered out; finished in 0.02s
+   Compiling virtax-vmm v0.0.0 (/tmp/tmp.AEWwiibIbJ/virtax/worker/vmm)
+    Finished `release` profile [optimized] target(s) in 1m 00s
+	linux-vdso.so.1 (0x00007fbf5bed7000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fbf5be97000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fbf5b117000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fbf5ae00000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fbf5bed9000)
+df3e9e1979aa635adeeeb8299f0f8cb26388ad6033330a286ccfeca86d8b7b82  /home/runner/work/sashcord/sashcord/vmm/libtpms.log
+82080433be47634fe395afbd998d40f0a73294482bc65f56c23be813b94c5c6e  /home/runner/work/sashcord/sashcord/vmm/virtax-vmm
+6e3f221db08291aba402d10c4375a4e22e6f86adeddad81f79973969ddf9ef57  /home/runner/work/sashcord/sashcord/vmm/virtax-vmm-first-only
