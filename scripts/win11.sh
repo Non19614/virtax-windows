@@ -40,8 +40,10 @@ told() { # a name: what Windows wrote down of its first two minutes as a copy
 slow() { # a template, a name: a copy that is given 200 seconds at its first try
   cat > "$HERE/slow.mjs" <<'J'
 import { connect } from "virtax"; import { Sashcord } from "./dist/sdk/index.js";
-const [template, name] = process.argv.slice(2), s = new Sashcord(await connect()), began = Date.now();
-await s.start(template, name, { patience: 200, onSilent: () => console.log("silent") }); console.log(Date.now() - began); process.exit(0);
+const [template, name] = process.argv.slice(2), client = await connect(), s = new Sashcord(client);
+const point = (await client.point.list()).find((each) => each.kind === "efi" && each.name === template);
+const began = Date.now();
+await s.start(point, name, { patience: 200, onSilent: () => console.log("silent") }); console.log(Date.now() - began); process.exit(0);
 J
   (cd "$HERE" && node slow.mjs "$1" "$2"); }
 sashcord template pc-1 as-it-is; was=$(slow as-it-is slow-1); echo "a copy as Windows is: $was ms"; told slow-1 > "$OUT/slow.txt"; cat "$OUT/slow.txt"; sashcord remove slow-1
