@@ -1,0 +1,777 @@
+Jan 02 17:39:14 ip-10-0-134-28 systemd[1]: Started virtax-control.service - Virtax control plane.
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.007930Z  INFO fjall::db: Creating database at /var/lib/virtax/control/log.making
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.011026Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.014395Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.015599Z  INFO fjall::db: Recovering database at /var/lib/virtax/control/log
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.015633Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/log/keyspaces/0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.015641Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/log/keyspaces/0/v3
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.015815Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/log/keyspaces/1
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.015821Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/log/keyspaces/1/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.015879Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/log/keyspaces/2
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.015885Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/log/keyspaces/2/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.016219Z  INFO fjall::db: Creating database at /var/lib/virtax/control/state.rows.making
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.017906Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.019417Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.020627Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.022560Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.023736Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.025579Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.026717Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.028663Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.029821Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.031711Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.033056Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.035100Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.036257Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.038016Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.039018Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.041213Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.042593Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.044386Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.045561Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.057152Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.058443Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.062057Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.064727Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.068065Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.069357Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.071658Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.072902Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.074846Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.075961Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.077829Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.078949Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.080879Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.082009Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.083859Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.084808Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.086458Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.087443Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.089048Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.089955Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.092224Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.093532Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.095699Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.096793Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.098574Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.099839Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.101786Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.102740Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.104793Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.105811Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.107541Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.108737Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.110975Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.112010Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.114293Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.115372Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.116567Z  INFO virtax_cluster::state::keeper: keyspaces this build keeps are made in a store kept before it, and synced before any keep at=/var/lib/virtax/control/state.rows.making made=54
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.122571Z  INFO fjall::db: Recovering database at /var/lib/virtax/control/state.rows
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.122619Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.122628Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/0/v83
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123585Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/39
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123596Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/39/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123664Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/35
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123673Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/35/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123737Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/4
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123744Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/4/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123803Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/43
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123809Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/43/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123870Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/8
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123878Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/8/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123938Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/55
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.123945Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/55/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124018Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/26
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124026Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/26/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124087Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/34
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124094Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/34/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124150Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/33
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124158Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/33/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124215Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/11
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124222Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/11/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124281Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/6
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124288Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/6/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124345Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/47
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124352Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/47/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124415Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/23
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124422Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/23/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124480Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/10
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124487Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/10/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124562Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/37
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124569Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/37/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124627Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/53
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124635Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/53/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124691Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/49
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124699Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/49/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124757Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/9
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124765Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/9/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124823Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/14
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124832Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/14/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124889Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/15
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124896Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/15/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124952Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/1
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.124960Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/1/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125032Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/29
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125040Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/29/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125097Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/32
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125105Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/32/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125161Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/36
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125168Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/36/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125225Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/31
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125233Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/31/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125288Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/17
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125296Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/17/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125361Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/18
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125368Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/18/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125425Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/5
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125433Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/5/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125490Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/54
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125498Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/54/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125554Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/38
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125561Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/38/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125619Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/20
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125626Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/20/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125684Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/2
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125691Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/2/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125749Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/22
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125756Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/22/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125812Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/16
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125819Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/16/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125876Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/50
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125883Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/50/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125940Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/40
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.125947Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/40/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126018Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/41
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126026Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/41/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126085Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/46
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126093Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/46/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126149Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/51
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126156Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/51/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126215Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/28
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126222Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/28/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126279Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/44
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126286Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/44/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126344Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/7
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126352Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/7/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126421Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/30
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126428Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/30/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126484Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/48
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126489Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/48/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126546Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/52
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126552Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/52/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126610Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/3
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126618Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/3/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126676Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/45
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126684Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/45/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126741Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/25
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126747Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/25/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126803Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/21
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126811Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/21/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126873Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/42
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126880Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/42/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126937Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/24
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.126944Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/24/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127016Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/27
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127024Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/27/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127080Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/13
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127089Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/13/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127146Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/19
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127154Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/19/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127210Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/control/state.rows/keyspaces/12
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127217Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/control/state.rows/keyspaces/12/v0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127744Z  INFO openraft::storage::helper: get_initial_state: vote: <T0-N9669587733122114783:->, last_purged_log_id: None, last_applied: None, committed: None, last_log_id: None
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127764Z  INFO openraft::storage::helper: load membership from log: [0..0)
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.127770Z  INFO openraft::storage::helper: load key log ids from (None,None]
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141160Z  INFO openraft::engine::engine_impl: startup begin: state: RaftState { vote: Leased { data: Vote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 }, committed: false }, last_update: Some(TokioInstant(Instant { tv_sec: 668, tv_nsec: 34793253 })), lease: 0ns, lease_enabled: true }, log_ids: LogIdList { purged: None, key_log_ids: [] }, membership_state: MembershipState { committed: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } }, effective: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, snapshot_meta: SnapshotMeta { last_log_id: None, last_membership: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, last_leader_contact: None, last_inflight_id: 0, server_state: Learner, io_state: IOState { building_snapshot: false, log_progress: IOProgress { accepted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 } })), submitted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 } })), flushed: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 } })), id: "9669587733122114783", name: "LogIO" }, apply_progress: IOProgress { accepted: None, submitted: None, flushed: None, id: "9669587733122114783", name: "Apply" }, snapshot: IOProgress { accepted: None, submitted: None, flushed: None, id: "9669587733122114783", name: "Snapshot" }, cluster_committed: MonotonicIncrease { value: None }, purged: IOProgress { accepted: None, submitted: None, flushed: None, id: "9669587733122114783", name: "Purge" } }, purge_upto: None, progress_id_gen: SharedIdGenerator { next_id: 1 } }, is_leader: false, is_campaigner: false
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141201Z  INFO openraft::engine::engine_impl: startup done, id=9669587733122114783, target_state: Learner
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141236Z  INFO openraft::core::raft_core: received RaftMsg::Initialize: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_api_msg, members: Membership { configs: [{9669587733122114783}], nodes: {9669587733122114783: BasicNode { addr: "192.168.77.3" }} }
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141260Z  INFO openraft::engine::handler::server_state_handler: id=9669587733122114783 becomes leader
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141270Z  INFO openraft::engine::engine_impl: openraft::engine::engine_impl::Engine<_, _>::do_elect: new candidate: {<T1-N9669587733122114783:->@17:39:15.141267, last_log_id:T0-N9669587733122114783.0 progress:{9669587733122114783: false}}
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141277Z  INFO openraft::engine::handler::vote_handler: vote is changing from <T0-N9669587733122114783:Q> to <T1-N9669587733122114783:->
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141280Z  INFO openraft::engine::handler::server_state_handler: id=9669587733122114783 steps down from leader
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141762Z  INFO openraft::core::raft_core: received Notification::VoteResponse: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_notification_inner, now: 17:39:15.141757, resp: {<T1-N9669587733122114783:->, last_log:None}
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141778Z  INFO openraft::engine::engine_impl: openraft::engine::engine_impl::Engine<_, _>::handle_vote_resp: resp: {<T1-N9669587733122114783:->, last_log:None}, target: 9669587733122114783, my_vote: <T1-N9669587733122114783:->, my_last_log_id: T0-N9669587733122114783.0
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141785Z  INFO openraft::proposer::candidate: openraft::proposer::candidate::Candidate<_, _>::grant_by: voting: {<T1-N9669587733122114783:->@17:39:15.141267, last_log_id:T0-N9669587733122114783.0 progress:{9669587733122114783: true}}
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141789Z  INFO openraft::engine::engine_impl: a quorum granted my vote
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141792Z  INFO openraft::engine::engine_impl: openraft::engine::engine_impl::Engine<_, _>::establish_leader
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141801Z  INFO openraft::engine::handler::vote_handler: vote is changing from <T1-N9669587733122114783:-> to <T1-N9669587733122114783:Q>
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.141804Z  INFO openraft::engine::handler::server_state_handler: id=9669587733122114783 becomes leader
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.144886Z  INFO virtax_program::carried: listening at=192.168.77.3:7400
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.144923Z  INFO virtax_program: listening at=192.168.77.3:7401
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.144936Z  INFO virtax_program: listening at=192.168.77.3:7402
+Jan 02 17:39:15 ip-10-0-134-28 systemd[1]: Started virtax-console.service - Virtax web console.
+Jan 02 17:39:15 ip-10-0-134-28 virtax-console[6010]: 2027-01-02T17:39:15.235866Z  INFO virtax_console: listening at=192.168.77.3:7480
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.277789Z  INFO grpc.server{otel.name=virtax.cluster.Nodes/Propose otel.kind="server" rpc.system="grpc" rpc.service="virtax.cluster.Nodes" rpc.method="Propose"}: virtax_cluster::proposer: a new cluster is raised to the newest rules this build applies, by its first change to=16
+Jan 02 17:39:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:15.278654Z  INFO virtax_cluster::raft::log: this node keeps the cluster's changes in its log compact from this entry on, as rules 3 have it from=3
+Jan 02 17:39:56 ip-10-0-134-28 systemd[1]: Starting virtax-storage.service - Virtax worker storage server...
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.759882Z  INFO virtax_storage: every file of the local store an older build left is private to root changed=0 local=/var/lib/virtax/storage
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.760133Z  WARN virtax_storage: the local store is new to this server: a disk the record has open on this worker whose live layer is not in this store is not served, and its machine is stopped. If a disk is to be mounted at this place and is not, stop this server, mount the disk and start the server again: that store serves its disks again. If this worker is new, or its store was emptied on purpose, there is nothing to do store="e50dc5843219d6e59d5d44b154d04555" local=/var/lib/virtax/storage
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.764368Z  INFO virtax_pool: a path of the pool volume nsid=1 path=192.168.77.1:4420 state=optimized
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.765559Z  INFO virtax_pool: pool volume connected nsid=1 size=274877906944 block=512 connections=8 largest=1048576
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.765576Z  INFO virtax_storage::pools: pool volume pool=shared size=274877906944 took_ms=4
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.765612Z  INFO virtax_storage::awake: the host's processors are kept out of idle states that take over 10 us to leave while the pool is open bound_us=10
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.765876Z  INFO virtax_storage::engine::layer: the links of the layers here to those they follow are read dirs=0 took=18.557µs
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.765955Z  INFO virtax_storage: the assets a point's state is kept with are packed once a seen file and kept for the next, at most this much, each let go after ten minutes unused most_mib=245
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.766093Z  INFO virtax_guest_program: listening at=/run/virtax/storage/blocks.sock
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:56.766112Z  INFO virtax_guest_program: listening at=/run/virtax/storage/link.sock
+Jan 02 17:39:56 ip-10-0-134-28 systemd[1]: Started virtax-storage.service - Virtax worker storage server.
+Jan 02 17:39:56 ip-10-0-134-28 systemd[1]: Starting virtax-worker.service - Virtax worker node...
+Jan 02 17:39:56 ip-10-0-134-28 systemd[1]: Started virtax-worker.service - Virtax worker node.
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.910038Z  INFO fjall::db: Creating database at /var/lib/virtax/worker/log.making
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.913893Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.915504Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.916871Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/log
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.916908Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/0
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.916915Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/0/v3
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.917103Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/1
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.917110Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/1/v0
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.917169Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/2
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.917175Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/2/v0
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.917452Z  INFO fjall::db: Creating database at /var/lib/virtax/worker/state.rows.making
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.919309Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.920733Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.921760Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.923534Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.924550Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.926548Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.927569Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.929621Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.930761Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.932889Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.933907Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.935565Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.936557Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.938515Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.939544Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.941181Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.942187Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.943892Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.944909Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.946701Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.947725Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.949497Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.950529Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.952558Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.953871Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.956029Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.958015Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.960087Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.961208Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.963062Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.964117Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.966641Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.967702Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.969476Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.970527Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.972321Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.973369Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.975170Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.976199Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.977999Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.979084Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.980854Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.981867Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.983678Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.984693Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.986758Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.987919Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.990214Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.991513Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.993878Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.995326Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.997681Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:56 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:56.998886Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.001060Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.002272Z  INFO lsm_tree::tree::ingest: Finished ingestion writer
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.003663Z  INFO virtax_cluster::state::keeper: keyspaces this build keeps are made in a store kept before it, and synced before any keep at=/var/lib/virtax/worker/state.rows.making made=54
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.009171Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/state.rows
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.009215Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.009222Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/0/v83
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.009928Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/39
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.009935Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/39/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010019Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/35
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010027Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/35/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010090Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/4
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010096Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/4/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010156Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/43
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010162Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/43/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010221Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/8
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010227Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/8/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010284Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/55
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010289Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/55/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010344Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/26
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010350Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/26/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010407Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/34
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010413Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/34/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010467Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/33
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010472Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/33/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010526Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/11
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010532Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/11/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010586Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/6
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010591Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/6/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010647Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/47
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010653Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/47/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010709Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/23
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010714Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/23/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010769Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/10
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010775Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/10/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010829Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/37
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010834Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/37/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010888Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/53
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010894Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/53/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010946Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/49
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.010951Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/49/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011023Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/9
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011029Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/9/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011086Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/14
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011092Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/14/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011145Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/15
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011151Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/15/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011205Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/1
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011211Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/1/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011265Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/29
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011271Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/29/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011326Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/32
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011332Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/32/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011385Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/36
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011390Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/36/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011443Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/31
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011449Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/31/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011502Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/17
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011508Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/17/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011562Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/18
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011568Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/18/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011621Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/5
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011627Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/5/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011680Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/54
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011685Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/54/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011738Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/38
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011743Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/38/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011795Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/20
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011800Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/20/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011853Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/2
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011859Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/2/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011921Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/22
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011926Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/22/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011991Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/16
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.011999Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/16/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012055Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/50
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012060Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/50/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012114Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/40
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012120Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/40/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012172Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/41
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012178Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/41/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012228Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/46
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012233Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/46/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012285Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/51
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012291Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/51/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012344Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/28
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012350Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/28/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012402Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/44
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012407Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/44/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012459Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/7
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012465Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/7/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012517Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/30
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012522Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/30/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012580Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/48
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012587Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/48/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012641Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/52
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012647Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/52/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012701Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/3
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012707Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/3/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012762Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/45
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012767Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/45/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012821Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/25
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012826Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/25/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012880Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/21
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012886Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/21/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012940Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/42
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.012945Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/42/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013013Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/24
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013019Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/24/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013073Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/27
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013079Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/27/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013133Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/13
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013140Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/13/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013193Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/19
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013199Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/19/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013251Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/12
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013257Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/12/v0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013730Z  INFO openraft::storage::helper: get_initial_state: vote: <T0-N2634955175724837434:->, last_purged_log_id: None, last_applied: None, committed: None, last_log_id: None
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013751Z  INFO openraft::storage::helper: load membership from log: [0..0)
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.013756Z  INFO openraft::storage::helper: load key log ids from (None,None]
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.025501Z  INFO openraft::engine::engine_impl: startup begin: state: RaftState { vote: Leased { data: Vote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 }, committed: false }, last_update: Some(TokioInstant(Instant { tv_sec: 709, tv_nsec: 920778935 })), lease: 0ns, lease_enabled: true }, log_ids: LogIdList { purged: None, key_log_ids: [] }, membership_state: MembershipState { committed: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } }, effective: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, snapshot_meta: SnapshotMeta { last_log_id: None, last_membership: StoredMembership { log_id: None, membership: Membership { configs: [], nodes: {} } } }, last_leader_contact: None, last_inflight_id: 0, server_state: Learner, io_state: IOState { building_snapshot: false, log_progress: IOProgress { accepted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 } })), submitted: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 } })), flushed: Some(Vote(UncommittedVote { leader_id: LeaderId { term: 0, node_id: 2634955175724837434 } })), id: "2634955175724837434", name: "LogIO" }, apply_progress: IOProgress { accepted: None, submitted: None, flushed: None, id: "2634955175724837434", name: "Apply" }, snapshot: IOProgress { accepted: None, submitted: None, flushed: None, id: "2634955175724837434", name: "Snapshot" }, cluster_committed: MonotonicIncrease { value: None }, purged: IOProgress { accepted: None, submitted: None, flushed: None, id: "2634955175724837434", name: "Purge" } }, purge_upto: None, progress_id_gen: SharedIdGenerator { next_id: 1 } }, is_leader: false, is_campaigner: false
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.025545Z  INFO openraft::engine::engine_impl: startup done, id=2634955175724837434, target_state: Learner
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.053237Z  WARN virtax_network::forward: the host's own rules drop what machines send out: a chain of the host's on the forward path drops by default and lets nothing of the machines' block (10.64.0.0/10) through, as Docker or ufw leaves it, so machines reach nothing outside; the worker changes no rule of the host's; let them through: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files) chain=table ip filter, chain FORWARD
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.058229Z  INFO virtax_network::network: made device="virtax-net-tun" index=6
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.061464Z  INFO virtax_network::network: made device="virtax-net0" index=7
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.840546Z  INFO virtax_network::network: the host's own addresses are kept from the machines before any program is attached addresses=9 ranges=0
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.922561Z  INFO virtax_network::network: the network is open pins=/sys/fs/bpf/virtax-net tunnel=6 device=7
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.922677Z  INFO virtax_worker: what this host's processors can show a machine is read from its KVM once, now: a KVM loaded again with other parameters is seen only when this worker is started again here=leaf 0x0.0 Eax 0x24, leaf 0x0.0 Ebx 0x756e6547, leaf 0x0.0 Ecx 0x6c65746e, leaf 0x0.0 Edx 0x49656e69, leaf 0x1.0 Eax 0xa06d1, leaf 0x1.0 Ebx 0x2040800, leaf 0x1.0 Ecx 0xf7fab223, leaf 0x1.0 Edx 0xf8bfbff, leaf 0x2.0 Eax 0xfeff01, leaf 0x2.0 Ebx 0xf0, leaf 0x4.0 Eax 0x4004121, leaf 0x4.0 Ebx 0x2c0003f, leaf 0x4.0 Ecx 0x3f, leaf 0x4.1 Eax 0x4004122, leaf 0x4.1 Ebx 0x3c0003f, leaf 0x4.1 Ecx 0x3f, leaf 0x4.2 Eax 0x4004143, leaf 0x4.2 Ebx 0x3c0003f, leaf 0x4.2 Ecx 0x7ff, leaf 0x4.3 Eax 0x400c163, leaf 0x4.3 Ebx 0x3c0003f, leaf 0x4.3 Ecx 0x77fff, leaf 0x4.3 Edx 0x4, leaf 0x6.0 Eax 0x4, leaf 0x7.0 Eax 0x2, leaf 0x7.0 Ebx 0xf1bf27eb, leaf 0x7.0 Ecx 0x1b405f6e, leaf 0x7.0 Edx 0xbfc04400, leaf 0x7.1 Eax 0x201c30, leaf 0x7.1 Edx 0x84000, leaf 0x7.2 Edx 0x10, leaf 0xa.0 Eax 0x8300802, leaf 0xa.0 Edx 0x8602, leaf 0xb.0 Edx 0x2, leaf 0xd.0 Eax 0x2e7, leaf 0xd.0 Ebx 0xa88, leaf 0xd.0 Ecx 0xa88, leaf 0xd.1 Eax 0x1f, leaf 0xd.1 Ebx 0x988, leaf 0xd.2 Eax 0x100, leaf 0xd.2 Ebx 0x240, leaf 0xd.5 Eax 0x40, leaf 0xd.5 Ebx 0x440, leaf 0xd.6 Eax 0x200, leaf 0xd.6 Ebx 0x480, leaf 0xd.7 Eax 0x400, leaf 0xd.7 Ebx 0x680, leaf 0xd.9 Eax 0x8, leaf 0xd.9 Ebx 0xa80, leaf 0x1d.0 Eax 0x1, leaf 0x1d.1 Eax 0x4002000, leaf 0x1d.1 Ebx 0x80040, leaf 0x1d.1 Ecx 0x10, leaf 0x1e.0 Ebx 0x4010, leaf 0x1f.0 Edx 0x2, leaf 0x24.0 Ebx 0x70001, leaf 0x40000000.0 Eax 0x40000001, leaf 0x40000000.0 Ebx 0x4b4d564b, leaf 0x40000000.0 Ecx 0x564b4d56, leaf 0x40000000.0 Edx 0x4d, leaf 0x40000001.0 Eax 0x1007efb, leaf 0x80000000.0 Eax 0x80000008, leaf 0x80000001.0 Ecx 0x121, leaf 0x80000001.0 Edx 0x2c100800, leaf 0x80000006.0 Ecx 0x8007040, leaf 0x80000007.0 Edx 0x100, leaf 0x80000008.0 Eax 0x303030, leaf 0x80000008.0 Ebx 0x4100d200
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.922695Z  INFO virtax_worker: the MSRs this host's KVM takes are read once, now: a machine moving here whose state carries another is refused before it is held still msrs=106
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.922803Z  INFO virtax_program: listening at=192.168.77.1:7403
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.922837Z  INFO virtax_worker::room: this worker asks the cluster for room in the pool
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.922903Z  INFO virtax_program: listening at=192.168.77.1:7402
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.923855Z  INFO virtax_pool: a path of the pool volume nsid=1 path=192.168.77.1:4420 state=optimized
+Jan 02 17:39:57 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:57.924378Z  INFO grpc.server{otel.name=virtax.cluster.Nodes/Propose otel.kind="server" rpc.system="grpc" rpc.service="virtax.cluster.Nodes" rpc.method="Propose"}: virtax_cluster::proposer: a report is refused kind="RoomWanted" from="worker-0" reason="no such node" failure="virtax.cluster.NoSuchNode"
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.925409Z  INFO virtax_pool: pool volume connected nsid=1 size=274877906944 block=512 connections=8 largest=1048576
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.925421Z  INFO virtax_images::disk: pool volume opened pool=shared size=274877906944 took_ms=2
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.925656Z  INFO virtax_worker::away: the file to put memory away in is made and written once with zeros before the worker begins, as no file was at its path; the worker holds a lock on it (flock) while it writes it, and says how far it is every 10 seconds file=/var/lib/virtax/put-away size=12884901888 why="no file was at its path"
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:57.926242Z  INFO virtax_storage::link: the worker opened the link
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:39:57.926255Z  INFO virtax_storage::orders: ordered order=Local
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.926430Z  INFO virtax_worker::link: talking with the storage server again=false at=/run/virtax/storage/link.sock
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.926456Z  INFO virtax_worker::link: the storage server is still deleting these: held, granted to no one, until each is told deleted segments=[]
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.926471Z  INFO virtax_worker::link: told the pool volumes' sizes sizes=TellSizes { pools: [PoolSize { pool: "shared", size: 274877906944, deletes_given_back: false }], keeps_logs: true, store: "e50dc5843219d6e59d5d44b154d04555", fresh: true, answers_known_store: true, keeps_pins: true, lets_go: true }
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.926547Z  INFO virtax_worker::link: told the layers kept locally layers=0
+Jan 02 17:39:57 ip-10-0-134-28 useradd[8964]: new group: name=virtax-sashcord, GID=986
+Jan 02 17:39:57 ip-10-0-134-28 useradd[8964]: new user: name=virtax-sashcord, UID=999, GID=986, home=/home/virtax-sashcord, shell=/usr/sbin/nologin, from=none
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.990953Z  INFO virtax_worker::services::host: made the host service's user service="sashcord" user="virtax-sashcord"
+Jan 02 17:39:57 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:57.997377Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/sashcord/hosted/worker.sock
+Jan 02 17:39:58 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:58.005432Z  WARN virtax_worker::services::said: a host service cannot start service="sashcord" why="its address 10.64.255.200 is not on this worker: the worker's network is off or has not put it there yet"
+Jan 02 17:39:58 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:58.007784Z  INFO openraft::core::raft_core: received RaftMsg::ChangeMembership: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_api_msg, members: AddNodes({2634955175724837434: BasicNode { addr: "192.168.77.1" }}), retain: true, preconditions: []
+Jan 02 17:39:58 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:58.008852Z  INFO openraft::engine::handler::vote_handler: vote is changing from <T0-N2634955175724837434:-> to <T1-N9669587733122114783:Q>
+Jan 02 17:39:58 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:39:58.012379Z  INFO virtax_cluster::raft::network: this node sends the peer the cluster's changes compact, as rules 3 have it peer=192.168.77.1
+Jan 02 17:39:58 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:58.013361Z  WARN virtax_worker::room: the cluster hands no room of the pool now; asking again when it has more, or later why=no such node
+Jan 02 17:39:58 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:39:58.199141Z  INFO virtax_cluster::raft::log: this node keeps the cluster's changes in its log compact from this entry on, as rules 3 have it from=11
+Jan 02 17:40:07 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:07.982229Z  INFO virtax_worker::away: the file to put memory away in is being written once, as no file was at its path file=/var/lib/virtax/put-away written=2617245696 size=12884901888 took_s=10 why="no file was at its path"
+Jan 02 17:40:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:40:15.146459Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=2320128 allocated_mapped_bytes=26529792 allocated_free_bytes=1845504 state_rows=20 state_bytes=535 state_versions=3 events_kept=4 rows_store_buffers_bytes=4802 rows_store_journal_bytes=3540 log_buffers_bytes=3744 log_journal_bytes=3319
+Jan 02 17:40:18 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:18.169636Z  INFO virtax_worker::away: the file to put memory away in is being written once, as no file was at its path file=/var/lib/virtax/put-away written=4898947072 size=12884901888 took_s=20 why="no file was at its path"
+Jan 02 17:40:28 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:28.210615Z  INFO virtax_worker::room: this worker asks the cluster for room in the pool
+Jan 02 17:40:28 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:40:28.225063Z  INFO grpc.server{otel.name=virtax.cluster.Nodes/Propose otel.kind="server" rpc.system="grpc" rpc.service="virtax.cluster.Nodes" rpc.method="Propose"}: virtax_cluster::proposer: a report is refused kind="RoomWanted" from="worker-0" reason="the pool has no room left to hand out" failure="virtax.cluster.PoolFull"
+Jan 02 17:40:28 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:28.234398Z  WARN virtax_worker::room: the cluster hands no room of the pool now; asking again when it has more, or later why=the pool has no room left to hand out
+Jan 02 17:40:28 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:28.376075Z  INFO virtax_worker::away: the file to put memory away in is being written once, as no file was at its path file=/var/lib/virtax/put-away written=7180648448 size=12884901888 took_s=30 why="no file was at its path"
+Jan 02 17:40:38 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:38.567483Z  INFO virtax_worker::away: the file to put memory away in is being written once, as no file was at its path file=/var/lib/virtax/put-away written=9462349824 size=12884901888 took_s=40 why="no file was at its path"
+Jan 02 17:40:48 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:48.754204Z  INFO virtax_worker::away: the file to put memory away in is being written once, as no file was at its path file=/var/lib/virtax/put-away written=11744051200 size=12884901888 took_s=50 why="no file was at its path"
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.851060Z  INFO virtax_worker::away: the file to put memory away in is made and written once with zeros file=/var/lib/virtax/put-away size=12884901888 why="no file was at its path" took_s=55
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.851317Z  INFO virtax_worker::away: machines' memory beyond what they may hold is put away file=/var/lib/virtax/put-away keep=14315876352 room=12884901888
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.851462Z  INFO virtax_worker::work::runs: this worker knows which guests it holds: it answers whether it runs a machine from now on
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.851630Z  WARN virtax_worker::work: the storage server's store is new to it: it is told the store is known, with every volume open here that it served before store=e50dc5843219d6e59d5d44b154d04555 open=0
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.851638Z  INFO virtax_worker::link: ordering the storage server order=KnownStore { store: "e50dc5843219d6e59d5d44b154d04555", volumes: [] }
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:40:53.851777Z  INFO virtax_storage::orders: ordered order=KnownStore { store: "e50dc5843219d6e59d5d44b154d04555", volumes: [] }
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:40:53.852234Z  INFO virtax_storage::orders: the worker knows this store: it is no longer new store=e50dc5843219d6e59d5d44b154d04555
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.852333Z  INFO virtax_worker::link: told the pool volumes' sizes sizes=TellSizes { pools: [PoolSize { pool: "shared", size: 274877906944, deletes_given_back: false }], keeps_logs: true, store: "e50dc5843219d6e59d5d44b154d04555", fresh: false, answers_known_store: true, keeps_pins: true, lets_go: true }
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.864400Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=12677 maps_us=6719 netlink_us=274 nft_us=3085 connected_us=2598
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.864754Z  INFO virtax_worker::dns: answering names for the machines at=10.64.0.1:53 device="any" upstream=[1.1.1.1:53, 8.8.8.8:53]
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.864815Z  INFO virtax_worker::dns: the resolver's ceilings for all machines together conversations=262144 forwarded=14116
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.864876Z  INFO virtax_worker::work: connections machines opened from published ports before this build are kept as their own taken=0 took_ms=0
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.888085Z  INFO virtax_worker::room: this worker asks the cluster for room in the pool
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.890686Z  INFO virtax_worker::work: a spare vmm is started socket=/run/virtax/vmm/vmm.18f7049e3f01823f.sock
+Jan 02 17:40:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:40:53.985224Z  INFO virtax_vmm::assets: the assets are made assets=1e197cd75860f2275c6dfa43c4d6616eb8820373a7da875bb06ba4e273ac224f bytes=79691776
+Jan 02 17:41:02 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:41:02.069996Z  INFO virtax_worker::services::host: a host service runs service="sashcord" pid=9218 at=10.64.255.200 low_ports=given
+Jan 02 17:41:02 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:41:02.070106Z  INFO virtax_worker::services::said: a host service can start again service="sashcord"
+Jan 02 17:41:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:41:15.148312Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=2518144 allocated_mapped_bytes=26529792 allocated_free_bytes=1778560 state_rows=22 state_bytes=588 state_versions=2 events_kept=9 rows_store_buffers_bytes=8999 rows_store_journal_bytes=7017 log_buffers_bytes=5748 log_journal_bytes=5042
+Jan 02 17:41:37 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:41:37.017178Z  INFO grpc.server{otel.name=virtax.cluster.Nodes/Propose otel.kind="server" rpc.system="grpc" rpc.service="virtax.cluster.Nodes" rpc.method="Propose"}: virtax_cluster::proposer: a report is refused kind="RoomWanted" from="worker-1" reason="no such node" failure="virtax.cluster.NoSuchNode"
+Jan 02 17:41:37 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:41:37.319936Z  INFO openraft::core::raft_core: received RaftMsg::ChangeMembership: openraft::core::raft_core::RaftCore<_, _, _, _>::handle_api_msg, members: AddNodes({2634956275236465645: BasicNode { addr: "192.168.77.2" }}), retain: true, preconditions: []
+Jan 02 17:41:37 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:41:37.351049Z  INFO virtax_cluster::raft::network: this node sends the peer the cluster's changes compact, as rules 3 have it peer=192.168.77.2
+Jan 02 17:41:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:41:53.882797Z  INFO virtax_worker::link: ordering the storage server order=Local
+Jan 02 17:41:53 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:41:53.882970Z  INFO virtax_storage::orders: ordered order=Local
+Jan 02 17:41:53 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:41:53.883713Z  INFO virtax_worker::link: told the layers kept locally layers=0
+Jan 02 17:42:15 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:42:15.149304Z  INFO virtax_control::sizes: sizes allocated_in_arenas_bytes=2894960 allocated_mapped_bytes=26529792 allocated_free_bytes=1778576 state_rows=26 state_bytes=792 state_versions=2 events_kept=16 rows_store_buffers_bytes=22155 rows_store_journal_bytes=18090 log_buffers_bytes=9158 log_journal_bytes=8044
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.921928Z  INFO virtax_guest_program: stopping
+Jan 02 17:42:30 ip-10-0-134-28 systemd[1]: Stopping virtax-worker.service - Virtax worker node...
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.922485Z  INFO virtax_worker::work: the worker stops: it ends no vmm from now on; the work that holds a machine still is waited for, every other work is ended still=[]
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.923115Z  INFO openraft::raft: closing the control channel to stop RaftCore
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.923301Z  INFO openraft::core::raft_core: rx_control is closed, shut down
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.923340Z  INFO openraft::core::raft_core: RaftCore shutdown complete
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.923388Z  INFO openraft::core::step_down_watcher: RaftCore terminated, quit step_down_watcher
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.923443Z  INFO openraft::raft::core_state: RaftCore exited: Ok(Err(Stopped))
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:42:30.923372Z  INFO virtax_storage::link: the worker closed the link
+Jan 02 17:42:30 ip-10-0-134-28 virtax-worker[8806]: 2027-01-02T17:42:30.926838Z  INFO virtax_cluster::raft::machine::keeping: the state's keeper ended: applying let go of it, with every keep handed written
+Jan 02 17:42:30 ip-10-0-134-28 systemd[1]: virtax-worker.service: Deactivated successfully.
+Jan 02 17:42:30 ip-10-0-134-28 systemd[1]: virtax-worker.service: Unit process 9190 (virtax-vmm) remains running after unit stopped.
+Jan 02 17:42:30 ip-10-0-134-28 systemd[1]: virtax-worker.service: Unit process 9218 (sashcord-host) remains running after unit stopped.
+Jan 02 17:42:30 ip-10-0-134-28 systemd[1]: Stopped virtax-worker.service - Virtax worker node.
+Jan 02 17:42:30 ip-10-0-134-28 systemd[1]: virtax-worker.service: Consumed 6.343s CPU time over 2min 34.126s wall clock time, 564.4M memory peak.
+Jan 02 17:42:31 ip-10-0-134-28 systemd[1]: virtax-worker.service: Found left-over process 9218 (sashcord-host) in control group while starting unit. Ignoring.
+Jan 02 17:42:31 ip-10-0-134-28 systemd[1]: virtax-worker.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Jan 02 17:42:31 ip-10-0-134-28 systemd[1]: Starting virtax-worker.service - Virtax worker node...
+Jan 02 17:42:31 ip-10-0-134-28 systemd[1]: virtax-worker.service: Found left-over process 9218 (sashcord-host) in control group while starting unit. Ignoring.
+Jan 02 17:42:31 ip-10-0-134-28 systemd[1]: virtax-worker.service: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
+Jan 02 17:42:31 ip-10-0-134-28 systemd[1]: Started virtax-worker.service - Virtax worker node.
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.110459Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/state.rows
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.110540Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.114042Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/0/v83
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.114948Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/39
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115093Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/39/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115171Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/35
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115276Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/35/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115464Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/4
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115597Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/4/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115650Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/43
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115782Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/43/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115847Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/8
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.115950Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/8/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116017Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/55
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116145Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/55/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116200Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/26
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116324Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/26/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116378Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/34
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116504Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/34/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116556Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/33
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116678Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/33/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116728Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/11
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116856Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/11/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.116915Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/6
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117047Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/6/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117107Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/47
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117234Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/47/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117296Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/23
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117422Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/23/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117479Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/10
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117602Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/10/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117657Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/37
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117768Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/37/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117822Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/53
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.117949Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/53/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.118016Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/49
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.118354Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/49/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.118425Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/9
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.118692Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/9/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.118752Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/14
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.118871Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/14/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.118929Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/15
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119035Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/15/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119093Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/1
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119217Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/1/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119270Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/29
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119379Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/29/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119435Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/32
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119563Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/32/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119618Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/36
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119720Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/36/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119792Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/31
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.119941Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/31/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120008Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/17
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120147Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/17/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120203Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/18
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120338Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/18/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120398Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/5
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120531Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/5/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120594Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/54
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120732Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/54/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120787Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/38
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120904Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/38/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.120971Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/20
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121095Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/20/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121151Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/2
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121257Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/2/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121309Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/22
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121405Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/22/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121458Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/16
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121584Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/16/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121640Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/50
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121742Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/50/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121796Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/40
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121917Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/40/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.121969Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/41
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.122103Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/41/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.122158Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/46
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.122278Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/46/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.122331Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/51
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.122643Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/51/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.122700Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/28
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.123381Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/28/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.123467Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/44
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.128063Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/44/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.128146Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/7
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.128254Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/7/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.128311Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/30
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.128442Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/30/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.128500Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/48
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129020Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/48/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129100Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/52
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129216Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/52/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129271Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/3
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129414Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/3/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129463Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/45
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129568Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/45/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129619Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/25
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129724Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/25/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129772Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/21
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129856Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/21/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.129905Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/42
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130005Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/42/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130052Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/24
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130157Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/24/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130215Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/27
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130316Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/27/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130364Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/13
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130470Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/13/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130520Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/19
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130626Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/19/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130673Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/12
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.130785Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/12/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.137165Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/log
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.137208Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.137322Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/0/v3
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.137636Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/1
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.137744Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/1/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.137806Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/log/keyspaces/2
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.137914Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/log/keyspaces/2/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138230Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/state.rows
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138256Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138262Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/0/v83
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138353Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/39
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138359Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/39/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138410Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/35
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138415Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/35/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138468Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/4
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138472Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/4/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138521Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/43
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138526Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/43/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138574Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/8
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138578Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/8/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138626Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/55
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138631Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/55/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138680Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/26
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138684Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/26/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138735Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/34
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138739Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/34/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138786Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/33
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138791Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/33/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138836Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/11
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138842Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/11/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138889Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/6
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138893Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/6/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138943Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/47
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.138947Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/47/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139013Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/23
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139018Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/23/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139068Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/10
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139073Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/10/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139121Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/37
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139125Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/37/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139174Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/53
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139180Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/53/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139226Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/49
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139230Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/49/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139280Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/9
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139285Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/9/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139331Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/14
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139335Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/14/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139381Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/15
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139385Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/15/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139431Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/1
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139436Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/1/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139481Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/29
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139485Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/29/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139533Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/32
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139537Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/32/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139583Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/36
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139591Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/36/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139639Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/31
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139643Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/31/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139690Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/17
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139695Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/17/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139741Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/18
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139745Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/18/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139792Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/5
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139797Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/5/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139844Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/54
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139849Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/54/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139902Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/38
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139906Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/38/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139952Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/20
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.139956Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/20/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140018Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/2
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140023Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/2/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140071Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/22
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140075Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/22/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140124Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/16
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140131Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/16/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140184Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/50
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140190Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/50/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140239Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/40
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140244Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/40/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140291Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/41
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140295Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/41/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140341Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/46
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140345Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/46/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140390Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/51
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140396Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/51/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140444Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/28
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140448Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/28/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140495Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/44
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140499Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/44/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140545Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/7
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140549Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/7/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140601Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/30
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140607Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/30/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140657Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/48
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140662Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/48/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140709Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/52
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140714Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/52/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140768Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/3
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140774Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/3/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140821Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/45
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140825Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/45/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140874Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/25
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140877Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/25/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140924Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/21
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140929Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/21/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.140977Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/42
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141000Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/42/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141048Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/24
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141052Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/24/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141103Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/27
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141182Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/27/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141229Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/13
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141234Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/13/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141282Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/19
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141286Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/19/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141351Z  INFO lsm_tree::tree: Recovering LSM-tree at /var/lib/virtax/worker/state.rows/keyspaces/12
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.141394Z  INFO lsm_tree::version::recovery: Recovering current manifest at /var/lib/virtax/worker/state.rows/keyspaces/12/v0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.142052Z  INFO openraft::storage::helper: get_initial_state: vote: <T1-N9669587733122114783:Q>, last_purged_log_id: None, last_applied: T1-N9669587733122114783.38, committed: T1-N9669587733122114783.38, last_log_id: T1-N9669587733122114783.38
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.142202Z  INFO openraft::storage::helper: load membership from log: [39..39)
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.142213Z  INFO openraft::storage::helper: load key log ids from (None,T1-N9669587733122114783.38]
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.153744Z  INFO openraft::engine::engine_impl: startup begin: state: RaftState { vote: Leased { data: Vote { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, committed: true }, last_update: Some(TokioInstant(Instant { tv_sec: 864, tv_nsec: 49284558 })), lease: 0ns, lease_enabled: true }, log_ids: LogIdList { purged: None, key_log_ids: [LogId { leader_id: LeaderId { term: 0, node_id: 9669587733122114783 }, index: 0 }, LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }] }, membership_state: MembershipState { committed: StoredMembership { log_id: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 24 }), membership: Membership { configs: [{9669587733122114783}], nodes: {2634955175724837434: BasicNode { addr: "192.168.77.1" }, 2634956275236465645: BasicNode { addr: "192.168.77.2" }, 9669587733122114783: BasicNode { addr: "192.168.77.3" }} } }, effective: StoredMembership { log_id: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 24 }), membership: Membership { configs: [{9669587733122114783}], nodes: {2634955175724837434: BasicNode { addr: "192.168.77.1" }, 2634956275236465645: BasicNode { addr: "192.168.77.2" }, 9669587733122114783: BasicNode { addr: "192.168.77.3" }} } } }, snapshot_meta: SnapshotMeta { last_log_id: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }), last_membership: StoredMembership { log_id: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 24 }), membership: Membership { configs: [{9669587733122114783}], nodes: {2634955175724837434: BasicNode { addr: "192.168.77.1" }, 2634956275236465645: BasicNode { addr: "192.168.77.2" }, 9669587733122114783: BasicNode { addr: "192.168.77.3" }} } } }, last_leader_contact: None, last_inflight_id: 0, server_state: Learner, io_state: IOState { building_snapshot: false, log_progress: IOProgress { accepted: Some(Log(LogIOId { committed_vote: CommittedVote { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 } }, log_id: None })), submitted: Some(Log(LogIOId { committed_vote: CommittedVote { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 } }, log_id: None })), flushed: Some(Log(LogIOId { committed_vote: CommittedVote { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 } }, log_id: None })), id: "2634955175724837434", name: "LogIO" }, apply_progress: IOProgress { accepted: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }), submitted: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }), flushed: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }), id: "2634955175724837434", name: "Apply" }, snapshot: IOProgress { accepted: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }), submitted: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }), flushed: Some(LogId { leader_id: LeaderId { term: 1, node_id: 9669587733122114783 }, index: 38 }), id: "2634955175724837434", name: "Snapshot" }, cluster_committed: MonotonicIncrease { value: None }, purged: IOProgress { accepted: None, submitted: None, flushed: None, id: "2634955175724837434", name: "Purge" } }, purge_upto: None, progress_id_gen: SharedIdGenerator { next_id: 1 } }, is_leader: false, is_campaigner: false
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.153810Z  INFO openraft::engine::engine_impl: startup done, id=2634955175724837434, target_state: Learner
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.177545Z  WARN virtax_network::forward: the host's own rules drop what machines send out: a chain of the host's on the forward path drops by default and lets nothing of the machines' block (10.64.0.0/10) through, as Docker or ufw leaves it, so machines reach nothing outside; the worker changes no rule of the host's; let them through: iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT. Rules added so are gone at the host's next start unless kept (iptables-persistent, or the firewall's own files) chain=table ip filter, chain FORWARD
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.953198Z  INFO virtax_network::network: the host's own addresses are kept from the machines before any program is attached addresses=10 ranges=0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.974851Z  INFO virtax_network::network: the network is open pins=/sys/fs/bpf/virtax-net tunnel=6 device=7
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.974973Z  INFO virtax_worker: what this host's processors can show a machine is read from its KVM once, now: a KVM loaded again with other parameters is seen only when this worker is started again here=leaf 0x0.0 Eax 0x24, leaf 0x0.0 Ebx 0x756e6547, leaf 0x0.0 Ecx 0x6c65746e, leaf 0x0.0 Edx 0x49656e69, leaf 0x1.0 Eax 0xa06d1, leaf 0x1.0 Ebx 0x2040800, leaf 0x1.0 Ecx 0xf7fab223, leaf 0x1.0 Edx 0xf8bfbff, leaf 0x2.0 Eax 0xfeff01, leaf 0x2.0 Ebx 0xf0, leaf 0x4.0 Eax 0x4004121, leaf 0x4.0 Ebx 0x2c0003f, leaf 0x4.0 Ecx 0x3f, leaf 0x4.1 Eax 0x4004122, leaf 0x4.1 Ebx 0x3c0003f, leaf 0x4.1 Ecx 0x3f, leaf 0x4.2 Eax 0x4004143, leaf 0x4.2 Ebx 0x3c0003f, leaf 0x4.2 Ecx 0x7ff, leaf 0x4.3 Eax 0x400c163, leaf 0x4.3 Ebx 0x3c0003f, leaf 0x4.3 Ecx 0x77fff, leaf 0x4.3 Edx 0x4, leaf 0x6.0 Eax 0x4, leaf 0x7.0 Eax 0x2, leaf 0x7.0 Ebx 0xf1bf27eb, leaf 0x7.0 Ecx 0x1b405f6e, leaf 0x7.0 Edx 0xbfc04400, leaf 0x7.1 Eax 0x201c30, leaf 0x7.1 Edx 0x84000, leaf 0x7.2 Edx 0x10, leaf 0xa.0 Eax 0x8300802, leaf 0xa.0 Edx 0x8602, leaf 0xb.0 Edx 0x2, leaf 0xd.0 Eax 0x2e7, leaf 0xd.0 Ebx 0xa88, leaf 0xd.0 Ecx 0xa88, leaf 0xd.1 Eax 0x1f, leaf 0xd.1 Ebx 0x988, leaf 0xd.2 Eax 0x100, leaf 0xd.2 Ebx 0x240, leaf 0xd.5 Eax 0x40, leaf 0xd.5 Ebx 0x440, leaf 0xd.6 Eax 0x200, leaf 0xd.6 Ebx 0x480, leaf 0xd.7 Eax 0x400, leaf 0xd.7 Ebx 0x680, leaf 0xd.9 Eax 0x8, leaf 0xd.9 Ebx 0xa80, leaf 0x1d.0 Eax 0x1, leaf 0x1d.1 Eax 0x4002000, leaf 0x1d.1 Ebx 0x80040, leaf 0x1d.1 Ecx 0x10, leaf 0x1e.0 Ebx 0x4010, leaf 0x1f.0 Edx 0x2, leaf 0x24.0 Ebx 0x70001, leaf 0x40000000.0 Eax 0x40000001, leaf 0x40000000.0 Ebx 0x4b4d564b, leaf 0x40000000.0 Ecx 0x564b4d56, leaf 0x40000000.0 Edx 0x4d, leaf 0x40000001.0 Eax 0x1007efb, leaf 0x80000000.0 Eax 0x80000008, leaf 0x80000001.0 Ecx 0x121, leaf 0x80000001.0 Edx 0x2c100800, leaf 0x80000006.0 Ecx 0x8007040, leaf 0x80000007.0 Edx 0x100, leaf 0x80000008.0 Eax 0x303030, leaf 0x80000008.0 Ebx 0x4100d200
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.975006Z  INFO virtax_worker: the MSRs this host's KVM takes are read once, now: a machine moving here whose state carries another is refused before it is held still msrs=106
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.975232Z  INFO virtax_program: listening at=192.168.77.1:7403
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.975448Z  INFO virtax_program: listening at=192.168.77.1:7402
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.976686Z  INFO virtax_pool: a path of the pool volume nsid=1 path=192.168.77.1:4420 state=optimized
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.978003Z  INFO virtax_pool: pool volume connected nsid=1 size=274877906944 block=512 connections=8 largest=1048576
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.978022Z  INFO virtax_images::disk: pool volume opened pool=shared size=274877906944 took_ms=2
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.978343Z  INFO virtax_worker::away: the host module puts memory away already; its file is left as it is file=/var/lib/virtax/put-away put_away=0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.978523Z  INFO virtax_worker::away: machines' memory beyond what they may hold is put away file=/var/lib/virtax/put-away keep=14315876352 room=12884901888
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.978641Z  INFO virtax_worker::work::runs: this worker knows which guests it holds: it answers whether it runs a machine from now on
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:42:31.980364Z  INFO virtax_storage::link: the worker opened the link
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:42:31.980376Z  INFO virtax_storage::orders: ordered order=Local
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.981112Z  INFO virtax_worker::link: talking with the storage server again=false at=/run/virtax/storage/link.sock
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.981140Z  INFO virtax_worker::link: the storage server is still deleting these: held, granted to no one, until each is told deleted segments=[]
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.981154Z  INFO virtax_worker::link: told the pool volumes' sizes sizes=TellSizes { pools: [PoolSize { pool: "shared", size: 274877906944, deletes_given_back: false }], keeps_logs: true, store: "e50dc5843219d6e59d5d44b154d04555", fresh: false, answers_known_store: true, keeps_pins: true, lets_go: true }
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.981201Z  INFO virtax_worker::link: told the layers kept locally layers=0
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.984389Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/sashcord/hosted/worker.sock
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.987610Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=8737 maps_us=1408 netlink_us=66 nft_us=3420 connected_us=3841
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.994258Z  INFO virtax_worker::pinned: pin orders wait for a current view conversation=1 store="e50dc5843219d6e59d5d44b154d04555"
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.995167Z  INFO virtax_worker::dns: answering names for the machines at=10.64.0.1:53 device="any" upstream=[1.1.1.1:53, 8.8.8.8:53]
+Jan 02 17:42:31 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:31.995334Z  INFO virtax_worker::dns: the resolver's ceilings for all machines together conversations=262144 forwarded=14116
+Jan 02 17:42:32 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:32.019049Z  INFO virtax_worker::work: a spare vmm is started socket=/run/virtax/vmm/vmm.18f704b517979fcf.sock
+Jan 02 17:42:32 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:32.041370Z  INFO virtax_cluster::raft::log: this node keeps the cluster's changes in its log compact from this entry on, as rules 3 have it from=39
+Jan 02 17:42:32 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:32.055305Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=8126 maps_us=6418 netlink_us=57 nft_us=0 connected_us=1649
+Jan 02 17:42:32 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:32.055386Z  INFO virtax_worker::pinned: pin orders go: the view is current conversation=1 store="e50dc5843219d6e59d5d44b154d04555" pinned=0
+Jan 02 17:42:32 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:32.361696Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="sashcord" pid=9218
+Jan 02 17:42:36 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:42:36.036877Z  WARN virtax_cluster::raft::network::answering: the leader cannot bring a node up to date: it is shown as not following, and the leader keeps trying node=192.168.77.2 since=1.006035552s why=its connection was given up
+Jan 02 17:42:36 ip-10-0-134-28 virtax-control[5915]: 2027-01-02T17:42:36.054777Z  WARN virtax_cluster::raft::network::answering: a node the leader could not bring up to date answers again: it follows node=192.168.77.2 behind_for=1.023941748s
+Jan 02 17:42:48 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:48.260193Z  INFO virtax_worker::work: resolving the disk's image disk=dsk_5b0e0e1fe3660626b7b1 image="docker.io/library/busybox:1.37"
+Jan 02 17:42:48 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:48.807877Z  INFO virtax_worker::work: the disk's image is resolved disk=dsk_5b0e0e1fe3660626b7b1 digest=sha256:aa0fa572d0630601cc88d8f42cd617c4703cef2448bef4a1dbfdcd7c64c39e8a
+Jan 02 17:42:48 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:48.810454Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_5b0e0e1fe3660626b7b1 virtax.disk.source="image" virtax.raft.position=45}: virtax_worker::work: making a disk disk=dsk_5b0e0e1fe3660626b7b1 source=Image { image: Image { image: "docker.io/library/busybox:1.37", size: 0, credentials: None, architecture: None }, digest: ImageDigest("sha256:aa0fa572d0630601cc88d8f42cd617c4703cef2448bef4a1dbfdcd7c64c39e8a") } layer=image-aa0fa572d0630601cc88d8f4-n1
+Jan 02 17:42:49 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:49.878596Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_5b0e0e1fe3660626b7b1 virtax.disk.source="image" virtax.raft.position=45}: virtax_storage::engine::layer: the links of the layers here to those they follow are read dirs=0 took=19.067µs
+Jan 02 17:42:49 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:49.946686Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_5b0e0e1fe3660626b7b1 virtax.disk.source="image" virtax.raft.position=45}: virtax_storage::engine::layer: a frozen layer is whole in the pool layer=image-aa0fa572d0630601cc88d8f4-n1 extents=21 end=4743168 places=2
+Jan 02 17:42:49 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:49.946756Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_5b0e0e1fe3660626b7b1 virtax.disk.source="image" virtax.raft.position=45}: virtax_storage::engine::import: a file was imported as a frozen layer layer=image-aa0fa572d0630601cc88d8f4-n1 size=10737418240 data=4689920 took=68.046855ms
+Jan 02 17:42:50 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:50.884953Z  INFO virtax.disk.make{otel.name="virtax.disk.make" virtax.disk.id=dsk_5b0e0e1fe3660626b7b1 virtax.disk.source="image" virtax.raft.position=45}: virtax_images::disk: a disk's layer was made layer=image-aa0fa572d0630601cc88d8f4-n1 size=10737418240 data=4689920 took=1.542788925s
+Jan 02 17:42:50 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:50.909540Z  INFO virtax_network::network: an apply took long, and held the network's lock as long: its maps, its routes and addresses, its nft, its connected networks' maps and devices for names took_us=6847 maps_us=1691 netlink_us=302 nft_us=3659 connected_us=1194
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.326166Z  INFO virtax_program: a watched socket's option is set option="TCP_DELACK_MAX_US" end=Taken asked=2000 took=Some(2000)
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.326205Z  INFO virtax_program: a watched socket's option is set option="SO_KEEPALIVE" end=Taken asked=1 took=Some(1)
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.326211Z  INFO virtax_program: a watched socket's option is set option="TCP_KEEPIDLE" end=Taken asked=60 took=Some(60)
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.326215Z  INFO virtax_program: a watched socket's option is set option="TCP_KEEPINTVL" end=Taken asked=10 took=Some(10)
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.326224Z  INFO virtax_program: a watched socket's option is set option="TCP_KEEPCNT" end=Taken asked=6 took=Some(6)
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.326228Z  INFO virtax_program: a watched socket's receive buffer, as its listener gave it option="SO_RCVBUF" end=Taken wanted=67108864 took=Some(67108864)
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.336090Z  INFO grpc.server{otel.name=virtax.worker.Workers/Expect otel.kind="server" rpc.system="grpc" rpc.service="virtax.worker.Workers" rpc.method="Expect"}: virtax_worker::peers: a coming machine's state may carry MSRs this host's KVM does not take: its restore here leaves out those at their reset value and refuses any other machine=mch_83768c2153c29fd18fd8 lacking="0xc0010117, 0x30a, 0xc0010000, 0xc0010001, 0xc0010002, 0xc0010003, 0xc0010004, 0xc0010005, 0xc0010006, 0xc0010007"
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.336132Z  WARN grpc.server{otel.name=virtax.worker.Workers/Expect otel.kind="server" rpc.system="grpc" rpc.service="virtax.worker.Workers" rpc.method="Expect"}: virtax_worker::peers: a coming machine is refused: its processors, as its KVM said when the worker started, cannot show the machine all it is shown where it runs; they lack leaf 0x80000001.0 Edx 0x183f3ff (bits 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 23, 24) machine=mch_83768c2153c29fd18fd8
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[9456]: 2027-01-02T17:42:59.340429Z  INFO virtax_worker::link: ordering the storage server order=Unfollow(VolumeName("dsk_5b0e0e1fe3660626b7b1"))
+Jan 02 17:42:59 ip-10-0-134-28 virtax-worker[8732]: 2027-01-02T17:42:59.340947Z  INFO virtax_storage::orders: ordered order=Unfollow(VolumeName("dsk_5b0e0e1fe3660626b7b1"))
