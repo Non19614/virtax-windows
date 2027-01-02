@@ -3,6 +3,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { spawn, type ChildProcess } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
+import { request } from "node:http";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { connect, createServer, type AddressInfo, type Server, type Socket } from "node:net";
 import { tmpdir } from "node:os";
@@ -224,29 +225,29 @@ test("a command as long as a whole script arrives whole", async () => {
 });
 
 test("a command ends when Sashcord in Windows starts again, when its machine is stopped, and when nobody says that its time was up", async () => {
-  const how = (cut: Promise<unknown>): Promise<string> => cut.then(() => "it ended", (error: Error) => error.message);
-  const me = (run: string): Promise<Response> => fetch(`http://127.0.0.1:${port}/me?computer=X&booted=2030-01-01T00:00:00Z&run=${run}&clock=${Date.now()}`);
-  agent.kill("SIGSTOP"); // it takes calls no more, and says nothing
-  await me("one");
-  const first = how(sashcord.exec(machine, ["sleep", "60"]));
-  await fetch(`http://127.0.0.1:${port}/next`); // one that took the call
+  // A Windows that takes a command and never says how it ended.
+  who["127.0.0.5"] = { id: "mch_5", name: "mute", kind: "efi" };
+  const mute = "mch_5" as EfiMachine["id"];
+  const say = (path: string): Promise<void> => new Promise((done, failed) => request({ host: "127.0.0.1", port, localAddress: "127.0.0.5", path }, (answer) => answer.resume().on("end", done)).on("error", failed).end());
+  const me = (run: string): Promise<void> => say(`/me?computer=MUTE&booted=2030-01-01T00:00:00Z&run=${run}&clock=${Date.now()}`);
+  const taken = async (options = {}): Promise<Promise<string>[]> => {
+    await me("one");
+    const how = sashcord.exec(mute, ["sleep", "60"], options).then(() => "it ended", (error: Error) => error.message);
+    await say("/next");
+    return [how]; // in a list, so that it is not waited for here
+  };
+  const [first] = await taken();
   await me("two");
-  expect(await first).toContain("Sashcord in Windows started again");
+  expect(await first!).toContain("Sashcord in Windows started again");
 
-  await me("two");
-  const second = how(sashcord.exec(machine, ["sleep", "60"]));
-  await fetch(`http://127.0.0.1:${port}/next`);
-  who["127.0.0.1"] = { ...who["127.0.0.1"]!, phase: "stopped" } as Caller;
-  expect(await second).toContain("was stopped before the command ended");
+  const [second] = await taken();
+  who["127.0.0.1"] = { ...windows, phase: "stopped" } as Caller;
+  expect(await second!).toContain("was stopped before the command ended");
   who["127.0.0.1"] = { ...windows };
 
-  await me("two");
-  const third = how(sashcord.exec(machine, ["sleep", "60"], { timeout: 1 }));
-  await fetch(`http://127.0.0.1:${port}/next`);
-  expect(await third).toContain("did not say that it ended");
-  agent.kill("SIGCONT");
-  await sashcord.ready(machine, { timeout: 10 });
-}, 60_000);
+  const [third] = await taken({ timeout: 1 });
+  expect(await third!).toContain("did not say that it ended");
+}, 40_000);
 
 test("only a door may ask, and no machine for another", async () => {
   from = "127.0.0.3";

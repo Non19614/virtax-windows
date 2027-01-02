@@ -22,6 +22,7 @@ class Sashcord : ServiceBase
     static string log;
     static string machine = "";
     static string booted = "";
+    static string edition = "";
     static readonly string run = Guid.NewGuid().ToString("N");
     static HttpWebRequest waiting;
     static readonly object one = new object();
@@ -45,6 +46,8 @@ class Sashcord : ServiceBase
 
     static void Begin()
     {
+        // "Client" is Windows 10 or 11, which has far more to do in its first minutes than "Server" and "Server Core".
+        if (IsWindows) edition = Uri.EscapeDataString("" + Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "InstallationType", ""));
         booted = DateTime.UtcNow.AddMilliseconds(-Uptime()).ToString("s", CultureInfo.InvariantCulture) + "Z";
         new Thread(Beat) { IsBackground = true, Priority = ThreadPriority.AboveNormal }.Start();
         new Thread(Take) { IsBackground = true }.Start();
@@ -88,7 +91,7 @@ class Sashcord : ServiceBase
             var again = false;
             try
             {
-                var request = Ask("GET", "/me?computer=" + Uri.EscapeDataString(computer) + "&booted=" + Uri.EscapeDataString(booted) + "&run=" + run + "&clock=" + Now() + corrected, 2000);
+                var request = Ask("GET", "/me?computer=" + Uri.EscapeDataString(computer) + "&booted=" + Uri.EscapeDataString(booted) + "&run=" + run + "&edition=" + edition + "&clock=" + Now() + corrected, 2000);
                 request.ReadWriteTimeout = 2000;
                 var sent = Stopwatch.StartNew();
                 Dictionary<string, object> me;

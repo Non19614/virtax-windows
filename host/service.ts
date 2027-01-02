@@ -40,6 +40,8 @@ interface Agent {
   booted: string;
   /** Which run of the program in Windows this is: another each time it starts. */
   run: string;
+  /** "Client" for Windows 10 and 11, and "Server" or "Server Core". */
+  edition: string;
   readonly calls: Call[];
   /** Calls whose caller left, until the agent has been told. */
   readonly gone: Set<string>;
@@ -108,7 +110,7 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
 
   const agentOf = (machine: string): Agent => {
     let agent = agents.get(machine);
-    if (agent === undefined) agents.set(machine, (agent = { seen: 0, computer: "", drift: 0, booted: "", run: "", calls: [], gone: new Set() }));
+    if (agent === undefined) agents.set(machine, (agent = { seen: 0, computer: "", drift: 0, booted: "", run: "", edition: "", calls: [], gone: new Set() }));
     return agent;
   };
   const here = (agent: Agent | undefined): agent is Agent => agent !== undefined && now() - agent.seen < SILENT;
@@ -138,6 +140,7 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
       if (again !== undefined) for (const call of calls.values()) if (call.machine === caller.id && call.taken) cutShort(call, `${again} started again before this ended`);
       agent.booted = booted;
       agent.run = run;
+      agent.edition = url.searchParams.get("edition") ?? "";
       agent.drift = Number(url.searchParams.get("clock") ?? now()) - now();
       const corrected = url.searchParams.get("corrected");
       if (corrected !== null) {
@@ -214,7 +217,7 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
     if (machines !== "machines" || machine === undefined) return json(response, 404, { error: "no such thing" });
     const agent = agents.get(machine);
     if (what === undefined) {
-      return json(response, 200, here(agent) ? { here: true, ago: now() - agent.seen, computer: agent.computer, booted: agent.booted, up: now() - Date.parse(agent.booted), drift: agent.drift, ...(agent.corrected === undefined ? {} : { corrected: agent.corrected }) } : { here: false });
+      return json(response, 200, here(agent) ? { here: true, ago: now() - agent.seen, computer: agent.computer, booted: agent.booted, up: now() - Date.parse(agent.booted), drift: agent.drift, ...(agent.edition === "" ? {} : { edition: agent.edition }), ...(agent.corrected === undefined ? {} : { corrected: agent.corrected }) } : { here: false });
     }
     if (!here(agent)) return json(response, 409, { error: "Windows in this machine is not answering: it is starting, asleep, or has no Sashcord" });
     let task: Task;

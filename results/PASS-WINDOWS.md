@@ -545,3 +545,13 @@ Windows did not start on a second server that is itself a virtual machine. Start
 - **T5** Windows starts on the first server and answers.
 - **T6** That running Windows moves to the second one. virtax says it is done, and that the machine is there. Its program goes on, a connection that was open from another machine stays open with no word lost, its name is right, and its clock is within 2 seconds.
 - **T7** And back, with the same marks.
+
+### What it gave (run 53311554986), and a wrong guess
+
+On an AMD EPYC 9V45, E5 passed after 187 seconds and two tries given up. Then a copy that was given 200 seconds answered after **32.6 seconds**, at its first try, and three copies that look for drivers only at home after 21.4, 29.6 and 28.7. So **E9's mark is met there, and its guess is wrong**: looking at home changed little. What Windows wrote down says where the time goes. Its new network card was there at once and was taken up 23 seconds later. In between it was busy with itself, as Windows 11 is in its first minutes: a survey of its programs, pictures and properties of its devices. The earlier the copy is taken, the longer it takes. So those tries were slow and not silent, and Sashcord gave up too soon.
+
+In run 53313858207 **E5 FAILED** on an AMD EPYC 7763: all three tries, of 30, 60 and 120 seconds, were given up.
+
+Two things change. Sashcord's Windows 11 image no longer does that work (search index, survey, files read ahead, pictures of devices). And a template of Windows 11 says that its copies may take 150 seconds.
+
+- **E10** (written before its run) Ten copies of one Windows 11, one after another, on each computer: **ten answer at their first try**, each under its own name, with its TPM ready and the key in it.

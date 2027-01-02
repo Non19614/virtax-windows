@@ -38,6 +38,8 @@ export interface Status {
   readonly drift?: number;
   /** By how many its clock was wrong when Sashcord last put it right. */
   readonly corrected?: number;
+  /** "Client" for Windows 10 and 11, and "Server" or "Server Core". */
+  edition?: string;
 }
 
 /** A Windows that was woken. */
@@ -56,7 +58,7 @@ const DOOR_IMAGE = "docker.io/library/busybox:1.37";
 
 /** How long to wait for a Windows that was put back from what was saved. */
 export interface Checked {
-  /** Seconds a Windows may say nothing before it is given up for silent: 10 after a wake and 30 in a new machine, unless given. */
+  /** Seconds a Windows may say nothing before it is given up for silent: 10 after a wake, and in a new machine 30, or 150 for Windows 11, unless given. */
   patience?: number;
   /** Told of each machine that said nothing or had started again, before another takes its place. */
   onSilent?: (machine: EfiMachine) => void;
@@ -78,6 +80,8 @@ const SETTLED = 300;
 const LATE = 15;
 /** Seconds between two looks at whether the machine a command runs in is still there. */
 const LOOK = 5;
+/** What a template is marked with whose copies need longer than 30 seconds: how many. */
+const PATIENCE = "sashcord.patience";
 /** What a network is marked with that was made for one machine, and goes with the last machine on it. */
 const OWN = "sashcord.network";
 
@@ -253,7 +257,9 @@ export class Sashcord {
 
   /** Keeps a running Windows machine as it is now, memory and all, to start others from. It goes on running. */
   async template(machine: EfiMachine, name = `${machine.name ?? machine.id}-template`): Promise<EfiPoint> {
-    return this.#client.machine.capture(machine, { name }, { wait: true });
+    // Windows 11 is busy for minutes after its start, and a copy of it takes its new network card up only after that work.
+    const client = (await this.status(machine)).edition === "Client";
+    return this.#client.machine.capture(machine, { name, ...(client ? { labels: { [PATIENCE]: "150" } } : {}) }, { wait: true });
   }
 
   /**
@@ -367,7 +373,7 @@ export class Sashcord {
    * is ended, and another is started from the same template.
    */
   async start(template: EfiPoint, name: string, options: Checked = {}): Promise<EfiMachine> {
-    return (await this.#putBack(template, { name }, "copy", 1, options.patience ?? 30, options.onSilent)).machine;
+    return (await this.#putBack(template, { name }, "copy", 1, options.patience ?? (Number(template.labels?.[PATIENCE]) || 30), options.onSilent)).machine;
   }
 
   /** Starts machines from `point` until Windows answers in one. Each that says nothing for its `patience`, in seconds, is removed. */

@@ -30,27 +30,10 @@ random='$r = New-Object byte[] 16; Add-Type -Name T -Namespace N -MemberDefiniti
 echo "numbers drawn: $(in_windows pc-1 powershell -NoProfile -Command "$random") and $(in_windows pc-2 powershell -NoProfile -Command "$random")"; sashcord remove pc-2
 
 if [ "${ONLY:-}" = copies ]; then
-part "E9 why a copy of Windows 11 is slow, and whether it has to be"
-# A copy gets a network card of its own, which Windows takes for a new device. What did it do until it spoke?
-told() { # a name: what Windows wrote down of its first two minutes as a copy
-  echo "## $1"; in_windows "$1" cmd /c 'type C:\Sashcord\sashcord.log' | tail -4
-  in_windows "$1" powershell -NoProfile -Command 'Get-Content C:\Windows\INF\setupapi.dev.log -Tail 260 | Select-String "Section start|Section end|>>>|<<<|!!!|Windows Update|Selected Driver|finished|dvi: {"'
-  in_windows "$1" powershell -NoProfile -Command '$since = (Get-Date).AddMinutes(-5); "System","Microsoft-Windows-Dhcp-Client/Admin","Microsoft-Windows-DeviceSetupManager/Admin","Microsoft-Windows-Kernel-PnP/Configuration","Microsoft-Windows-NetworkProfile/Operational" | ForEach-Object { Get-WinEvent -FilterHashtable @{LogName=$_; StartTime=$since} -ErrorAction SilentlyContinue } | Sort-Object TimeCreated | ForEach-Object { "$($_.TimeCreated.ToUniversalTime().ToString("HH:mm:ss.fff")) $($_.ProviderName) $($_.Id): $("$($_.Message)".Split("`n")[0])" }'
-}
-slow() { # a template, a name: a copy that is given 200 seconds at its first try
-  cat > "$HERE/slow.mjs" <<'J'
-import { connect } from "virtax"; import { Sashcord } from "./dist/sdk/index.js";
-const [template, name] = process.argv.slice(2), client = await connect(), s = new Sashcord(client);
-const point = (await client.point.list()).find((each) => each.kind === "efi" && each.name === template);
-const began = Date.now();
-await s.start(point, name, { patience: 200, onSilent: () => console.log("silent") }); console.log(Date.now() - began); process.exit(0);
-J
-  (cd "$HERE" && node slow.mjs "$1" "$2"); }
-sashcord template pc-1 as-it-is; was=$(slow as-it-is slow-1); echo "a copy as Windows is: $was ms"; told slow-1 > "$OUT/slow.txt"; cat "$OUT/slow.txt"; sashcord remove slow-1
-# What I think: Windows 11 looks for a driver for the new card at Windows Update, though it has one. So it is told to look only at home.
-in_windows pc-1 powershell -NoProfile -Command 'New-Item -Force HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching | Out-Null; Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching SearchOrderConfig 0 -Type DWord; Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching DontSearchWindowsUpdate 1 -Type DWord; Set-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching SearchOrderConfig 0 -Type DWord; New-Item -Force "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" | Out-Null; Set-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" PreventDeviceMetadataFromNetwork 1 -Type DWord; "told"'
-sashcord template pc-1 at-home; times=; for i in 1 2 3; do t=$(slow at-home "home-$i"); times+="$t "; echo "a copy that looks at home: $t ms"; [ $i = 1 ] && told home-1 > "$OUT/home.txt"; sashcord remove "home-$i"; done; cat "$OUT/home.txt"
-most=$(echo "$times" | tr ' ' '\n' | sort -n | tail -1); [[ $most =~ ^[0-9]+$ ]] && [ "$most" -lt 30000 ]; say $? "E9 a copy answered after $was ms as Windows is, and after ${times}ms when it looks for drivers at home"
+part "E10 ten copies of Windows 11, one after another"
+sashcord template pc-1 ten 2>&1 | tail -1; good=0; : > "$OUT/ten.txt"
+for i in $(seq 10); do b=$(date +%s%N); sashcord start ten "ten-$i" > /tmp/ten 2>&1; t=$(since "$b"); again=$(grep -c "another is put back" /tmp/ten); name=$(in_windows "ten-$i" hostname); ok=$(tpm "ten-$i" ask); [ "$name" = "TEN-$i" ] && [ "$again" = 0 ] && [ "$ok" = "$all" ] && good=$((good + 1)); echo "$t $again $name" | tee -a "$OUT/ten.txt"; sashcord remove "ten-$i"; done
+[ $good = 10 ]; say $? "E10 $good of 10 copies answered at their first try under their own name, each with a TPM that is ready and the key in it, after $(cut -d' ' -f1 "$OUT/ten.txt" | sort -n | tr '\n' ' ')ms"
 whole=yes; exit
 fi
 

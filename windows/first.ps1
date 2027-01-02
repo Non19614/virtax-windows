@@ -33,6 +33,12 @@ if ((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').Inst
     powercfg /change standby-timeout-ac 0; powercfg /change monitor-timeout-ac 0
     New-Item -Force 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' | Out-Null
     Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' NoAutoUpdate 1 -Type DWord
+    # What it does on its own in its first minutes, which a copy would wait behind: an index of files for search, a survey of its
+    # programs for updates, files read ahead, and pictures of devices from the internet.
+    foreach ($name in 'WSearch', 'SysMain', 'DiagTrack', 'InventorySvc') { Set-Service $name -StartupType Disabled -ErrorAction SilentlyContinue }
+    Get-ScheduledTask -TaskPath '\Microsoft\Windows\Application Experience\' -ErrorAction SilentlyContinue | Disable-ScheduledTask | Out-Null
+    New-Item -Force 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata' | Out-Null
+    Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata' PreventDeviceMetadataFromNetwork 1 -Type DWord
     Say "asked of it: $((Get-Tpm).TpmReady) for a ready TPM, $(Confirm-SecureBootUEFI) for Secure Boot, and $((Get-ItemProperty 'HKLM:\SYSTEM\Setup\LabConfig' -ErrorAction SilentlyContinue | Measure-Object).Count) checks turned off"
 }
 Say "READY $((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').ProductName)"
