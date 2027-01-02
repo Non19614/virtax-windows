@@ -9,8 +9,10 @@ began=$(date +%s); sashcord load /mnt/image/windows.raw windows; ok=$?
 say $ok "W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address ($(($(date +%s) - began)) s)"; [ $ok = 0 ] || exit
 win=$(vx disk list | grep -w windows | id dsk)
 
+if ! short; then
 part "W0 as virtax is released"
 start as-released 120; ok=$?; took=$(since "$began"); only "$HERE/vmm/released" && [ $ok != 0 ]; say $? "W0 on the hypervisor as released, Windows does not start (no answer in $took ms)"
+fi
 
 part "W3 Windows on virtax, with the change"
 use "$HERE/vmm/virtax-vmm"; began=$(date +%s%N); sashcord create windows build-1 --memory 3 --network "$net"; ok=$?; took=$(since "$began")
@@ -25,6 +27,8 @@ part "D1 a command"
 in_windows build-1 powershell -NoProfile -Command '"$(whoami) on $(hostname), $((Get-CimInstance Win32_OperatingSystem).Caption)"' | tee "$OUT/command.txt"
 sashcord exec build-1 -- cmd /c 'exit 7' </dev/null; code=$?; echo "exit code $code"
 [ "$(in_windows build-1 hostname)" = BUILD-1 ] && [ $code = 7 ] && grep -qi 'nt authority\\system on BUILD-1' "$OUT/command.txt"; say $? "D1 a command runs in Windows, which has its machine's name: $(cat "$OUT/command.txt")"
+
+if [ "${ONLY:-}" = tunnel ]; then . "$HERE/scripts/tunnel.sh"; part "the end"; whole=yes; exit; fi
 
 part "D2 files"
 head -c 200000000 /dev/urandom > /mnt/image/file; sum=$(sha256sum /mnt/image/file | cut -d' ' -f1)
@@ -91,6 +95,7 @@ grep -aq 'login:' "$OUT/debian-2-console.txt"; say $? "W6 Debian still starts wi
 part "W7 twenty sleeps"
 sashcord create windows sleeper --memory 3 --network "$net"; naps sleeper 20 | tee "$OUT/naps.txt"; grep -q '^0 of 20' "$OUT/naps.txt"; say $? "W7 a program in Windows lived through twenty sleeps: $(tail -1 "$OUT/naps.txt")"
 
+if short; then whole=yes; exit; fi
 part "F3 without the second change, until a sleep loses it, and ten at most"
 use "$HERE/vmm/virtax-vmm-first-only"; sashcord create windows sleeper-2 --memory 3 --network "$net"; FIRST=1 naps sleeper-2 10 | tee "$OUT/naps-first-only.txt"
 echo "F3 without the second change, on a processor $(grep -qE 'user_shstk' /proc/cpuinfo && echo with || echo without) shadow stacks: $(tail -1 "$OUT/naps-first-only.txt")" | tee "$OUT/compare.txt"

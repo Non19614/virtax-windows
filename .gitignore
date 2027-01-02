@@ -5,3 +5,4 @@ vmm/
 *.raw
 *.iso
 administrator.txt
+site/*.html

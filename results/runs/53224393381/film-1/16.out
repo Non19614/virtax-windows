@@ -1,0 +1,9 @@
+Script started on 2027-01-02 01:14:14+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/virtax-windows/virtax-windows'; time sashcord run ready -- hostname" <not executed on terminal>]
+RUN-MYDQB1E3-DU
+(a Windows of its own ran this and is gone, 9695 ms in all)
+
+real	0m9.896s
+user	0m0.669s
+sys	0m0.067s
+
+Script done on 2027-01-02 01:14:24+00:00 [COMMAND_EXIT_CODE="0"]

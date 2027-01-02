@@ -1,0 +1,7 @@
+Script started on 2027-01-02 01:13:16+00:00 [COMMAND="stty cols 100 rows 30; cd '/home/runner/work/virtax-windows/virtax-windows'; sashcord sleep build-1; node scripts/silence.mjs wake build-1" <not executed on terminal>]
+asleep after 606 ms
+mch_6aa558e79f3bd33b4e3e is paused
+mch_6aa558e79f3bd33b4e3e said nothing
+awake after 16205 ms in mch_6f4ea2a9b955baba854e, at try 2, its clock right to 7 ms
+
+Script done on 2027-01-02 01:13:33+00:00 [COMMAND_EXIT_CODE="0"]

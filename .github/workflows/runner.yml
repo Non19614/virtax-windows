@@ -1,13 +1,32 @@
 # Windows on virtax. The pass marks are in results/, written before each first run.
+# A push to main, and "all", runs everything from nothing, and is the proof the README points to. The other choices are short runs for
+# the thing being built: only its checks, on one or two computers, from a Windows image and a hypervisor kept from an earlier run.
 name: Windows on virtax
-on: { workflow_dispatch: , workflow_call: { inputs: { runs: { type: string } } }, push: { paths: [firmware/**, scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] } }
-permissions: { contents: write, packages: write } # only to keep each run's log, on a branch of its own. The Windows image itself is never kept
+on:
+  workflow_dispatch:
+    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, server, tunnel, wake, many, move, job] } }
+  workflow_call: { inputs: { runs: { type: string } } }
+  push: { branches: [main], paths: [firmware/**, scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] }
+# A newer run of the same thing on the same branch ends the older one. Two different things may run beside each other.
+concurrency: { group: "windows-${{ github.ref }}-${{ inputs.only || inputs.runs || 'all' }}", cancel-in-progress: true }
+# To keep each run's log, on a branch of its own. The installed Windows image is kept in one place only: this repository's own Actions cache,
+# which nobody outside the repository can download, and for the 180 days of the evaluation at most. So this workflow must never run on
+# pull_request, and the image must never go into an artifact, a release or a registry.
+permissions: { contents: write, packages: write }
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    outputs: { image: "${{ steps.image.outputs.image }}" }
+    outputs: { image: "${{ steps.image.outputs.image }}", runs: "${{ steps.plan.outputs.runs }}", only: "${{ steps.plan.outputs.only }}" }
     steps:
+      - id: plan
+        env: { ONLY: "${{ inputs.only || 'all' }}", RUNS: "${{ inputs.runs }}" }
+        run: |
+          case "$ONLY" in
+            tpm) runs='["win11-1", "win11-amd-1"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
+            many) runs='["many-1"]' ;; move) runs='["two-1"]' ;; job) runs='["job-1"]' ;;
+            *) runs='["win11-1", "win11-amd-1", "win11-amd-2", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "checks-amd-3", "job-1", "job-2", "job-3", "many-1", "hunt-1", "hunt-2", "hunt-3"]' ;;
+          esac; echo "runs=${RUNS:-$runs}" >> "$GITHUB_OUTPUT"; echo "only=$ONLY" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - { uses: actions/setup-node@v4, with: { node-version: 22 } }
       - { uses: oven-sh/setup-bun@v2, with: { bun-version: 1.4.4 } }
@@ -23,36 +42,61 @@ jobs:
           docker build -q -f host/Dockerfile -t "$image" . && docker push -q "$image"; echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           kept="ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/sashcord-host:0.1.0"; [ "${{ github.ref_name }}" != main ] || { docker tag "$image" "$kept" && docker push -q "$kept"; } # a branch has not passed yet
-      - run: bash scripts/build-vmm.sh vmm 2>&1 | tee vmm-build.log; exit "${PIPESTATUS[0]}"
+      - name: The changed hypervisor, from an earlier run when nothing in it has changed
+        id: vmm
+        uses: actions/cache@v4
+        with: { path: "vmm\nvmm-build.log", key: "vmm-${{ hashFiles('virtax/*.patch', 'firmware/**', 'scripts/build-vmm.sh', 'scripts/build-firmware.sh') }}" }
+      - if: steps.vmm.outputs.cache-hit != 'true'
+        run: bash scripts/build-vmm.sh vmm 2>&1 | tee vmm-build.log; exit "${PIPESTATUS[0]}"
         shell: bash
-      - run: bash scripts/build-firmware.sh vmm
+      - if: steps.vmm.outputs.cache-hit != 'true'
+        run: bash scripts/build-firmware.sh vmm
         shell: bash
+      - run: sha256sum vmm/virtax-vmm vmm/CLOUDHV.fd
       - { uses: actions/upload-artifact@v4, with: { name: built, path: "vmm*" } }
   windows:
     needs: build
-    # GitHub gives an Intel or an AMD computer by chance. a takes what comes. The others stop at once on anything but AMD,
+    # GitHub gives an Intel or an AMD computer by chance. A name without amd takes what comes. The others stop at once on anything but AMD,
     # whose shadow stacks Windows uses there (results/PASS-WINDOWS.md).
-    strategy: { fail-fast: false, matrix: { run: '${{ fromJSON(inputs.runs || ''["win11-1", "win11-2", "win11-3", "win11-amd-1", "win11-amd-2", "win11-amd-3", "win11-amd-4", "checks-1", "checks-amd-1", "checks-amd-2", "checks-amd-3"]'') }}' } }
+    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(needs.build.outputs.runs) }}" } }
     runs-on: ubuntu-26.04
     timeout-minutes: 150
+    env:
+      ONLY: ${{ needs.build.outputs.only }}
+      WINDOWS: ${{ startsWith(matrix.run, 'win11') && '11' || '2025' }}
+      LONGEST: ${{ startsWith(matrix.run, 'win11') && '3600' || '1500' }}
+      ARM: ${{ matrix.run }}
+      LOGS: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
     steps:
       - id: computer
         run: |
-          grep -m1 'model name' /proc/cpuinfo; grep -oE -m1 'user_shstk' /proc/cpuinfo || true
-          case "${{ matrix.run }}" in hunt-* | *-amd-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
+          date +%s > /tmp/began; grep -m1 'model name' /proc/cpuinfo; grep -oE -m1 'user_shstk' /proc/cpuinfo || true
+          case "$ARM" in hunt-* | *-amd-*) grep -q AuthenticAMD /proc/cpuinfo || { echo "not AMD: nothing to do here"; exit 0; } ;; esac; echo "wanted=yes" >> "$GITHUB_OUTPUT"
+          nohup sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup >/dev/null 2>&1 & # room on the disk, while the rest goes on
+          sudo mkdir -p /mnt/kept && sudo chown "$(id -u)" /mnt/kept
       - uses: actions/checkout@v4
         if: steps.computer.outputs.wanted
       - { uses: actions/setup-node@v4, with: { node-version: 22 }, if: steps.computer.outputs.wanted }
       - { if: steps.computer.outputs.wanted, uses: actions/download-artifact@v4, with: { name: built, path: . } }
       - run: npm ci --no-audit --no-fund && npm run build
         if: steps.computer.outputs.wanted
-      - name: Make room on the disk
+      - name: The installed Windows, from an earlier run. "all" only looks whether it is there, and installs its own
+        id: kept
         if: steps.computer.outputs.wanted
-        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/share/swift /usr/local/.ghcup || true; df -h /
-      - run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
+        uses: actions/cache/restore@v4
+        with: { path: /mnt/kept, lookup-only: "${{ needs.build.outputs.only == 'all' }}", key: "windows-${{ env.WINDOWS }}-${{ hashFiles('scripts/build-image.sh', 'windows/autounattend.xml', 'windows/eleven*.xml', 'windows/first.ps1', 'windows/Sashcord.cs') }}" }
+      - name: Windows
+        id: windows
         if: steps.computer.outputs.wanted
-        env: { WINDOWS: "${{ startsWith(matrix.run, 'win11') && '11' || '2025' }}", POOL: "${{ startsWith(matrix.run, 'win11') && '80GiB' || '50GiB' }}", LONGEST: "${{ startsWith(matrix.run, 'win11') && '3600' || '1500' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'fault') && 'fault' || startsWith(matrix.run, 'two') && 'two' || startsWith(matrix.run, 'many') && 'many' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}", ARM: "${{ matrix.run }}", LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
+        run: mkdir -p out && cp vmm-build.log out/ && bash scripts/runner.sh
+        env: { STAGE: image, HAVE: "${{ steps.kept.outputs.cache-hit == 'true' && needs.build.outputs.only != 'all' }}", KEEP: "${{ steps.kept.outputs.cache-hit != 'true' && !inputs.runs && (needs.build.outputs.only != 'all' || matrix.run == 'win11-1' || matrix.run == 'checks-1') }}" }
+      - name: Keep it in this repository's own cache
+        if: steps.windows.outputs.keep == 'yes'
+        uses: actions/cache/save@v4
+        with: { path: /mnt/kept, key: "${{ steps.kept.outputs.cache-primary-key }}" }
+      - run: sudo rm -rf /mnt/kept/*; bash scripts/runner.sh
+        if: steps.computer.outputs.wanted
+        env: { STAGE: rest, POOL: "${{ startsWith(matrix.run, 'win11') && '80GiB' || '50GiB' }}", SASHCORD: "${{ needs.build.outputs.image }}", THEN: "${{ startsWith(matrix.run, 'win11') && 'win11' || startsWith(matrix.run, 'two') && 'two' || startsWith(matrix.run, 'many') && 'many' || startsWith(matrix.run, 'hunt') && 'hunt' || startsWith(matrix.run, 'job') && 'job' || startsWith(matrix.run, 'film') && 'film' || 'windows' }}" }
       - name: Keep the log at refs/logs/${{ matrix.run }}, where anybody can read it
         if: always() && steps.computer.outputs.wanted
-        run: mkdir -p out && bash scripts/keep.sh out "${{ matrix.run }}"
-        env: { LOGS: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
+        run: mkdir -p out && bash scripts/keep.sh out "$ARM"

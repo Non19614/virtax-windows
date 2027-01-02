@@ -485,3 +485,16 @@ A third computer passed T1 and T2 and had not reached T3 when this was written. 
 - **M2** (written before its run) **Ten** running Windows of 2 GB each, 20 GB in all, on one free computer with 16 GB: all ten answer under their own name at the end, each with the program of the first, on **every** computer that runs it.
 
 **M2 passed** on all four computers that ran it (run 53291013233, results in [runs/53291013233](runs/53291013233)). On two Intel Xeon 6975P-C in 56 and 59 seconds, on an AMD EPYC 9V74 in 113, and on an EPYC 7763 in 370. They used 5.7 to 8.0 GB of memory.
+
+## Shorter runs (written before the first of them)
+
+A run of everything took 17 to 41 minutes on each computer, after a build of 6 to 10. These marks are for the runs while something is being built. The full run on main still installs its own Windows in every job, and stays the proof.
+
+- **C1** The installed image, compressed, is under **9 GB**, for Windows Server 2025 and for Windows 11. Otherwise it is not kept.
+- **C2** From the start of the job, a run that takes the image from the cache reaches W3's answer (E2's for Windows 11) at least **6 minutes** sooner than one that installs it, in the same kind of short run.
+- **C3** A build job that finds the hypervisor in the cache ends at least **4 minutes** sooner than one that builds it.
+- **C4** A short run on Windows Server 2025, with both in the cache, has W3's answer within **10 minutes** of the start of its job.
+- **C5** A short run stops at its first FAILED, and what the failed check wrote about itself is in its log.
+- **C6** A second start of the same run on the same branch ends the first, and one of another kind does not.
+
+If C1 or C2 fails, the image is not kept, and only Microsoft's two files are.

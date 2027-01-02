@@ -2,6 +2,8 @@
 
 **Windows machines on [virtax](https://github.com/boxd-sh/virtax) that your code can use. As released, virtax does not start Windows. I found out why and changed that, found and mended a second fault that crashed it after a sleep, and built the tool to use it with.**
 
+**[Watch a real run](https://non19614.github.io/sashcord/replay.html)** in your browser, or open [the site](https://non19614.github.io/sashcord/).
+
 ```
 $ sashcord run ready --put installer.ps1 'C:\installer.ps1' -- powershell -File 'C:\installer.ps1'
 ```
@@ -217,15 +219,15 @@ const { code, output } = await sashcord.run(template, ["powershell", "-File", "C
 - **On AMD, a machine that is put back from its saved state now and then says nothing, or starts again**, in about 1 of 130. Intel never did it. Sashcord puts such a machine back from the same save, which mends what you see and not the cause. That machine then has a new id and a new address. One that has answered under its name with the right time, and crashes after that, is not caught.
 - **I think I know the cause, and its mending costs too much.** In a recording of one, the clock's interrupt was given to Windows while it was holding interrupts back, and it never got out again. With a module that makes KVM watch for that, none of 1,284 was silent, and everything took twice as long. So I left it out. All of it, with the ideas that were wrong, is in [results/PASS-WINDOWS.md](results/PASS-WINDOWS.md). My computers were themselves virtual machines on Hyper-V. I have not tried an AMD server of its own.
 - **It needs a changed hypervisor.** virtax takes bug reports and writes its own changes, so until it does, each worker needs `install-vmm.sh`, and again after an upgrade.
-- **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. Moving a running Windows to another worker FAILED its test: on a second server, itself a virtual machine, Windows did not answer in 300 seconds, on two computers of two. A small Linux machine did move there while it ran.
+- **I tried Windows Server 2025 Core, evaluation version, and nothing else.** One worker, nested inside a cloud machine. Moving a running Windows to another worker [FAILED its test](https://github.com/Non19614/sashcord/blob/36be45fa6c4e33c2e523c2658ef953a8e2035e1e/results/PASS-WINDOWS.md#a-running-windows-moved-between-two-servers-written-before-its-first-run): on a second server, itself a virtual machine, Windows did not answer in 300 seconds, on two computers of two. A small Linux machine did move there while it ran.
 - **Commands run as SYSTEM.** There is no choice of user yet.
 - **A name changed while Windows runs is not whole.** What asks for the computer's name gets the new one. A program that read it before keeps the old one, and Windows takes it fully at its next start.
 - **Copies share what Windows made at its first start**, such as its machine SID. Do not join copies to one domain.
 - **The clock is right to about a tenth of a second**, checked once a second. A program that reads it in the first moment after a wake may still see the old time.
-- **Windows images are yours to license.** Never publish one. That is why `load` exists: virtax fetches an image only from a public address.
+- **Windows images are yours to license.** Never publish one. My own test image is kept in one place, this repository's Actions cache, which nobody outside the repository can download, for the 180 days of the evaluation at most. That is why `load` exists: virtax fetches an image only from a public address.
 
 ## What is new
 
-All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.30 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant.
+All of it was written for the virtax holiday hackathon, on 31 December 2026 and after. It builds on virtax 0.1.30 and its TypeScript SDK, and on the virtio-win drivers. I built it with Claude, an AI assistant. The look of [its site](https://non19614.github.io/sashcord/) starts from the free template [GateWell](https://www.framer.com/marketplace/templates/gatewell/) by Creative Dima ([what I took from it](docs/design/system.md)).
 
 Sashcord is under the Apache License 2.0. The patches change virtax's own core, which stays under [virtax's licence](https://github.com/boxd-sh/virtax/blob/main/LICENSE).

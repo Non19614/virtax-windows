@@ -2,18 +2,23 @@
 # Installs virtax on this computer and tries it, from nothing to a full operating system. For a throwaway computer only: it changes the system.
 set -uo pipefail
 cd "$(dirname "$0")/.." && mkdir -p out && HERE="$PWD" OUT="$PWD/out"
-exec > >(tee "$OUT/all.log") 2>&1
-bad=0
-say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; [ -z "${ARM:-}" ] || bash "$HERE/scripts/keep.sh" "$OUT" "$ARM" >/dev/null 2>&1 || true; }
+exec > >(tee -a "$OUT/all.log") 2>&1
+# STAGE=image makes the Windows image, or takes it from the cache, and ends there. STAGE=rest goes on from it. Without a STAGE it does both.
+# ONLY says what a short run is for (see runner.yml). A short run leaves out the checks it is not about, and stops at its first FAILED.
+bad=0; short() { [ "${ONLY:-all}" != all ]; }; export KEPT=/mnt/kept
+at() { echo "$(($(date +%s) - $(cat /tmp/began 2>/dev/null || date +%s))) s  $1" >> "$OUT/times.txt"; } # seconds since the job began
+say() { if [ "$1" = 0 ]; then echo "PASS    $2"; else echo "FAILED  $2"; bad=1; fi | tee -a "$OUT/result.txt"; [ "$1" = 0 ] || bad=1; at "${2:0:60}"; [ -z "${ARM:-}" ] || bash "$HERE/scripts/keep.sh" "$OUT" "$ARM" >/dev/null 2>&1 || true; }
 finish() {
   # A script that fell over on its way has passed nothing it did not reach.
-  [ -z "${WINDOWS:-}" ] || [ -n "${whole:-}" ] || say 1 "the run did not reach its end"
+  [ -z "${WINDOWS:-}" ] || [ -n "${whole:-}${stopped:-}" ] || say 1 "the run did not reach its end"
   sudo journalctl -u 'virtax-*' --no-pager -n 6000 > "$OUT/virtax.log" 2>&1; sudo dmesg | tail -300 > "$OUT/dmesg.log"; { echo '### Result'; echo '```'; cat "$OUT/result.txt"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; echo; cat "$OUT/result.txt"; exit "$bad"; }
 trap finish EXIT
-part() { echo; echo "== $*"; }
+part() { if short && [ "$bad" != 0 ]; then echo "a short run stops at its first FAILED"; stopped=yes; exit; fi; echo; echo "== $*"; } # here, so that what the failed check wrote about itself is kept
 
+kernel=$(uname -r)
+if [ "${STAGE:-}" != rest ]; then
 part "R1 the computer"
-. /etc/os-release; kernel=$(uname -r)
+. /etc/os-release
 echo "$PRETTY_NAME, kernel $kernel, $(nproc) processors, $(free -g | awk '/Mem/{print $2}') GiB, $(df -h / | awk 'END{print $4}') free, $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2)" | tee "$OUT/computer.txt"
 sudo modprobe kvm_amd 2>/dev/null || sudo modprobe kvm_intel 2>/dev/null
 grep -H . /sys/module/kvm*/parameters/nested 2>/dev/null
@@ -21,9 +26,17 @@ test -c /dev/kvm && [ "$(printf '%s\n' 6.17 "$kernel" | sort -V | head -1)" = 6.
 
 if [ -n "${WINDOWS:-}" ]; then
   part "W1 a Windows image"
-  began=$(date +%s); OUT="$OUT" bash "$HERE/scripts/build-image.sh" "$WINDOWS" /mnt/image 2>&1 | tee "$OUT/build.log"; ok=${PIPESTATUS[0]}
-  say "$ok" "W1 Windows $([ "$WINDOWS" = 11 ] || echo "Server ")$WINDOWS was installed by itself, and is ready ($(($(date +%s) - began)) s)"
+  began=$(date +%s); name="Windows $([ "$WINDOWS" = 11 ] || echo "Server ")$WINDOWS"
+  if [ "${HAVE:-}" = true ]; then
+    bash "$HERE/scripts/keep-image.sh" back /mnt/image "$OUT"; ok=$?; say $ok "W1 $name, which installed itself in $(cat "$KEPT/made.txt"), came back from the cache ($(($(date +%s) - began)) s)"
+  else
+    OUT="$OUT" bash "$HERE/scripts/build-image.sh" "$WINDOWS" /mnt/image 2>&1 | tee "$OUT/build.log"; ok=${PIPESTATUS[0]}
+    say "$ok" "W1 $name was installed by itself, and is ready ($(($(date +%s) - began)) s)"
+    [ "$ok" = 0 ] && [ "${KEEP:-}" = true ] && bash "$HERE/scripts/keep-image.sh" keep /mnt/image "$OUT"
+  fi
   [ "$ok" = 0 ] || exit
+fi
+if [ "${STAGE:-}" = image ]; then trap - EXIT; exit "$bad"; fi
 fi
 
 rm -f /mnt/image/*.iso; df -h / | tail -1
@@ -84,8 +97,10 @@ VIRTAX_API="$at"; VIRTAX_API_KEY="$(cat .virtax-state/api-key)"; export VIRTAX_A
 vx node list
 id() { grep -oE "$1_[0-9a-z]+" | head -1; }
 
-part "R3 a small machine"
 net=$(vx network create --name try | id net)
+watch() { (while sleep 5; do printf '\r' || break; done 2>/dev/null) | script -qfc "timeout $2 vx machine console $1" "$3" >/dev/null 2>&1; }
+if ! short || [ "$ONLY" = server ]; then
+part "R3 a small machine"
 disk=$(vx disk from-image docker.io/library/busybox:1.37 --name small | id dsk); timeout 300 vx disk wait "$disk"
 m=$(vx machine create "$disk" --name small --net "eth0=$net" -- sleep 3600 | tee /dev/stderr | id mch); timeout 90 vx machine wait "$m" running
 said=$(timeout 60 vx machine exec "$m" --no-terminal -- hostname 2>&1); echo "$said"
@@ -96,11 +111,11 @@ part "R4 a whole operating system, started through firmware"
 disk=$(vx disk from-url https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-nocloud-amd64.raw --name debian | id dsk); timeout 900 vx disk wait "$disk"
 m=$(vx machine create "$disk" --kind efi --name whole --cpus 2 --memory 2G --net "eth0=$net" | tee /dev/stderr | id mch)
 vx machine wait "$m" running; began=$(date +%s) # the console refuses a machine that has not started, which is what failed the second run
-watch() { (while sleep 5; do printf '\r' || break; done 2>/dev/null) | script -qfc "timeout $2 vx machine console $1" "$3" >/dev/null 2>&1; }
 watch "$m" 240 "$OUT/console.txt" &
 for i in $(seq 240); do grep -aq 'login:' "$OUT/console.txt" 2>/dev/null && break; sleep 1; done
 grep -aq 'login:' "$OUT/console.txt"; say $? "R4 Debian started by itself and asked for a login ($(($(date +%s) - began)) s)"
 tail -c 1500 "$OUT/console.txt" | tr -d '\033'; vx machine get "$m"
 vx machine stop "$m" --force >/dev/null 2>&1
+fi
 
 [ -n "${WINDOWS:-}" ] && . "$HERE/scripts/${THEN:-windows}.sh"
