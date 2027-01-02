@@ -517,3 +517,9 @@ T3 FAILED where the second server was a virtual machine, and Windows three level
 
 - The same again, with its mark as it was (300 s), and then a wait of 15 minutes more, only to tell slow from stopped.
 - The second server as a container with a system of its own, on the kernel of the first. Windows there is no deeper than on the first. T0 to T4 are as they were. virtax does not say that two workers may share a kernel. If they cannot, that is FAILED and this way ends.
+
+## Why a copy of Windows 11 is slow (written before its run)
+
+In run 53305148157 copies of Windows 11 answered after 88 and 172 seconds, with one and two tries given up before. The tries were given up after 30 and 60 seconds, so those Windows may have been slow and not silent. A wake of the same Windows takes 2 seconds. A copy differs in one thing: its network card is another, which Windows takes for a new device. I think that Windows 11 then looks for a driver at Windows Update, though it has one.
+
+- **E9** Told to look for drivers only at home, three copies of three answer within **30 seconds** of the first try, on every computer that runs it. What Windows wrote down of a slow copy is kept, and if it shows another cause, this guess is wrong and is written down as such.

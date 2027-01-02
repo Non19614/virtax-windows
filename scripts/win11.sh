@@ -29,6 +29,29 @@ began=$(date +%s%N); sashcord start ready pc-2; touch /tmp/copied; took=$(since 
 random='$r = New-Object byte[] 16; Add-Type -Name T -Namespace N -MemberDefinition "[DllImport(\"bcrypt.dll\")] public static extern int BCryptGenRandom(IntPtr a, byte[] b, int c, int d);"; [void][N.T]::BCryptGenRandom([IntPtr]::Zero, $r, 16, 2); [BitConverter]::ToString($r)'
 echo "numbers drawn: $(in_windows pc-1 powershell -NoProfile -Command "$random") and $(in_windows pc-2 powershell -NoProfile -Command "$random")"; sashcord remove pc-2
 
+if [ "${ONLY:-}" = copies ]; then
+part "E9 why a copy of Windows 11 is slow, and whether it has to be"
+# A copy gets a network card of its own, which Windows takes for a new device. What did it do until it spoke?
+told() { # a name: what Windows wrote down of its first two minutes as a copy
+  echo "## $1"; in_windows "$1" cmd /c 'type C:\Sashcord\sashcord.log' | tail -4
+  in_windows "$1" powershell -NoProfile -Command 'Get-Content C:\Windows\INF\setupapi.dev.log -Tail 260 | Select-String "Section start|Section end|>>>|<<<|!!!|Windows Update|Selected Driver|finished|dvi: {"'
+  in_windows "$1" powershell -NoProfile -Command '$since = (Get-Date).AddMinutes(-5); "System","Microsoft-Windows-Dhcp-Client/Admin","Microsoft-Windows-DeviceSetupManager/Admin","Microsoft-Windows-Kernel-PnP/Configuration","Microsoft-Windows-NetworkProfile/Operational" | ForEach-Object { Get-WinEvent -FilterHashtable @{LogName=$_; StartTime=$since} -ErrorAction SilentlyContinue } | Sort-Object TimeCreated | ForEach-Object { "$($_.TimeCreated.ToUniversalTime().ToString("HH:mm:ss.fff")) $($_.ProviderName) $($_.Id): $("$($_.Message)".Split("`n")[0])" }'
+}
+slow() { # a template, a name: a copy that is given 200 seconds at its first try
+  cat > "$HERE/slow.mjs" <<'J'
+import { connect } from "virtax"; import { Sashcord } from "./dist/sdk/index.js";
+const [template, name] = process.argv.slice(2), s = new Sashcord(await connect()), began = Date.now();
+await s.start(template, name, { patience: 200, onSilent: () => console.log("silent") }); console.log(Date.now() - began); process.exit(0);
+J
+  (cd "$HERE" && node slow.mjs "$1" "$2"); }
+sashcord template pc-1 as-it-is; was=$(slow as-it-is slow-1); echo "a copy as Windows is: $was ms"; told slow-1 > "$OUT/slow.txt"; cat "$OUT/slow.txt"; sashcord remove slow-1
+# What I think: Windows 11 looks for a driver for the new card at Windows Update, though it has one. So it is told to look only at home.
+in_windows pc-1 powershell -NoProfile -Command 'New-Item -Force HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching | Out-Null; Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching SearchOrderConfig 0 -Type DWord; Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\DriverSearching DontSearchWindowsUpdate 1 -Type DWord; Set-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching SearchOrderConfig 0 -Type DWord; New-Item -Force "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" | Out-Null; Set-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Device Metadata" PreventDeviceMetadataFromNetwork 1 -Type DWord; "told"'
+sashcord template pc-1 at-home; times=; for i in 1 2 3; do t=$(slow at-home "home-$i"); times+="$t "; echo "a copy that looks at home: $t ms"; [ $i = 1 ] && told home-1 > "$OUT/home.txt"; sashcord remove "home-$i"; done; cat "$OUT/home.txt"
+most=$(echo "$times" | tr ' ' '\n' | sort -n | tail -1); [[ $most =~ ^[0-9]+$ ]] && [ "$most" -lt 30000 ]; say $? "E9 a copy answered after $was ms as Windows is, and after ${times}ms when it looks for drivers at home"
+whole=yes; exit
+fi
+
 part "E6 after a restart of its own"
 up() { in_windows pc-1 powershell -NoProfile -Command '(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.Ticks'; }
 before=$(up); in_windows pc-1 shutdown /r /t 0; sleep 20; answers pc-1 240; after=$(up); said=$(tpm pc-1 ask); echo "$before, then $after: $said"; [ "$before" != "$after" ] && [ "$said" = "$all" ]; say $? "E6 after Windows restarted itself the same key signs: $said"

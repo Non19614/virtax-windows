@@ -4,7 +4,7 @@
 name: Windows on virtax
 on:
   workflow_dispatch:
-    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, server, tunnel, wake, beside, many, move, job] } }
+    inputs: { only: { description: "What to run", type: choice, default: all, options: [all, tpm, copies, server, tunnel, wake, beside, many, move, job] } }
   workflow_call: { inputs: { runs: { type: string } } }
   push: { branches: [main], paths: [firmware/**, scripts/**, windows/**, virtax/**, host/**, sdk/**, test/**, package.json, .github/workflows/runner.yml] }
 # A newer run of the same thing on the same branch ends the older one. Two different things may run beside each other.
@@ -23,7 +23,7 @@ jobs:
         env: { ONLY: "${{ inputs.only || 'all' }}", RUNS: "${{ inputs.runs }}" }
         run: |
           case "$ONLY" in
-            tpm) runs='["win11-1", "win11-amd-1"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
+            tpm) runs='["win11-1", "win11-amd-1"]' ;; copies) runs='["win11-copies-1", "win11-copies-2"]' ;; server) runs='["checks-1", "checks-amd-1"]' ;; tunnel) runs='["checks-1"]' ;; wake) runs='["hunt-1", "hunt-2"]' ;;
             many) runs='["many-1"]' ;; move) runs='["two-1", "two-box-1"]' ;; beside) runs='["beside-amd-1", "beside-amd-2"]' ;; job) runs='["job-1"]' ;;
             *) runs='["win11-1", "win11-amd-1", "win11-amd-2", "checks-1", "checks-2", "checks-amd-1", "checks-amd-2", "checks-amd-3", "job-1", "job-2", "job-3", "many-1", "hunt-1", "hunt-2", "hunt-3"]' ;;
           esac; echo "runs=${RUNS:-$runs}" >> "$GITHUB_OUTPUT"; echo "only=$ONLY" >> "$GITHUB_OUTPUT"
