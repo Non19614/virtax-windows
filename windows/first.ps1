@@ -26,8 +26,7 @@ New-Service -Name Sashcord -DisplayName Sashcord -BinaryPathName 'C:\Sashcord\sa
 Say ((sc.exe failure Sashcord reset= 60 actions= restart/1000/restart/1000/restart/5000) -join ' ')
 # Sashcord keeps the clock. Windows' own time service would fight it, with the time of a server it may not reach.
 Set-Service w32time -StartupType Disabled
-# A screen, for who wants one.
+# A screen, for who wants one: through `sashcord tunnel`. Windows' firewall stays shut to the network.
 Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' fDenyTSConnections 0
-Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'
 Say "READY $((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').ProductName)"
 $port.Close(); Stop-Computer -Force

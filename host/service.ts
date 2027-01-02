@@ -16,7 +16,7 @@ const SILENT = 4_000;
 /** How long an agent waits for its next call before it asks again. */
 const POLL = 20_000;
 
-type Task = { kind: "exec"; command: string[]; cwd?: string; env?: Record<string, string>; timeout?: number } | { kind: "read"; path: string } | { kind: "write"; path: string };
+type Task = { kind: "exec"; command: string[]; cwd?: string; env?: Record<string, string>; timeout?: number } | { kind: "read"; path: string } | { kind: "write"; path: string } | { kind: "connect"; port: number };
 
 interface Call {
   readonly id: string;
@@ -94,10 +94,10 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
       "# HELP sashcord_recovered_total Windows that said nothing and answered once put back again.",
       "# TYPE sashcord_recovered_total counter",
       ...several("sashcord_recovered_total"),
-      "# HELP sashcord_calls_total Commands run and files moved.",
+      "# HELP sashcord_calls_total Commands run, files moved and connections made.",
       "# TYPE sashcord_calls_total counter",
       ...several("sashcord_calls_total"),
-      "# HELP sashcord_calls_now Commands and files under way.",
+      "# HELP sashcord_calls_now Commands, files and connections under way.",
       "# TYPE sashcord_calls_now gauge",
       `sashcord_calls_now ${calls.size}`,
       "",
@@ -162,6 +162,11 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
     }
     if (part === "out") {
       const stream = url.searchParams.get("to") === "err" ? "err" : "out";
+      // That Windows begins to answer says that something there took the connection: whoever asked may hear nothing for long.
+      if (call.task.kind === "connect" && !call.to.headersSent) {
+        call.to.writeHead(200, { "content-type": "application/octet-stream" });
+        call.to.flushHeaders();
+      }
       for await (const bytes of request) {
         if (call.over) return json(response, 410, { error: "nobody waits for this" });
         const more = call.task.kind === "exec" ? call.to.write(`${JSON.stringify({ [stream]: (bytes as Buffer).toString("base64") })}\n`) : call.to.write(bytes);
@@ -200,7 +205,11 @@ export function service(whoIs: (address: string) => Promise<Caller | undefined>,
     let task: Task;
     if (what === "exec") task = { kind: "exec", ...(JSON.parse(Buffer.from(String(request.headers["x-sashcord"] ?? ""), "base64").toString("utf8")) as Omit<Task & { kind: "exec" }, "kind">) };
     else if (what === "file") task = { kind: request.method === "PUT" ? "write" : "read", path: url.searchParams.get("path") ?? "" };
-    else return json(response, 404, { error: "no such thing" });
+    else if (what === "connect") {
+      const port = Number(url.searchParams.get("port"));
+      if (!Number.isInteger(port) || port < 1 || port > 65_535) return json(response, 400, { error: `"${url.searchParams.get("port")}" is no port` });
+      task = { kind: "connect", port };
+    } else return json(response, 404, { error: "no such thing" });
 
     const call: Call = { id: `${process.pid}-${++made}`, machine, task, from: request, to: response, taken: false, over: false };
     calls.set(call.id, call);

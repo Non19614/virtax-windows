@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net;
+using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using System.Text;
@@ -25,6 +26,7 @@ class Sashcord : ServiceBase
     static readonly object one = new object();
     static readonly Dictionary<string, Process> running = new Dictionary<string, Process>();
     static readonly HashSet<string> gone = new HashSet<string>();
+    static readonly Dictionary<string, TcpClient> links = new Dictionary<string, TcpClient>();
 
     static void Main(string[] args)
     {
@@ -32,6 +34,7 @@ class Sashcord : ServiceBase
         log = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sashcord.log");
         ServicePointManager.DefaultConnectionLimit = 256;
         ServicePointManager.Expect100Continue = false;
+        ServicePointManager.UseNagleAlgorithm = false; // a word said over a connection is not to wait for the next
         WebRequest.DefaultWebProxy = null;
         if (args.Length > 1 && args[1] == "here") { Begin(); Thread.Sleep(Timeout.Infinite); }
         else ServiceBase.Run(new Sashcord { ServiceName = "Sashcord" });
@@ -102,6 +105,8 @@ class Sashcord : ServiceBase
                 {
                     Say("this is machine " + now + (machine == "" ? "" : ", copied from " + machine));
                     machine = now;
+                    // So are its connections: whoever held their other end is with the first machine.
+                    lock (one) { foreach (var link in links.Values) HangUp(link); links.Clear(); }
                     // The wait for a call is still that of the machine this was copied from.
                     var old = waiting;
                     if (old != null) old.Abort();
@@ -176,6 +181,7 @@ class Sashcord : ServiceBase
                     using (var file = new FileStream((string)call["path"], FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete)) Send(id, "out", file);
                     break;
                 case "write": Write(id, (string)call["path"]); break;
+                case "connect": Connect(id, Convert.ToInt32(call["port"])); break;
                 default: throw new Exception("this Sashcord does not know how to " + call["kind"]);
             }
         }
@@ -270,6 +276,58 @@ class Sashcord : ServiceBase
         request.GetResponse().Close();
     }
 
+    // Joins whoever asked to a program that listens in this Windows. It is reached from the inside, so its port needs no opening.
+    static void Connect(string id, int port)
+    {
+        using (var link = new TcpClient { NoDelay = true })
+        {
+            try { link.Connect(IPAddress.Loopback, port); }
+            catch (SocketException) { throw new Exception("nothing in Windows answers on port " + port); }
+            lock (one) { if (gone.Contains(id)) return; links[id] = link; }
+            HttpWebRequest from = null;
+            var left = false;
+            try
+            {
+                from = Ask("GET", "/calls/" + id + "/in", 30000);
+                new Thread(() =>
+                {
+                    try
+                    {
+                        using (var response = from.GetResponse())
+                        using (var stream = response.GetResponseStream()) Pass(stream, link.GetStream());
+                        link.Client.Shutdown(SocketShutdown.Send); // it may still have much to say
+                    }
+                    catch (Exception) { left = true; HangUp(link); }
+                }) { IsBackground = true }.Start();
+                var request = Ask("POST", "/calls/" + id + "/out", Timeout.Infinite);
+                request.AllowWriteStreamBuffering = false;
+                request.SendChunked = true;
+                using (var to = request.GetRequestStream()) Pass(link.GetStream(), to);
+                request.GetResponse().Close();
+            }
+            catch (Exception) { if (!left) throw; }
+            finally { lock (one) links.Remove(id); if (from != null) from.Abort(); }
+        }
+    }
+
+    // Both ways at once, so that a thread that reads from it stops too. On a thread of its own: the one that keeps this Windows'
+    // word with its worker calls this, and may wait for nothing.
+    static void HangUp(TcpClient link)
+    {
+        new Thread(() =>
+        {
+            try { link.Client.Shutdown(SocketShutdown.Both); } catch (Exception) { }
+            try { link.Close(); } catch (Exception) { }
+        }) { IsBackground = true }.Start();
+    }
+
+    // Each piece as it comes.
+    static void Pass(Stream from, Stream to)
+    {
+        var bytes = new byte[65536];
+        for (int read; (read = from.Read(bytes, 0, bytes.Length)) > 0;) { to.Write(bytes, 0, read); to.Flush(); }
+    }
+
     static void Write(string id, string path)
     {
         var whole = Path.GetFullPath(path);
@@ -294,6 +352,8 @@ class Sashcord : ServiceBase
             gone.Add(id);
             Process process;
             if (running.TryGetValue(id, out process)) Kill(process);
+            TcpClient link;
+            if (links.TryGetValue(id, out link)) HangUp(link);
         }
     }
 

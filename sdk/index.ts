@@ -1,7 +1,7 @@
 import { request as ask, type IncomingMessage } from "node:http";
 import { createHash } from "node:crypto";
 import { open } from "node:fs/promises";
-import { Duplex as NodeDuplex, Readable } from "node:stream";
+import { Duplex as NodeDuplex, PassThrough, Readable } from "node:stream";
 import { createGzip } from "node:zlib";
 import { GiB, MiB, type Client, type Described, type Device, type Disk, type DiskId, type Duplex, type EfiMachine, type EfiPoint, type Machine, type MachineId, type Network, type NodeName, type OciMachine, type PointId, type Ref } from "virtax";
 
@@ -173,6 +173,32 @@ export class Sashcord {
   /** Writes a file in Windows, whole or not at all, and makes the folders it is in. */
   async write(machine: EfiMachine | MachineId, path: string, bytes: string | Uint8Array | AsyncIterable<Uint8Array>, options: { signal?: AbortSignal } = {}): Promise<void> {
     (await this.#ask(machine, "PUT", `file?path=${encodeURIComponent(path)}`, { body: bytes, ...options })).resume();
+  }
+
+  /**
+   * Connects to a program that listens in Windows, at this port of its own address. It is reached from the inside, so Windows' firewall
+   * and its network may be shut. What is written goes to the program, and what it says is read.
+   */
+  async connect(machine: EfiMachine | MachineId, port: number): Promise<NodeDuplex> {
+    const up = new PassThrough();
+    const left = new AbortController();
+    const down = await this.#ask(machine, "POST", `connect?port=${port}`, { body: up, signal: left.signal });
+    const link: NodeDuplex = new NodeDuplex({
+      allowHalfOpen: true,
+      read: () => void down.resume(),
+      write: (chunk: Buffer, _encoding, done) => void (up.write(chunk) ? done() : up.once("drain", done)),
+      final: (done) => void up.end(done),
+      destroy: (error, done) => {
+        left.abort();
+        up.destroy();
+        done(error);
+      },
+    });
+    down.on("data", (chunk: Buffer) => void (link.push(chunk) || down.pause()));
+    down.on("end", () => void link.push(null)).on("error", (error) => void link.destroy(error));
+    link.once("end", () => link.destroy()); // the program has closed it: what would be written now reaches nobody
+    down.pause();
+    return link;
   }
 
   async status(machine: EfiMachine | MachineId): Promise<Status> {
@@ -528,7 +554,10 @@ export class Sashcord {
       request.on("response", resolve).on("error", reject);
       const { body } = options;
       if (body === undefined || typeof body === "string" || body instanceof Uint8Array) request.end(body);
-      else Readable.from(body).on("error", (error) => request.destroy(error)).pipe(request);
+      else {
+        request.flushHeaders(); // the first of it may be long in coming
+        Readable.from(body).on("error", (error) => request.destroy(error)).pipe(request);
+      }
     });
     if (response.statusCode === 200) return response;
     let said = "";
