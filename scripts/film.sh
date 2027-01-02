@@ -8,9 +8,9 @@ shown() { # a command line: run in a terminal, and kept with its timing
 if [ "$WINDOWS" = 11 ]; then
   part "W2 the image"; sashcord load /mnt/image/windows.raw windows-11; say $? "W2 the image is on a disk of virtax's"; use "$HERE/vmm/virtax-vmm"
   shown 'sashcord create windows-11 pc-1 --memory 4 --network $net'; say $? "one command started Windows 11"
-  shown 'sashcord exec pc-1 -- powershell -NoProfile "(Get-CimInstance Win32_OperatingSystem).Caption; Get-Tpm | Format-List TpmPresent, TpmReady; \"Secure Boot: $(Confirm-SecureBootUEFI)\""'; say $? "its TPM was asked"
-  sleep 60; sashcord put "$HERE/windows/tpm.ps1" pc-1 'C:\tpm.ps1'; shown 'sashcord exec pc-1 -- powershell -NoProfile -ExecutionPolicy Bypass -File C:\tpm.ps1 make'; say 0 "a key was made"
-  shown 'sashcord copy pc-1 pc-2'; say $? "a copy answers"; shown 'sashcord exec pc-2 -- powershell -NoProfile -ExecutionPolicy Bypass -File C:\tpm.ps1 ask; sashcord exec pc-2 -- hostname'
+  shown 'sashcord exec pc-1 -- powershell -NoProfile "(Get-CimInstance Win32_OperatingSystem).Caption; Get-Tpm | Format-List TpmPresent, TpmReady; Write-Host -NoNewline Secure Boot is on:; Confirm-SecureBootUEFI"'; say $? "its TPM was asked"
+  sleep 60; sashcord put "$HERE/windows/tpm.ps1" pc-1 'C:\tpm.ps1'; shown 'sashcord exec pc-1 -- powershell -NoProfile -ExecutionPolicy Bypass -File C:/tpm.ps1 make'; say $? "a key was made"
+  shown 'sashcord copy pc-1 pc-2'; say $? "a copy answers"; shown 'sashcord exec pc-2 -- powershell -NoProfile -ExecutionPolicy Bypass -File C:/tpm.ps1 ask; sashcord exec pc-2 -- hostname'; say $? "the copy was asked"
   say 0 "the film's commands were written down"; whole=yes; exit
 fi
 part "W2 the image"; sashcord load /mnt/image/windows.raw windows; say $? "W2 the image is on a disk of virtax's"
