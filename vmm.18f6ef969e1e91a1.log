@@ -1,0 +1,4 @@
+[2m2027-01-02T11:15:31.370893Z[0m [32m INFO[0m [2mvirtax_guest_program[0m[2m:[0m listening [3mat[0m[2m=[0m/run/virtax/vmm/vmm.18f6ef969e1e91a1.sock
+[2m2027-01-02T11:15:31.698975Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is taken [3mtook_us[0m[2m=[0m32
+[2m2027-01-02T11:15:31.737358Z[0m [32m INFO[0m [2mvirtax_vmm::vm[0m[2m:[0m the machine is made [3mhow[0m[2m=[0m"booted" [3mtotal_us[0m[2m=[0m35590 [3msteps_us[0m[2m=[0m"vm=432 memory=6282 chip=214 disks=4788 nets=1066 devices=67 processors=126 set=22425 started=177 told=0"
+[2m2027-01-02T11:15:31.738448Z[0m [32m INFO[0m [2mvirtax_vmm::orders[0m[2m:[0m the machine is started [3mtook_us[0m[2m=[0m39157 [3mpaused[0m[2m=[0mfalse
