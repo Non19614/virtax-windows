@@ -9,9 +9,10 @@ began=$(date +%s); sashcord load /mnt/image/windows.raw windows; ok=$?
 say $ok "W2 the whole image is on a disk of virtax's, byte for byte, and was never on a public address ($(($(date +%s) - began)) s)"; [ $ok = 0 ] || exit
 win=$(vx disk list | grep -w windows | id dsk)
 
-if ! short; then
+if ! short || [ "$ONLY" = released ]; then
 part "W0 as virtax is released"
 start as-released 120; ok=$?; took=$(since "$began"); only "$HERE/vmm/released" && [ $ok != 0 ]; say $? "W0 on the hypervisor as released, Windows does not start (no answer in $took ms)"
+if [ "${ONLY:-}" = released ]; then vx node list | tee "$OUT/nodes.txt"; /usr/local/bin/virtax-vmm --version 2>&1 | head -2; asked=$(vx machine list | grep as-released | id mch); watch "$asked" 5 "$OUT/released-console.txt"; tail -c 1500 "$OUT/released-console.txt" | tr -d '\000\033'; whole=yes; exit; fi
 fi
 
 part "W3 Windows on virtax, with the change"

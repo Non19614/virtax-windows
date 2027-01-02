@@ -676,6 +676,12 @@ Everything once, on nine computers, each of which installed its own Windows. Res
 
 What E5 showed of Sashcord itself: a command in a Windows that freezes was waited for without end. So now a call ends, and says why, when its machine runs and nothing at all has been heard from its Windows for two minutes. A command that is only quiet goes on, since Windows itself speaks every second. Both have a test. The full run is started again with this change, with every mark as it was.
 
+## virtax 0.1.31 (written before its run)
+
+virtax released 0.1.31 on 2 January. Its code now keeps the shadow-stack pointer in a saved state, which is the fault of #3274 and of my second change. I read no change in it that shows Windows the leaves of Hyper-V.
+
+- **N1** On virtax 0.1.31 as released, on two computers, the same Windows Server 2025 is started as in W0 and given 120 seconds. Whether it answers is written down here and in the README, either way.
+
 ## What a review by AI found (2 January 2027)
 
 Three AI reviewers, one for each of the hackathon's points, read the repository without knowing it. I checked each fault at its source before I mended it. Among them:
