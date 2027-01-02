@@ -1,0 +1,6 @@
+7.0.0-48-generic
+crw-rw---- 1 root kvm 10, 232 Jan  2 10:57 /dev/kvm
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+               total        used        free      shared  buff/cache   available
+Mem:            6926         584        6136           4         444        6342
+nvme

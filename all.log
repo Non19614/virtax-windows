@@ -1,0 +1,107 @@
+
+== R1 the computer
+Ubuntu 26.04.1 LTS, kernel 7.0.0-1024-azure, 4 processors, 15 GiB, 111G free,  INTEL(R) XEON(R) PLATINUM 8573C
+/sys/module/kvm_intel/parameters/nested:Y
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+
+== W1 a Windows image
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+getting Windows Server 2025 from Microsoft, and the drivers
+-rw-r--r-- 1 runner runner  877373440 Jan  2 10:51 ./virtio.iso
+-rw-r--r-- 1 runner runner 6014152704 Jan  2 10:51 ./windows.iso
+303f7ae40dad495d6ae474fdc571df58958a4dbc5c37a522d80f9a203867949d  ./virtio.iso
+d0ef4502e350e3c6c53c15b1b3020d38a5ded011bf04998e950720ac8579b23d  ./windows.iso
+installing
+  62 s, 1385 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  93 s, 2309 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  125 s, 3579 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  156 s, 4718 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  188 s, 4815 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  219 s, 5143 MB written, BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+  250 s, 4989 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3967FE13-E9A8-429A-B819-F091ED4E66FC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  282 s, 5173 MB written, BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3967FE13-E9A8-429A-B819-F091ED4E66FC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+  313 s, 4331 MB written, Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: failed to load Boot0003 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found
+BdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x1,0xFFFF,0x0)
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,3967FE13-E9A8-429A-B819-F091ED4E66FC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3967FE13-E9A8-429A-B819-F091ED4E66FC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001HBdsDxe: loading Boot0005 "Windows Boot Manager" from HD(1,GPT,3967FE13-E9A8-429A-B819-F091ED4E66FC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+BdsDxe: starting Boot0005 "Windows Boot Manager" from HD(1,GPT,3967FE13-E9A8-429A-B819-F091ED4E66FC,0x800,0x64000)/\EFI\Microsoft\Boot\bootmgfw.efi
+first.ps1 from E:\
+netkvm.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+viostor.cat is signed by CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Microsoft PnP Utility  Adding driver package:  netkvm.inf Driver package added successfully. Published Name:         oem0.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18  Total driver packages:  1 Added driver packages:  1
+Microsoft PnP Utility  Adding driver package:  viostor.inf Driver package added successfully. Published Name:         oem1.inf Driver package installed on device: PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10  Total driver packages:  1 Added driver packages:  1
+viostor starts at 0
+netkvm starts at 3
+The operation completed successfully.
+The operation completed successfully.
+The operation completed successfully.
+
+[SC] ChangeServiceConfig2 SUCCESS
+READY Windows Server 2025 Standard Evaluation
+4448340 -rw-r--r-- 1 runner runner 25769803776 Jan  2 10:56 windows.raw
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (493 s)
+/dev/root       145G   39G  106G  27% /
+
+== T0 a second server, and storage both reach
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+LISTEN 0      128     192.168.77.1:4420 0.0.0.0:*
+7.0.0-48-generic
+crw-rw---- 1 root kvm 10, 232 Jan  2 10:57 /dev/kvm
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+               total        used        free      shared  buff/cache   available
+Mem:            6926         584        6136           4         444        6342
+nvme
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+
+== T1 one cluster of two servers
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.30 (the host module built on each worker from virtax-host-dkms_0.1.30_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (runner@192.168.77.1)
+  ok: ingress-0 (runner@192.168.77.1)
+  ok: worker-1 (runner@192.168.77.2)
+  ok: worker-0 (runner@192.168.77.1)
+[2m2027-01-02T10:57:53.956276Z[0m [31mERROR[0m [2mvirtax_install[0m[2m:[0m preflight refused the rollout before any node was changed:
+  ctl-0 and ingress-0 both listen on 192.168.77.1, and every node takes ports 7401 and 7402 there: give one of them an address of its own (`at`, or `listen`)
+  ctl-0 and worker-0 both listen on 192.168.77.1, and every node takes ports 7401 and 7402 there: give one of them an address of its own (`at`, or `listen`)
+  ingress node 'ingress-0' and worker 'worker-0' are on one host, the host at runner@192.168.77.1: an ingress node shares a host with a worker only on a single node, where it is set apart; on a host of a cluster of several the two set up one network over each other and the second does not start. Put the ingress node on a host of its own, or beside the control node
+  worker-0 and ingress-0 both listen on 192.168.77.1, and every node takes ports 7401 and 7402 there: give one of them an address of its own (`at`, or `listen`)
+cat: .virtax-state/api-key: No such file or directory
+::add-mask::
+error: nothing proves who is calling: sign in with vx login, or set VIRTAX_API_KEY
+  api: 192.168.77.1
+FAILED  T1 virtax runs on both, as one cluster
+FAILED  the run did not reach its end
+
+PASS    R1 it has KVM and a kernel of 6.17 or later: 7.0.0-1024-azure
+PASS    W1 Windows Server 2025 was installed by itself, and is ready (493 s)
+PASS    T0 a second server runs, with KVM of its own, and storage is served to both
+FAILED  T1 virtax runs on both, as one cluster
+FAILED  the run did not reach its end
