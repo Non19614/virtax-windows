@@ -1,0 +1,7 @@
+7.0.0-48-generic
+crw-rw---- 1 root kvm 10, 232 Jan  2 18:10 /dev/kvm
+model name	: AMD EPYC 7763 64-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:            6927         563        6151           4         451        6364
+its clock is tsc
+nvme

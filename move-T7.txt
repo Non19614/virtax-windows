@@ -1,0 +1,2 @@
+│ Moving machine mch_0e54c88797d9a0996e4c
+The machine mch_0e54c88797d9a0996e4c is on worker-0.
