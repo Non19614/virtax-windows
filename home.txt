@@ -1,0 +1,330 @@
+## home-1
+2027-01-02T15:13:53Z the clock was -50163 ms wrong
+2027-01-02T15:25:02Z the clock was -4786 ms wrong
+2027-01-02T15:25:02Z this is machine mch_00a4300071aaab81c93d, copied from mch_760bb3936fd87808ea38
+2027-01-02T15:25:02Z the computer is now called HOME-1, not PC-1
+
+<<<  Section end 2027/01/02 14:48:39.358
+<<<  [Exit status: SUCCESS]
+>>>  [Setup Import Driver Package - C:\WINDOWS\system32\spool\tools\Microsoft Print To PDF\prnms009.Inf]
+>>>  Section start 2027/01/02 14:49:05.366
+<<<  Section end 2027/01/02 14:49:05.872
+<<<  [Exit status: SUCCESS]
+>>>  [Sysprep Respecialize - {72a6b4b3-1243-8ed7-8919-a5f2f973adf6}]
+>>>  Section start 2027/01/02 15:11:36.170
+<<<  Section end 2027/01/02 15:11:59.180
+<<<  [Exit status: SUCCESS]
+
+
+15:21:12.087 Microsoft-Windows-DistributedCOM 10016: The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID 
+15:21:12.100 Microsoft-Windows-DistributedCOM 10016: The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID 
+15:21:12.112 Microsoft-Windows-DistributedCOM 10016: The application-specific permission settings do not grant Local Launch permission for the COM Server application with CLSID 
+15:24:19.629 Service Control Manager 7040: The start type of the Program Compatibility Assistant Service service was changed from demand start to auto start.
+15:24:41.191 Microsoft-Windows-NetworkProfile 10001: Network Disconnected
+15:24:41.840 Microsoft-Windows-NetworkProfile 4004: Network State Change Fired
+15:24:41.853 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_1AF4&DEV_1041&SUBSYS_00401AF4&REV_01\3&11583659&0&28 was configured.
+15:24:43.452 Microsoft-Windows-NetworkProfile 4004: Network State Change Fired
+15:24:54.562 Microsoft-Windows-Kernel-PnP 410: Device PCI\VEN_1AF4&DEV_1041&SUBSYS_00401AF4&REV_01\3&11583659&0&28 was started.
+15:24:55.022 Microsoft-Windows-DeviceSetupManager 190: Property heuristics for device container 'WINDOWS-1' ({00000000-0000-0000-ffff-ffffffffffff}) completed in 6274 ms.
+15:24:55.112 Microsoft-Windows-NetworkProfile 4004: Network State Change Fired
+15:24:55.349 Microsoft-Windows-NetworkProfile 4001: Entered State: Identifying Network Interface Guid: {e5d8ac0c-d309-4a46-9b1e-c44e0ddb3549}
+15:24:55.400 Microsoft-Windows-NetworkProfile 20002: NSI Set Category Result
+15:24:55.618 Microsoft-Windows-NetworkProfile 10000: Network Connected
+15:24:56.385 Microsoft-Windows-NetworkProfile 4004: Network State Change Fired
+15:25:02.536 Microsoft-Windows-Kernel-General 24: The time zone information was refreshed with exit reason 0. Current time zone bias is 0.
+15:25:02.537 Microsoft-Windows-Kernel-General 1: The system time has changed to ?2027?-?01?-?02T15:25:02.533000000Z from ?2027?-?01?-?02T15:24:57.749322300Z.
+15:25:03.824 Microsoft-Windows-NetworkProfile 4002: Transitioning to State: Identified Network Interface Guid: {e5d8ac0c-d309-4a46-9b1e-c44e0ddb3549}
+15:25:03.939 Microsoft-Windows-NetworkProfile 10000: Network Connected
+15:25:04.068 Microsoft-Windows-NetworkProfile 4004: Network State Change Fired
+15:25:04.709 Microsoft-Windows-NetworkProfile 4004: Network State Change Fired
+15:25:08.460 Microsoft-Windows-DeviceSetupManager 190: Property heuristics for device container 'WINDOWS-1' ({00000000-0000-0000-ffff-ffffffffffff}) completed in 12779 ms.
+15:25:08.914 Microsoft-Windows-DeviceSetupManager 112: Device container 'WINDOWS-1' ({00000000-0000-0000-ffff-ffffffffffff}) has been serviced, processed 20 tasks, and wrote 40 properties in 20677 ms.
+15:25:08.914 Microsoft-Windows-DeviceSetupManager 11: DSM service is idle and waiting for retry.
+15:25:14.905 Service Control Manager 7040: The start type of the Background Intelligent Transfer Service service was changed from demand start to auto start.
+15:25:16.640 Microsoft-Windows-NetworkProfile 4004: Network State Change Fired
+22:45:11.552 Microsoft-Windows-Kernel-General 12: The operating system started at system time ?2027?-?01?-?02T22:45:11.500000000Z.
+22:45:11.552 Microsoft-Windows-Kernel-General 25: The system time was initialized to ?2027?-?01?-?02T22:45:11.500000000Z. 
+22:45:11.552 Microsoft-Windows-Kernel-Boot 153: Virtualization-based security (policies: 0) is disabled.
+22:45:11.553 Microsoft-Windows-Kernel-Boot 20: The last shutdown's success status was true. The last boot's success status was true.
+22:45:11.553 Microsoft-Windows-Kernel-Boot 238: EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ?2027?-?01?-?02T14:45:10.000000000Z.
+22:45:11.553 Microsoft-Windows-Kernel-Boot 25: The boot menu policy was 0x1.
+22:45:11.553 Microsoft-Windows-Kernel-Boot 27: The boot type was 0x0.
+22:45:11.553 Microsoft-Windows-Kernel-Boot 18: There are 0x1 boot options on this system.
+22:45:11.553 Microsoft-Windows-Kernel-Boot 32: The bootmgr spent 0 ms waiting for user input.
+22:45:11.556 Microsoft-Windows-Kernel-PnP 403: Device ROOT\ACPI_HAL\0000 requires a system reboot to complete configuration.
+22:45:11.556 Microsoft-Windows-Kernel-PnP 410: Device ROOT\ACPI_HAL\0000 was started.
+22:45:11.557 Microsoft-Windows-Kernel-PnP 400: Device ACPI_HAL\PNP0C08\0 was configured.
+22:45:11.559 Microsoft-Windows-Kernel-General 20: The leap second configuration has been updated.
+22:45:11.593 Microsoft-Windows-Kernel-PnP 400: Device SWD\COMPUTER\MFG_QEMU&PROD_Standard_PC_(Q35_+_ICH9__2009) was configured.
+22:45:11.593 Microsoft-Windows-Kernel-PnP 400: Device SWD\COMPUTER\MFG_QEMU&PROD_Standard_PC_(Q35_+_ICH9__2009) was configured.
+22:45:11.594 Microsoft-Windows-Kernel-PnP 430: Device SWD\COMPUTER\MFG_QEMU&PROD_Standard_PC_(Q35_+_ICH9__2009) requires further installation.
+22:45:11.594 Microsoft-Windows-Kernel-PnP 410: Device SWD\COMPUTER\MFG_QEMU&PROD_Standard_PC_(Q35_+_ICH9__2009) was started.
+22:45:11.599 Microsoft-Windows-HAL 16: IOMMU fault reporting has been initialized.
+22:45:11.599 Microsoft-Windows-HAL 17: The clock interrupt is backed by a platform timer instead of a per-processor source.  System performance may be degraded.
+22:45:11.610 Microsoft-Windows-Kernel-PnP 410: Device ACPI_HAL\PNP0C08\0 was started.
+22:45:11.615 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0A08\0 was configured.
+22:45:11.617 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0C01\2&daba3ff&0 was configured.
+22:45:11.619 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0103\0 was configured.
+22:45:11.621 Microsoft-Windows-Kernel-PnP 400: Device ACPI\ACPI0010\2&daba3ff&0 was configured.
+22:45:11.623 Microsoft-Windows-Kernel-PnP 400: Device ACPI\MSFT0101\1 was configured.
+22:45:11.625 Microsoft-Windows-Kernel-PnP 400: Device ACPI\FixedButton\2&daba3ff&0 was configured.
+22:45:11.626 Microsoft-Windows-Kernel-PnP 410: Device ACPI\FixedButton\2&daba3ff&0 was started.
+22:45:11.626 Microsoft-Windows-Kernel-PnP 410: Device ACPI\ACPI0010\2&daba3ff&0 was started.
+22:45:11.628 Microsoft-Windows-Kernel-PnP 400: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_0 was configured.
+22:45:11.630 Microsoft-Windows-Kernel-PnP 400: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_1 was configured.
+22:45:11.632 Microsoft-Windows-Kernel-PnP 400: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_2 was configured.
+22:45:11.633 Microsoft-Windows-Kernel-PnP 400: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_3 was configured.
+22:45:11.640 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0A08\0 was started.
+22:45:11.663 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_8086&DEV_29C0&SUBSYS_11001AF4&REV_00\3&11583659&0&00 was configured.
+22:45:11.665 Microsoft-Windows-Kernel-PnP 430: Device PCI\VEN_1234&DEV_1111&SUBSYS_11001AF4&REV_02\3&11583659&0&08 requires further installation.
+22:45:11.667 Microsoft-Windows-Kernel-PnP 430: Device PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10 requires further installation.
+22:45:11.668 Microsoft-Windows-Kernel-PnP 430: Device PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18 requires further installation.
+22:45:11.669 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_8086&DEV_2918&SUBSYS_11001AF4&REV_02\3&11583659&0&F8 was configured.
+22:45:11.672 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_8086&DEV_2922&SUBSYS_11001AF4&REV_02\3&11583659&0&FA was configured.
+22:45:11.674 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_8086&DEV_2930&SUBSYS_11001AF4&REV_02\3&11583659&0&FB was configured.
+22:45:11.676 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0A06\SMI_resources was configured.
+22:45:11.677 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0A06\CPU_Hotplug_resources was configured.
+22:45:11.679 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0A06\GPE0_resources was configured.
+22:45:11.680 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0A06\PCI_Hotplug_resources was configured.
+22:45:11.681 Microsoft-Windows-Kernel-PnP 430: Device ACPI\QEMU0002\3&11583659&0 requires further installation.
+22:45:11.682 Microsoft-Windows-Kernel-PnP 410: Device PCI\VEN_8086&DEV_29C0&SUBSYS_11001AF4&REV_00\3&11583659&0&00 was started.
+22:45:11.682 Microsoft-Windows-Kernel-PnP 410: Device PCI\VEN_8086&DEV_2918&SUBSYS_11001AF4&REV_02\3&11583659&0&F8 was started.
+22:45:11.684 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0303\4&22f5829e&0 was configured.
+22:45:11.686 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0F13\4&22f5829e&0 was configured.
+22:45:11.688 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0400\1 was configured.
+22:45:11.688 Microsoft-Windows-Kernel-PnP 430: Device ACPI\PNP0400\1 requires further installation.
+22:45:11.689 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0501\1 was configured.
+22:45:11.690 Microsoft-Windows-Kernel-PnP 430: Device ACPI\PNP0501\1 requires further installation.
+22:45:11.691 Microsoft-Windows-Kernel-PnP 400: Device ACPI\PNP0B00\4&22f5829e&0 was configured.
+22:45:11.693 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0B00\4&22f5829e&0 was started.
+22:45:11.693 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0A06\SMI_resources was started.
+22:45:11.694 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0A06\CPU_Hotplug_resources was started.
+22:45:11.694 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0A06\GPE0_resources was started.
+22:45:11.694 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0A06\PCI_Hotplug_resources was started.
+22:45:11.703 Microsoft-Windows-Kernel-PnP 410: Device ACPI\MSFT0101\1 was started.
+22:45:11.711 Microsoft-Windows-Kernel-PnP 400: Device ROOT\vdrvroot\0000 was configured.
+22:45:11.712 Microsoft-Windows-Kernel-PnP 410: Device ROOT\vdrvroot\0000 was started.
+22:45:11.772 Microsoft-Windows-Kernel-PnP 400: Device ROOT\SPACEPORT\0000 was configured.
+22:45:11.773 Microsoft-Windows-Kernel-PnP 410: Device ROOT\SPACEPORT\0000 was started.
+22:45:11.775 Microsoft-Windows-Kernel-PnP 403: Device ROOT\VOLMGR\0000 requires a system reboot to complete configuration.
+22:45:11.775 Microsoft-Windows-Kernel-PnP 410: Device ROOT\VOLMGR\0000 was started.
+22:45:11.848 Microsoft-Windows-Kernel-PnP 410: Device PCI\VEN_8086&DEV_2922&SUBSYS_11001AF4&REV_02\3&11583659&0&FA was started.
+22:45:12.035 Microsoft-Windows-Kernel-PnP 400: Device SCSI\Disk&Ven_QEMU&Prod_HARDDISK\4&35424867&0&000000 was configured.
+22:45:12.038 Microsoft-Windows-Kernel-PnP 400: Device SCSI\CdRom&Ven_QEMU&Prod_QEMU_DVD-ROM\4&35424867&0&010000 was configured.
+22:45:12.040 Microsoft-Windows-Kernel-PnP 400: Device SCSI\CdRom&Ven_QEMU&Prod_QEMU_DVD-ROM\4&35424867&0&020000 was configured.
+22:45:12.045 Microsoft-Windows-FilterManager 6: File System Filter 'FileInfo' (10.0, ?2093?-?04?-?01T17:29:43.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:12.046 Microsoft-Windows-FilterManager 6: File System Filter 'Wof' (10.0, ?2010?-?05?-?10T00:46:27.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:12.047 Microsoft-Windows-FilterManager 6: File System Filter 'WdFilter' (10.0, ?2028?-?06?-?06T01:57:32.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:12.087 Microsoft-Windows-Kernel-PnP 410: Device SCSI\Disk&Ven_QEMU&Prod_HARDDISK\4&35424867&0&000000 was started.
+22:45:12.089 Microsoft-Windows-Kernel-PnP 400: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#0000000000100000 was configured.
+22:45:12.091 Microsoft-Windows-Kernel-PnP 400: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#000000000C900000 was configured.
+22:45:12.092 Microsoft-Windows-Kernel-PnP 400: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#000000000D900000 was configured.
+22:45:12.094 Microsoft-Windows-Kernel-PnP 410: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#0000000000100000 was started.
+22:45:12.096 Microsoft-Windows-Kernel-PnP 410: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#000000000C900000 was started.
+22:45:12.098 Microsoft-Windows-Kernel-PnP 410: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#000000000D900000 was started.
+22:45:12.122 Microsoft-Windows-Ntfs 98: Volume C: (\Device\HarddiskVolume3) is healthy.  No action is needed.
+22:45:12.195 Microsoft-Windows-FilterManager 6: File System Filter 'FileCrypt' (10.0, ?2075?-?08?-?31T14:07:07.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:12.230 Microsoft-Windows-Kernel-PnP 400: Device ROOT\BasicDisplay\0000 was configured.
+22:45:12.285 Microsoft-Windows-Kernel-PnP 410: Device ROOT\SYSTEM\0000 was started.
+22:45:12.285 Microsoft-Windows-Kernel-PnP 410: Device ROOT\RDPBUS\0000 was started.
+22:45:12.286 Microsoft-Windows-Kernel-PnP 410: Device ROOT\BasicDisplay\0000 was started.
+22:45:12.286 Microsoft-Windows-Kernel-PnP 410: Device ROOT\VID\0000 was started.
+22:45:12.286 Microsoft-Windows-Kernel-PnP 410: Device ROOT\CompositeBus\0000 was started.
+22:45:12.287 Microsoft-Windows-Kernel-PnP 410: Device ROOT\UMBUS\0000 was started.
+22:45:12.287 Microsoft-Windows-Kernel-PnP 410: Device ROOT\NdisVirtualBus\0000 was started.
+22:45:12.289 Microsoft-Windows-Kernel-PnP 400: Device ROOT\BasicRender\0000 was configured.
+22:45:12.291 Microsoft-Windows-Kernel-PnP 410: Device ROOT\BasicRender\0000 was started.
+22:45:12.391 Microsoft-Windows-FilterManager 6: File System Filter 'npsvctrig' (10.0, ?1978?-?05?-?14T01:13:30.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:12.398 Microsoft-Windows-Kernel-PnP 400: Device ROOT\mssmbios\0000 was configured.
+22:45:12.400 Microsoft-Windows-Kernel-PnP 410: Device ROOT\mssmbios\0000 was started.
+22:45:12.450 Microsoft-Windows-Kernel-Power 172: Connectivity state in standby: Disconnected, Reason: NIC compliance
+22:45:12.465 Microsoft-Windows-Kernel-PnP 411: Device ACPI\PNP0400\1 had a problem starting.
+22:45:12.493 Serial 2: While validating that \Device\Serial0 was really a serial port, a fifo was detected. The fifo will be used.
+22:45:12.497 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0501\1 was started.
+22:45:12.520 Microsoft-Windows-Kernel-Processor-Power 55: Processor 0 in group 0 exposes the following power management capabilities:
+22:45:12.523 Microsoft-Windows-Kernel-Processor-Power 55: Processor 1 in group 0 exposes the following power management capabilities:
+22:45:12.524 Microsoft-Windows-Kernel-Processor-Power 55: Processor 2 in group 0 exposes the following power management capabilities:
+22:45:12.525 Microsoft-Windows-Kernel-Processor-Power 55: Processor 3 in group 0 exposes the following power management capabilities:
+22:45:12.526 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0303\4&22f5829e&0 was started.
+22:45:12.527 Microsoft-Windows-Kernel-PnP 410: Device ACPI\PNP0F13\4&22f5829e&0 was started.
+22:45:12.528 Microsoft-Windows-Kernel-PnP 410: Device SCSI\CdRom&Ven_QEMU&Prod_QEMU_DVD-ROM\4&35424867&0&010000 was started.
+22:45:12.529 Microsoft-Windows-Kernel-PnP 410: Device SCSI\CdRom&Ven_QEMU&Prod_QEMU_DVD-ROM\4&35424867&0&020000 was started.
+22:45:12.529 Microsoft-Windows-Kernel-PnP 410: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_0 was started.
+22:45:12.530 Microsoft-Windows-Kernel-PnP 410: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_1 was started.
+22:45:12.530 Microsoft-Windows-Kernel-PnP 410: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_2 was started.
+22:45:12.531 Microsoft-Windows-Kernel-PnP 410: Device ACPI\AuthenticAMD_-_AMD64_Family_26_Model_2_-_AMD_EPYC_9V45_96-Core_Processor________________\_3 was started.
+22:45:13.438 Microsoft-Windows-Kernel-General 24: The time zone information was refreshed with exit reason 0. Current time zone bias is 480.
+22:45:13.482 Microsoft-Windows-Kernel-PnP 430: Device ROOT\KDNIC\0000 requires further installation.
+22:45:13.488 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_1234&DEV_1111&SUBSYS_11001AF4&REV_02\3&11583659&0&08 was configured.
+22:45:13.532 Microsoft-Windows-Kernel-PnP 410: Device PCI\VEN_1234&DEV_1111&SUBSYS_11001AF4&REV_02\3&11583659&0&08 was started.
+22:45:13.534 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_1AF4&DEV_1042&SUBSYS_11001AF4&REV_01\3&11583659&0&10 was configured.
+22:45:13.547 Microsoft-Windows-Kernel-PnP 400: Device PCI\VEN_1AF4&DEV_1041&SUBSYS_11001AF4&REV_01\3&11583659&0&18 was configured.
+22:45:13.549 Microsoft-Windows-Kernel-PnP 400: Device ACPI\QEMU0002\3&11583659&0 was configured.
+22:45:16.948 Microsoft-Windows-Kernel-PnP 400: Device DISPLAY\Default_Monitor\4&27b1e55b&0&UID0 was configured.
+22:45:16.967 Microsoft-Windows-Kernel-PnP 410: Device DISPLAY\Default_Monitor\4&27b1e55b&0&UID0 was started.
+22:45:17.022 Microsoft-Windows-Wininit 19: Virtualization Based Security new timer creation status
+22:45:17.022 Microsoft-Windows-Wininit 25: Boot App Anti-Rollback: Previous timer resumed with status:
+22:45:17.024 Microsoft-Windows-Wininit 23: Boot App Anti-Rollback: Initialize Completed with status:
+22:45:17.184 Microsoft-Windows-Wininit 14: Credential Guard configuration:
+22:45:17.230 Microsoft-Windows-Wininit 12: LSASS.exe was started as a protected process with level: 4.
+22:45:17.312 LsaSrv 6156: Credential Guard auto enablement status.
+22:45:17.563 LsaSrv 6166: Status of the machine credential:
+22:45:17.646 Microsoft-Windows-Directory-Services-SAM 16962: Remote calls to the SAM database are being restricted using the default security descriptor: O:SYG:SYD:(A;;RC;;;BA).
+22:45:17.664 Microsoft-Windows-Directory-Services-SAM 16977: The domain is configured with the following minimum password length-related settings.
+22:45:17.664 Microsoft-Windows-Directory-Services-SAM 16983: The security account manager is now logging periodic summary events for remote clients that call legacy password change or set RPC methods.
+22:45:35.890 Microsoft-Windows-Kernel-PnP 400: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#0000000FC8200000 was configured.
+22:45:35.893 Microsoft-Windows-Kernel-PnP 410: Device STORAGE\Volume\{2b177ed0-06fe-11f2-b247-806e6f6e6963}#0000000FC8200000 was started.
+22:45:35.945 Microsoft-Windows-Ntfs 98: Volume \\?\Volume{40f57d38-e9a5-4937-943d-ebb74a83f5f0} (\Device\HarddiskVolume4) is healthy.  No action is needed.
+22:45:37.446 Microsoft-Windows-SetupPlatform 2005: New Setup information
+22:45:37.907 Microsoft-Windows-Directory-Services-SAM 16977: The domain is configured with the following minimum password length-related settings.
+22:45:39.058 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\1527c705-839a-4832-9118-54d4Bd6a0c89_10.0.19640.1000_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:39.304 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\c5e2524a-ea46-4f67-841f-6a9465d9d515_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:39.532 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\E2A4F912-2574-4A75-9BB0-0D023378592B_10.0.19640.1000_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:39.756 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\F46D4000-FD22-4DB4-AC8E-4E1DDDE828FE_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:39.996 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.AAD.BrokerPlugin_1000.19580.1000.2_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:40.237 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.AccountsControl_10.0.26100.1_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:40.458 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.AIFabric.CBS.1.6_1.6.951.100_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:40.683 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.AsyncTextService_10.0.26100.1_neutral__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:40.919 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.BioEnrollment_10.0.19587.1000_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:41.154 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.CredDialogHost_10.0.19595.1001_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:41.388 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.ECApp_10.0.26100.9278_neutral__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:41.627 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.LockApp_10.0.26100.9278_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:42.086 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.UI.Xaml.CBS_9.2603.18001.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:42.321 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Win32WebViewHost_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:42.551 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.Apprep.ChxApp_1000.25128.1000.0_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:42.778 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.AssignedAccessLockApp_1000.25128.1000.0_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:43.007 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.AugLoop.CBS_1.1126.2131.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:43.226 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.CapturePicker_10.0.19580.1000_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:43.489 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.CloudExperienceHost_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:43.752 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.ContentDeliveryManager_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:44.010 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.NarratorQuickStart_10.0.26100.1_neutral_neutral_8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:44.341 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.OOBENetworkCaptivePortal_10.0.26569.1000_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:44.581 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.OOBENetworkConnectionFlow_10.0.26569.1000_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:44.822 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.ParentalControls_1000.25128.1000.0_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:45.079 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.PeopleExperienceHost_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:45.317 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.PinningConfirmationDialog_1000.25140.1001.0_neutral__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:45.554 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.PrintQueueActionCenter_1.0.2.0_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:45.831 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.SecureAssessmentBrowser_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:46.136 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.ShellExperienceHost_10.0.26100.8115_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:46.406 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.StartMenuExperienceHost_10.0.26100.4768_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:46.637 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.XGpuEjectDialog_10.0.26100.1_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:47.067 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsAppRuntime.CBS.1.6_6000.900.156.100_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:47.545 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsAppRuntime.CBS.2_2.2.0.100_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:47.839 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.XboxGameCallableUI_1000.25128.1000.0_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:48.121 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.61869720.Voiess_1000.26100.9278.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:48.390 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.61869721.Livtop_1000.26100.9278.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:48.651 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.61869722.Speion_1000.26100.9278.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:48.958 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.61869836.InpApp_1000.26100.9278.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:49.890 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.Client.CBS_1000.26100.360.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:50.403 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.Client.CoreAI_1000.26100.9457.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:50.954 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.Client.Core_1000.26100.133.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:51.339 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.Client.FileExp_1000.26100.10.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:51.678 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.Client.OOBE_1000.26100.55.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:52.000 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.Client.Photon_1000.26100.10.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:52.508 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Windows.CBSPreview_10.0.19580.1000_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:52.752 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\windows.immersivecontrolpanel_10.0.8.1000_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:53.014 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Windows.PrintDialog_6.2.3.0_neutral_neutral_cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:45:57.620 Microsoft-Windows-Kernel-General 16: The access history in hive \SystemRoot\System32\Config\BBI was cleared updating 1 keys and creating 1 modified pages.
+22:45:57.645 Microsoft-Windows-DeviceSetupManager 109: DSM service has entered service mode 'Setup'.
+22:45:57.767 Microsoft-Windows-FilterManager 6: File System Filter 'bfs' (10.0, ?2040?-?12?-?25T00:51:46.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.786 Microsoft-Windows-FilterManager 6: File System Filter 'wcifs' (10.0, ?2036?-?03?-?13T16:07:44.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.789 Microsoft-Windows-FilterManager 6: File System Filter 'applockerfltr' (10.0, ?2013?-?12?-?30T14:16:50.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.817 Service Control Manager 7023: The netprofm service terminated with the following error: 
+22:45:57.845 Microsoft-Windows-FilterManager 6: File System Filter 'luafv' (10.0, ?2057?-?12?-?24T13:49:34.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.898 Microsoft-Windows-FilterManager 6: File System Filter 'UnionFS' (10.0, ?2053?-?03?-?31T08:44:17.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.915 Microsoft-Windows-FilterManager 6: File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.915 Microsoft-Windows-FilterManager 1: File System Filter 'CldFlt' (Version 10.0, ?2079?-?01?-?29T19:04:50.000000000Z) unloaded successfully.
+22:45:57.915 Microsoft-Windows-FilterManager 6: File System Filter 'CldFlt' (10.0, ?2079?-?01?-?29T19:04:50.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.949 Microsoft-Windows-FilterManager 6: File System Filter 'storqosflt' (10.0, ?1989?-?03?-?28T03:25:35.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.958 Microsoft-Windows-FilterManager 6: File System Filter 'UCPD' (10.0, ?2104?-?11?-?24T15:34:34.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:57.967 Microsoft-Windows-FilterManager 6: File System Filter 'bindflt' (10.0, ?2011?-?07?-?23T07:20:48.000000000Z) has successfully loaded and registered with Filter Manager.
+22:45:58.093 EventLog 6011: The NetBIOS name and DNS host name of this machine have been changed from  to VIRTAXV-S1PG99S.
+22:45:58.093 EventLog 6009: Microsoft (R) Windows (R) 10.00. 26300  Multiprocessor Free.
+22:45:58.093 EventLog 6005: The Event log service was started.
+22:45:58.220 Microsoft-Windows-Kernel-PnP 400: Device SWD\MMDEVAPI\MicrosoftGSWavetableSynth was configured.
+22:45:58.221 Microsoft-Windows-Kernel-PnP 410: Device SWD\MMDEVAPI\MicrosoftGSWavetableSynth was started.
+22:45:58.328 Microsoft-Windows-Dhcp-Client 50036: DHCPv4 client service is started
+22:45:58.328 Microsoft-Windows-Dhcp-Client 50103: DHCPv4 client registered for shutdown notification
+22:45:58.328 Microsoft-Windows-Dhcp-Client 50036: DHCPv4 client service is started
+22:45:58.352 Microsoft-Windows-DHCPv6-Client 51046: DHCPv6 client service is started
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://*:5357/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:80/Temporary_Listen_Addresses/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL https://*:5358/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://*:2869/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL https://+:5986/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:47001/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:5985/wsman/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL https://+:3392/rdp/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL https://+:443/sra_{BA195980-CD49-458b-9E23-C84EE0ADCD75}/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:80/0131501b-d67f-491b-9a40-c4bf27bcb4d4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL https://+:443/C574AC30-5794-4AEE-B1BB-6651C5315029/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:80/116B50EB-ECE2-41ac-8429-9F9E963361B7/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:10247/apps/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL https://+:10245/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:10243/WMPNSSv4/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:45:58.507 Microsoft-Windows-HttpService 112: Attempted to reserve URL http://+:10246/MDEServer/. Status 0x0. Process Id 0x4 Executable path , User S-1-5-18
+22:46:06.163 Service Control Manager 7045: A service was installed in the system.
+22:46:15.194 Service Control Manager 7026: The following boot-start or system-start driver(s) did not load: 
+22:46:15.198 TPM 18: This event triggers the Trusted Platform Module (TPM) provisioning/status check to run.
+22:46:15.241 Microsoft-Windows-Dhcp-Client 50041: Domain change notification is received from DNS
+22:46:15.247 Workstation 3261: This computer has been successfully joined to workgroup 'WORKGROUP'.
+22:46:15.522 Service Control Manager 7045: A service was installed in the system.
+22:46:15.565 Microsoft-Windows-Kernel-PnP 400: Device ROOT\KDNIC\0000 was configured.
+22:46:15.696 Microsoft-Windows-UserPnp 20003: Driver Management has concluded the process to add Service Parport for Device Instance ID ACPI\PNP0400\1 with the following status: 0.
+22:46:15.898 Microsoft-Windows-Kernel-PnP 400: Device LPTENUM\MicrosoftRawPort\5&1d62032d&0&LPT1 was configured.
+22:46:15.904 Microsoft-Windows-Kernel-PnP 410: Device LPTENUM\MicrosoftRawPort\5&1d62032d&0&LPT1 was started.
+22:46:15.915 Microsoft-Windows-Kernel-PnP 410: Device ROOT\KDNIC\0000 was started.
+22:46:15.997 Microsoft-Windows-UserPnp 20003: Driver Management has concluded the process to add Service Serial for Device Instance ID ACPI\PNP0501\1 with the following status: 0.
+22:46:16.017 Microsoft-Windows-UserPnp 20003: Driver Management has concluded the process to add Service Serenum for Device Instance ID ACPI\PNP0501\1 with the following status: 0.
+22:46:16.162 Microsoft-Windows-Kernel-PnP 400: Device SWD\COMPUTER\MFG_QEMU&PROD_Standard_PC_(Q35_+_ICH9__2009) was configured.
+22:46:16.162 Microsoft-Windows-Kernel-PnP 400: Device SWD\COMPUTER\MFG_QEMU&PROD_Standard_PC_(Q35_+_ICH9__2009) was configured.
+22:46:16.236 Microsoft-Windows-Kernel-PnP 410: Device SWD\COMPUTER\MFG_QEMU&PROD_Standard_PC_(Q35_+_ICH9__2009) was started.
+22:46:16.238 Microsoft-Windows-Kernel-PnP 400: Device SWD\DRIVERENUM\{96bedf2c-18cb-4a15-b821-5e95ed0fea61}#VocaEffectPack&1&32822364&0 was configured.
+22:46:16.239 Microsoft-Windows-Kernel-PnP 410: Device SWD\DRIVERENUM\{96bedf2c-18cb-4a15-b821-5e95ed0fea61}#VocaEffectPack&1&32822364&0 was started.
+22:46:16.405 Microsoft-Windows-TPM-WMI 519: The TPM has been cleared. Reason: SRK Pub not present or empty..
+22:46:16.978 Microsoft-Windows-TPM-WMI 1027: The Ownership of the Trusted Platform Module (TPM) hardware on this computer was successfully taken (TPM TakeOwnership command) by the system.
+22:46:18.044 Microsoft-Windows-TPM-WMI 1282: The TBS device identifier has been generated.
+22:46:19.578 Microsoft-Windows-TPM-WMI 1025: The TPM was successfully provisioned and is now ready for use.
+22:46:20.137 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsAppRuntime.1.3_3000.934.1904.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:22.152 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.UI.Xaml.2.8_8.2310.30001.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:23.285 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Clipchamp.Clipchamp_3.0.10220.0_neutral__yxz26nhyzhsrt\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:25.944 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.BingNews_1.0.2.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:26.634 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.BingSearch_1.0.79.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:27.827 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.BingWeather_3.2.9.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:28.795 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.DesktopAppInstaller_1.21.10120.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:29.842 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.GamingApp_2402.900.28.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:31.293 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.GetHelp_10.2302.10601.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:34.410 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.MicrosoftSolitaireCollection_4.19.3190.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:35.209 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.MicrosoftStickyNotes_4.0.4602.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:36.952 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Paint_11.2302.20.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:38.042 Service Control Manager 7045: A service was installed in the system.
+22:46:39.995 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.ScreenSketch_11.2307.52.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:41.010 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.SecHealthUI_1000.26100.1.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:41.358 Service Control Manager 7045: A service was installed in the system.
+22:46:42.303 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.StorePurchaseApp_22312.1400.6.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:43.126 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Todos_0.104.62421.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:44.059 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WebMediaExtensions_1.0.62931.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:45.823 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.Photos_24.24010.29003.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:46.638 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsAlarms_1.0.188.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:47.505 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsCalculator_11.2311.0.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:48.364 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsCamera_2023.2312.3.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:49.357 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsFeedbackHub_1.2401.20253.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:50.626 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsNotepad_11.2312.18.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:51.696 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsSoundRecorder_1.0.76.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:53.003 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsStore_22401.1400.6.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:53.784 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.WindowsTerminal_1.18.10301.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:54.236 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Xbox.TCUI_1.23.28005.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:54.787 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.XboxGamingOverlay_2.624.1111.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:55.378 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.XboxIdentityProvider_12.110.15002.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:55.902 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.XboxSpeechToTextOverlay_1.97.17002.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:56.617 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.YourPhone_0.24012.105.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:46:57.680 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.ZuneMusic_11.2312.8.0_x64__8wekyb3d8bbwe\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:47:07.147 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.Client.WebExperience_424.1301.270.9_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:47:07.922 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Windows\AppRepository\Packages\MicrosoftWindows.CrossDevice_0.23101.22.0_x64__cw5n1h2txyewy\ActivationStore.dat was cleared updating 0 keys and creating 0 modified pages.
+22:47:09.544 Microsoft-Windows-Kernel-General 16: The access history in hive \??\C:\ProgramData\Microsoft\Provisioning\Microsoft-Desktop-Provisioning-Sequence.dat was cleared updating 0 keys and creating 0 modified pages.
+22:47:11.077 Service Control Manager 7040: The start type of the Background Intelligent Transfer Service service was changed from demand start to auto start.
+22:47:13.180 Microsoft-Windows-UserModePowerService 22: Reapply power settings upon completion of the provisioning engine's turn 1
+22:47:17.015 Microsoft-Windows-Kernel-General 15: Hive \??\C:\WINDOWS\System32\SMI\Store\Machine\SCHEMA.DAT was reorganized with a starting size of 12283904 bytes and an ending size of 10915840 bytes.
+22:47:17.474 Microsoft-Windows-Kernel-General 22: The time zone bias has changed to 0 from 480.
+22:47:17.474 Microsoft-Windows-Kernel-General 24: The time zone information was refreshed with exit reason 0. Current time zone bias is 0.
+22:47:17.474 Microsoft-Windows-Kernel-General 1: The system time has changed to ?2027?-?01?-?02T22:47:17.471522000Z from ?2027?-?01?-?02T22:47:17.471522000Z.
